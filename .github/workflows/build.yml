@@ -71,7 +71,7 @@ jobs:
             echo "Generated site is unchanged; no site commit is required."
             exit 0
           fi
-          git commit -q -m "Build from main ${GITHUB_SHA::7} — Sion's Tab agent"
+          git commit -q -m "Build from main ${GITHUB_SHA::7} — Tab agent"
           git push origin site
       - name: Reports to main
         if: ${{ always() && inputs.dry_run != true }}
@@ -94,6 +94,6 @@ jobs:
             echo "Build reports are unchanged; no report commit is required."
             exit 0
           fi
-          git commit -q -m "Build reports — Sion's Tab agent"
+          git commit -q -m "Build reports — Tab agent"
           git pull --rebase origin main
           git push origin main
