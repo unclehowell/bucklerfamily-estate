@@ -48,7 +48,7 @@ need(has(r"^permissions:\s*\n\s+contents:\s*read", PR), "PR caller must be conte
 need(not has(r"^\s+contents:\s*write\s*$", PR), "PR caller must not request contents: write")
 need("Publish to branch site" not in PR and "Reports to main" not in PR,
      "PR caller must not include publisher steps")
-need(has(r"^  pull_request:\\s*$", PR), "PR guard must run for every pull request to main")
+need(has(r"^  pull_request:\s*$", PR), "PR guard must run for every pull request to main")
 need(not has(r"^    paths:", PR), "PR guard must not disappear on docs-only changes")
 need(has(r"grep -Eq .+tools/.+web/.+data/", PR),
      "full PR build classifier must include site, tool and data paths")
