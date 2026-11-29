@@ -1,3 +1,19 @@
+## 29 November 2026 — refresh three dedicated app sources
+
+Purpose: request one full production build so the active central site re-assembles the merged Old Bill, Research Library and E-book Shelf application sources.
+
+| App | Dedicated repository | Source commit | App version / change |
+|---|---|---|---|
+| Old Bill | `unclehowell/cedwyn-oldbill` | `ff50bc0e130d7057698b310a28762327634f8bf5` | 3.0.3 — accessible first paint, correct no-JavaScript fallback, and refreshed public status summary |
+| Research Library | `unclehowell/cedwyn-research` | `255226293fa3c5c3705d1503f724e25348e5bfe1` | Add the `/research/search/` query hand-off page |
+| E-book Shelf | `unclehowell/cedwyn-ebooks` | `79690eb94c19d9e865efcc67bfa315e02830fee5` | Mobile buy-box layout improvement |
+
+All three sources are on their dedicated `main` branches and are assembled from the directories declared in this repository's `split-repos.json` and `themes.json`.
+
+Required acceptance: the production `build-cedwyn` workflow succeeds; its assemble report pins the three source commits above; `/oldbill/`, `/research/search/` and `/ebooks/` are present on the published `site` branch; and the three Old Bill JSON files under `/oldbill/data/` are served and parse as JSON.
+
+No private correspondence, contact details, case evidence or source-document contents are included in this trigger record.
+
 # Publish trigger ledger
 
 This file is deliberately metadata-only. A change under tools/ triggers the BucklerFamily.estate site build, which assembles the dedicated application repositories listed in split-repos.json. Never add email text, private names, contact details, case identifiers, or case evidence here.
