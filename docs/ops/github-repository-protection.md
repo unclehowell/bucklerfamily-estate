@@ -1,5 +1,7 @@
 # GitHub repository protection and merge controls
 
+**Source:** GitHub REST repository metadata and the active workflow definitions, retrieved 29 November 2026: https://api.github.com/repos/unclehowell/bucklerfamily-estate and https://github.com/unclehowell/bucklerfamily-estate/tree/main/.github/workflows
+
 **Repository:** `unclehowell/bucklerfamily-estate`  
 **Default branch:** `main`  
 **Production output branch:** `site`  
