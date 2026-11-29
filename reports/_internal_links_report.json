@@ -2,13 +2,13 @@
   "audit": "Cedwyn internal HTML/CSS links and fragments",
   "pages_scanned": 14750,
   "references_checked": {
-    "resource": 367548,
-    "nav": 704747
+    "resource": 367549,
+    "nav": 711362
   },
   "database_backed_paths": 7738,
-  "unique_missing_destinations": 2426,
-  "missing_references": 74682,
-  "missing_navigation_references": 48066,
+  "unique_missing_destinations": 15294,
+  "missing_references": 87573,
+  "missing_navigation_references": 60957,
   "missing_resource_references": 26616,
   "unique_broken_fragments": 2541,
   "broken_fragment_references": 4911,
@@ -802,7 +802,7 @@
     {
       "kind": "nav",
       "path": "/research/>*.html",
-      "references": 36,
+      "references": 34,
       "examples": [
         {
           "from": "/research/evidence/ev-0039-wgr-tenancy-offers-1959-1965/",
@@ -856,7 +856,7 @@
     {
       "kind": "nav",
       "path": "/dartboard/that-old-chestnut/",
-      "references": 29,
+      "references": 30,
       "examples": [
         {
           "from": "/erp/",
@@ -869,14 +869,14 @@
           "url": "/dartboard/that-old-chestnut/"
         },
         {
-          "from": "/dartboard/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/#cn-toc-l10"
+          "from": "/that-old-chestnut/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/that-old-chestnut/"
         },
         {
           "from": "/dartboard/",
           "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/#toc-s11"
+          "url": "/dartboard/that-old-chestnut/#cn-toc-l10"
         }
       ]
     },
@@ -3501,6 +3501,33 @@
     },
     {
       "kind": "nav",
+      "path": "/dartboard/maps/",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/estate/",
+          "attribute": "a[href]",
+          "url": "/dartboard/maps/"
+        },
+        {
+          "from": "/estate/",
+          "attribute": "a[href]",
+          "url": "/dartboard/maps/"
+        },
+        {
+          "from": "/estate/",
+          "attribute": "a[href]",
+          "url": "/dartboard/maps/"
+        },
+        {
+          "from": "/estate/",
+          "attribute": "a[href]",
+          "url": "/dartboard/maps/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
       "path": "/wales/ebooks/",
       "references": 5,
       "examples": [
@@ -4036,33 +4063,6 @@
           "from": "/research/artifacts/ghf-e106-r58-a1/",
           "attribute": "a[href]",
           "url": "/research/research/artifacts/ghf-e106-r56-a1/"
-        }
-      ]
-    },
-    {
-      "kind": "resource",
-      "path": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/js/menu-loader.js",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index3.html",
-          "attribute": "script[src]",
-          "url": "./js/menu-loader.js"
-        },
-        {
-          "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index3.html",
-          "attribute": "script[src]",
-          "url": "./js/menu-loader.js"
-        },
-        {
-          "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index2.html",
-          "attribute": "script[src]",
-          "url": "./js/menu-loader.js"
-        },
-        {
-          "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index2.html",
-          "attribute": "script[src]",
-          "url": "./js/menu-loader.js"
         }
       ]
     }
