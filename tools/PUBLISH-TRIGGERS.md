@@ -33,3 +33,28 @@ Purpose: request one full site rebuild so the central published site re-assemble
 Dartboard is independently deployed from its dedicated Pages project and was verified at commit e5926ff0bd0b373697975285e3a6f84365d8dc7d. Its central-site route remains a separate crawl-derived output and is not claimed updated by this trigger.
 
 No private correspondence, HubSpot text, contact details or case material is included.
+
+## 29 November 2026 — subsequent merged source updates
+
+The following dedicated application `main` tips were merged after the initial trigger at PR #89. Include all of them in the next production assembly.
+
+| App | Dedicated repository | Source commit | Change |
+|---|---|---|---|
+| Old Bill | `unclehowell/cedwyn-oldbill` | `ff50bc0e130d7057698b310a28762327634f8bf5` | 3.0.3 first-paint truthfulness/accessibility/status refresh; deployment-source metadata corrected |
+| FCG | `unclehowell/cedwyn-fcg` | `3af3db7543a936e734b9d57b1d9955e0595f5eff` | Correct lapsed-deadline labels; scoring unchanged |
+| That Old Chestnut | `unclehowell/cedwyn-that-old-chestnut` | `c27683bdfd60004827f8711e7de153d113e96cd7` | Correct app slot metadata to 38 of 59 |
+| Documentary | `unclehowell/cedwyn-documentary` | `74d39da0f8f9a8533d00606b5834821ae7a76b3e` | Correct no-JavaScript scene count |
+| Docs / Evidence Catalogue | `unclehowell/cedwyn-docs` | `e3b8c64bc2999ac0df5b7c9bfceced1c199e08dd` | EV-0629; six archival catalogue leads explicitly marked as not examined |
+| Theories | `unclehowell/cedwyn-theories` | `7eaffee7c1e4002448166da6624784926c5b53ba` | Repair 40 dead evidence/register links |
+| Arcade | `unclehowell/cedwyn-arcade` | `c9916b1b2e91cbc16cb8adde25f63f99ed0e73a9` | No-JavaScript fallback, app-specific description and canonical URL |
+| Legal Wiki | `unclehowell/cedwyn-wiki` | `9570d2177f33f593edeaf31baad2621f6b3d3e0e` | Remove duplicate page-local navigation; regression test passes |
+| Estate hub | `unclehowell/cedwyn-estate` | `1152d5d9d48d87ff51e84a1fa3e645c929f618db` | Point campus links at verified live apex Map Room |
+| Watchtower | `unclehowell/cedwyn-watchtower` | `5b4034ae6bccefd181a9f204dd377b42cca11765` | Prevent mobile clipping of Live record checks table |
+| Ask the Archive | `unclehowell/cedwyn-chat` | `6b7482dab1056c2239fff19d5819636d9a8b9e32` | Improve coming-soon title, noindex and interim catalogue route |
+| Disclosure Dartboard | `unclehowell/cedwyn-dartboard` | `6324039a04c659c45003b579e5885070bb280d21` | Align browser title with app name |
+| Case Office | `unclehowell/cedwyn-app` | `2dd78ea103c63cb314b4d2705100773e3ec5927b` | Correct heading and document title |
+
+The separate `cedwyn-hive` repository has a non-theme governance/tooling merge (#33) for append-only HubSpot TASK-body safety; it is not assembled as a site theme and is not included in this Pages trigger table.
+
+Acceptance checks remain: the production workflow succeeds, the assembly report identifies the source commits above, the generated app routes are present, Old Bill's JSON data links resolve and parse, and the Docs catalogue includes EV-0629. Do not treat this log entry itself as evidence that those checks have passed.
+
