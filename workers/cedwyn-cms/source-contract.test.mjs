@@ -51,3 +51,17 @@ test("legacy queued drafts fail closed and pre-migration publishes cannot be rev
   assert.ok(worker.includes("if (!last.repo)"));
   assert.ok(worker.includes("await env.CMS.put('q:' + job.key"));
 });
+
+test("Kissed Frogs intake compartment is restricted to a review-only no-build branch", () => {
+  assert.ok(engine.includes("id: 'kissed-frogs-review'"));
+  assert.ok(engine.includes("repo: PLATFORM_REPO"));
+  assert.ok(engine.includes("branch: 'kissed-frogs-review'"));
+  assert.ok(engine.includes("prefix: 'data/review/kissed-frogs/'"));
+  assert.ok(engine.includes("nobuild: true"));
+  assert.ok(engine.includes(String.raw`only: /^data\\/review\\/kissed-frogs\\/[a-z0-9][a-z0-9._-]*\\.(json|md)$/`));
+  assert.ok(worker.includes("!job.compartment.nobuild"));
+  assert.ok(admin.includes("REVIEW ONLY"));
+  assert.ok(admin.includes("no live page is served from this branch"));
+  assert.ok(admin.includes("No public catalogue change or site build was triggered"));
+  assert.ok(admin.includes("Commit review batch"));
+});
