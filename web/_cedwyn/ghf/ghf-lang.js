@@ -2,7 +2,7 @@
  * Dependency-free. Translates interface text only (nav, headings, buttons, labels) from a static
  * per-site dictionary; long evidence and legal text stays in its original English, which is the
  * authoritative record. Choice is remembered (?lang=, localStorage, and a .bucklerfamily.estate cookie)
- * and sets <html lang>.  Source: bucklerfamily.estate/ghf-lang/  ·  v1.0.5 (27 Oct 2026: no translation notice; the menu opens downward)
+ * and sets <html lang>.  Source: bucklerfamily.estate/ghf-lang/  ·  v1.0.6 (30 Nov 2026: shared header loader cache key aligned)
  */
 (function () {
   "use strict";
@@ -319,14 +319,14 @@
   }
   window.GHFLang = {
     set: function (l) { set(l); }, get: function () { return cur; },
-    open: function () { open(false); }, close: close, site: SITE, version: "1.0.5"
+    open: function () { open(false); }, close: close, site: SITE, version: "1.0.6"
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
   // Base camp: every GHF site gets a "Back to base camp" link (basecamp.js, same folder; 20 Oct 2026, Sion's Tab agent).
   try {
     if (!window.GHFBasecamp && !document.querySelector('script[src*="basecamp.js"]')) {
       var bc = document.createElement("script");
-      bc.src = base + "basecamp.js?v=2.1.20"; bc.async = true;
+      bc.src = base + "basecamp.js?v=2.1.26"; bc.async = true;
       (document.head || document.documentElement).appendChild(bc);
     }
   } catch (e) {}
