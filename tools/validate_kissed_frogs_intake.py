@@ -30,6 +30,9 @@ def validate(path: Path) -> list[str]:
         errors.append("schema_version must be " + EXPECTED_SCHEMA)
     if doc.get("status") != "pending_review":
         errors.append("batch status must remain pending_review")
+    batch_id = doc.get("batch_id")
+    if not isinstance(batch_id, str) or not re.fullmatch(r"[A-Za-z0-9-]+", batch_id):
+        errors.append("batch_id must contain only letters, digits and hyphens")
     if not isinstance(doc.get("source_issue"), str) or not doc["source_issue"].startswith(
         "https://github.com/unclehowell/cedwyn-kissed-frogs/issues/"
     ):
