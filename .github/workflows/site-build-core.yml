@@ -21,7 +21,7 @@ jobs:
         with: { node-version: 20 }
       - name: Fast preflight before the full archive rewrite
         run: |
-          python3 -m py_compile tools/ebook_reader_deploy.py tools/test_ebook_reader_deploy.py tools/site.py tools/headlines.py tools/test_reader_rollout.py tools/test_parcel_stories.py tools/sections.py tools/build_db.py tools/section_dbs.py tools/evidence_observations.py tools/title_theory.py tools/test_evidence_hierarchy.py tools/selfcontain.py tools/test_agent_loader.py tools/test_evidence_pages.py
+          python3 -m py_compile tools/ebook_reader_deploy.py tools/test_ebook_reader_deploy.py tools/site.py tools/webapps_nav.py tools/test_webapps_nav.py tools/headlines.py tools/test_reader_rollout.py tools/test_parcel_stories.py tools/sections.py tools/build_db.py tools/section_dbs.py tools/evidence_observations.py tools/title_theory.py tools/test_evidence_hierarchy.py tools/selfcontain.py tools/test_agent_loader.py tools/test_evidence_pages.py
           node --check web/_cedwyn/agent-tools.js
           node --check web/_cedwyn/parcel-panel.js
           node --check web/_cedwyn/evidence-browser.js
@@ -36,6 +36,8 @@ jobs:
           python3 tools/test_evidence_hierarchy.py
           python3 tools/test_agent_loader.py
           python3 tools/test_evidence_pages.py
+          python3 tools/test_webapps_nav.py
+          node --check web/_cedwyn/ghf/basecamp.js
           python3 -m py_compile tools/check_forensic_catalogue.py
           python3 tools/test_parcel_stories.py
           python3 tools/test_qa_guards.py
@@ -128,7 +130,7 @@ jobs:
           print('header graphs:', len(r), 'own-db:', len(r) - len(bad), 'not own:', bad)
           for k in bad: print('::warning::header graph %s plots %s, not its own webapp database' % (k, r[k].get('source')))
           PY
-      - name: Webapp nav (one slot registry, /areas.json "nav"; stamp the no-JS ‹ NN of 59 › bar into every slot page, then fail on a broken slot — tools/nav.py, docs/NAV.md)
+      - name: Webapp nav (one canonical /webapps/index.json manifest for every JS and no-JS header; stamp and verify all 59 slots — tools/nav.py, docs/NAV.md)
         if: success()
         run: |
           python3 tools/nav.py dist
