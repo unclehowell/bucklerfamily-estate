@@ -66,7 +66,7 @@ export function compartments(themes, manifest) {
     repo: PLATFORM_REPO,
     branch: 'kissed-frogs-review',
     prefix: 'data/review/kissed-frogs/',
-    only: /^data\\/review\\/kissed-frogs\\/[a-z0-9][a-z0-9._-]*\\.(json|md)$/.source,
+    only: /^data\/review\/kissed-frogs\/[a-z0-9][a-z0-9._-]*\.(json|md)$/.source,
     serve: '',
     nobuild: true,
     live: '/admin/',
