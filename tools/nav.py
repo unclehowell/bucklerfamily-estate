@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""nav.py 1.0.0 - the ONE webapp registry, stamped into every slot page at build, and checked. - Sion's Tab agent
+"""nav.py 2.0.0 - stamp and verify every slot from the canonical /webapps/index.json sitemap. - Sion's Tab agent
 
 Owner, 04:13 GMT 2 Nov 2026: "It has never been solved whereby I can navigate through all 59 webapps. The way the navigation
 is done is flawed architecturally. It keeps getting stuck. Fix it". Design and changelog: docs/NAV.md.
@@ -14,11 +14,12 @@ is done is flawed architecturally. It keeps getting stuck. Fix it". Design and c
   python3 tools/nav.py dist --check   exit 1 on a duplicate slot, a slot over the total, a built slot with no page,
                                       a bar link that leads nowhere, or a slot page without the bar
 
-The registry is dist/areas.json "nav" (tools/site.py: data/site-areas.json slots 1-39 + every themes.json entry with "slot").
+The registry is dist/webapps/index.json (tools/site.py + tools/webapps_nav.py); /areas.json remains for other site and edge-routing consumers.
 basecamp.js reads the same list at runtime and hides this bar once its own header is drawn (html.ghf-v2-on)."""
 import html, json, pathlib, re, sys
+from webapps_nav import validate_manifest
 
-VERSION = '1.3.0'
+VERSION = '2.0.0'
 OF = {'cy': 'o', 'es': 'de'}
 ALL = {'en': 'All webapps', 'cy': "Pob ap gwe", 'es': 'Todas las aplicaciones'}
 PREV = {'en': 'Previous webapp', 'cy': "Ap gwe blaenorol", 'es': 'Aplicación anterior'}
@@ -35,11 +36,13 @@ BAR = re.compile(r'<nav class="cw-slotnav".*?</nav><!--/cw-slotnav-->', re.S)
 
 
 def registry(dist):
-    doc = json.loads((dist / 'areas.json').read_text('utf-8'))
-    nav = doc.get('nav') or doc.get('areas') or []
+    doc = json.loads((dist / 'webapps' / 'index.json').read_text('utf-8'))
+    validate_manifest(doc)
+    nav = doc.get('apps') or []
     for a in nav:
-        a.setdefault('src', a.get('path')); a.setdefault('href', a.get('path'))
-    return doc, sorted([a for a in nav if a.get('built') is not False and a.get('slot')], key=lambda a: int(a['slot'])), nav
+        a.setdefault('src', a.get('path'))
+        a['href'] = a['apex']  # header links use the canonical flat apex route
+    return doc, sorted(nav, key=lambda a: int(a['slot'])), nav
 
 
 def pages(dist, a):
@@ -136,8 +139,9 @@ def check(dist):
         pg = pages(dist, a)
         if not pg: bad.append('%s (slot %s): no built page at %s' % (a['id'], a['slot'], a.get('src')))
         if (a['href'].rstrip('/') + '/') in redirects: warn.append('%s (slot %s): %s is a redirect source in _redirects' % (a['id'], a['slot'], a['href']))
-        if not a['href'].startswith('/online/') and not (dist / a['href'].strip('/') / 'index.html').is_file() and a['href'] != '/':
-            bad.append('%s (slot %s): link %s has no page' % (a['id'], a['slot'], a['href']))
+        src = a.get('src') or a.get('path')
+        if not a.get('worker') and src != '/' and not (dist / src.strip('/') / 'index.html').is_file():
+            bad.append('%s (slot %s): source page %s has no built file' % (a['id'], a['slot'], src))
         for f in pg:
             s = f.read_text('utf-8', errors='replace')
             if not re.search(r'<body[^>]*>', s):   # a bodiless stub (redirect page): stamp() leaves it alone too
