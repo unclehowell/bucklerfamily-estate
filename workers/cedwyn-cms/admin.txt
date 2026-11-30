@@ -94,12 +94,12 @@ async function mlist(msg,ok){
 async function home(){
   title('Cedwyn editor');
   app.innerHTML=`<div class="card"><div class="row"><input id="q" placeholder="Find a theme" aria-label="Find a theme"></div>
-  <p class="muted">Pick a theme, edit, and your changes wait as drafts until you publish. ${ME.direct?'Publishing commits straight away.':'Publishing queues the commit; it lands within about 5 minutes.'} The site then rebuilds itself.</p></div>
+  <p class="muted">Pick a compartment and edit. Changes stay as drafts until you commit them. Publishing writes to that compartment's declared branch; only build-enabled compartments trigger a public site build.</p></div>
   <div class="card list"><a href="#list" id="mlCard"><b>Mailing list</b><br><span class="muted" id="mlSum">Subscribers, add or remove, export</span></a></div>
   <div class="card list" id="cl"></div>
   <div class="card"><div class="row"><button class="alt" id="hist">Recent publishes</button><button class="alt" id="out">Sign out</button></div></div>`;
   const draw=()=>{const q=$('#q').value.toLowerCase();$('#cl').innerHTML=COMPS.filter(c=>!q||(c.title+c.id).toLowerCase().includes(q)).map(c=>{const n=Object.keys(DRAFTS[c.id]||{}).length;
-    return `<a href="#c=${esc(c.id)}" data-c="${esc(c.id)}">${esc(c.title)}${n?`<span class="pill">${n} draft${n>1?'s':''}</span>`:''}<br><span class="muted">${c.readonly?'read only · ':''}${esc(c.branch?c.branch+(c.prefix?' / '+c.prefix:''):'crawled')}</span></a>`}).join('')};
+    return `<a href="#c=${esc(c.id)}" data-c="${esc(c.id)}">${esc(c.title)}${n?`<span class="pill">${n} draft${n>1?'s':''}</span>`:''}<br><span class="muted">${c.readonly?'read only · ':''}${c.nobuild?'REVIEW ONLY · NO BUILD · ':''}${esc(c.branch?c.branch+(c.prefix?' / '+c.prefix:''):'crawled')}</span></a>`}).join('')};
   $('#q').oninput=draw;draw();
   $('#cl').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();openComp(a.dataset.c)};
   $('#mlCard').onclick=e=>{e.preventDefault();mlist()};
@@ -119,7 +119,7 @@ async function openComp(id,folder){
   const drafts=DRAFTS[id]||{};const news=Object.keys(drafts).filter(p=>!t.files.some(f=>f.path===p)).map(p=>({path:p,size:0,isnew:1}));
   const files=t.files.concat(news);
   app.innerHTML=`<div class="card">${c.note?`<p class="muted">${esc(c.note)}</p>`:''}<input id="fq" placeholder="Filter ${files.length} files (e.g. index.html, .json)">
-  <div class="row" style="margin-top:8px"><button class="alt" id="newf">New page/file</button><button class="alt" id="upl">Add image</button></div>
+  <div class="row" style="margin-top:8px"><button class="alt" id="newf">${c.nobuild?'New intake file':'New page/file'}</button>${c.nobuild?'':'<button class="alt" id="upl">Add image</button>'}</div>
   <input type="file" id="fileIn" accept="image/*" hidden></div><div class="card list" id="fl"></div>`;
   const draw=()=>{const q=$('#fq').value.toLowerCase();const sel=files.filter(f=>!q||f.path.toLowerCase().includes(q));
     const pri=f=>(drafts[f.path]?0:1)*10+(/\.html?$/.test(f.path)?0:/\.json$/.test(f.path)?1:/\.(md|txt|csv)$/.test(f.path)?2:/\.(png|jpe?g|webp|gif|svg)$/i.test(f.path)?3:5);
@@ -128,7 +128,7 @@ async function openComp(id,folder){
   $('#fq').oninput=draw;draw();
   $('#fl').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();openFile(id,a.dataset.p)};
   $('#newf').onclick=()=>{const p=prompt('New file path inside '+(c.prefix||'the branch root')+' (e.g. notes/new-page.html)');if(p)openFile(id,c.prefix+p.replace(/^\/+/,''),true)};
-  $('#upl').onclick=()=>$('#fileIn').click();
+  if($('#upl'))$('#upl').onclick=()=>$('#fileIn').click();
   $('#fileIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;const dir=prompt('Folder inside '+(c.prefix||'the branch root')+' for the image','images/');if(dir===null)return;
     const out=await shrink(f);const name=f.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+out.ext;
     const path=c.prefix+(dir.replace(/^\/+|\/+$/g,'')?dir.replace(/^\/+|\/+$/g,'')+'/':'')+name;
@@ -153,7 +153,7 @@ async function openFile(cid,path,isNew){
   app.innerHTML=`<div class="card"><div class="muted">${esc(c.title)} · ${esc(path)}</div>${ED.staleNote?`<div class="err">${ED.staleNote}</div>`:''}${dr?`<div class="ok">You have a draft of this file${dr.op==='delete'?' (delete)':''}.</div>`:''}
   <div class="tabs" id="tb">${tabs.map((t,i)=>`<button data-t="${t}" class="${i?'':'on'}">${t}</button>`).join('')}</div><div id="pane"></div>
   <div class="row" style="margin-top:10px"><button id="sv">Save draft</button>${dr?'<button class="alt" id="dc">Discard draft</button>':''}${f.exists&&!dr?'<button class="alt" id="del">Delete file</button>':''}</div>
-  <p><a class="muted" href="/${esc(c.id)}/${esc(path.slice(c.serve.length).replace(/index\.html?$/,''))}" target="_blank" rel="noopener">Open the live page</a></p></div>`;
+  ${c.nobuild?'<p class="muted">Review-only source: no live page is served from this branch.</p>':`<p><a class="muted" href="/${esc(c.id)}/${esc(path.slice(c.serve.length).replace(/index\\.html?$/,''))}" target="_blank" rel="noopener">Open the live page</a></p>`}</div>`;
   $('#tb').onclick=e=>{const b=e.target.closest('button');if(!b)return;collect();[...$('#tb').children].forEach(x=>x.classList.toggle('on',x===b));show(b.dataset.t)};
   $('#sv').onclick=save;if($('#dc'))$('#dc').onclick=async()=>{if(!confirm('Discard your draft of this file?'))return;await api('drafts?c='+encodeURIComponent(cid)+'&path='+encodeURIComponent(path),{method:'DELETE'});await loadDrafts();openFile(cid,path)};
   if($('#del'))$('#del').onclick=async()=>{if(!confirm('Mark this file for deletion? Nothing happens until you publish.'))return;await api('drafts',{method:'PUT',body:{c:cid,path,op:'delete',base_sha:ED.base}});await loadDrafts();openComp(cid)};
@@ -218,9 +218,9 @@ async function changes(){title('Changes');await loadDrafts();
   const ids=Object.keys(DRAFTS).filter(k=>Object.keys(DRAFTS[k]).length);
   app.innerHTML=ids.length?'':'<div class="card">No drafts. Edit a page and save a draft first.</div>';
   for(const id of ids){const c=comp(id)||{id,title:id};const box=document.createElement('div');box.className='card';app.appendChild(box);
-    box.innerHTML=`<b>${esc(c.title)}</b><div class="muted">${esc(c.branch||'')}${c.prefix?' / '+esc(c.prefix):''}</div><div class="dl">Loading the differences…</div>
+    box.innerHTML=`<b>${esc(c.title)}</b><div class="muted">${esc(c.branch||'')}${c.prefix?' / '+esc(c.prefix):''}${c.nobuild?' · REVIEW ONLY · NO PUBLIC BUILD':''}</div><div class="dl">Loading the differences…</div>
     <label>What changed (goes in the commit message)</label><input class="sum" maxlength="120" placeholder="e.g. fixed the 1897 caption">
-    <div class="gd"></div><div class="row" style="margin-top:8px"><button class="pub">Publish ${Object.keys(DRAFTS[id]).length} change(s)</button><button class="alt clr">Discard all</button></div><div class="res"></div>`;
+    <div class="gd"></div><div class="row" style="margin-top:8px"><button class="pub">${c.nobuild?'Commit review batch':'Publish'} ${Object.keys(DRAFTS[id]).length} change(s)</button><button class="alt clr">Discard all</button></div><div class="res"></div>`;
     let html='';for(const[p,f]of Object.entries(DRAFTS[id])){const fo=await api('file?c='+encodeURIComponent(id)+'&path='+encodeURIComponent(p));const dd=await api('drafts?c='+encodeURIComponent(id)+'&path='+encodeURIComponent(p));const df=dd.file||{};
       html+=`<p><b>${esc(p.slice((c.prefix||'').length))}</b> <span class="muted">${f.op==='delete'?'delete':fo.exists?'edit':'new file'}${f.binary?' · image':''}${fo.sha&&f.base_sha!==fo.sha?' · <b style="color:#9b2c1f">changed on the site since your draft</b>':''}</span></p>`;
       if(f.op==='delete')html+='<div class="diff"><span class="d">whole file removed</span></div>';else if(f.binary)html+=`<img class="prev" style="max-height:200px" src="data:image/*;base64,${df.b64||''}">`;else html+=`<div class="diff">${diff(fo.text||'',df.text||'')}</div>`}
@@ -231,7 +231,7 @@ async function changes(){title('Changes');await loadDrafts();
       const cf=box.querySelector('.cf');const j=await api('publish',{method:'POST',body:{c:id,summary:sum,confirm:cf?cf.value.trim():undefined}});btn.disabled=false;
       if(j._status===412){box.querySelector('.gd').innerHTML=`<div class="err"><b>Big change.</b><br>${(j.guards||[]).map(g=>esc(g.path.split('/').pop()+': '+g.detail)).join('<br>')}<br>To publish anyway, type <b>${esc(ME.confirm)}</b> below.</div><input class="cf" autocomplete="off" placeholder="${esc(ME.confirm)}">`;return}
       if(j.error){res.innerHTML=`<div class="err">${esc(j.error)}${(j.stale||[]).length?'<br>Changed on the site since your draft: '+j.stale.map(s=>esc(s.path.split('/').pop())).join(', ')+'. Discard those drafts and redo them on the new version.':''}${(j.guards||[]).filter(g=>g.hard).map(g=>'<br>'+esc(g.detail)).join('')}</div>`;return}
-      const st=j.job.status;res.innerHTML=st==='done'?`<div class="ok">Published (${esc((j.job.result.commit||'').slice(0,7))}). The site rebuilds in about half an hour.</div>`:st==='queued'?`<div class="ok">Queued. It is committed within about 5 minutes, then the site rebuilds (about half an hour). Check Recent publishes.</div>`:`<div class="err">${esc(st+': '+(j.job.result&&j.job.result.error||''))}</div>`;await loadDrafts()}}
+      const st=j.job.status;res.innerHTML=c.nobuild?(st==='done'?'<div class="ok">Committed to the review-only branch. No public catalogue change or site build was triggered. Promote only through a separate reviewed PR.</div>':st==='queued'?'<div class="ok">Queued for the review-only branch. No public build will be triggered.</div>':`<div class="err">${esc(st+': '+(j.job.result&&j.job.result.error||''))}</div>`):(st==='done'?`<div class="ok">Published (${esc((j.job.result.commit||'').slice(0,7))}). The site rebuilds in about half an hour.</div>`:st==='queued'?`<div class="ok">Queued. It is committed within about 5 minutes, then the site rebuilds (about half an hour). Check Recent publishes.</div>`:`<div class="err">${esc(st+': '+(j.job.result&&j.job.result.error||''))}</div>`);await loadDrafts()}}
 }
 async function history(){title('Recent publishes');const j=await api('jobs');
   const q=(j.queued||[]).map(x=>`<div class="item">⏳ ${esc(x.summary||'')} <span class="muted">${esc(x.compartment.id)} · ${esc(x.author)} · queued ${esc(x.created.slice(0,16).replace('T',' '))}</span></div>`).join('');
