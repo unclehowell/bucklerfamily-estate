@@ -8,7 +8,7 @@ corresponding coming-soon-xx webapp".
 data/coming-soon.json lists the empty slots. For each slot NN that no real webapp takes (no themes.json "slot": NN and no
 data/site-areas.json serendipity_slot NN), run() copies index.html of unclehowell/coming-soon-NN (main, depth 1) to
 dist/coming-soon-NN/index.html. If the repository cannot be read, the same blank page is written from the template below,
-so a slot never breaks the build. tools/site.py then lists the slot in /areas.json "nav"; tools/nav.py stamps the bar.
+so a slot never breaks the build. tools/site.py then lists the slot in /webapps/index.json; tools/nav.py stamps the bar.
 Only index.html is copied (README, CHANGELOG and COMING-SOON.json stay in the repository).
 
 Replacing slot NN: give the real webapp its own repository and "slot": NN on its themes.json entry; remove the slot's line
