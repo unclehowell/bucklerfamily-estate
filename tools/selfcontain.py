@@ -22,7 +22,7 @@ FIX = '--fix' in sys.argv
 ONLY = [a.split('=', 1)[1] for a in sys.argv if a.startswith('--only=')]
 SELF = 'cedwyn.bucklerfamily.estate'
 ABS = 'https://' + SELF
-BOOT = '/_cedwyn/ghf/ghf-boot.js?v=2.1.30'   # 2.1.30 (9 Nov 2026): fresh key for the boot that pulls basecamp.js ?v=2.1.25 (header search goes to bucklerfamily.estate/catalogue/, cedwyn#530). 2.1.29 (9 Nov 2026): fresh key so every page loads the boot that pulls basecamp.js ?v=2.1.24 (header search magnifier beside the full-screen toggle). 2.1.26 (3 Nov 2026): fresh key for the boot that loads scope.js 1.1.0 (webapp tour fix). 2.1.25 (2 Nov 2026, 10:30 GMT): fresh key for the boot that loads garden-banner 2.3.0. 2.1.24 (2 Nov 2026, 06:35 GMT): fresh cache key for the boot that loads garden-banner 2.2.0 (2.1.22 kept the 2.1.0 loader). ?v=2.1.20 was already cached at the edge from #108's boot (no Garden City banner, old cw-graph/basecamp), so most pages kept the old strip; 2.1.22 also carries f05b60d's basecamp ?v=2.1.21 to phones
+BOOT = '/_cedwyn/ghf/ghf-boot.js?v=2.1.31'   # 2.1.30 (9 Nov 2026): fresh key for the boot that pulls basecamp.js ?v=2.1.25 (header search goes to bucklerfamily.estate/catalogue/, cedwyn#530). 2.1.29 (9 Nov 2026): fresh key so every page loads the boot that pulls basecamp.js ?v=2.1.24 (header search magnifier beside the full-screen toggle). 2.1.26 (3 Nov 2026): fresh key for the boot that loads scope.js 1.1.0 (webapp tour fix). 2.1.25 (2 Nov 2026, 10:30 GMT): fresh key for the boot that loads garden-banner 2.3.0. 2.1.24 (2 Nov 2026, 06:35 GMT): fresh cache key for the boot that loads garden-banner 2.2.0 (2.1.22 kept the 2.1.0 loader). ?v=2.1.20 was already cached at the edge from #108's boot (no Garden City banner, old cw-graph/basecamp), so most pages kept the old strip; 2.1.22 also carries f05b60d's basecamp ?v=2.1.21 to phones
 TIDS = [t['id'] for t in CFG['themes']]
 HOST = {}
 for t in CFG['themes']:
@@ -197,6 +197,10 @@ TOUR_SRC = re.compile(r'''(?:https?:)?//research\.bucklerfamily\.estate/estate-t
 def fix_attr(tag, name, val, tagtext, page):
     lname = name.lower()
     if lname.startswith('xmlns'): return val
+    if FIX and tag == 'script' and lname == 'src':
+        filename = urllib.parse.urlsplit(val).path.rsplit('/', 1)[-1].lower()
+        if filename == 'ghf-lang.js': return '/_cedwyn/ghf/ghf-lang.js?v=2.1.7'
+        if filename == 'basecamp.js': return '/_cedwyn/ghf/basecamp.js?v=2.1.26'
     absctx = lname == 'content' or (tag == 'link' and re.search(r'rel\s*=\s*["\']?[^"\'>]*(canonical|alternate|shortlink)', tagtext, re.I) is not None)
     absctx = absctx or lname in ('itemid', 'itemtype')
     if val.lstrip().startswith('//'):   # a protocol-relative value (src="//host/x.js") has no quote in front of it once unquoted
@@ -228,7 +232,7 @@ def do_html(s, page):
             pre = m.group(1) or ''
             if pre.startswith('/_cedwyn/'): return m.group(0)
             if m.group(3) and not re.match(r'(?:https?:)?//(?:www\.)?bucklerfamily\.estate$|/dartboard$', pre): return m.group(0)
-            return '/_cedwyn/ghf/' + (m.group(2) or m.group(3)) + '.js?v=2.1.6'
+            return '/_cedwyn/ghf/' + (m.group(2) or m.group(3)) + '.js?v=2.1.7'
         s = GHF_SRC.sub(ghf, s)
         s, k5 = GEO_DONE.subn(GEO_EMPTY, s); stats['geo_fixed'] = stats.get('geo_fixed', 0) + k5   # P-114
     # split into comments / script+style blocks / markup, keep comments and text as written
