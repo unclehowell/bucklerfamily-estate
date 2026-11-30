@@ -563,7 +563,11 @@ def stop_html(H, T, l, i, s, n):
     on_map = sid in {'tymawr', 'church', 'villa', 'brynwell', 'retrace'}
     beyond = sid in {'driscoll', 'bay', 'lavernock'}
     camera = {'tymawr': 'tymawr', 'church': 'church', 'villa': 'villa', 'brynwell': 'brynwell', 'retrace': 'estate'}.get(sid, '')
-    camera_coords = f' data-world-lat="{E(str(s.get(\"lat\", \"\")))}" data-world-lon="{E(str(s.get(\"lon\", \"\")))}"' if camera else ''
+    camera_coords = ''
+    if camera:
+        lat_attr = E(str(s.get('lat', '')))
+        lon_attr = E(str(s.get('lon', '')))
+        camera_coords = f' data-world-lat="{lat_attr}" data-world-lon="{lon_attr}"'
     image_block = (f'<div class="hv-ar cwlb-th" data-lb=""><img src="{img(H, s["img"])}" width="1280" height="853" alt="{E(alt)}" data-i18n-al="{E(alt_key)}" loading="{"eager" if i == 0 else "lazy"}" decoding="async"><span class="scan"></span>'
                    f'<span class="chip" data-i18n="{E(s.get("chip", "ar_tag"))}">{E(tx(T, s.get("chip", "ar_tag"), l))}</span></div>'
                    + (f'<div class="hv-ar cwlb-th" data-lb=""><img src="{img(H, s["holo"])}" width="1280" height="853" alt="{E(tx(T, f"stop_{sid}_holo", l))}" data-i18n-al="stop_{sid}_holo" loading="lazy" decoding="async"><span class="scan"></span><span class="chip" data-i18n="holo_tag">{E(tx(T, "holo_tag", l))}</span></div>' if s.get('holo') else ''))
