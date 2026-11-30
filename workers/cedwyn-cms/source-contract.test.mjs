@@ -58,7 +58,7 @@ test("Kissed Frogs intake compartment is restricted to a review-only no-build br
   assert.ok(engine.includes("branch: 'kissed-frogs-review'"));
   assert.ok(engine.includes("prefix: 'data/review/kissed-frogs/'"));
   assert.ok(engine.includes("nobuild: true"));
-  assert.ok(engine.includes(String.raw`only: /^data\\/review\\/kissed-frogs\\/[a-z0-9][a-z0-9._-]*\\.(json|md)$/`));
+  assert.ok(engine.includes(String.raw\`only: /^data\/review\/kissed-frogs\/[a-z0-9][a-z0-9._-]*\.(json|md)$/\`));
   assert.ok(worker.includes("!job.compartment.nobuild"));
   assert.ok(admin.includes("REVIEW ONLY"));
   assert.ok(admin.includes("no live page is served from this branch"));
