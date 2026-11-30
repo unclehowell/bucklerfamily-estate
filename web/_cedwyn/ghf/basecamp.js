@@ -406,10 +406,9 @@
       chainBar.setAttribute("aria-label", k >= 0 ? nm(CHAIN[k]) : host);
       if (fsx) { fsx.setAttribute("aria-label", s.fsx); fsx.title = s.fsx; bgx.setAttribute("aria-label", s.menu); bgx.title = s.menu; }
     }
-    // 29 Oct 2026: the ‹ › and the menu read ONE central ordered list, /areas.json, which tools/site.py writes on every build
-    // from data/site-areas.json (a new area there appears in every theme and section on the next build; nothing hand-kept).
-    // The list baked in above only paints the first frame and covers a failed fetch. Wrap-around: last -> first. Cached
-    // per tab for 10 minutes. - Sion's Tab agent
+    // 30 Nov 2026: the apex header reads its ordered list from /webapps/index.json; tools/site.py generates that sitemap
+    // and the embedded first-paint fallback from the same validated 59-slot source. /areas.json remains for other consumers.
+    // Route matching uses stable IDs + longest prefixes; previous/next wrap over the complete ordered list.
     var AREAS = false, WEBAPPS = false;
     function useWebapps(d) {
       if (!d || d.schema !== "bucklerfamily.webapps/v1" || d.count !== 59 || !Array.isArray(d.apps) || d.apps.length !== 59 || d.default_id !== "directory") return;
@@ -941,7 +940,7 @@
       pins();
       watchTitles();
       var later = function () { fitBody(); pins(); hideSiteBurgers(); dedupe(); moveSubs(); // after parsing, so a page's own ghf-lang.js tag (with its data-site) is seen first
-        if (!window.GHFLang && !document.querySelector('script[src*="ghf-lang.js"]')) { var gs = document.createElement("script"); gs.src = "/_cedwyn/ghf/ghf-lang.js?v=2.1.6"; gs.async = true; (document.head || de).appendChild(gs); } };
+        if (!window.GHFLang && !document.querySelector('script[src*="ghf-lang.js"]')) { var gs = document.createElement("script"); gs.src = "/_cedwyn/ghf/ghf-lang.js?v=2.1.7"; gs.async = true; (document.head || de).appendChild(gs); } };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", later); else setTimeout(later, 0);
       window.addEventListener("load", function () { fitBody(); pins(); setTimeout(function () { fitBody(); pins(); }, 1200); }); // pages whose CSS arrives late (bundled apps)
       hideSiteBurgers(); setTimeout(hideSiteBurgers, 1200); setTimeout(moveSubs, 1300); window.addEventListener("load", function () { setTimeout(moveSubs, 400); setTimeout(shareBar, 600); }); dedupe(); setTimeout(dedupe, 1200); window.addEventListener("load", function () { setTimeout(dedupe, 300); });
