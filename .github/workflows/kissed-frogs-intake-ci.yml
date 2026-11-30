@@ -23,7 +23,7 @@ jobs:
         run: |
           shopt -s nullglob
           files=(data/review/kissed-frogs/*.json)
-          if (("${#files[@]}" == 0)); then
+          if [ "${#files[@]}" -eq 0 ]; then
             echo "No intake batch is present in this change."
           else
             python3 tools/validate_kissed_frogs_intake.py "${files[@]}"
