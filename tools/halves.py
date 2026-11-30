@@ -123,6 +123,20 @@ body[data-cedwyn-page=landing] .wrap{padding-top:6px;padding-bottom:6px}
 .hv-tl{list-style:none;margin:6px 0;padding:0}.hv-tl li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
 .hv-tl b{color:var(--hv-b)}
 .hv-note{border:1px dashed var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.hv-world{margin:12px 0 16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.hv-world-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px}
+.hv-world-head strong{font-size:14px}
+.hv-world-head a{font-size:12px;color:var(--hv-b)}
+.hv-world-frame{display:block;width:100%;height:clamp(330px,58svh,560px);border:0;background:#080f1b}
+.hv-world-note{margin:0;padding:8px 12px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+.hv-artist{margin:8px 0 4px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.hv-artist>summary{min-height:44px;display:flex;align-items:center;padding:8px 12px;cursor:pointer;font:600 13px/1.3 Barlow,system-ui,sans-serif;color:var(--hv-b)}
+.hv-artist[open]>summary{border-bottom:1px solid var(--line)}
+.hv-artist .hv-ar{margin:8px}
+.hv-artist .hv-ar img{display:block}
+.hv-beyond{margin:8px 0;padding:8px 10px;border:1px dashed var(--hv-b);border-radius:8px;font:600 12px/1.35 Barlow,system-ui,sans-serif;letter-spacing:.04em;color:var(--hv-b)}
+.hv-nav button{min-height:44px;min-width:44px}
+@media(max-width:460px){.hv-world-frame{height:48svh;min-height:320px}.hv-nav{gap:6px;flex-wrap:wrap}.hv-nav button{flex:1 1 auto}.hv-nav #hv-cnt{order:-1;width:100%;text-align:center}}
 /* patagonia */
 .hv-gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (min-width:783px){.hv-gal{grid-template-columns:repeat(4,1fr)}}
 .hv-gal figure{position:relative;margin:0;border-radius:10px;overflow:hidden;background:#111}
@@ -428,12 +442,16 @@ def stop_html(H, T, l, i, s, n):
         extra = f'<ol class="hv-tl">{"".join(tl)}</ol>'
     if s.get('links'):
         extra += '<div class="hv-btns">' + ''.join(f'<a class="hv-btn" href="{E(u)}" data-i18n="{E(k)}">{E(tx(T, k, l) or u)}</a>' for k, u in s['links']) + '</div>'
-    return (f'<article class="hv-stop{" on" if i == 0 else ""}" id="stop-{i+1}" data-stop="{E(sid)}" aria-label="{E(str(i+1))}">'
-            f'<div class="hv-ar cwlb-th" data-lb=""><img src="{img(H, s["img"])}" width="1280" height="853" alt="{E(alt)}" data-i18n-al="{E(alt_key)}" loading="{"eager" if i == 0 else "lazy"}" decoding="async"><span class="scan"></span>'
-            f'<span class="chip" data-i18n="{E(s.get("chip", "ar_tag"))}">{E(tx(T, s.get("chip", "ar_tag"), l))}</span></div>'
-            + (f'<div class="hv-ar cwlb-th" id="recreations" data-lb="" style="clear:right"><img src="{img(H, s["holo"])}" width="1280" height="853" alt="{E(tx(T, f"stop_{sid}_holo", l))}" data-i18n-al="stop_{sid}_holo" loading="lazy" decoding="async"><span class="scan"></span>'
-               f'<span class="chip" data-i18n="holo_tag">{E(tx(T, "holo_tag", l))}</span></div>' if s.get('holo') else '')
-            + ra_html(T, l, f'stop_{sid}', s) +
+    on_map = sid in {'tymawr', 'church', 'villa', 'brynwell', 'retrace'}
+    beyond = sid in {'driscoll', 'bay', 'lavernock'}
+    camera = {'tymawr': 'tymawr', 'church': 'church', 'villa': 'villa', 'brynwell': 'brynwell', 'retrace': 'estate'}.get(sid, '')
+    image_block = (f'<div class="hv-ar cwlb-th" data-lb=""><img src="{img(H, s["img"])}" width="1280" height="853" alt="{E(alt)}" data-i18n-al="{E(alt_key)}" loading="{"eager" if i == 0 else "lazy"}" decoding="async"><span class="scan"></span>'
+                   f'<span class="chip" data-i18n="{E(s.get("chip", "ar_tag"))}">{E(tx(T, s.get("chip", "ar_tag"), l))}</span></div>'
+                   + (f'<div class="hv-ar cwlb-th" data-lb=""><img src="{img(H, s["holo"])}" width="1280" height="853" alt="{E(tx(T, f"stop_{sid}_holo", l))}" data-i18n-al="stop_{sid}_holo" loading="lazy" decoding="async"><span class="scan"></span><span class="chip" data-i18n="holo_tag">{E(tx(T, "holo_tag", l))}</span></div>' if s.get('holo') else ''))
+    artist_block = (f'<details class="hv-artist"{" open" if beyond else ""}><summary data-i18n="w_artist_view">{E(tx(T, "w_artist_view", l))}</summary>{image_block}</details>')
+    beyond_block = f'<p class="hv-beyond" data-i18n="w_beyond_map">{E(tx(T, "w_beyond_map", l))}</p>' if beyond else ''
+    return (f'<article class="hv-stop{" on" if i == 0 else ""}" id="stop-{i+1}" data-stop="{E(sid)}" data-camera="{E(camera)}" aria-label="{E(str(i+1))}">'
+            + beyond_block + artist_block + ra_html(T, l, f'stop_{sid}', s) +
             f'<p class="hv-sn"><span data-i18n="w_stop">{E(tx(T, "w_stop", l))}</span> {i+1} / {n}</p>'
             f'{sp(T, f"stop_{sid}_name", l, "h3")}{sp(T, f"stop_{sid}_place", l, "p", "pl")}'
             f'<p class="chap" data-i18n="stop_{sid}_story">{E(tx(T, f"stop_{sid}_story", l))}</p>'
@@ -668,6 +686,8 @@ VOUCHER_TERMS = {'en': 'Voucher terms', 'cy': 'Telerau’r daleb', 'es': 'Condic
 def wales(sections, S, cfg, H):
     l = 'cy'; n = len(cfg['themes']); T = base_T(sections, S, cfg, 'wales', H)
     st = H['stops']; ns = len(st)
+    T['w_artist_view'] = {'en': "Artist's view", 'cy': 'Golwg yr artist', 'es': 'Vista del artista'}
+    T['w_beyond_map'] = {'en': 'Beyond the 3D map · image stop', 'cy': 'Y tu hwnt i’r map 3D · stop delwedd', 'es': 'Más allá del mapa 3D · parada de imagen'}
     stops = ''.join(stop_html(H, T, l, i, s, ns) for i, s in enumerate(st))
     mp = tour_map(H, T, l)
     mn, gr = menu(H, T, cfg, l, 'wales')
@@ -685,7 +705,13 @@ def wales(sections, S, cfg, H):
 <div class="hv-btns"><a class="hv-btn pri" href="#tour" data-hv-go="0" data-i18n="w_start">{E(tx(T,'w_start',l))}</a><a class="hv-btn" href="#shop" data-i18n="w_tickets">{E(tx(T,'w_tickets',l))}</a><a class="hv-btn" href="#menu" data-i18n="w_menu">{E(tx(T,'w_menu',l))}</a></div>
 {mn}
 <section id="route"><h2 data-i18n="w_map_h">{E(tx(T,'w_map_h',l))}</h2><p class="mut" data-i18n="w_map_p">{E(tx(T,'w_map_p',l))}</p>{mp}</section>
-<section id="tour">{stops}
+<section id="tour">
+<div class="hv-world" id="hv-world">
+  <div class="hv-world-head"><strong>3D Wales · follow the tour</strong><a href="/terrain/?view=tymawr" target="_blank" rel="noopener">Open the full 3D map ↗</a></div>
+  <iframe id="hv-world-frame" class="hv-world-frame" src="/terrain/?view=tymawr" title="Interactive 3D Wales world; the tour moves the camera between mapped stops" loading="eager" allow="fullscreen"></iframe>
+  <p class="hv-world-note">Stops 1–4 and 9 move the camera. Stops 5–7 remain image stops beyond this map.</p>
+</div>
+{stops}
 <div class="hv-nav"><button type="button" class="hv-btn" id="hv-prev" data-i18n="w_prev">{E(tx(T,'w_prev',l))}</button><span id="hv-cnt" class="mut">1 / {ns}</span>
 <button type="button" class="hv-btn" id="hv-say" data-i18n="w_listen">{E(tx(T,'w_listen',l))}</button><button type="button" class="hv-btn pri" id="hv-next" data-i18n="w_next">{E(tx(T,'w_next',l))}</button></div></section>
 <section id="shop"><h2 data-i18n="w_shop_h">{E(tx(T,'w_shop_h',l))}</h2><p data-i18n="w_shop_p">{E(tx(T,'w_shop_p',l))}</p>
