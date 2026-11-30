@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""nav.py 1.0.0 - the ONE webapp registry, stamped into every slot page at build, and checked. - Sion's Tab agent
+"""nav.py 2.0.0 - stamp and verify every slot from the canonical /webapps/index.json sitemap. - Sion's Tab agent
 
 Owner, 04:13 GMT 2 Nov 2026: "It has never been solved whereby I can navigate through all 59 webapps. The way the navigation
 is done is flawed architecturally. It keeps getting stuck. Fix it". Design and changelog: docs/NAV.md.
@@ -14,12 +14,12 @@ is done is flawed architecturally. It keeps getting stuck. Fix it". Design and c
   python3 tools/nav.py dist --check   exit 1 on a duplicate slot, a slot over the total, a built slot with no page,
                                       a bar link that leads nowhere, or a slot page without the bar
 
-The registry is dist/areas.json "nav" (tools/site.py: data/site-areas.json slots 1-39 + every themes.json entry with "slot").
+The registry is dist/webapps/index.json (tools/site.py + tools/webapps_nav.py); /areas.json remains for other site and edge-routing consumers.
 basecamp.js reads the same list at runtime and hides this bar once its own header is drawn (html.ghf-v2-on)."""
 import html, json, pathlib, re, sys
 from webapps_nav import validate_manifest
 
-VERSION = '1.3.0'
+VERSION = '2.0.0'
 OF = {'cy': 'o', 'es': 'de'}
 ALL = {'en': 'All webapps', 'cy': "Pob ap gwe", 'es': 'Todas las aplicaciones'}
 PREV = {'en': 'Previous webapp', 'cy': "Ap gwe blaenorol", 'es': 'Aplicación anterior'}
