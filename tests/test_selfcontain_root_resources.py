@@ -55,6 +55,12 @@ def test_import_map_rewrites_both_entries_to_apex():
     assert "cedwyn.bucklerfamily.estate" not in rewritten
 
 
+def test_www_root_resources_stay_site_relative():
+    url = "https://www.bucklerfamily.estate/_blob/assets/areas.json?rev=3"
+    expected = "/_blob/assets/areas.json?rev=3"
+    assert replacement(url, False) == (expected, "sub")
+
+
 def test_theme_route_is_not_a_root_resource():
     url = "https://bucklerfamily.estate/ebooks/"
     match = sc.URL.search(url)
@@ -70,6 +76,7 @@ if __name__ == "__main__":
         test_retired_host_root_is_relative_in_attributes,
         test_og_image_path_is_kept_at_site_root,
         test_import_map_rewrites_both_entries_to_apex,
+        test_www_root_resources_stay_site_relative,
         test_theme_route_is_not_a_root_resource,
     ):
         test()
