@@ -60,6 +60,18 @@ export function compartments(themes, manifest) {
     prefix: 'workers/cedwyn-cms/sandbox/', only: /^workers\/cedwyn-cms\/sandbox\/.+$/.source, serve: '', nobuild: true, live: '/admin/' });
   out.push({ id: 'site-data', title: 'Site data (main: themes.json and the JSON rule files)', repo: PLATFORM_REPO, branch: 'main',
     prefix: '', only: /^[^/]+\.json$/.source, live: '/' });
+  out.push({
+    id: 'kissed-frogs-review',
+    title: 'Kissed Frogs screening intake (review only)',
+    repo: PLATFORM_REPO,
+    branch: 'kissed-frogs-review',
+    prefix: 'data/review/kissed-frogs/',
+    only: /^data\\/review\\/kissed-frogs\\/[a-z0-9][a-z0-9._-]*\\.(json|md)$/.source,
+    serve: '',
+    nobuild: true,
+    live: '/admin/',
+    note: 'Review-only staging branch. Commits do not enter the public catalogue or trigger a site build. Promotion requires a separate reviewed PR to main.'
+  });
   return out;
 }
 export function inCompartment(c, path) {
