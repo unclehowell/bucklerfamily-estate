@@ -48,6 +48,8 @@ def _app_routes(app: dict[str, Any]) -> list[str]:
             _add_route(source_paths, value)
     if app["id"] == "estate":
         _add_route(routes, "/")
+    if app["id"] == "wiki":
+        _add_route(routes, "/docs/ghf_legalwiki/")
     skip = set(app.get("skip_in") or [])
     for section, exclusion in (("wales", "wales"), ("argentina", "patagonia")):
         if exclusion in skip:
