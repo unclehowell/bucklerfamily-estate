@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-REF = re.compile(r"^LL/\\d{4}/\\d+$")
+REF = re.compile(r"^LL/\d{4}/\d+$")
 EXPECTED_LABEL = "Out of scope — no connection established"
 EXPECTED_SCHEMA = "kissed-frogs-intake/1.0"
 
