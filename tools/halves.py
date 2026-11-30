@@ -277,28 +277,125 @@ JS = r"""
   if(page==='wales'){
     var stops=[].slice.call(document.querySelectorAll('.hv-stop')),dots=[].slice.call(document.querySelectorAll('.hv-map .dot')),cur=0;
     var prev=document.getElementById('hv-prev'),next=document.getElementById('hv-next'),cnt=document.getElementById('hv-cnt');
-    function show(i,scroll){cur=Math.max(0,Math.min(stops.length-1,i));stops.forEach(function(s,j){s.classList.toggle('on',j===cur)});dots.forEach(function(d,j){d.classList.toggle('on',j===cur)});
-      if(cnt)cnt.textContent=(cur+1)+' / '+stops.length;prev.disabled=cur===0;next.disabled=cur===stops.length-1;
+    var worldFrame=document.getElementById('hv-world-frame'),cameraRequest=0;
+    var cameraAliases={
+      villa:{lat:51.4420,lon:-3.2020,distance:260,elevation:26,azimuth:165},
+      brynwell:{lat:51.4623,lon:-3.2292,distance:350,elevation:34,azimuth:155}
+    };
+    function moveWorldToStop(){
+      var target=stops[cur]&&stops[cur].getAttribute('data-camera');
+      if(!target||!worldFrame)return;
+      var request=++cameraRequest,attempts=0;
+      function attempt(){
+        if(request!==cameraRequest)return;
+        try{
+          var W=worldFrame.contentWindow.__w3d;
+          if(W&&W.views&&W.flyTo&&W.llToXZ){
+            if(cameraAliases[target]){
+              var spec=cameraAliases[target],point=W.llToXZ(spec.lat,spec.lon);
+              W.views[target]=[point[0],point[1],spec.distance,spec.elevation,spec.azimuth];
+            }
+            W.flyTo(target);
+            return;
+          }
+        }catch(err){}
+        if(++attempts<48)setTimeout(attempt,250);
+      }
+      attempt();
+    }
+    if(worldFrame)worldFrame.addEventListener('load',moveWorldToStop);
+    var sy=window.speechSynthesis,btn=document.getElementById('hv-say'),speaking=false,autoPlaying=false,tourPaused=false;
+    var tourTimer=null,tourDue=0,tourRemaining=0,activeUtterance=null;
+    function cancelTimer(){
+      if(tourTimer){clearTimeout(tourTimer);tourTimer=null;}
+      tourDue=0;
+    }
+    function stopSpeak(){
+      if(sy&&speaking)sy.cancel();
+      speaking=false;activeUtterance=null;
+    }
+    function tourText(){
+      var s=stops[cur];
+      return [].map.call(s.querySelectorAll('h3,.pl,.chap,.ov,ul.rec li .rt,.nw,.op'),function(x){return x.textContent}).join('. ');
+    }
+    function scheduleTourNext(delay){
+      cancelTimer();
+      if(!autoPlaying||tourPaused)return;
+      tourRemaining=Math.max(0,delay);tourDue=performance.now()+tourRemaining;
+      tourTimer=setTimeout(function(){
+        tourTimer=null;tourRemaining=0;tourDue=0;
+        if(!autoPlaying||tourPaused)return;
+        if(cur<stops.length-1)show(cur+1,true);
+        else{autoPlaying=false;stopSpeak();if(btn)btn.textContent=tr('w_listen')}
+      },tourRemaining);
+    }
+    function speakTourStop(){
+      stopSpeak();
+      if(!autoPlaying||tourPaused)return;
+      var txt=tourText(),words=txt.trim().split(/\s+/).filter(Boolean).length;
+      var floorMs=3000+(words/3)*1000,started=performance.now();
+      if(!sy||!txt.trim()){scheduleTourNext(floorMs+3000);return}
+      var u=new SpeechSynthesisUtterance(txt),l=L();
+      u.lang=l==='cy'?'cy-GB':l==='es'?'es-AR':'en-GB';u.rate=.98;
+      activeUtterance=u;
+      function ended(){
+        if(activeUtterance!==u)return;
+        speaking=false;activeUtterance=null;
+        if(autoPlaying&&!tourPaused)scheduleTourNext(Math.max(0,floorMs-(performance.now()-started))+3000);
+      }
+      u.onend=ended;u.onerror=ended;
+      sy.speak(u);speaking=true;
+    }
+    function show(i,scroll){
+      cancelTimer();stopSpeak();tourRemaining=0;
+      cur=Math.max(0,Math.min(stops.length-1,i));
+      stops.forEach(function(s,j){s.classList.toggle('on',j===cur)});
+      dots.forEach(function(d,j){d.classList.toggle('on',j===cur)});
+      if(cnt)cnt.textContent=(cur+1)+' / '+stops.length;
+      prev.disabled=cur===0;next.disabled=cur===stops.length-1;
+      moveWorldToStop();
       if(scroll){try{history.replaceState(null,'',location.pathname+location.search+'#stop-'+(cur+1))}catch(e){}}
-      if(scroll){var el=document.getElementById('tour');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}stopSpeak()}
-    prev.addEventListener('click',function(){show(cur-1,true)});next.addEventListener('click',function(){show(cur+1,true)});
-    dots.forEach(function(d,j){d.addEventListener('click',function(){show(j,true)});d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(j,true)}})});
-    [].forEach.call(document.querySelectorAll('[data-hv-go]'),function(a){a.addEventListener('click',function(e){var j=+a.getAttribute('data-hv-go');if(stops[j]){e.preventDefault();show(j,true)}})});
+      if(scroll){var el=document.getElementById('tour');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+      if(autoPlaying&&!tourPaused)speakTourStop();
+    }
+    prev.addEventListener('click',function(){show(cur-1,true)});
+    next.addEventListener('click',function(){show(cur+1,true)});
+    dots.forEach(function(d,j){
+      d.addEventListener('click',function(){show(j,true)});
+      d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(j,true)}});
+    });
+    [].forEach.call(document.querySelectorAll('[data-hv-go]'),function(a){
+      a.addEventListener('click',function(e){var j=+a.getAttribute('data-hv-go');if(stops[j]){e.preventDefault();show(j,true)}});
+    });
     var m=/#stop-(\d+)/.exec(location.hash);show(m?+m[1]-1:0,false);
-    // open at the top (Sion, WhatsApp 06:31 GMT 27 Oct 2026: "when I select wales I dont anchor to half way down the page"): the first
-    // show() writes no #stop-N; a #stop-N link selects its stop, leaves the URL clean and the page at the top - Sion's Tab agent
-    if(m||!location.hash){var userMoved=false,top0=function(){if(!userMoved)window.scrollTo(0,0)};
+    if(m||!location.hash){
+      var userMoved=false,top0=function(){if(!userMoved)window.scrollTo(0,0)};
       try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
       if(m){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
       ['touchstart','wheel','keydown','mousedown'].forEach(function(t){window.addEventListener(t,function(){userMoved=true},{once:true,passive:true})});
-      top0();setTimeout(top0,0);window.addEventListener('load',function(){top0();setTimeout(top0,80)})}
-    var sy=window.speechSynthesis,btn=document.getElementById('hv-say'),speaking=false;
-    function stopSpeak(){if(sy&&speaking){sy.cancel()}speaking=false;if(btn)btn.textContent=tr('w_listen')}
-    if(!sy&&btn)btn.hidden=true;
-    if(btn)btn.addEventListener('click',function(){if(speaking){stopSpeak();return}var s=stops[cur];var txt=[].map.call(s.querySelectorAll('h3,.pl,.chap,.ov,ul.rec li .rt,.nw,.op'),function(x){return x.textContent}).join('. ');
-      var u=new SpeechSynthesisUtterance(txt);var l=L();u.lang=l==='cy'?'cy-GB':l==='es'?'es-AR':'en-GB';u.rate=.98;u.onend=function(){speaking=false;btn.textContent=tr('w_listen')};
-      sy.cancel();sy.speak(u);speaking=true;btn.textContent=tr('w_stoplisten')});
-    document.addEventListener('ghf-lang-change',function(){setTimeout(function(){if(btn&&!speaking)btn.textContent=tr('w_listen')},50)});
+      top0();setTimeout(top0,0);window.addEventListener('load',function(){top0();setTimeout(top0,80)});
+    }
+    if(btn)btn.addEventListener('click',function(){
+      if(!autoPlaying){
+        autoPlaying=true;tourPaused=false;btn.textContent=tr('w_stoplisten');speakTourStop();return;
+      }
+      if(!tourPaused){
+        tourPaused=true;
+        if(tourTimer){tourRemaining=Math.max(0,tourDue-performance.now());cancelTimer()}
+        if(sy&&speaking)sy.pause();
+        btn.textContent=tr('w_listen');return;
+      }
+      tourPaused=false;btn.textContent=tr('w_stoplisten');
+      if(sy&&speaking)sy.resume();
+      else if(tourRemaining>0)scheduleTourNext(tourRemaining);
+      else speakTourStop();
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target&&e.target.tagName||''))return;
+      if(e.key==='ArrowRight'){show(cur+1,true);e.preventDefault()}
+      else if(e.key==='ArrowLeft'){show(cur-1,true);e.preventDefault()}
+    });
+    document.addEventListener('ghf-lang-change',function(){setTimeout(function(){if(btn&&!autoPlaying)btn.textContent=tr('w_listen')},50)});
   }
   if(page==='argentina'){
     var B=window.HV_BOOK||{},f=document.getElementById('hv-book');if(!f)return;
