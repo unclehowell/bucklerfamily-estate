@@ -34,6 +34,7 @@ jobs:
           node --check tools/test_evidence_browser_client.js
           node tools/test_evidence_browser_client.js
           python3 tools/test_evidence_hierarchy.py
+          python3 tests/test_selfcontain_root_resources.py
           python3 tools/test_agent_loader.py
           python3 tools/test_evidence_pages.py
           python3 -m py_compile tools/check_forensic_catalogue.py
