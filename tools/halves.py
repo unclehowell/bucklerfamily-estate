@@ -135,7 +135,7 @@ body[data-cedwyn-page=landing] .wrap{padding-top:6px;padding-bottom:6px}
 .hv-artist .hv-ar{margin:8px}
 .hv-artist .hv-ar img{display:block}
 .hv-beyond{margin:8px 0;padding:8px 10px;border:1px dashed var(--hv-b);border-radius:8px;font:600 12px/1.35 Barlow,system-ui,sans-serif;letter-spacing:.04em;color:var(--hv-b)}
-.hv-nav button{min-height:44px;min-width:44px}
+ .hv-nav button{min-height:44px;min-width:44px}.hv-tour-progress{flex:0 0 100%;width:100%;height:4px;margin:0;accent-color:var(--hv-b)}
 @media(max-width:460px){.hv-world-frame{height:48svh;min-height:320px}.hv-nav{gap:6px;flex-wrap:wrap}.hv-nav button{flex:1 1 auto}.hv-nav #hv-cnt{order:-1;width:100%;text-align:center}}
 /* patagonia */
 .hv-gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (min-width:783px){.hv-gal{grid-template-columns:repeat(4,1fr)}}
@@ -304,15 +304,27 @@ JS = r"""
       attempt();
     }
     if(worldFrame)worldFrame.addEventListener('load',moveWorldToStop);
-    var sy=window.speechSynthesis,btn=document.getElementById('hv-say'),speaking=false,autoPlaying=false,tourPaused=false;
-    var tourTimer=null,tourDue=0,tourRemaining=0,activeUtterance=null;
+    var sy=window.speechSynthesis,btn=document.getElementById('hv-say'),progress=document.getElementById('hv-tour-progress'),speaking=false,autoPlaying=false,tourPaused=false;
+    var tourTimer=null,tourDue=0,tourRemaining=0,activeUtterance=null,progressTimer=null,progressStarted=0,progressFloor=1,progressPausedAt=0;
     function cancelTimer(){
       if(tourTimer){clearTimeout(tourTimer);tourTimer=null;}
       tourDue=0;
     }
+    function stopProgress(complete){
+      if(progressTimer){clearInterval(progressTimer);progressTimer=null;}
+      progressPausedAt=0;
+      if(progress)progress.value=complete?100:0;
+    }
+    function startProgress(floorMs){
+      stopProgress(false);progressFloor=Math.max(1,floorMs);progressStarted=performance.now();
+      if(!progress)return;
+      progressTimer=setInterval(function(){progress.value=Math.min(95,((performance.now()-progressStarted)/progressFloor)*95)},100);
+    }
+    function pauseProgress(){if(progressTimer){progressPausedAt=performance.now();clearInterval(progressTimer);progressTimer=null}}
+    function resumeProgress(){if(!progressPausedAt)return;progressStarted+=performance.now()-progressPausedAt;progressPausedAt=0;if(progress)progressTimer=setInterval(function(){progress.value=Math.min(95,((performance.now()-progressStarted)/progressFloor)*95)},100)}
     function stopSpeak(){
       if(sy&&speaking)sy.cancel();
-      speaking=false;activeUtterance=null;
+      speaking=false;activeUtterance=null;stopProgress(false);
     }
     function tourText(){
       var s=stops[cur];
@@ -334,13 +346,18 @@ JS = r"""
       if(!autoPlaying||tourPaused)return;
       var txt=tourText(),words=txt.trim().split(/\s+/).filter(Boolean).length;
       var floorMs=3000+(words/3)*1000,started=performance.now();
-      if(!sy||!txt.trim()){scheduleTourNext(floorMs+3000);return}
+      startProgress(floorMs);
+      if(!sy||!txt.trim()){
+        var silentStarted=performance.now();
+        var silentTimer=setInterval(function(){if(!progress){clearInterval(silentTimer);return}progress.value=Math.min(100,((performance.now()-silentStarted)/floorMs)*100);if(progress.value>=100)clearInterval(silentTimer)},100);
+        scheduleTourNext(floorMs+3000);return;
+      }
       var u=new SpeechSynthesisUtterance(txt),l=L();
       u.lang=l==='cy'?'cy-GB':l==='es'?'es-AR':'en-GB';u.rate=.98;
       activeUtterance=u;
       function ended(){
         if(activeUtterance!==u)return;
-        speaking=false;activeUtterance=null;
+        speaking=false;activeUtterance=null;stopProgress(true);
         if(autoPlaying&&!tourPaused)scheduleTourNext(Math.max(0,floorMs-(performance.now()-started))+3000);
       }
       u.onend=ended;u.onerror=ended;
@@ -382,11 +399,11 @@ JS = r"""
       if(!tourPaused){
         tourPaused=true;
         if(tourTimer){tourRemaining=Math.max(0,tourDue-performance.now());cancelTimer()}
-        if(sy&&speaking)sy.pause();
+        if(sy&&speaking)sy.pause();pauseProgress();
         btn.textContent=tr('w_listen');return;
       }
       tourPaused=false;btn.textContent=tr('w_stoplisten');
-      if(sy&&speaking)sy.resume();
+      if(sy&&speaking){sy.resume();resumeProgress()}
       else if(tourRemaining>0)scheduleTourNext(tourRemaining);
       else speakTourStop();
     });
@@ -810,6 +827,7 @@ def wales(sections, S, cfg, H):
 </div>
 {stops}
 <div class="hv-nav"><button type="button" class="hv-btn" id="hv-prev" data-i18n="w_prev">{E(tx(T,'w_prev',l))}</button><span id="hv-cnt" class="mut">1 / {ns}</span>
+<progress class="hv-tour-progress" id="hv-tour-progress" max="100" value="0" aria-label="Narration reading progress"></progress>
 <button type="button" class="hv-btn" id="hv-say" data-i18n="w_listen">{E(tx(T,'w_listen',l))}</button><button type="button" class="hv-btn pri" id="hv-next" data-i18n="w_next">{E(tx(T,'w_next',l))}</button></div></section>
 <section id="shop"><h2 data-i18n="w_shop_h">{E(tx(T,'w_shop_h',l))}</h2><p data-i18n="w_shop_p">{E(tx(T,'w_shop_p',l))}</p>
 <div class="hv-btns" id="vouchers">{vouchers}<a class="hv-btn" href="/ebooks/" data-i18n="w_ebooks">{E(tx(T,'w_ebooks',l))}</a></div>
