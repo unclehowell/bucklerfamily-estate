@@ -279,8 +279,8 @@ JS = r"""
     var prev=document.getElementById('hv-prev'),next=document.getElementById('hv-next'),cnt=document.getElementById('hv-cnt');
     var worldFrame=document.getElementById('hv-world-frame'),cameraRequest=0;
     var cameraAliases={
-      villa:{lat:51.4420,lon:-3.2020,distance:260,elevation:26,azimuth:165},
-      brynwell:{lat:51.4623,lon:-3.2292,distance:350,elevation:34,azimuth:155}
+      villa:{distance:260,elevation:26,azimuth:165},
+      brynwell:{distance:350,elevation:34,azimuth:155}
     };
     function moveWorldToStop(){
       var target=stops[cur]&&stops[cur].getAttribute('data-camera');
@@ -292,8 +292,12 @@ JS = r"""
           var W=worldFrame.contentWindow.__w3d;
           if(W&&W.views&&W.flyTo&&W.llToXZ){
             if(cameraAliases[target]){
-              var spec=cameraAliases[target],point=W.llToXZ(spec.lat,spec.lon);
-              W.views[target]=[point[0],point[1],spec.distance,spec.elevation,spec.azimuth];
+              var spec=cameraAliases[target],stop=stops[cur];
+              var lat=Number(stop.getAttribute('data-world-lat')),lon=Number(stop.getAttribute('data-world-lon'));
+              if(Number.isFinite(lat)&&Number.isFinite(lon)){
+                var point=W.llToXZ(lat,lon);
+                W.views[target]=[point[0],point[1],spec.distance,spec.elevation,spec.azimuth];
+              }
             }
             W.flyTo(target);
             return;
@@ -559,12 +563,13 @@ def stop_html(H, T, l, i, s, n):
     on_map = sid in {'tymawr', 'church', 'villa', 'brynwell', 'retrace'}
     beyond = sid in {'driscoll', 'bay', 'lavernock'}
     camera = {'tymawr': 'tymawr', 'church': 'church', 'villa': 'villa', 'brynwell': 'brynwell', 'retrace': 'estate'}.get(sid, '')
+    camera_coords = f' data-world-lat="{E(str(s.get(\"lat\", \"\")))}" data-world-lon="{E(str(s.get(\"lon\", \"\")))}"' if camera else ''
     image_block = (f'<div class="hv-ar cwlb-th" data-lb=""><img src="{img(H, s["img"])}" width="1280" height="853" alt="{E(alt)}" data-i18n-al="{E(alt_key)}" loading="{"eager" if i == 0 else "lazy"}" decoding="async"><span class="scan"></span>'
                    f'<span class="chip" data-i18n="{E(s.get("chip", "ar_tag"))}">{E(tx(T, s.get("chip", "ar_tag"), l))}</span></div>'
                    + (f'<div class="hv-ar cwlb-th" data-lb=""><img src="{img(H, s["holo"])}" width="1280" height="853" alt="{E(tx(T, f"stop_{sid}_holo", l))}" data-i18n-al="stop_{sid}_holo" loading="lazy" decoding="async"><span class="scan"></span><span class="chip" data-i18n="holo_tag">{E(tx(T, "holo_tag", l))}</span></div>' if s.get('holo') else ''))
     artist_block = (f'<details class="hv-artist"{" open" if beyond else ""}><summary data-i18n="w_artist_view">{E(tx(T, "w_artist_view", l))}</summary>{image_block}</details>')
     beyond_block = f'<p class="hv-beyond" data-i18n="w_beyond_map">{E(tx(T, "w_beyond_map", l))}</p>' if beyond else ''
-    return (f'<article class="hv-stop{" on" if i == 0 else ""}" id="stop-{i+1}" data-stop="{E(sid)}" data-camera="{E(camera)}" aria-label="{E(str(i+1))}">'
+    return (f'<article class="hv-stop{" on" if i == 0 else ""}" id="stop-{i+1}" data-stop="{E(sid)}" data-camera="{E(camera)}"{camera_coords} aria-label="{E(str(i+1))}">'
             + beyond_block + artist_block + ra_html(T, l, f'stop_{sid}', s) +
             f'<p class="hv-sn"><span data-i18n="w_stop">{E(tx(T, "w_stop", l))}</span> {i+1} / {n}</p>'
             f'{sp(T, f"stop_{sid}_name", l, "h3")}{sp(T, f"stop_{sid}_place", l, "p", "pl")}'
