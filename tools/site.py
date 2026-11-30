@@ -134,7 +134,9 @@ for _t in CFG['themes']:
 # coming-soon-xx webapp"): every slot of the 59 that no real webapp takes is a blank "Coming soon" webapp from its own repository
 # unclehowell/coming-soon-NN, copied to /coming-soon-NN/ by tools/coming_soon.py (data/coming-soon.json) and listed here at slot NN,
 # so the chain is 59 long and reads "NN of 59". A real webapp that declares "slot": NN replaces it (docs/NAV.md). - Sion's Tab agent
-sys.path.insert(0, str(ROOT / 'tools')); import coming_soon as _cs
+sys.path.insert(0, str(ROOT / 'tools'))
+import coming_soon as _cs
+import webapps_nav as _webapps_nav
 _cs.run(DIST)
 _nav_slots = {int(a['slot']) for a in _nav if a.get('slot')}
 for _c in _cs.active()[0]:
@@ -156,7 +158,9 @@ for _a in _nav:
     _a['href'] = '/online/%s/' % _a['id'] if _a['id'] in _nav_online else _a['path']
     _a['sec'] = not _a.get('webapp') and _a['href'] == _a['path'] and _a['id'] != 'wales'
 _nav.sort(key=lambda a: int(a.get('slot') or 999))
-chain = [[a['id'], a['title'], a['group'], a['cy'], a['es'], a['skip_in'], int(a.get('slot') or 0), a['href'], 1 if a['sec'] else 0, a['apex']] for a in _nav if a['built']]
+_webapps_manifest = _webapps_nav.build_manifest(_nav, int(_area_doc.get('parcel_total') or 59))
+_webapps_nav.write_manifest(_webapps_manifest, DIST / 'webapps' / 'index.json')
+chain = _webapps_nav.header_chain(_webapps_manifest)
 json.dump({'schema': 'cedwyn_areas/v1', 'source': 'data/site-areas.json + themes.json slot', 'order': 'main menu reading order; previous/next wrap from the last area to the first',
            'count': len(_areas_pub), 'parcel_total': _area_doc.get('parcel_total', 59), 'areas': _areas_pub,
            'nav_version': '1.1.0', 'nav_order': 'slot order; previous/next step through every built slot and wrap from the last to the first', 'nav': _nav}, open(DIST / 'areas.json', 'w'), ensure_ascii=False, indent=1)
