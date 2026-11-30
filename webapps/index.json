@@ -1,0 +1,1366 @@
+{
+  "schema": "bucklerfamily.webapps/v1",
+  "version": "2.0.0",
+  "source": "data/site-areas.json + themes.json slots + data/coming-soon.json",
+  "order": "ascending stable slot; previous and next wrap exactly once at 59/1",
+  "wrap": true,
+  "count": 59,
+  "default_id": "directory",
+  "apps": [
+    {
+      "id": "wiki",
+      "slot": 1,
+      "title": "Legal Wiki & Evidence",
+      "cy": "Y Wici Cyfreithiol",
+      "es": "La Wiki Legal",
+      "group": "artifacts",
+      "path": "/wiki/",
+      "src": "/wiki/",
+      "href": "/wiki/",
+      "apex": "/wiki/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/docs/ghf_legalwiki/",
+        "/argentina/wiki/",
+        "/wales/wiki/",
+        "/wiki/"
+      ]
+    },
+    {
+      "id": "docs",
+      "slot": 2,
+      "title": "Docs · Evidence Catalogue",
+      "cy": "Dogfennau · Y Catalog Tystiolaeth",
+      "es": "Documentos · El Catálogo de Pruebas",
+      "group": "artifacts",
+      "path": "/docs/",
+      "src": "/docs/",
+      "href": "/docs/",
+      "apex": "/docs/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/docs/",
+        "/wales/docs/",
+        "/docs/"
+      ]
+    },
+    {
+      "id": "wayback",
+      "slot": 3,
+      "title": "Wayback Vault",
+      "cy": "Claddgell Wayback",
+      "es": "La Bóveda Wayback",
+      "group": "artifacts",
+      "path": "/wayback/",
+      "src": "/wayback/",
+      "href": "/wayback/",
+      "apex": "/wayback/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/wayback/",
+        "/wales/wayback/",
+        "/wayback/"
+      ]
+    },
+    {
+      "id": "maps",
+      "slot": 4,
+      "title": "Map Room",
+      "cy": "Ystafell y Mapiau",
+      "es": "La Sala de Mapas",
+      "group": "artifacts",
+      "path": "/maps/",
+      "src": "/maps/",
+      "href": "/maps/",
+      "apex": "/maps/",
+      "aliases": [],
+      "skip_in": [
+        "wales"
+      ],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/maps/",
+        "/maps/"
+      ]
+    },
+    {
+      "id": "infographic",
+      "slot": 5,
+      "title": "The Land Changing Hands",
+      "cy": "Y Tir yn Newid Dwylo",
+      "es": "La Tierra Cambia de Manos",
+      "group": "interactive",
+      "path": "/infographic/",
+      "src": "/infographic/",
+      "href": "/infographic/",
+      "apex": "/infographic/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/infographic/",
+        "/wales/infographic/",
+        "/infographic/"
+      ]
+    },
+    {
+      "id": "ebooks",
+      "slot": 6,
+      "title": "E-book Shelf",
+      "cy": "Y Silff E-lyfrau",
+      "es": "La Estantería de Libros",
+      "group": "story",
+      "path": "/ebooks/",
+      "src": "/ebooks/",
+      "href": "/ebooks/",
+      "apex": "/ebooks/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/ebooks/",
+        "/wales/ebooks/",
+        "/ebooks/"
+      ]
+    },
+    {
+      "id": "story",
+      "slot": 7,
+      "title": "The Story & Documentary",
+      "cy": "Y Stori",
+      "es": "La Historia",
+      "group": "story",
+      "path": "/story/",
+      "src": "/story/",
+      "href": "/story/",
+      "apex": "/story/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/story/",
+        "/wales/story/",
+        "/story/"
+      ]
+    },
+    {
+      "id": "thousand-cuts",
+      "slot": 8,
+      "title": "1000 Cuts",
+      "cy": "Mil o Doriadau",
+      "es": "Mil Cortes",
+      "group": "story",
+      "path": "/thousand-cuts/",
+      "src": "/thousand-cuts/",
+      "href": "/thousand-cuts/",
+      "apex": "/thousand-cuts/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/thousand-cuts/",
+        "/wales/thousand-cuts/",
+        "/thousand-cuts/"
+      ]
+    },
+    {
+      "id": "fb",
+      "slot": 9,
+      "title": "Farm Album",
+      "cy": "Albwm y Fferm",
+      "es": "El Álbum de la Granja",
+      "group": "artifacts",
+      "path": "/fb/",
+      "src": "/fb/",
+      "href": "/fb/",
+      "apex": "/fb/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/fb/",
+        "/wales/fb/",
+        "/fb/"
+      ]
+    },
+    {
+      "id": "arcade",
+      "slot": 10,
+      "title": "Arcade",
+      "cy": "Oriel yr Ardd",
+      "es": "La Galería del Jardín",
+      "group": "interactive",
+      "path": "/arcade/",
+      "src": "/arcade/",
+      "href": "/arcade/",
+      "apex": "/arcade/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/arcade/",
+        "/wales/arcade/",
+        "/arcade/"
+      ]
+    },
+    {
+      "id": "chess",
+      "slot": 11,
+      "title": "Chessboard",
+      "cy": "Y Bwrdd Gwyddbwyll",
+      "es": "El Tablero",
+      "group": "interactive",
+      "path": "/chess/",
+      "src": "/chess/",
+      "href": "/chess/",
+      "apex": "/chess/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/chess/",
+        "/wales/chess/",
+        "/chess/"
+      ]
+    },
+    {
+      "id": "csscpsg",
+      "slot": 12,
+      "title": "Grammar House",
+      "cy": "Tŷ’r Gramadeg (CSSCPSGP)",
+      "es": "La Casa de la Gramática (CSSCPSGP)",
+      "group": "interactive",
+      "path": "/csscpsg/",
+      "src": "/csscpsg/",
+      "href": "/csscpsg/",
+      "apex": "/csscpsg/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/csscpsg/",
+        "/wales/csscpsg/",
+        "/csscpsg/"
+      ]
+    },
+    {
+      "id": "courtdrills",
+      "slot": 13,
+      "title": "Court Drills",
+      "cy": "Driliau’r Llys · Annhegwch Gweithdrefnol",
+      "es": "Simulacros Judiciales · Injusticia Procesal",
+      "group": "interactive",
+      "path": "/courtdrills/",
+      "src": "/courtdrills/",
+      "href": "/courtdrills/",
+      "apex": "/courtdrills/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/courtdrills/",
+        "/wales/courtdrills/",
+        "/courtdrills/"
+      ]
+    },
+    {
+      "id": "fcg",
+      "slot": 14,
+      "title": "FCG · Fraud, Concealment and Government involvement",
+      "cy": "FCG · Clirio Diogelwch",
+      "es": "FCG · Habilitación de Seguridad",
+      "group": "research",
+      "path": "/fcg/",
+      "src": "/fcg/",
+      "href": "/online/fcg/",
+      "apex": "/fcg/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/online/fcg/",
+        "/online/fcg/",
+        "/wales/fcg/",
+        "/fcg/"
+      ]
+    },
+    {
+      "id": "oldbill",
+      "slot": 15,
+      "title": "Old Bill · Who Gained, Who Lost",
+      "cy": "Hen Bil · Pwy Enillodd, Pwy Gollodd",
+      "es": "Old Bill · Quién Ganó, Quién Perdió",
+      "group": "story",
+      "path": "/oldbill/",
+      "src": "/oldbill/",
+      "href": "/oldbill/",
+      "apex": "/oldbill/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/oldbill/",
+        "/wales/oldbill/",
+        "/oldbill/"
+      ]
+    },
+    {
+      "id": "accounts",
+      "slot": 16,
+      "title": "Counting House",
+      "cy": "Y Tŷ Cyfrif",
+      "es": "La Casa de Cuentas",
+      "group": "research",
+      "path": "/accounts/",
+      "src": "/accounts/",
+      "href": "/accounts/",
+      "apex": "/accounts/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/accounts/",
+        "/wales/accounts/",
+        "/accounts/"
+      ]
+    },
+    {
+      "id": "authorities",
+      "slot": 17,
+      "title": "Public Authorities & Council Chamber",
+      "cy": "Awdurdodau Cyhoeddus",
+      "es": "Autoridades Públicas",
+      "group": "research",
+      "path": "/authorities/",
+      "src": "/authorities/",
+      "href": "/online/authorities/",
+      "apex": "/authorities/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/online/authorities/",
+        "/wales/online/authorities/",
+        "/argentina/authorities/",
+        "/online/authorities/",
+        "/wales/authorities/",
+        "/authorities/"
+      ]
+    },
+    {
+      "id": "wdtk",
+      "slot": 18,
+      "title": "FOI Requests",
+      "cy": "Ceisiadau Rhyddid Gwybodaeth (WhatDoTheyKnow)",
+      "es": "Solicitudes de información (WhatDoTheyKnow)",
+      "group": "research",
+      "path": "/wdtk/",
+      "src": "/wdtk/",
+      "href": "/online/wdtk/",
+      "apex": "/wdtk/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/online/wdtk/",
+        "/online/wdtk/",
+        "/wales/wdtk/",
+        "/wdtk/"
+      ]
+    },
+    {
+      "id": "review",
+      "slot": 19,
+      "title": "Independent Review",
+      "cy": "Adolygiad Annibynnol",
+      "es": "Revisión Independiente",
+      "group": "research",
+      "path": "/review/",
+      "src": "/review/",
+      "href": "/online/review/",
+      "apex": "/review/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/online/review/",
+        "/online/review/",
+        "/wales/review/",
+        "/review/"
+      ]
+    },
+    {
+      "id": "research",
+      "slot": 20,
+      "title": "Research Library",
+      "cy": "Y Llyfrgell Ymchwil",
+      "es": "La Biblioteca de Investigación",
+      "group": "research",
+      "path": "/research/",
+      "src": "/research/",
+      "href": "/research/",
+      "apex": "/research/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/research/",
+        "/wales/research/",
+        "/research/"
+      ]
+    },
+    {
+      "id": "qa",
+      "slot": 21,
+      "title": "Q&A Hall",
+      "cy": "Neuadd Holi ac Ateb",
+      "es": "La Sala de Preguntas",
+      "group": "story",
+      "path": "/qa/",
+      "src": "/qa/",
+      "href": "/online/qa/",
+      "apex": "/qa/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/online/qa/",
+        "/online/qa/",
+        "/wales/qa/",
+        "/qa/"
+      ]
+    },
+    {
+      "id": "projects",
+      "slot": 22,
+      "title": "Project Office",
+      "cy": "Swyddfa’r Prosiect",
+      "es": "La Oficina de Proyectos",
+      "group": "research",
+      "path": "/projects/",
+      "src": "/projects/",
+      "href": "/online/projects/",
+      "apex": "/projects/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia",
+        "wales"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/online/projects/",
+        "/projects/"
+      ]
+    },
+    {
+      "id": "app",
+      "slot": 23,
+      "title": "Case Office",
+      "cy": "Swyddfa’r Achos",
+      "es": "La Oficina del Caso",
+      "group": "interactive",
+      "path": "/app/",
+      "src": "/app/",
+      "href": "/app/",
+      "apex": "/app/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/app/",
+        "/wales/app/",
+        "/app/"
+      ]
+    },
+    {
+      "id": "chat",
+      "slot": 24,
+      "title": "Ask the Archive",
+      "cy": "Holi’r Archif",
+      "es": "Pregunte al Archivo",
+      "group": "interactive",
+      "path": "/chat/",
+      "src": "/chat/",
+      "href": "/online/chat/",
+      "apex": "/chat/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia",
+        "wales"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/online/chat/",
+        "/chat/"
+      ]
+    },
+    {
+      "id": "watchtower",
+      "slot": 25,
+      "title": "Watchtower",
+      "cy": "Y Tŵr Gwylio",
+      "es": "La Atalaya",
+      "group": "research",
+      "path": "/watchtower/",
+      "src": "/watchtower/",
+      "href": "/online/watchtower/",
+      "apex": "/watchtower/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia",
+        "wales"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/online/watchtower/",
+        "/watchtower/"
+      ]
+    },
+    {
+      "id": "email",
+      "slot": 26,
+      "title": "Post Office & Calendar",
+      "cy": "Swyddfa’r Post",
+      "es": "La Oficina de Correos",
+      "group": "research",
+      "path": "/email/",
+      "src": "/email/",
+      "href": "/online/email/",
+      "apex": "/email/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/online/email/",
+        "/online/email/",
+        "/wales/email/",
+        "/email/"
+      ]
+    },
+    {
+      "id": "dartboard",
+      "slot": 27,
+      "title": "Disclosure Dartboard",
+      "cy": "Bwrdd Dartiau Datgelu",
+      "es": "La Diana de la Divulgación",
+      "group": "interactive",
+      "path": "/dartboard/",
+      "src": "/dartboard/",
+      "href": "/online/dartboard/",
+      "apex": "/dartboard/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/online/dartboard/",
+        "/online/dartboard/",
+        "/wales/dartboard/",
+        "/dartboard/",
+        "/"
+      ]
+    },
+    {
+      "id": "estate",
+      "slot": 28,
+      "title": "Cedwyn Estate",
+      "cy": "Ystâd Cedwyn",
+      "es": "Finca Cedwyn",
+      "group": "interactive",
+      "path": "/estate/",
+      "src": "/estate/",
+      "href": "/estate/",
+      "apex": "/estate/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/estate/",
+        "/wales/estate/",
+        "/estate/"
+      ]
+    },
+    {
+      "id": "directory",
+      "slot": 29,
+      "title": "Cedwyn Directory",
+      "cy": "Tudalennau Cedwyn",
+      "es": "Páginas Cedwyn",
+      "group": "interactive",
+      "path": "/directory/",
+      "src": "/directory/",
+      "href": "/directory/",
+      "apex": "/directory/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/directory/",
+        "/wales/directory/",
+        "/directory/"
+      ]
+    },
+    {
+      "id": "patagonia",
+      "slot": 30,
+      "title": "Great House Farm II · Patagonia",
+      "cy": "Great House Farm II · Amgueddfa Patagonia",
+      "es": "Great House Farm II · Museo de la Patagonia",
+      "group": "artifacts",
+      "path": "/patagonia/",
+      "src": "/patagonia/",
+      "href": "/patagonia/",
+      "apex": "/patagonia/",
+      "aliases": [],
+      "skip_in": [
+        "wales"
+      ],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/patagonia/",
+        "/argentina/",
+        "/patagonia/"
+      ]
+    },
+    {
+      "id": "wales",
+      "slot": 31,
+      "title": "Virtual Tour · Wales",
+      "cy": "Taith Rithwir · Cymru",
+      "es": "Visita Virtual · Gales",
+      "group": "interactive",
+      "path": "/wales/",
+      "src": "/wales/",
+      "href": "/wales/",
+      "apex": "/wales/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/wales/",
+        "/wales/"
+      ]
+    },
+    {
+      "id": "shop",
+      "slot": 32,
+      "title": "Gift Shop & Marketplace",
+      "cy": "Siop Anrhegion a Marchnad",
+      "es": "Tienda y Mercado",
+      "group": "story",
+      "path": "/shop/",
+      "src": "/shop/",
+      "href": "/shop/",
+      "apex": "/shop/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/shop/",
+        "/wales/shop/",
+        "/shop/"
+      ]
+    },
+    {
+      "id": "familytree",
+      "slot": 33,
+      "title": "Family Tree",
+      "cy": "Y goeden deulu",
+      "es": "El árbol genealógico",
+      "group": "story",
+      "path": "/familytree/",
+      "src": "/familytree/",
+      "href": "/familytree/",
+      "apex": "/familytree/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/familytree/",
+        "/familytree/"
+      ]
+    },
+    {
+      "id": "kissed-frogs",
+      "slot": 34,
+      "title": "Kissed Frogs",
+      "cy": "Brogaod a gusanwyd",
+      "es": "Ranas besadas",
+      "group": "research",
+      "path": "/kissed-frogs/",
+      "src": "/kissed-frogs/",
+      "href": "/kissed-frogs/",
+      "apex": "/kissed-frogs/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/kissed-frogs/",
+        "/wales/kissed-frogs/",
+        "/kissed-frogs/"
+      ]
+    },
+    {
+      "id": "whattheydontsay",
+      "slot": 35,
+      "title": "What They Don't Say",
+      "cy": "Yr Hyn Nad Ydynt yn ei Ddweud",
+      "es": "Lo que no dicen",
+      "group": "research",
+      "path": "/whattheydontsay/",
+      "src": "/whattheydontsay/",
+      "href": "/online/whattheydontsay/",
+      "apex": "/whattheydontsay/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/online/whattheydontsay/",
+        "/online/whattheydontsay/",
+        "/wales/whattheydontsay/",
+        "/whattheydontsay/"
+      ]
+    },
+    {
+      "id": "blog",
+      "slot": 36,
+      "title": "Blog",
+      "cy": "Blog",
+      "es": "Blog",
+      "group": "research",
+      "path": "/blog/",
+      "src": "/blog/",
+      "href": "/blog/",
+      "apex": "/blog/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/blog/",
+        "/blog/"
+      ]
+    },
+    {
+      "id": "hubspot",
+      "slot": 37,
+      "title": "HubSpot · Task Control",
+      "cy": "",
+      "es": "",
+      "group": "interactive",
+      "path": "/hubspot/",
+      "src": "/hubspot/",
+      "href": "/online/hubspot/",
+      "apex": "/hubspot/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/online/hubspot/",
+        "/wales/online/hubspot/",
+        "/argentina/hubspot/",
+        "/online/hubspot/",
+        "/wales/hubspot/",
+        "/hubspot/"
+      ]
+    },
+    {
+      "id": "that-old-chestnut",
+      "slot": 38,
+      "title": "That Old Chestnut",
+      "cy": "Yr Hen Dric",
+      "es": "El truco de siempre",
+      "group": "research",
+      "path": "/that-old-chestnut/",
+      "src": "/that-old-chestnut/",
+      "href": "/online/that-old-chestnut/",
+      "apex": "/that-old-chestnut/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia",
+        "wales"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/online/that-old-chestnut/",
+        "/that-old-chestnut/"
+      ]
+    },
+    {
+      "id": "forensic",
+      "slot": 39,
+      "title": "Forensic Assessments",
+      "cy": "Asesiadau Fforensig",
+      "es": "Evaluaciones forenses",
+      "group": "research",
+      "path": "/forensic/",
+      "src": "/forensic/",
+      "href": "/online/forensic/",
+      "apex": "/forensic/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/online/forensic/",
+        "/online/forensic/",
+        "/wales/forensic/",
+        "/forensic/"
+      ]
+    },
+    {
+      "id": "mr-wolf",
+      "slot": 40,
+      "title": "Mr Wolf",
+      "cy": "Mr Wolf",
+      "es": "Mr Wolf",
+      "group": "research",
+      "path": "/mr-wolf/",
+      "src": "/mr-wolf/",
+      "href": "/mr-wolf/",
+      "apex": "/mr-wolf/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/mr-wolf/",
+        "/wales/mr-wolf/",
+        "/mr-wolf/"
+      ]
+    },
+    {
+      "id": "releases",
+      "slot": 41,
+      "title": "The Release Machine",
+      "cy": "Y Peiriant Rhyddhau",
+      "es": "La máquina de publicaciones",
+      "group": "interactive",
+      "path": "/releases/",
+      "src": "/releases/",
+      "href": "/releases/",
+      "apex": "/releases/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/releases/",
+        "/wales/releases/",
+        "/releases/"
+      ]
+    },
+    {
+      "id": "tithe-h3",
+      "slot": 42,
+      "title": "Tithe H3",
+      "cy": "Tithe H3",
+      "es": "Tithe H3",
+      "group": "artifacts",
+      "path": "/tithe-h3/",
+      "src": "/tithe-h3/",
+      "href": "/tithe-h3/",
+      "apex": "/tithe-h3/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/tithe-h3/",
+        "/tithe-h3/"
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "slot": 43,
+      "title": "Cloudflare",
+      "cy": "Cloudflare",
+      "es": "Cloudflare",
+      "group": "interactive",
+      "path": "/cloudflare/",
+      "src": "/cloudflare/",
+      "href": "/online/cloudflare/",
+      "apex": "/cloudflare/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia",
+        "wales"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/online/cloudflare/",
+        "/cloudflare/"
+      ]
+    },
+    {
+      "id": "spill",
+      "slot": 44,
+      "title": "Spill",
+      "cy": "Spill",
+      "es": "Spill",
+      "group": "interactive",
+      "path": "/spill/",
+      "src": "/spill/",
+      "href": "/spill/",
+      "apex": "/spill/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia",
+        "wales"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/spill/"
+      ]
+    },
+    {
+      "id": "analytics",
+      "slot": 45,
+      "title": "Analytics",
+      "cy": "Dadansoddeg",
+      "es": "Analítica",
+      "group": "interactive",
+      "path": "/analytics/",
+      "src": "/analytics/",
+      "href": "/analytics/",
+      "apex": "/analytics/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia",
+        "wales"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/analytics/"
+      ]
+    },
+    {
+      "id": "chubut-h3",
+      "slot": 46,
+      "title": "Chubut H3",
+      "cy": "Chubut H3",
+      "es": "Chubut H3",
+      "group": "artifacts",
+      "path": "/chubut-h3/",
+      "src": "/chubut-h3/",
+      "href": "/chubut-h3/",
+      "apex": "/chubut-h3/",
+      "aliases": [],
+      "skip_in": [
+        "wales"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/chubut-h3/",
+        "/chubut-h3/"
+      ]
+    },
+    {
+      "id": "garden",
+      "slot": 47,
+      "title": "Flower Garden",
+      "cy": "Gardd Flodau",
+      "es": "Jardín de Flores",
+      "group": "interactive",
+      "path": "/garden/",
+      "src": "/garden/",
+      "href": "/garden/",
+      "apex": "/garden/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": true,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/garden/",
+        "/wales/garden/",
+        "/garden/"
+      ]
+    },
+    {
+      "id": "documentary",
+      "slot": 48,
+      "title": "Cedwyn · documentary",
+      "cy": "Cedwyn · rhaglen ddogfen",
+      "es": "Cedwyn · documental",
+      "group": "story",
+      "path": "/documentary/",
+      "src": "/documentary/",
+      "href": "/documentary/",
+      "apex": "/documentary/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/documentary/",
+        "/wales/documentary/",
+        "/documentary/"
+      ]
+    },
+    {
+      "id": "nomenclature",
+      "slot": 49,
+      "title": "Nomenclature",
+      "cy": "Enwau",
+      "es": "Nomenclatura",
+      "group": "artifacts",
+      "path": "/nomenclature/",
+      "src": "/nomenclature/",
+      "href": "/nomenclature/",
+      "apex": "/nomenclature/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/nomenclature/",
+        "/wales/nomenclature/",
+        "/nomenclature/"
+      ]
+    },
+    {
+      "id": "records",
+      "slot": 50,
+      "title": "Primary Records",
+      "cy": "Cofnodion Sylfaenol",
+      "es": "Registros Primarios",
+      "group": "artifacts",
+      "path": "/records/",
+      "src": "/records/",
+      "href": "/records/",
+      "apex": "/records/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/records/",
+        "/wales/records/",
+        "/records/"
+      ]
+    },
+    {
+      "id": "fb2",
+      "slot": 51,
+      "title": "farmbook 2 · Today",
+      "cy": "farmbook 2 · Heddiw",
+      "es": "farmbook 2 · Hoy",
+      "group": "research",
+      "path": "/fb2/",
+      "src": "/fb2/",
+      "href": "/fb2/",
+      "apex": "/fb2/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/fb2/",
+        "/wales/fb2/",
+        "/fb2/"
+      ]
+    },
+    {
+      "id": "nft-art",
+      "slot": 52,
+      "title": "The Garden Gallery",
+      "cy": "Oriel yr Ardd",
+      "es": "La Galería del Jardín",
+      "group": "interactive",
+      "path": "/nft-art/",
+      "src": "/nft-art/",
+      "href": "/nft-art/",
+      "apex": "/nft-art/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/nft-art/",
+        "/wales/nft-art/",
+        "/nft-art/"
+      ]
+    },
+    {
+      "id": "cyberspace",
+      "slot": 53,
+      "title": "The Digital Estate",
+      "cy": "Yr Ystâd Ddigidol",
+      "es": "La Finca Digital",
+      "group": "interactive",
+      "path": "/cyberspace/",
+      "src": "/cyberspace/",
+      "href": "/online/cyberspace/",
+      "apex": "/cyberspace/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia",
+        "wales"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/online/cyberspace/",
+        "/cyberspace/"
+      ]
+    },
+    {
+      "id": "meeting",
+      "slot": 54,
+      "title": "The Council Chamber",
+      "cy": "Siambr y Cyngor",
+      "es": "La Sala del Consejo",
+      "group": "research",
+      "path": "/meeting/",
+      "src": "/meeting/",
+      "href": "/meeting/",
+      "apex": "/meeting/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/meeting/",
+        "/wales/meeting/",
+        "/meeting/"
+      ]
+    },
+    {
+      "id": "emails",
+      "slot": 55,
+      "title": "The Post Office · Calendar",
+      "cy": "Swyddfa’r Post · Calendr",
+      "es": "La Oficina de Correos · Calendario",
+      "group": "research",
+      "path": "/emails/",
+      "src": "/emails/",
+      "href": "/online/emails/",
+      "apex": "/emails/",
+      "aliases": [],
+      "skip_in": [
+        "patagonia"
+      ],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/wales/online/emails/",
+        "/online/emails/",
+        "/wales/emails/",
+        "/emails/"
+      ]
+    },
+    {
+      "id": "preservation",
+      "slot": 56,
+      "title": "Preservation Register",
+      "cy": "Cofrestr Diogelu Cofnodion",
+      "es": "Registro de Conservación",
+      "group": "research",
+      "path": "/preservation/",
+      "src": "/preservation/",
+      "href": "/preservation/",
+      "apex": "/preservation/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": true,
+      "built": true,
+      "routes": [
+        "/argentina/preservation/",
+        "/wales/preservation/",
+        "/preservation/"
+      ]
+    },
+    {
+      "id": "language-forensics",
+      "slot": 57,
+      "title": "Language Forensics",
+      "cy": "Fforenseg Iaith",
+      "es": "Forense del Lenguaje",
+      "group": "research",
+      "path": "/language-forensics/",
+      "src": "/language-forensics/",
+      "href": "/language-forensics/",
+      "apex": "/language-forensics/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/language-forensics/",
+        "/wales/language-forensics/",
+        "/language-forensics/"
+      ]
+    },
+    {
+      "id": "piano-hero",
+      "slot": 58,
+      "title": "Piano Hero",
+      "cy": "Arwr y Piano",
+      "es": "Héroe del Piano",
+      "group": "interactive",
+      "path": "/piano-hero/",
+      "src": "/piano-hero/",
+      "href": "/piano-hero/",
+      "apex": "/piano-hero/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": true,
+      "built": true,
+      "routes": [
+        "/argentina/piano-hero/",
+        "/wales/piano-hero/",
+        "/piano-hero/"
+      ]
+    },
+    {
+      "id": "uptime",
+      "slot": 59,
+      "title": "Uptime",
+      "cy": "Ar gael",
+      "es": "Disponibilidad",
+      "group": "research",
+      "path": "/uptime/",
+      "src": "/uptime/",
+      "href": "/uptime/",
+      "apex": "/uptime/",
+      "aliases": [],
+      "skip_in": [],
+      "sec": false,
+      "worker": false,
+      "built": true,
+      "routes": [
+        "/argentina/uptime/",
+        "/wales/uptime/",
+        "/uptime/"
+      ]
+    }
+  ]
+}
