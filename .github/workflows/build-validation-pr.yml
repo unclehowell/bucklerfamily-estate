@@ -56,6 +56,8 @@ jobs:
         run: |
           python3 .github/scripts/check_daily_refresh_registry.py
           node --test workers/ghf-status/source-contract.test.mjs workers/agent-ready/source-contract.test.mjs workers/estate-event-ledger.test.mjs
+          python3 -m py_compile tools/halves.py tools/test_wales_tour_camera.py
+          python3 tools/test_wales_tour_camera.py
 
   full-site-validation:
     name: Full generated-site build (no publish)
