@@ -215,7 +215,7 @@
     var d = document.createElement('div'); d.id = 'cedwyn-pill';
     d.innerHTML = '<a href="/" title="All Cedwyn themes" aria-label="All Cedwyn themes">C</a><a href="/catalogue/?theme=' + encodeURIComponent(T) + '" title="Search the catalogue" aria-label="Search the catalogue">&#9906;</a>';
     var s = document.createElement('style');
-    s.textContent = '#cedwyn-pill{position:fixed;left:8px;bottom:8px;z-index:2147483000;display:flex;gap:4px;opacity:.72;font:600 13px/1 -apple-system,Segoe UI,Roboto,sans-serif}#cedwyn-pill:hover{opacity:1}#cedwyn-pill a{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:15px;background:#14141c;color:#fca;text-decoration:none;border:1px solid #fca;box-shadow:0 1px 4px rgba(0,0,0,.3)}@media print{#cedwyn-pill{display:none}}';
+    s.textContent = '#cedwyn-pill{position:fixed;left:8px;bottom:8px;z-index:2147483000;display:flex;gap:4px;opacity:.72;font:600 13px/1 -apple-system,Segoe UI,Roboto,sans-serif}#cedwyn-pill:hover{opacity:1}#cedwyn-pill a{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:15px;background:#14141c;color:#fca;text-decoration:none;border:1px solid #fca;box-shadow:0 1px 4px rgba(0,0,0,.3)}@media print{#cedwyn-pill{display:none}}@media screen and (max-width:600px){body{padding-bottom:56px}}';
     document.head.appendChild(s); document.body.appendChild(d);
   }
   function parcelPanelScript() {
