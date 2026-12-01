@@ -1,0 +1,29 @@
+name: expand-email-appends
+# A metadata-only email index append lands on main -> write its record part. Additive only.
+on:
+  push:
+    branches: [main]
+    paths: ['data/core/records/emails/index-append-*.json', 'tools/expand_email_append.py', '.github/workflows/expand-email-appends.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: expand-email-appends
+  cancel-in-progress: false
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1 }
+      - name: Write missing record parts
+        run: python3 tools/expand_email_append.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git add data/core/records/emails/emails-*.json
+          if git diff --cached --quiet; then echo "Nothing to add."; exit 0; fi
+          git -c user.name="cedwyn-bot" -c user.email="cedwyn-bot@users.noreply.github.com" commit -q -m "Catalogue: expand email index append into its record part"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push origin HEAD:main && exit 0; sleep 3; done
+          exit 1
