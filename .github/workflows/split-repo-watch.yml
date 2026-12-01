@@ -13,7 +13,7 @@ name: split-repo-watch
 on:
   push:
     branches: [main]
-    paths: ['split-repos.json', '.github/workflows/split-repo-watch.yml']
+    paths: ['split-repos.json', 'themes.json', '.github/workflows/split-repo-watch.yml']
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_run:
