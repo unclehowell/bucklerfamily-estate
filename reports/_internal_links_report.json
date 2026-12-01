@@ -2,16 +2,16 @@
   "audit": "Cedwyn internal HTML/CSS links and fragments",
   "pages_scanned": 14807,
   "references_checked": {
-    "resource": 368344,
-    "nav": 713331
+    "resource": 368325,
+    "nav": 713234
   },
-  "database_backed_paths": 7738,
-  "unique_missing_destinations": 15351,
-  "missing_references": 87916,
-  "missing_navigation_references": 61186,
-  "missing_resource_references": 26730,
-  "unique_broken_fragments": 2541,
-  "broken_fragment_references": 4911,
+  "database_backed_paths": 7734,
+  "unique_missing_destinations": 15350,
+  "missing_references": 87870,
+  "missing_navigation_references": 61141,
+  "missing_resource_references": 26729,
+  "unique_broken_fragments": 2542,
+  "broken_fragment_references": 5568,
   "form_or_endpoint_actions_not_checked": {
     "form[action]": 6747
   },
@@ -262,7 +262,7 @@
     {
       "kind": "nav",
       "path": "/dartboard/catalogue/",
-      "references": 180,
+      "references": 161,
       "examples": [
         {
           "from": "/preservation/",
@@ -802,7 +802,7 @@
     {
       "kind": "nav",
       "path": "/research/>*.html",
-      "references": 35,
+      "references": 36,
       "examples": [
         {
           "from": "/research/evidence/ev-0039-wgr-tenancy-offers-1959-1965/",
@@ -850,33 +850,6 @@
           "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index2.html",
           "attribute": "img[src]",
           "url": "./assets/img/user1-128x128.jpg"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/that-old-chestnut/",
-      "references": 30,
-      "examples": [
-        {
-          "from": "/erp/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/erp/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/that-old-chestnut/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/dartboard/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/#cn-toc-l10"
         }
       ]
     },
@@ -4065,6 +4038,33 @@
           "url": "/research/research/artifacts/ghf-e106-r56-a1/"
         }
       ]
+    },
+    {
+      "kind": "resource",
+      "path": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/js/menu-loader.js",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index3.html",
+          "attribute": "script[src]",
+          "url": "./js/menu-loader.js"
+        },
+        {
+          "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index3.html",
+          "attribute": "script[src]",
+          "url": "./js/menu-loader.js"
+        },
+        {
+          "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index2.html",
+          "attribute": "script[src]",
+          "url": "./js/menu-loader.js"
+        },
+        {
+          "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index2.html",
+          "attribute": "script[src]",
+          "url": "./js/menu-loader.js"
+        }
+      ]
     }
   ],
   "top_broken_fragments": [
@@ -4084,6 +4084,25 @@
         {
           "from": "/wayback/websites/commons.wikimedia.org/wiki-file-great-house-farm-llandough-jpg/v1.0.0.html",
           "url": "../../../#websites"
+        }
+      ]
+    },
+    {
+      "path": "/dartboard/",
+      "fragment": "disclosure-record",
+      "references": 657,
+      "examples": [
+        {
+          "from": "/research/evidence/ev-0464-vale-of-glamorgan-council-complaint-failure-to-respond-failure-to-deal-properly-with-ca/",
+          "url": "/dartboard/#disclosure-record"
+        },
+        {
+          "from": "/research/evidence/ev-0310-bt-archives-great-house-farm-telephone-and-wayleave-records-enquiry/",
+          "url": "/dartboard/#disclosure-record"
+        },
+        {
+          "from": "/research/evidence/ev-0326-glamorgan-archives-formal-disclosure-notice-litigation-hold-historic-significance-plann/",
+          "url": "/dartboard/#disclosure-record"
         }
       ]
     },
@@ -6896,25 +6915,6 @@
         {
           "from": "/wiki/evidence/ev-0602-whatdotheyknow-the-national-archives-great-house-farm-llandough/",
           "url": "/wayback/artifacts/#WB-0402"
-        }
-      ]
-    },
-    {
-      "path": "/wayback/artifacts/",
-      "fragment": "EV-0171",
-      "references": 3,
-      "examples": [
-        {
-          "from": "/research/evidence/ev-0171-wa513690-title-register-september-2026/",
-          "url": "/wayback/artifacts/#EV-0171"
-        },
-        {
-          "from": "/docs/ghf_evidence/ev_0171/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0171"
-        },
-        {
-          "from": "/wiki/evidence/ev-0171-wa513690-title-register-september-2026/",
-          "url": "/wayback/artifacts/#EV-0171"
         }
       ]
     }
