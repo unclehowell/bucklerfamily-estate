@@ -43,13 +43,22 @@ def render(cfg):
     layers = f'<div id="layers"><p class="layers-intro">{e(intro)}</p>{subs}</div>'
     realms = H.get('realms') or [{'id': 'all', 'title': 'Every theme'}]
     rs = []
+    chestnuts = H.get('chestnuts') or []
+    disclosures = H.get('disclosures') or []
+    def showcase(rid):
+        if rid == 'wales':
+            return '<section class="showcase"><h3>Wales · The old chestnuts</h3><p>A slow rain of dated old chestnuts. Each appearance increments the counter.</p><strong>CORRUPTION: <span id="corruption-count">0</span></strong><div id="chestnut-rain" class="rain-stage"></div><button id="rain-sound" type="button">Sound: on</button></section>'
+        if rid == 'argentina':
+            items = ''.join('<article class="disclosure-item"><span aria-label="Present">●</span><div><b>'+html.escape(x.get('title') or x.get('holder') or x.get('id','Evidence'))+'</b><small>DISCLOSED '+html.escape(x.get('date') or 'Date not recorded')+' · '+html.escape(x.get('id',''))+'</small><p>'+html.escape(x.get('label') or 'Disclosure record; description pending review.')+'</p></div></article>' for x in disclosures)
+            return '<section class="showcase"><h3>Argentina · Disclosed evidence</h3><strong>DISCLOSURE: '+str(len(disclosures))+'</strong><div class="disclosure-list">'+items+'</div></section>'
+        return ''
     for i, r in enumerate(realms):
         slot = layers if i == 0 else ''
         rs.append(f'<details class="realm" name="realm" data-realm="{e(r["id"])}"><summary>'
                   + (f'<span class="kick">{e(r["kick"])}</span>' if r.get('kick') else '')
                   + f'<h2>{e(r["title"])}</h2>'
                   + (f'<p class="section-note">{e(r["note"])}</p>' if r.get('note') else '')
-                  + f'</summary><div class="slot">{slot}</div></details>')
+                  + f'</summary><div class="slot">{showcase(r["id"])}{slot}</div></details>')
     title = H.get('title') or 'Cedwyn Estate'
     fam = H.get('family') or ''
     est = H.get('est') or ''
@@ -66,6 +75,8 @@ def render(cfg):
 <link rel="alternate" type="application/rss+xml" title="Cedwyn blog (RSS)" href="/blog/rss.xml"><link rel="alternate" type="application/atom+xml" title="Cedwyn blog (Atom)" href="/blog/atom.xml"><link rel="alternate" type="application/feed+json" title="Cedwyn blog (JSON Feed)" href="/blog/feed.json">
 <style>
 {CSS}
+<style>
+.showcase{margin:14px 0;padding:18px;border:1px solid #a77a37;background:#170b05;position:relative;overflow:hidden}.showcase h3{color:#f0d48a;font:22px Georgia,serif;margin:0 0 8px}.showcase p{color:#d0b780;font:12px Georgia,serif}.rain-stage{height:220px;position:relative;overflow:hidden;border-top:1px solid #a77a37}.chestnut{position:absolute;top:-40px;display:flex;gap:7px;align-items:center;animation:chestnut-fall 13s linear forwards}.chestnut span{background:#170b05dd;border:1px solid #9a6c28;padding:5px;color:#f5e5bc;font:11px Georgia,serif}.chestnut time{display:block;color:#d5b46d}.disclosure-list{display:grid;gap:7px;max-height:420px;overflow:auto}.disclosure-item{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:9px;border:1px solid #80602f66;background:#100703aa;color:#e8c778}.disclosure-item b{display:block;color:#f3dfa8}.disclosure-item small{display:block;color:#d0b780;font:10px ui-monospace,monospace}.disclosure-item p{margin:4px 0;color:#d7c59d}@keyframes chestnut-fall{to{transform:translateY(280px) rotate(180deg);opacity:.2}}
 </style>
 <script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.19"></script>
 </head>
@@ -101,6 +112,7 @@ def render(cfg):
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/cedwyn-sw.js',{{scope:'/',updateViaCache:'none'}}).catch(function(){{}});</script>
 <script>fetch('/db/stats.json').then(function(r){{return r.json()}}).then(function(s){{document.getElementById('st').textContent=s.artifacts.toLocaleString()+' artifacts in one database'}}).catch(function(){{}});</script>
+ <script>(function(){var stage=document.getElementById('chestnut-rain'),count=document.getElementById('corruption-count'),btn=document.getElementById('rain-sound');if(!stage)return;var items=[{d:'2026-02-23',t:'Glamorgan Archives: withdrawal record disclosed'},{d:'2026-03-03',t:'National Archives: manorial catalogue references'},{d:'2026-05-21',t:'Cadw: 1988 survey photographs and listing outcome'},{d:'2026-09-22',t:'Museum Wales: archaeological records disclosed'},{d:'2026-10-26',t:'RCAHMW: investigator notes and sketch plan'},{d:'2026-10-27',t:'Historic England: 2018 transfer letter'}];var n=0,on=true,ctx=null,ready=false;function unlock(){if(ready)return;try{ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();ready=true}catch(e){}}document.addEventListener('pointerdown',unlock,{once:true});function chime(){if(!on||!ready)return;var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=660;g.gain.setValueAtTime(.001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.04,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}btn.onclick=function(){on=!on;btn.textContent='Sound: '+(on?'on':'off');unlock()};function rain(){var x=items[n%items.length],el=document.createElement('div');el.className='chestnut';el.style.left=(5+(n*19)%65)+'%';var a=document.createElement('span');a.textContent='🌰';var b=document.createElement('span');var tm=document.createElement('time');tm.textContent=x.d;b.appendChild(tm);b.appendChild(document.createTextNode(x.t));el.appendChild(a);el.appendChild(b);stage.appendChild(el);n++;count.textContent=n;chime();el.addEventListener('animationend',function(){el.remove()});setTimeout(rain,2300)}setTimeout(rain,700)})();</script>
 </body>
 </html>
 """
