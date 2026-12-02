@@ -53,9 +53,9 @@
   });
 
   Promise.all([
-    fetch('https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Fraw.githubusercontent.com%2Funclehowell%2Fcedwyn-mr-wolf%2Fmain%2Fleaderboard.json', { cache: 'no-cache' }).then(ok),
-    fetch('https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Fraw.githubusercontent.com%2Funclehowell%2Fcedwyn-mr-wolf%2Fmain%2Froutes.json', { cache: 'no-cache' }).then(ok),
-    fetch('https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Fraw.githubusercontent.com%2Funclehowell%2Fcedwyn-mr-wolf%2Fmain%2Fdata%2Fcentral.json', { cache: 'no-cache' }).then(ok).catch(function () { return { items: {} }; })
+    fetch('/mr-wolf/data/mw-leaderboard.json', { cache: 'no-cache' }).then(ok),
+    fetch('/mr-wolf/data/mw-routes.json', { cache: 'no-cache' }).then(ok),
+    fetch('/mr-wolf/data/central.json', { cache: 'no-cache' }).then(ok).catch(function () { return { items: {} }; })
   ]).then(function (res) {
     var L = res[0], RT = res[1], C = res[2].items || {};
     var TRIAGE = L.threshold, MAX = L.max, LIMBS = L.rubric.limbs, ROUTES = RT.routes;

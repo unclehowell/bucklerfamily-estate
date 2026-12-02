@@ -1,5 +1,11 @@
 # Changelog
 
+## [4.1.4] - 2026-12-02
+### Fixed
+- Bundle the legal tree, evidence links, leaderboard and route data under `data/` and load them from the production app's same-origin `/mr-wolf/data/` paths. The estate self-containment pass rewrote cross-origin raw GitHub fetches through the Wayback navigation endpoint, which returns an HTML page rather than JSON; both views consequently failed to initialise.
+- Load the gauge catalogue data from the same-origin app path as well.
+
+
 ## [4.1.3] - 2026-12-02
 ### Fixed
 - Load the legal-tree, evidence-link, leaderboard, route and catalogue display JSON from the public repository source using absolute raw-content URLs. This avoids app-relative path rewriting and missing static JSON in the estate runtime, which left both views blank.
