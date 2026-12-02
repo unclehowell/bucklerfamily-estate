@@ -123,6 +123,20 @@ body[data-cedwyn-page=landing] .wrap{padding-top:6px;padding-bottom:6px}
 .hv-tl{list-style:none;margin:6px 0;padding:0}.hv-tl li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
 .hv-tl b{color:var(--hv-b)}
 .hv-note{border:1px dashed var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.hv-world{margin:12px 0 16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.hv-world-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px}
+.hv-world-head strong{font-size:14px}
+.hv-world-head a{font-size:12px;color:var(--hv-b)}
+.hv-world-frame{display:block;width:100%;height:clamp(330px,58svh,560px);border:0;background:#080f1b}
+.hv-world-note{margin:0;padding:8px 12px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+.hv-artist{margin:8px 0 4px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.hv-artist>summary{min-height:44px;display:flex;align-items:center;padding:8px 12px;cursor:pointer;font:600 13px/1.3 Barlow,system-ui,sans-serif;color:var(--hv-b)}
+.hv-artist[open]>summary{border-bottom:1px solid var(--line)}
+.hv-artist .hv-ar{margin:8px}
+.hv-artist .hv-ar img{display:block}
+.hv-beyond{margin:8px 0;padding:8px 10px;border:1px dashed var(--hv-b);border-radius:8px;font:600 12px/1.35 Barlow,system-ui,sans-serif;letter-spacing:.04em;color:var(--hv-b)}
+ .hv-nav button{min-height:44px;min-width:44px}.hv-tour-progress{flex:0 0 100%;width:100%;height:4px;margin:0;accent-color:var(--hv-b)}
+@media(max-width:460px){.hv-world-frame{height:48svh;min-height:320px}.hv-nav{gap:6px;flex-wrap:wrap}.hv-nav button{flex:1 1 auto}.hv-nav #hv-cnt{order:-1;width:100%;text-align:center}}
 /* patagonia */
 .hv-gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (min-width:783px){.hv-gal{grid-template-columns:repeat(4,1fr)}}
 .hv-gal figure{position:relative;margin:0;border-radius:10px;overflow:hidden;background:#111}
@@ -263,28 +277,146 @@ JS = r"""
   if(page==='wales'){
     var stops=[].slice.call(document.querySelectorAll('.hv-stop')),dots=[].slice.call(document.querySelectorAll('.hv-map .dot')),cur=0;
     var prev=document.getElementById('hv-prev'),next=document.getElementById('hv-next'),cnt=document.getElementById('hv-cnt');
-    function show(i,scroll){cur=Math.max(0,Math.min(stops.length-1,i));stops.forEach(function(s,j){s.classList.toggle('on',j===cur)});dots.forEach(function(d,j){d.classList.toggle('on',j===cur)});
-      if(cnt)cnt.textContent=(cur+1)+' / '+stops.length;prev.disabled=cur===0;next.disabled=cur===stops.length-1;
+    var worldFrame=document.getElementById('hv-world-frame'),cameraRequest=0;
+    var cameraAliases={
+      villa:{distance:260,elevation:26,azimuth:165},
+      brynwell:{distance:350,elevation:34,azimuth:155}
+    };
+    function moveWorldToStop(){
+      var target=stops[cur]&&stops[cur].getAttribute('data-camera');
+      if(!target||!worldFrame)return;
+      var request=++cameraRequest,attempts=0;
+      function attempt(){
+        if(request!==cameraRequest)return;
+        try{
+          var W=worldFrame.contentWindow.__w3d;
+          if(W&&W.views&&W.flyTo&&W.llToXZ){
+            if(cameraAliases[target]){
+              var spec=cameraAliases[target],stop=stops[cur];
+              var lat=Number(stop.getAttribute('data-world-lat')),lon=Number(stop.getAttribute('data-world-lon'));
+              if(Number.isFinite(lat)&&Number.isFinite(lon)){
+                var point=W.llToXZ(lat,lon);
+                W.views[target]=[point[0],point[1],spec.distance,spec.elevation,spec.azimuth];
+              }
+            }
+            W.flyTo(target);
+            return;
+          }
+        }catch(err){}
+        if(++attempts<48)setTimeout(attempt,250);
+      }
+      attempt();
+    }
+    if(worldFrame)worldFrame.addEventListener('load',moveWorldToStop);
+    var sy=window.speechSynthesis,btn=document.getElementById('hv-say'),progress=document.getElementById('hv-tour-progress'),speaking=false,autoPlaying=false,tourPaused=false;
+    var tourTimer=null,tourDue=0,tourRemaining=0,activeUtterance=null,progressTimer=null,progressStarted=0,progressFloor=1,progressPausedAt=0;
+    function cancelTimer(){
+      if(tourTimer){clearTimeout(tourTimer);tourTimer=null;}
+      tourDue=0;
+    }
+    function stopProgress(complete){
+      if(progressTimer){clearInterval(progressTimer);progressTimer=null;}
+      progressPausedAt=0;
+      if(progress)progress.value=complete?100:0;
+    }
+    function startProgress(floorMs){
+      stopProgress(false);progressFloor=Math.max(1,floorMs);progressStarted=performance.now();
+      if(!progress)return;
+      progressTimer=setInterval(function(){progress.value=Math.min(95,((performance.now()-progressStarted)/progressFloor)*95)},100);
+    }
+    function pauseProgress(){if(progressTimer){progressPausedAt=performance.now();clearInterval(progressTimer);progressTimer=null}}
+    function resumeProgress(){if(!progressPausedAt)return;progressStarted+=performance.now()-progressPausedAt;progressPausedAt=0;if(progress)progressTimer=setInterval(function(){progress.value=Math.min(95,((performance.now()-progressStarted)/progressFloor)*95)},100)}
+    function stopSpeak(){
+      if(sy&&speaking)sy.cancel();
+      speaking=false;activeUtterance=null;stopProgress(false);
+    }
+    function tourText(){
+      var s=stops[cur];
+      return [].map.call(s.querySelectorAll('h3,.pl,.chap,.ov,ul.rec li .rt,.nw,.op'),function(x){return x.textContent}).join('. ');
+    }
+    function scheduleTourNext(delay){
+      cancelTimer();
+      if(!autoPlaying||tourPaused)return;
+      tourRemaining=Math.max(0,delay);tourDue=performance.now()+tourRemaining;
+      tourTimer=setTimeout(function(){
+        tourTimer=null;tourRemaining=0;tourDue=0;
+        if(!autoPlaying||tourPaused)return;
+        if(cur<stops.length-1)show(cur+1,true);
+        else{autoPlaying=false;stopSpeak();if(btn)btn.textContent=tr('w_listen')}
+      },tourRemaining);
+    }
+    function speakTourStop(){
+      stopSpeak();
+      if(!autoPlaying||tourPaused)return;
+      var txt=tourText(),words=txt.trim().split(/\s+/).filter(Boolean).length;
+      var floorMs=3000+(words/3)*1000,started=performance.now();
+      startProgress(floorMs);
+      if(!sy||!txt.trim()){
+        var silentStarted=performance.now();
+        var silentTimer=setInterval(function(){if(!progress){clearInterval(silentTimer);return}progress.value=Math.min(100,((performance.now()-silentStarted)/floorMs)*100);if(progress.value>=100)clearInterval(silentTimer)},100);
+        scheduleTourNext(floorMs+3000);return;
+      }
+      var u=new SpeechSynthesisUtterance(txt),l=L();
+      u.lang=l==='cy'?'cy-GB':l==='es'?'es-AR':'en-GB';u.rate=.98;
+      activeUtterance=u;
+      function ended(){
+        if(activeUtterance!==u)return;
+        speaking=false;activeUtterance=null;stopProgress(true);
+        if(autoPlaying&&!tourPaused)scheduleTourNext(Math.max(0,floorMs-(performance.now()-started))+3000);
+      }
+      u.onend=ended;u.onerror=ended;
+      sy.speak(u);speaking=true;
+    }
+    function show(i,scroll){
+      cancelTimer();stopSpeak();tourRemaining=0;
+      cur=Math.max(0,Math.min(stops.length-1,i));
+      stops.forEach(function(s,j){s.classList.toggle('on',j===cur)});
+      dots.forEach(function(d,j){d.classList.toggle('on',j===cur)});
+      if(cnt)cnt.textContent=(cur+1)+' / '+stops.length;
+      prev.disabled=cur===0;next.disabled=cur===stops.length-1;
+      moveWorldToStop();
       if(scroll){try{history.replaceState(null,'',location.pathname+location.search+'#stop-'+(cur+1))}catch(e){}}
-      if(scroll){var el=document.getElementById('tour');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}stopSpeak()}
-    prev.addEventListener('click',function(){show(cur-1,true)});next.addEventListener('click',function(){show(cur+1,true)});
-    dots.forEach(function(d,j){d.addEventListener('click',function(){show(j,true)});d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(j,true)}})});
-    [].forEach.call(document.querySelectorAll('[data-hv-go]'),function(a){a.addEventListener('click',function(e){var j=+a.getAttribute('data-hv-go');if(stops[j]){e.preventDefault();show(j,true)}})});
+      if(scroll){var el=document.getElementById('tour');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+      if(autoPlaying&&!tourPaused)speakTourStop();
+    }
+    prev.addEventListener('click',function(){show(cur-1,true)});
+    next.addEventListener('click',function(){show(cur+1,true)});
+    dots.forEach(function(d,j){
+      d.addEventListener('click',function(){show(j,true)});
+      d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(j,true)}});
+    });
+    [].forEach.call(document.querySelectorAll('[data-hv-go]'),function(a){
+      a.addEventListener('click',function(e){var j=+a.getAttribute('data-hv-go');if(stops[j]){e.preventDefault();show(j,true)}});
+    });
     var m=/#stop-(\d+)/.exec(location.hash);show(m?+m[1]-1:0,false);
-    // open at the top (Sion, WhatsApp 06:31 GMT 27 Oct 2026: "when I select wales I dont anchor to half way down the page"): the first
-    // show() writes no #stop-N; a #stop-N link selects its stop, leaves the URL clean and the page at the top - Sion's Tab agent
-    if(m||!location.hash){var userMoved=false,top0=function(){if(!userMoved)window.scrollTo(0,0)};
+    if(m||!location.hash){
+      var userMoved=false,top0=function(){if(!userMoved)window.scrollTo(0,0)};
       try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
       if(m){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
       ['touchstart','wheel','keydown','mousedown'].forEach(function(t){window.addEventListener(t,function(){userMoved=true},{once:true,passive:true})});
-      top0();setTimeout(top0,0);window.addEventListener('load',function(){top0();setTimeout(top0,80)})}
-    var sy=window.speechSynthesis,btn=document.getElementById('hv-say'),speaking=false;
-    function stopSpeak(){if(sy&&speaking){sy.cancel()}speaking=false;if(btn)btn.textContent=tr('w_listen')}
-    if(!sy&&btn)btn.hidden=true;
-    if(btn)btn.addEventListener('click',function(){if(speaking){stopSpeak();return}var s=stops[cur];var txt=[].map.call(s.querySelectorAll('h3,.pl,.chap,.ov,ul.rec li .rt,.nw,.op'),function(x){return x.textContent}).join('. ');
-      var u=new SpeechSynthesisUtterance(txt);var l=L();u.lang=l==='cy'?'cy-GB':l==='es'?'es-AR':'en-GB';u.rate=.98;u.onend=function(){speaking=false;btn.textContent=tr('w_listen')};
-      sy.cancel();sy.speak(u);speaking=true;btn.textContent=tr('w_stoplisten')});
-    document.addEventListener('ghf-lang-change',function(){setTimeout(function(){if(btn&&!speaking)btn.textContent=tr('w_listen')},50)});
+      top0();setTimeout(top0,0);window.addEventListener('load',function(){top0();setTimeout(top0,80)});
+    }
+    if(btn)btn.addEventListener('click',function(){
+      if(!autoPlaying){
+        autoPlaying=true;tourPaused=false;btn.textContent=tr('w_stoplisten');speakTourStop();return;
+      }
+      if(!tourPaused){
+        tourPaused=true;
+        if(tourTimer){tourRemaining=Math.max(0,tourDue-performance.now());cancelTimer()}
+        if(sy&&speaking)sy.pause();pauseProgress();
+        btn.textContent=tr('w_listen');return;
+      }
+      tourPaused=false;btn.textContent=tr('w_stoplisten');
+      if(sy&&speaking){sy.resume();resumeProgress()}
+      else if(tourRemaining>0)scheduleTourNext(tourRemaining);
+      else speakTourStop();
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target&&e.target.tagName||''))return;
+      if(e.key==='ArrowRight'){show(cur+1,true);e.preventDefault()}
+      else if(e.key==='ArrowLeft'){show(cur-1,true);e.preventDefault()}
+    });
+    document.addEventListener('ghf-lang-change',function(){setTimeout(function(){if(btn&&!autoPlaying)btn.textContent=tr('w_listen')},50)});
   }
   if(page==='argentina'){
     var B=window.HV_BOOK||{},f=document.getElementById('hv-book');if(!f)return;
@@ -428,12 +560,21 @@ def stop_html(H, T, l, i, s, n):
         extra = f'<ol class="hv-tl">{"".join(tl)}</ol>'
     if s.get('links'):
         extra += '<div class="hv-btns">' + ''.join(f'<a class="hv-btn" href="{E(u)}" data-i18n="{E(k)}">{E(tx(T, k, l) or u)}</a>' for k, u in s['links']) + '</div>'
-    return (f'<article class="hv-stop{" on" if i == 0 else ""}" id="stop-{i+1}" data-stop="{E(sid)}" aria-label="{E(str(i+1))}">'
-            f'<div class="hv-ar cwlb-th" data-lb=""><img src="{img(H, s["img"])}" width="1280" height="853" alt="{E(alt)}" data-i18n-al="{E(alt_key)}" loading="{"eager" if i == 0 else "lazy"}" decoding="async"><span class="scan"></span>'
-            f'<span class="chip" data-i18n="{E(s.get("chip", "ar_tag"))}">{E(tx(T, s.get("chip", "ar_tag"), l))}</span></div>'
-            + (f'<div class="hv-ar cwlb-th" id="recreations" data-lb="" style="clear:right"><img src="{img(H, s["holo"])}" width="1280" height="853" alt="{E(tx(T, f"stop_{sid}_holo", l))}" data-i18n-al="stop_{sid}_holo" loading="lazy" decoding="async"><span class="scan"></span>'
-               f'<span class="chip" data-i18n="holo_tag">{E(tx(T, "holo_tag", l))}</span></div>' if s.get('holo') else '')
-            + ra_html(T, l, f'stop_{sid}', s) +
+    on_map = sid in {'tymawr', 'church', 'villa', 'brynwell', 'retrace'}
+    beyond = sid in {'driscoll', 'bay', 'lavernock'}
+    camera = {'tymawr': 'tymawr', 'church': 'church', 'villa': 'villa', 'brynwell': 'brynwell', 'retrace': 'estate'}.get(sid, '')
+    camera_coords = ''
+    if camera:
+        lat_attr = E(str(s.get('lat', '')))
+        lon_attr = E(str(s.get('lon', '')))
+        camera_coords = f' data-world-lat="{lat_attr}" data-world-lon="{lon_attr}"'
+    image_block = (f'<div class="hv-ar cwlb-th" data-lb=""><img src="{img(H, s["img"])}" width="1280" height="853" alt="{E(alt)}" data-i18n-al="{E(alt_key)}" loading="{"eager" if i == 0 else "lazy"}" decoding="async"><span class="scan"></span>'
+                   f'<span class="chip" data-i18n="{E(s.get("chip", "ar_tag"))}">{E(tx(T, s.get("chip", "ar_tag"), l))}</span></div>'
+                   + (f'<div class="hv-ar cwlb-th" data-lb=""><img src="{img(H, s["holo"])}" width="1280" height="853" alt="{E(tx(T, f"stop_{sid}_holo", l))}" data-i18n-al="stop_{sid}_holo" loading="lazy" decoding="async"><span class="scan"></span><span class="chip" data-i18n="holo_tag">{E(tx(T, "holo_tag", l))}</span></div>' if s.get('holo') else ''))
+    artist_block = (f'<details class="hv-artist"{" open" if beyond else ""}><summary data-i18n="w_artist_view">{E(tx(T, "w_artist_view", l))}</summary>{image_block}</details>')
+    beyond_block = f'<p class="hv-beyond" data-i18n="w_beyond_map">{E(tx(T, "w_beyond_map", l))}</p>' if beyond else ''
+    return (f'<article class="hv-stop{" on" if i == 0 else ""}" id="stop-{i+1}" data-stop="{E(sid)}" data-camera="{E(camera)}"{camera_coords} aria-label="{E(str(i+1))}">'
+            + beyond_block + artist_block + ra_html(T, l, f'stop_{sid}', s) +
             f'<p class="hv-sn"><span data-i18n="w_stop">{E(tx(T, "w_stop", l))}</span> {i+1} / {n}</p>'
             f'{sp(T, f"stop_{sid}_name", l, "h3")}{sp(T, f"stop_{sid}_place", l, "p", "pl")}'
             f'<p class="chap" data-i18n="stop_{sid}_story">{E(tx(T, f"stop_{sid}_story", l))}</p>'
@@ -668,6 +809,8 @@ VOUCHER_TERMS = {'en': 'Voucher terms', 'cy': 'Telerau’r daleb', 'es': 'Condic
 def wales(sections, S, cfg, H):
     l = 'cy'; n = len(cfg['themes']); T = base_T(sections, S, cfg, 'wales', H)
     st = H['stops']; ns = len(st)
+    T['w_artist_view'] = {'en': "Artist's view", 'cy': 'Golwg yr artist', 'es': 'Vista del artista'}
+    T['w_beyond_map'] = {'en': 'Beyond the 3D map · image stop', 'cy': 'Y tu hwnt i’r map 3D · stop delwedd', 'es': 'Más allá del mapa 3D · parada de imagen'}
     stops = ''.join(stop_html(H, T, l, i, s, ns) for i, s in enumerate(st))
     mp = tour_map(H, T, l)
     mn, gr = menu(H, T, cfg, l, 'wales')
@@ -685,8 +828,15 @@ def wales(sections, S, cfg, H):
 <div class="hv-btns"><a class="hv-btn pri" href="#tour" data-hv-go="0" data-i18n="w_start">{E(tx(T,'w_start',l))}</a><a class="hv-btn" href="#shop" data-i18n="w_tickets">{E(tx(T,'w_tickets',l))}</a><a class="hv-btn" href="#menu" data-i18n="w_menu">{E(tx(T,'w_menu',l))}</a></div>
 {mn}
 <section id="route"><h2 data-i18n="w_map_h">{E(tx(T,'w_map_h',l))}</h2><p class="mut" data-i18n="w_map_p">{E(tx(T,'w_map_p',l))}</p>{mp}</section>
-<section id="tour">{stops}
+<section id="tour">
+<div class="hv-world" id="hv-world">
+  <div class="hv-world-head"><strong>3D Wales · follow the tour</strong><a href="/terrain/?view=tymawr" target="_blank" rel="noopener">Open the full 3D map ↗</a></div>
+  <iframe id="hv-world-frame" class="hv-world-frame" src="/terrain/?view=tymawr" title="Interactive 3D Wales world; the tour moves the camera between mapped stops" loading="eager" allow="fullscreen"></iframe>
+  <p class="hv-world-note">Stops 1–4 and 9 move the camera. Stops 5–7 remain image stops beyond this map.</p>
+</div>
+{stops}
 <div class="hv-nav"><button type="button" class="hv-btn" id="hv-prev" data-i18n="w_prev">{E(tx(T,'w_prev',l))}</button><span id="hv-cnt" class="mut">1 / {ns}</span>
+<progress class="hv-tour-progress" id="hv-tour-progress" max="100" value="0" aria-label="Narration reading progress"></progress>
 <button type="button" class="hv-btn" id="hv-say" data-i18n="w_listen">{E(tx(T,'w_listen',l))}</button><button type="button" class="hv-btn pri" id="hv-next" data-i18n="w_next">{E(tx(T,'w_next',l))}</button></div></section>
 <section id="shop"><h2 data-i18n="w_shop_h">{E(tx(T,'w_shop_h',l))}</h2><p data-i18n="w_shop_p">{E(tx(T,'w_shop_p',l))}</p>
 <div class="hv-btns" id="vouchers">{vouchers}<a class="hv-btn" href="/ebooks/" data-i18n="w_ebooks">{E(tx(T,'w_ebooks',l))}</a></div>
