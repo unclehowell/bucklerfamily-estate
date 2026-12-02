@@ -1,5 +1,11 @@
 # Changelog
 
+## [4.1.3] - 2026-12-02
+### Fixed
+- Load the legal-tree, evidence-link, leaderboard, route and catalogue display JSON from the public repository source using absolute raw-content URLs. This avoids app-relative path rewriting and missing static JSON in the estate runtime, which left both views blank.
+- Bump script cache keys so browsers fetch the repaired view loaders.
+
+
 ## 4.1.2 — 20 November 2026
 - Corrected the Changelog link to be app-root-relative. It now resolves to `/CHANGELOG.md` on the standalone Pages preview and to `/mr-wolf/CHANGELOG.md` after the unified-site theme prefix is applied.
 - No changes to the evidence dataset, legal analysis, scoring or interface layout.
