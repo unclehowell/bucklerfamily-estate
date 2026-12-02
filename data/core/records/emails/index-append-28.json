@@ -1,0 +1,45 @@
+{
+ "schema": "cedwyn-core/0.4.0",
+ "collection": "emails-index-append",
+ "updated": "2026-12-02T00:51:05Z",
+ "append_count": 1,
+ "parts": 28,
+ "instruction": "Merge this row into data/core/records/emails/index.json after part 27; set count += 1 and parts=28.",
+ "fields": [
+  "id",
+  "datetime",
+  "direction(s/r)",
+  "institutions",
+  "from",
+  "subject",
+  "thread_id",
+  "transcript_public",
+  "part",
+  "attachments",
+  "message_id",
+  "ev",
+  "redactions",
+  "headers_only"
+ ],
+ "note": "Metadata-only institutional correspondence row EV-2417 (1 Dec 2026). No email body, personal name, email address or private mailbox identifier is included. The original remains privately held. Additive only.",
+ "records": [
+  [
+   "EV-2417",
+   "2026-12-01T23:25:06Z",
+   "r",
+   [
+    "RICS"
+   ],
+   "RICS",
+   "RICS response — historical valuation guidance, successor practice and outstanding preservation enquiry",
+   "",
+   0,
+   28,
+   0,
+   "",
+   "",
+   0,
+   0
+  ]
+ ]
+}
