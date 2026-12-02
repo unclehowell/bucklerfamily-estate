@@ -17,9 +17,9 @@ re-padded. Always sort ids by their number, not as text. Ids are never reused.
 - `emails-01.json` … `emails-24.json` — the records (core schema), in date order, about 350 KB each (part 24 is a small additive batch).
 
 ## Counts (build of 2026-11-14)
-- 1180 records, EV-0906 to EV-2087.
+- 1182 records, EV-0906 to EV-2089.
 - Part 24 (EV-2046–EV-2050, 14 Nov 2026): five messages recovered from Gmail Spam and moved to Inbox — Cardiff Council FOI acknowledgements FOI26520, FOI26521, FOI26599, FOI26600, and Victorian Society automatic reply on the Tŷ Mawr casework archive enquiry.
-- Part 25 (EV-2051–EV-2087, 2 Dec 2026): 37 received messages from 26 Nov–2 Dec 2026. Public transcripts are editorial summaries only; attachments and linked WDTK disclosures are not treated as read unless separately transcribed.
+- Part 25 (EV-2051–EV-2089, 2 Dec 2026): 39 received messages from 26 Nov–2 Dec 2026. Public transcripts are editorial summaries only; attachments and linked WDTK disclosures are not treated as read unless separately transcribed.
 - Earlier batch (2026-11-10): 1138 records, EV-0906 to EV-2045: 1056 from the email archive (with its text) and 82 from the case-mail index that the archive does not hold yet (metadata only, transcript "not yet transcribed").
 - Every message is shown. Subject-access correspondence shows its headers only (sender, date, subject line) and no transcript where required. Other transcripts are public. A copy of any original can be requested through the catalogue.
 - Redaction: black-blocked passages are the minimum for public display: email addresses, phone numbers, postal addresses, personal data, names of private individuals, the house word list and the two withheld digit strings, plus the mail-client image tags, numbers and phrases the editorial lint rejects. The originals are not published anywhere in this repository; a copy can be requested through the catalogue.
