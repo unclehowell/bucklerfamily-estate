@@ -14,12 +14,12 @@ git clone --depth 1 https://github.com/unclehowell/cedwyn-mr-wolf.git
 
 ## Where to send changes (read this first)
 
-The authoritative `split-repos.json` in `unclehowell/cedwyn` lists this app as `mode: split-repo` and `deploy: repo`. **This repository's `main` branch is the app source of truth.**
+The authoritative `split-repos.json` in `unclehowell/cedwyn` lists this app as `mode: split-repo` and `deploy: repo`. The estate theme configuration selects this repository's **`mr-wolf` branch** as the app source of truth; `main` is retained as the repository's integration/default branch.
 
 1. Make app changes on a feature branch in this repository.
-2. Open the pull request into this repository's `main`.
-3. The estate build reads this repository directly for `deploy: repo` apps (see `tools/assemble.py` in `unclehowell/cedwyn`). It records the exact source commit and fails closed if the repository cannot be read.
-4. The retained `section/mr-wolf` branch in `unclehowell/cedwyn` is a legacy copy, not the app's development or deployment source. The central `sync-split-repos` workflow excludes `deploy: repo` apps, and the local mirror workflow below must run only when the authoritative manifest explicitly says `mode: mirror`.
+2. Open the pull request into this repository's `mr-wolf` branch.
+3. The estate build reads this repository's `mr-wolf` branch directly for this app (see `repo_branch` in the Mr Wolf entry in `themes.json` and `tools/assemble.py` in `unclehowell/cedwyn`). It records the exact source commit and fails closed if the repository cannot be read.
+4. The retained `section/mr-wolf` branch in `unclehowell/cedwyn` is a legacy copy only; it is not the app's development or deployment source. The central `sync-split-repos` workflow excludes `deploy: repo` apps, and the local mirror workflow below must run only when the authoritative manifest explicitly says `mode: mirror`.
 
 `SPLIT.json` records the source commit from the initial split; it is historical provenance, not a live sync indicator.
 
