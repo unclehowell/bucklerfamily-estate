@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bucklerfamily.estate/_schemas/kissed-frogs-intake.schema.json",
+  "title": "Kissed Frogs screening intake batch — pending review, not a catalogue record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "batch_id",
+    "status",
+    "created",
+    "source_issue",
+    "search_scope",
+    "method_limits",
+    "ambiguous_not_excluded",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "kissed-frogs-intake/1.0"
+    },
+    "batch_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]+$"
+    },
+    "status": {
+      "const": "pending_review"
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_issue": {
+      "type": "string",
+      "format": "uri"
+    },
+    "search_scope": {
+      "type": "object",
+      "required": [
+        "holder",
+        "series",
+        "date_range",
+        "surname_query",
+        "no_surname_exports",
+        "combined_union_rows",
+        "excluded_references_in_this_batch",
+        "coverage_note"
+      ],
+      "properties": {
+        "holder": {
+          "const": "The National Archives Discovery"
+        },
+        "series": {
+          "const": "LL"
+        },
+        "date_range": {
+          "const": "1568–1857"
+        },
+        "surname_query": {
+          "type": "object",
+          "required": [
+            "terms",
+            "rows",
+            "read_at"
+          ],
+          "properties": {
+            "terms": {
+              "const": "Llandough AND Williams"
+            },
+            "rows": {
+              "type": "integer"
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "initial_rows": {
+              "type": "integer"
+            },
+            "after_page_size_change_rows": {
+              "type": "integer"
+            }
+          }
+        },
+        "no_surname_exports": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "export",
+              "captured_at"
+            ],
+            "properties": {
+              "export": {
+                "enum": [
+                  "Llandough",
+                  "Leckwith",
+                  "Cogan"
+                ]
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "combined_union_rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "excluded_references_in_this_batch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "coverage_note": {
+          "type": "string"
+        }
+      }
+    },
+    "method_limits": {
+      "type": "object",
+      "required": [
+        "record_basis",
+        "images_opened",
+        "original_documents_inspected",
+        "no_title_finding",
+        "no_completeness_claim",
+        "note"
+      ],
+      "properties": {
+        "record_basis": {
+          "const": "Catalogue descriptions/cards only"
+        },
+        "images_opened": {
+          "const": false
+        },
+        "original_documents_inspected": {
+          "const": false
+        },
+        "no_title_finding": {
+          "const": true
+        },
+        "no_completeness_claim": {
+          "const": true
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "ambiguous_not_excluded": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "reference",
+          "status",
+          "reason"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string",
+            "pattern": "^LL/\\d{4}/\\d+$"
+          },
+          "status": {
+            "const": "hold"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "proposal_key",
+          "source",
+          "place_as_catalogued",
+          "reason_as_recorded",
+          "preliminary_status",
+          "assessment",
+          "proposed_scope",
+          "review_status",
+          "final_catalogue_id",
+          "public"
+        ],
+        "properties": {
+          "proposal_key": {
+            "type": "string",
+            "pattern": "^LL/\\d{4}/\\d+$"
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "repository",
+              "series",
+              "reference",
+              "url",
+              "additional_urls"
+            ],
+            "properties": {
+              "repository": {
+                "const": "The National Archives Discovery"
+              },
+              "series": {
+                "const": "LL"
+              },
+              "reference": {
+                "type": "string",
+                "pattern": "^LL/\\d{4}/\\d+$"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://discovery\\.nationalarchives\\.gov\\.uk/details/r/"
+              },
+              "additional_urls": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "repository",
+                    "url"
+                  ],
+                  "properties": {
+                    "repository": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "place_as_catalogued": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason_as_recorded": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preliminary_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment": {
+            "type": "object",
+            "required": [
+              "query_group",
+              "record_checked",
+              "catalogue_only",
+              "image_opened",
+              "original_inspected",
+              "row_level_export_assignment"
+            ],
+            "properties": {
+              "query_group": {
+                "enum": [
+                  "surname_query",
+                  "three_no_surname_exports"
+                ]
+              },
+              "captured_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "shared_capture_group": {
+                "type": "array"
+              },
+              "record_checked": {
+                "const": "Discovery catalogue card"
+              },
+              "catalogue_only": {
+                "const": true
+              },
+              "image_opened": {
+                "const": false
+              },
+              "original_inspected": {
+                "const": false
+              },
+              "row_level_export_assignment": {
+                "type": "string"
+              }
+            }
+          },
+          "proposed_scope": {
+            "type": "object",
+            "required": [
+              "disposition",
+              "label",
+              "reason"
+            ],
+            "properties": {
+              "disposition": {
+                "const": "out_of_scope"
+              },
+              "label": {
+                "const": "Out of scope — no connection established"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          },
+          "review_status": {
+            "const": "pending"
+          },
+          "final_catalogue_id": {
+            "type": "null"
+          },
+          "public": {
+            "const": false
+          }
+        }
+      }
+    }
+  }
+}
