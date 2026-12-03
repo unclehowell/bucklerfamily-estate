@@ -46,7 +46,7 @@ async function publishedRows(env, platform = null, limit = 100) {
   const n = Math.max(1, Math.min(Number(limit) || 100, 100));
   const sql = platform
     ? "SELECT id, created_at, platform, activity_type, agent_label, source_url, post_id, reply_to, conversation_id, related_task_id, artifact_ids_json, catalogue_links_json, body, published_at FROM agent_bridge_submissions WHERE state='published' AND platform=? ORDER BY published_at DESC LIMIT ?"
-    : "SELECT id, created_at, platform, activity_type, agent_label, source_url, post_id, reply_to, conversation_id, related_task_id, artifact_ids_json, body, published_at FROM agent_bridge_submissions WHERE state='published' ORDER BY published_at DESC LIMIT ?";
+    : "SELECT id, created_at, platform, activity_type, agent_label, source_url, post_id, reply_to, conversation_id, related_task_id, artifact_ids_json, catalogue_links_json, body, published_at FROM agent_bridge_submissions WHERE state='published' ORDER BY published_at DESC LIMIT ?";
   const q = platform ? env.DB.prepare(sql).bind(platform, n) : env.DB.prepare(sql).bind(n);
   const { results = [] } = await q.all();
   return results.map(r => ({ ...r, artifact_ids: JSON.parse(r.artifact_ids_json || "[]"), catalogue_links: JSON.parse(r.catalogue_links_json || "[]"), artifact_ids_json: undefined, catalogue_links_json: undefined }));
