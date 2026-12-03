@@ -42,7 +42,7 @@ const row = {
   evidence_grade: 2, independent_origin_id: 'origin-1955-order', grade_note: 'Known through a later judgment.',
   aliases_json: '[]', description: 'Neutral record description.', description_status: 'assessed',
   transcript: '', transcript_status: 'not_assessed',
-  interpretation: 'Interpretation kept separate.', interpretation_status: 'assessed',
+  interpretation: 'Interpretation kept separate.', interpretation_status: 'assessed', links_json: '[]',
   source_verification_status: 'reviewed', limitations: 'Underlying order copy not independently inspected.',
   csscpsg_json: JSON.stringify({
     schema: 'csscpsg/1',
@@ -113,6 +113,8 @@ async function main() {
   assert.ok(status.includes('Wiki section database'), 'theme slice source should be named, got: ' + status);
   const results = ok.registry['[data-results]'];
   assert.equal(results.children.length, 1, 'one record card rendered');
+  assert.ok(findAll(results, n => (n.textContent || '').includes('No cross-references recorded yet.')).length >= 1,
+    'empty Links segment is visible without inventing cross-references');
   const csBoxes = findAll(results, n => (n.className || '').includes('cw-eb-csscpsg'));
   assert.equal(csBoxes.length, 1, 'the record renders its CSSCPSG block');
   const s1 = findAll(csBoxes[0], n => (n.textContent || '').startsWith('S1 Scope: 1'));
