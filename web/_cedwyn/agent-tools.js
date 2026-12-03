@@ -185,7 +185,6 @@
         additionalProperties: false
       },
       readOnly: false
-    }
     },
     {
       name: 'search_dartboard_correspondence',
