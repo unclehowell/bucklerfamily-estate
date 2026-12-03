@@ -56,7 +56,7 @@
     },
     {
       name: 'get_central_evidence_record',
-      description: 'Read one full evidence catalogue entry from the central Cedwyn database, including its public description/interpretation text, evidence grade and meaning, independent origin, aliases, locations and related chronology/layer references. Accepts an EV identifier, known alias or catalogue path.',
+      description: 'Read one full evidence catalogue entry from the central Cedwyn database, including its public description/interpretation text, reciprocal links to other EV records, evidence grade and meaning, independent origin, aliases, locations and related chronology/layer references. Accepts an EV identifier, known alias or catalogue path.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -166,7 +166,7 @@
     },
     {
       name: 'submit_agent_contribution',
-      description: 'Submit a source-linked research lead, question, analysis, X post or X reply reference to Cedwyn’s private pending-review queue. This does not create a HubSpot task, post on X, or publish content. Submit source URLs and separate fact from interpretation.',
+      description: 'Submit a source-linked research lead, question, analysis, X post or X reply reference to Cedwyn’s private pending-review queue. Optional catalogue_links proposes cross-references to existing EV records; a reviewer must verify them and add the reciprocal links before the catalogue is rebuilt. This does not write directly to the master catalogue, create a HubSpot task, post on X, or publish content. Submit source URLs and separate fact from interpretation.',
       inputSchema: {
         type: 'object',
         properties: {
