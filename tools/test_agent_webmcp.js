@@ -22,7 +22,7 @@ async function main() {
     bytes: 100, year_min: 1955, year_max: 1955, description: 'Description',
     description_status: 'assessed', transcript: '', transcript_status: 'not_assessed',
     interpretation: 'Interpretation kept separate.', interpretation_status: 'assessed',
-    source_verification_status: 'reviewed', limitations: 'Primary instrument not inspected.'
+    source_verification_status: 'reviewed', limitations: 'Primary instrument not inspected.', links_json: '["EV-0002"]'
   };
   const db = {
     query: async (sql, params) => {
@@ -130,6 +130,8 @@ async function main() {
   assert.equal(status.verified, true);
   assert.equal(status.registered, true);
   assert.equal(registered.length, 19, 'all nineteen tools must register');
+  const contributionTool = registered.find(item => item.name === 'submit_agent_contribution');
+  assert.ok(contributionTool.inputSchema.properties.catalogue_links, 'agent contribution form exposes proposed catalogue links');
   for (const name of [
     'get_cedwyn_flow_watch_health',
     'get_cedwyn_flow_watch_events',
@@ -169,6 +171,7 @@ async function main() {
   assert.equal(result.record.ev, 'EV-0001');
   assert.equal(result.record.sourcePageText, 'Full published entry text.');
   assert.equal(result.record.assessment.interpretation, 'Interpretation kept separate.');
+  assert.deepEqual(Array.from(result.record.assessment.links), ['EV-0002']);
   assert.equal(clientLoads, 1, 'registered tool should lazy-load the catalogue client');
   assert.ok(queries.length >= 5, 'registered tool must issue central database queries');
   console.log('WebMCP smoke test passed: 19 registered and verified, including Dartboard search and institution timeline tools.');
