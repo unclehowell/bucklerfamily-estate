@@ -1385,7 +1385,7 @@
           assessment: { description: r.description || '', descriptionStatus: r.description_status || 'not_assessed',
             transcript: r.transcript || '', transcriptStatus: r.transcript_status || 'not_assessed',
             interpretation: r.interpretation || '', interpretationStatus: r.interpretation_status || 'not_assessed',
-            sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', csscpsg: parseCsscpsg(r.csscpsg_json) },
+            sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', links: parseLinks(r.links_json), csscpsg: parseCsscpsg(r.csscpsg_json) },
           sourcePageText: r.record_text || '',
           entryTextChars: r.body_chars || 0, entryTextTruncated: !!r.truncated,
           locations: locations, chronologyAndLayerReferences: refs, graphRelations: relations
