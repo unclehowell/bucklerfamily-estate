@@ -186,6 +186,36 @@
       },
       readOnly: false
     }
+    },
+    {
+      name: 'search_dartboard_correspondence',
+      description: 'Search the public Disclosure Dartboard metadata snapshot by subject, institution, date, stage or reference. Returns only public metadata, never email bodies, private addresses or attachments. Read-only.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          q: { type: 'string', description: 'Search term, subject fragment, date, EV reference or institution' },
+          institution: { type: 'string', description: 'Optional institution name or fragment' },
+          limit: { type: 'integer', description: 'Maximum matching events (default 20, max 50)' }
+        },
+        required: ['q'],
+        additionalProperties: false
+      },
+      readOnly: true
+    },
+    {
+      name: 'get_dartboard_institution',
+      description: 'Read one institution’s public Disclosure Dartboard timeline, counts, escalation ramps and correspondence metadata. Read-only.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          name: { type: 'string', description: 'Institution name or distinctive fragment' },
+          limit: { type: 'integer', description: 'Maximum timeline events (default 100, max 200)' }
+        },
+        required: ['name'],
+        additionalProperties: false
+      },
+      readOnly: true
+    }
   ];
 
   function sameOrigin(path) {
@@ -615,6 +645,11 @@
     var base = [
       { path: '/agents.json', kind: 'json', note: 'Agent entry point and rules' },
       { path: '/llms.txt', kind: 'text', note: 'Site map for language models' },
+      { path: '/dartboard/agent-index.json', kind: 'json', note: 'Disclosure Dartboard institution index, freshness and machine-readable links' },
+      { path: '/dartboard/data/dartboard-db.json', kind: 'json', note: 'Complete public Disclosure Dartboard correspondence and escalation metadata' },
+      { path: '/dartboard/openapi.json', kind: 'json', note: 'OpenAPI description of the read-only Dartboard JSON resources' },
+      { path: '/dartboard/llms.txt', kind: 'text', note: 'Disclosure Dartboard language-model guide and interpretation cautions' },
+      { path: '/dartboard/mcp.json', kind: 'json', note: 'Disclosure Dartboard WebMCP resource and tool manifest' },
       { path: '/academy/', kind: 'html', note: 'Cedwyn Academy (soul, memory, skills, work board)' },
       { path: '/academy/FLYWHEELS/snowball.html', kind: 'html', note: 'Cedwyn Snowball master programme and agent operating rules' },
       { path: '/academy/FLYWHEELS/snowball.md', kind: 'text', note: 'Full machine-readable Snowball protocol and specialist work packages' },
@@ -724,6 +759,70 @@
     });
   }
 
+  function loadDartboardDb() {
+    var path = '/dartboard/data/dartboard-db.json';
+    return fetch(location.origin + path, { credentials: 'omit', cache: 'no-cache' }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + path);
+      return response.json();
+    }).then(function (db) {
+      if (!db || !Array.isArray(db.bodies)) throw new Error('The Dartboard database has an unexpected format.');
+      return db;
+    });
+  }
+
+  function dartboardEventView(body, event) {
+    return {
+      institution: body.name, emailId: event.id, date: event.d || null, datetime: event.t || null,
+      direction: event.dir === 's' ? 'sent' : 'received', subject: event.s || '',
+      stage: event.ramp || null, thread: event.thread || null, refs: event.refs || [],
+      due: event.due || null, via: event.via || null,
+      automatic: !!event.auto, withdrawn: !!event.wd, resumed: !!event.rs,
+      headersOnly: !!event.ho
+    };
+  }
+
+  function searchDartboardCorrespondence(query, institution, limit) {
+    query = String(query || '').trim().toLowerCase();
+    if (!query) return Promise.reject(new Error('q is required'));
+    var wantedInstitution = String(institution || '').trim().toLowerCase();
+    limit = Math.min(Math.max(Number(limit) || 20, 1), 50);
+    return loadDartboardDb().then(function (db) {
+      var hits = [];
+      db.bodies.forEach(function (body) {
+        if (wantedInstitution && body.name.toLowerCase().indexOf(wantedInstitution) < 0) return;
+        (body.events || []).forEach(function (event) {
+          var haystack = [body.name, event.id, event.d, event.t, event.s, event.ramp, event.thread]
+            .concat(event.refs || []).join(' ').toLowerCase();
+          if (haystack.indexOf(query) >= 0) hits.push(dartboardEventView(body, event));
+        });
+      });
+      hits.sort(function (a, b) { return (b.datetime || '').localeCompare(a.datetime || ''); });
+      return { source: 'public Disclosure Dartboard snapshot', built: db.built || null,
+        catalogueUpdated: db.source && db.source.updated || null, query: query,
+        count: hits.length, results: hits.slice(0, limit),
+        limitation: 'Metadata only; this tool does not return email bodies, private addresses or attachment contents.' };
+    });
+  }
+
+  function getDartboardInstitution(name, limit) {
+    name = String(name || '').trim().toLowerCase();
+    if (!name) return Promise.reject(new Error('name is required'));
+    limit = Math.min(Math.max(Number(limit) || 100, 1), 200);
+    return loadDartboardDb().then(function (db) {
+      var exact = db.bodies.filter(function (body) { return body.name.toLowerCase() === name; });
+      var matches = exact.length ? exact : db.bodies.filter(function (body) { return body.name.toLowerCase().indexOf(name) >= 0; });
+      if (matches.length !== 1) return { found: false, query: name, matches: matches.map(function (body) { return body.name; }) };
+      var body = matches[0];
+      var events = (body.events || []).slice().sort(function (a, b) { return (a.t || '').localeCompare(b.t || ''); });
+      return { found: true, source: 'public Disclosure Dartboard snapshot', built: db.built || null,
+        institution: { name: body.name, short: body.short, type: body.type, group: body.group,
+          regime: body.regime || null, first: body.first, last: body.last, sent: body.sent, received: body.recv,
+          ramps: body.ramps || [] },
+        events: events.slice(-limit).map(function (event) { return dartboardEventView(body, event); }),
+        limitation: 'Metadata only; this tool does not return email bodies, private addresses or attachment contents.' };
+    });
+  }
+
   function runTool(name, args) {
     args = args || {};
     switch (name) {
@@ -742,6 +841,10 @@
         return searchCentralObservations(args.q, args.limit);
       case 'get_central_observation':
         return getCentralObservation(args.key);
+      case 'search_dartboard_correspondence':
+        return searchDartboardCorrespondence(args.q, args.institution, args.limit);
+      case 'get_dartboard_institution':
+        return getDartboardInstitution(args.name, args.limit);
       case 'list_case_public_resources':
         return listResources(args.section);
       case 'read_case_public_resource':
