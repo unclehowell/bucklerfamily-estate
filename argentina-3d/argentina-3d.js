@@ -1,4 +1,4 @@
-// Great House II · Patagonia — 3D world (separate from the Wales world). v0.5.0 (landscape: real terrain, sea and buildings round the replica site)
+// Great House II · Patagonia — 3D world (separate from the Wales world). v0.6.0 (site position and frontage aligned to the Welsh setting)
 // Tŷ Mawr reconstructed from the 1974 measured survey and the family-album photographs shown on the Patagonia pages.
 // Every dimension marked GUESS in SOURCES (see sources.json) is a best guess, not evidence. — Cedwyn editors
 import * as THREE from "three";
@@ -11,9 +11,9 @@ const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const coarse = matchMedia("(pointer:coarse)").matches || Math.min(screen.width, screen.height) < 600;
 const LOW = coarse || Q.has("low");
-// v0.5.0: the origin is the replica house site the Chubut H3 2D map gives (data/landscape.json): Tŷ Mawr's offset from the Wales estate
-// centroid applied to the Chubut centroid, so the estate keeps its distance to the sea. x = metres east, z = metres south.
-const LAT = -42.825342, LON = -64.946342, TZ = -3;
+// v0.6.0: the terrain rasters keep their original map origin; the replica house is placed at
+// data/landscape.json.replica_site so its city/coast distances match Great House Farm in Wales.
+const LAT = -42.794364, LON = -65.015895, TZ = -3;
 const canvas = $("c"), stage = $("stage");
 
 // ---------- renderer ----------
@@ -248,7 +248,9 @@ function archAt(m, w, h) { // dark round-arched opening with a lime reveal
 
 M.lawn = new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 1 }); lawnTex.repeat.set(1, 1); UV_SCALE.lawn = 1.5;
 M.gravel = new THREE.MeshStandardMaterial({ map: gravelTex, roughness: 1 }); UV_SCALE.gravel = 2.0;
-const farmGroup = new THREE.Group(); scene.add(farmGroup);
+const SITE = { x: -5687.5, z: -3441.4, rotation: 147.3 * Math.PI / 180 };
+let siteX = 0, siteY = 0, siteZ = 0;
+const farmGroup = new THREE.Group(); farmGroup.rotation.y = SITE.rotation; scene.add(farmGroup);
 farm();
 // v0.2.0: laid out as the photographs show it, front to the south, outbuildings to the west, church to the north-east
 for (const [k, list] of Object.entries(buckets)) { const mesh = new THREE.Mesh(merge(list), M[k]); mesh.castShadow = !["lawn", "gravel", "glass"].includes(k); mesh.receiveShadow = true; farmGroup.add(mesh); }
@@ -281,19 +283,19 @@ function decodeH(img, h0) { const d = img.data, n = img.width * img.height, out 
   for (let k = 0; k < n; k++) { out[k] = (d[k * 4] * 256 + d[k * 4 + 1]) / 10 - 20 - h0; sea[k] = d[k * 4 + 2] > 127 ? 1 : 0; } return { out, sea }; }
 const land = { buildings: 0, ok: false };
 try {
-  const meta = await (await fetch(new URL("data/landscape.json?v=0.5.0", import.meta.url).href)).json();
+  const meta = await (await fetch(new URL("data/landscape.json?v=0.6.0", import.meta.url).href)).json();
   Object.assign(LS, { n: meta.near.size, x0: meta.near.x0, x1: meta.near.x1, n0: meta.near.n0, n1: meta.near.n1, cell: meta.near.cell_m, h0: meta.h0 });
   const [nearImg, farImg, bld] = await Promise.all([
-    pixels(new URL("data/heights.png?v=0.5.0", import.meta.url).href),
-    pixels(new URL("data/far.png?v=0.5.0", import.meta.url).href),
-    fetch(new URL("data/buildings.bin?v=0.5.0", import.meta.url).href).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)]);
+    pixels(new URL("data/heights.png?v=0.6.0", import.meta.url).href),
+    pixels(new URL("data/far.png?v=0.6.0", import.meta.url).href),
+    fetch(new URL("data/buildings.bin?v=0.6.0", import.meta.url).href).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)]);
   LS.h = decodeH(nearImg, LS.h0).out;
   const SEA = -LS.h0; // sea level in world y (the farm stands at y = 0)
   // near terrain, coloured by the cover map (OpenStreetMap roads, beaches, town; steppe tones), with close-up soil detail round the farm
   const W = LS.x1 - LS.x0, Dn = LS.n1 - LS.n0, seg = LOW ? 319 : 639;
   const tg = new THREE.PlaneGeometry(W, Dn, seg, seg); tg.rotateX(-Math.PI / 2); tg.translate((LS.x0 + LS.x1) / 2, 0, -(LS.n0 + LS.n1) / 2);
   { const P = tg.attributes.position; for (let i = 0; i < P.count; i++) P.setY(i, hAt(P.getX(i), P.getZ(i))); tg.computeVertexNormals(); }
-  const coverTex = tl.load(new URL("data/cover.jpg?v=0.5.0", import.meta.url).href); coverTex.colorSpace = THREE.SRGBColorSpace; coverTex.anisotropy = Math.min(8, maxAniso);
+  const coverTex = tl.load(new URL("data/cover.jpg?v=0.6.0", import.meta.url).href); coverTex.colorSpace = THREE.SRGBColorSpace; coverTex.anisotropy = Math.min(8, maxAniso);
   const tmat = new THREE.MeshStandardMaterial({ map: coverTex, roughness: 1 });
   tmat.onBeforeCompile = sh => { sh.uniforms.macro = { value: macroTex }; sh.uniforms.soil = { value: soilTex };
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vW;").replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvW = (modelMatrix * vec4(transformed,1.0)).xz;");
@@ -330,6 +332,11 @@ try {
   land.ok = true;
 } catch (e) { console.warn("landscape", e); LS.h = null; }
 window.__a3dland = land;
+// Keep the real terrain, cover map and building footprints fixed; move only the replica farmstead.
+if (land.ok) {
+  siteX = SITE.x; siteZ = SITE.z; siteY = hAt(siteX, siteZ);
+  farmGroup.position.set(siteX, siteY, siteZ);
+}
 if (!land.ok) { // v0.4.0 fallback: flat steppe
   const g = new THREE.PlaneGeometry(6000, 6000, 1, 1); g.rotateX(-Math.PI / 2);
   const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 6000 / 7, uv.getY(i) * 6000 / 7);
@@ -352,8 +359,10 @@ function windMat(base) { base.onBeforeCompile = sh => { sh.uniforms.uT = windU; 
   const CLEAR = [[-12, 27, -5, 14.5], [-47, -5, 12, 34], [8, 13, 13, 62], [-7, 9, 14, 18.5], [40, 67, -40, -28], [-60, 45, -27, -19]];
   const tm = new THREE.InstancedMesh(tussockGeo(), windMat(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.95 })), n);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(); let k = 0;
-  while (k < n) { const r = Math.pow(rnd(), 0.62) * R, a = rnd() * 6.283, x = Math.cos(a) * r, z = Math.sin(a) * r;
-    if (CLEAR.some(([a1, a2, b1, b2]) => x > a1 && x < a2 && z > b1 && z < b2)) continue; // buildings, garden, yard, track stay clear
+  const rc = Math.cos(SITE.rotation), rs = Math.sin(SITE.rotation);
+  while (k < n) { const r = Math.pow(rnd(), 0.62) * R, a = rnd() * 6.283, lx = Math.cos(a) * r, lz = Math.sin(a) * r;
+    if (CLEAR.some(([a1, a2, b1, b2]) => lx > a1 && lx < a2 && lz > b1 && lz < b2)) continue; // keep the farmstead clear in its rotated local frame
+    const x = siteX + lx * rc + lz * rs, z = siteZ - lx * rs + lz * rc;
     q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() * 6.3); const sc = 0.7 + rnd() * 0.9; s.set(sc, sc * (0.8 + rnd() * 0.5), sc); p.set(x, hAt(x, z), z); m.compose(p, q, s); tm.setMatrixAt(k++, m); }
   tm.receiveShadow = true; scene.add(tm);
   // low cushion shrubs (jarilla / quilembai type) — sparse
@@ -365,10 +374,25 @@ function windMat(base) { base.onBeforeCompile = sh => { sh.uniforms.uT = windU; 
 }
 
 // ---------- views ----------
-const VIEWS = { heli: [[52, 44, 74], [-10, 1, 6]], ground: [[-9, 1.7, 80], [-27, 4, 16]], front: [[3, 2.2, 32], [-1, 3.6, 0]], above: [[8, 150, 60], [-8, 0, 4]],
-  // v0.5.0: over the house towards the sea (2.67 km to the north-north-east) and towards the houses of Puerto Madryn (north-west), and the whole area
-  sea: [[-26, 15, 64], [341, -14, -535]], town: [[260, 180, 300], [-5600, -60, -4400]], area: [[2600, 2100, 4200], [-2400, -60, -3000]] }; VIEWS.quarter = VIEWS.heli; VIEWS.yard = VIEWS.ground;
-function go(v) { const [p, t] = VIEWS[v]; camera.position.set(...p); controls.target.set(...t); controls.update(); }
+const VIEWS = {
+  heli: [[52, 44, 74], [-10, 1, 6]],
+  ground: [[-9, 1.7, 80], [-27, 4, 16]],
+  front: [[3, 2.2, 32], [-1, 3.6, 0]],
+  above: [[8, 150, 60], [-8, 0, 4]],
+  // Geographic views: Puerto Madryn is NNW; the nearest coast is east of the replica site.
+  sea: [[-100, 18, -20], [2344, -14, 0]],
+  town: [[120, 180, 160], [-1453, -60, -3153]],
+  area: [[3000, 2200, 3200], [445, -60, -1576]]
+}; VIEWS.quarter = VIEWS.heli; VIEWS.yard = VIEWS.ground;
+function go(v) {
+  const [p, t] = VIEWS[v], fixed = ["sea", "town", "area"].includes(v);
+  const c = Math.cos(SITE.rotation), s = Math.sin(SITE.rotation);
+  const rotate = a => [a[0] * c + a[2] * s, a[1], -a[0] * s + a[2] * c];
+  const pp = fixed ? p : rotate(p), tt = fixed ? t : rotate(t);
+  camera.position.set(siteX + pp[0], siteY + pp[1], siteZ + pp[2]);
+  controls.target.set(siteX + tt[0], siteY + tt[1], siteZ + tt[2]);
+  controls.update();
+}
 go(Q.get("view") || "heli");
 
 // ---------- UI ----------

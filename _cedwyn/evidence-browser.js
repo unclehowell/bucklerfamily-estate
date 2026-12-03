@@ -92,6 +92,26 @@
     field(card, 'Neutral description', r.description, r.description_status);
     field(card, 'Transcription / source wording', r.transcript, r.transcript_status);
     field(card, 'Interpretation (separate from the artifact)', r.interpretation, r.interpretation_status);
+    var related = [];
+    try { related = JSON.parse(r.links_json || '[]'); } catch (_) {}
+    var relatedBox = el('div', 'cw-eb-note cw-eb-related');
+    relatedBox.appendChild(el('strong', '', 'Links · related catalogue entries'));
+    if (Array.isArray(related) && related.length) {
+      var relatedList = el('ul', '');
+      related.forEach(function (ev) {
+        if (typeof ev !== 'string' || !/^EV-[0-9]{4}$/.test(ev)) return;
+        var li = el('li', '');
+        var a = el('a', '');
+        a.href = '/catalogue/?id=' + encodeURIComponent(ev);
+        a.textContent = ev;
+        li.appendChild(a);
+        relatedList.appendChild(li);
+      });
+      relatedBox.appendChild(relatedList);
+    } else {
+      relatedBox.appendChild(el('p', 'cw-eb-meta', 'No cross-references recorded yet.'));
+    }
+    card.appendChild(relatedBox);
     if (r.grade_note) {
       var note = el('div', 'cw-eb-note');
       note.appendChild(el('strong', '', 'Provenance / assessment note'));
@@ -269,7 +289,7 @@
       if (mode === 'artifacts') {
         var base = "SELECT ec.ev, ec.title, ec.path, ec.evidence_grade, ec.independent_origin_id, ec.grade_note, " +
           "aa.description, aa.description_status, aa.transcript, aa.transcript_status, aa.interpretation, " +
-          "aa.interpretation_status, aa.source_verification_status, aa.limitations, " +
+          "aa.interpretation_status, aa.source_verification_status, aa.limitations, aa.links_json, " +
           (hasCsscpsg ? "aa.csscpsg_json, " : "'' AS csscpsg_json, ") +
           "et.body AS catalogue_page_text, et.truncated AS catalogue_text_truncated " +
           "FROM evidence_catalogue ec LEFT JOIN artifact_assessments aa ON aa.ev=ec.ev " +

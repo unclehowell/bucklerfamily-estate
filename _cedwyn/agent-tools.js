@@ -56,7 +56,7 @@
     },
     {
       name: 'get_central_evidence_record',
-      description: 'Read one full evidence catalogue entry from the central Cedwyn database, including its public description/interpretation text, evidence grade and meaning, independent origin, aliases, locations and related chronology/layer references. Accepts an EV identifier, known alias or catalogue path.',
+      description: 'Read one full evidence catalogue entry from the central Cedwyn database, including its public description/interpretation text, reciprocal links to other EV records, evidence grade and meaning, independent origin, aliases, locations and related chronology/layer references. Accepts an EV identifier, known alias or catalogue path.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -166,7 +166,7 @@
     },
     {
       name: 'submit_agent_contribution',
-      description: 'Submit a source-linked research lead, question, analysis, X post or X reply reference to Cedwyn’s private pending-review queue. This does not create a HubSpot task, post on X, or publish content. Submit source URLs and separate fact from interpretation.',
+      description: 'Submit a source-linked research lead, question, analysis, X post or X reply reference to Cedwyn’s private pending-review queue. Optional catalogue_links proposes cross-references to existing EV records; a reviewer must verify them and add the reciprocal links before the catalogue is rebuilt. This does not write directly to the master catalogue, create a HubSpot task, post on X, or publish content. Submit source URLs and separate fact from interpretation.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -179,6 +179,7 @@
           conversation_id: { type: 'string', maxLength: 100 },
           related_task_id: { type: 'string', maxLength: 20 },
           artifact_ids: { type: 'array', items: { type: 'string', maxLength: 100 }, maxItems: 40 },
+          catalogue_links: { type: 'array', items: { type: 'string', pattern: '^EV-[0-9]{4}$' }, maxItems: 40, uniqueItems: true, description: 'Proposed reciprocal cross-references to existing catalogue EV records; reviewers must add the reverse link before publishing.' },
           body: { type: 'string', minLength: 12, maxLength: 4000 }
         },
         required: ['platform', 'activity_type', 'body'],
@@ -388,6 +389,13 @@
       return csscpsgColumn;
     }).catch(function () { csscpsgColumn = false; return false; });
   }
+  function parseLinks(raw) {
+    if (!raw) return [];
+    try {
+      var links = JSON.parse(raw);
+      return Array.isArray(links) ? links.filter(function (x) { return typeof x === 'string' && /^EV-[0-9]{4}$/.test(x); }) : [];
+    } catch (_) { return []; }
+  }
   function parseCsscpsg(raw) {
     if (!raw) return null;
     try { return JSON.parse(raw); } catch (_) { return null; }
@@ -410,7 +418,7 @@
         `SELECT ec.ev, ec.title, ec.path, ec.evidence_grade, ec.independent_origin_id,
                 ec.aliases_json, ec.grade_note, et.body AS excerpt, et.body_chars, et.truncated,
                 aa.description, aa.description_status, aa.transcript, aa.transcript_status,
-                aa.interpretation, aa.interpretation_status, aa.source_verification_status, aa.limitations${_cs ? ', aa.csscpsg_json' : ''}
+                aa.interpretation, aa.interpretation_status, aa.source_verification_status, aa.limitations, aa.links_json${_cs ? ', aa.csscpsg_json' : ''}
            FROM evidence_catalogue ec
            LEFT JOIN evidence_text et ON et.aid=ec.artifact_id
            LEFT JOIN artifact_assessments aa ON aa.ev=ec.ev
@@ -434,7 +442,7 @@
               assessment: { description: r.description || '', descriptionStatus: r.description_status || 'not_assessed',
                 transcript: r.transcript || '', transcriptStatus: r.transcript_status || 'not_assessed',
                 interpretation: r.interpretation || '', interpretationStatus: r.interpretation_status || 'not_assessed',
-                sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', csscpsg: parseCsscpsg(r.csscpsg_json) }
+                sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', links: parseLinks(r.links_json), csscpsg: parseCsscpsg(r.csscpsg_json) }
             };
           })
         };
@@ -447,7 +455,7 @@
                 snippet(fts, 1, '[', ']', ' … ', 18) AS match_snippet,
                 substr(et.body, 1, 1800) AS excerpt, et.body_chars, et.truncated,
                 aa.description, aa.description_status, aa.transcript, aa.transcript_status,
-                aa.interpretation, aa.interpretation_status, aa.source_verification_status, aa.limitations${_cs ? ', aa.csscpsg_json' : ''}
+                aa.interpretation, aa.interpretation_status, aa.source_verification_status, aa.limitations, aa.links_json${_cs ? ', aa.csscpsg_json' : ''}
            FROM fts
            JOIN evidence_catalogue ec ON ec.artifact_id=CAST(fts.aid AS INTEGER)
            LEFT JOIN evidence_text et ON et.aid=ec.artifact_id
@@ -471,7 +479,7 @@
             assessment: { description: r.description || '', descriptionStatus: r.description_status || 'not_assessed',
               transcript: r.transcript || '', transcriptStatus: r.transcript_status || 'not_assessed',
               interpretation: r.interpretation || '', interpretationStatus: r.interpretation_status || 'not_assessed',
-              sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', csscpsg: parseCsscpsg(r.csscpsg_json) }
+              sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', links: parseLinks(r.links_json), csscpsg: parseCsscpsg(r.csscpsg_json) }
           };
         })
       };
@@ -490,7 +498,7 @@
                 et.body AS record_text, et.body_chars, et.truncated,
                 a.sha, a.kind, a.mime, a.bytes, a.year_min, a.year_max,
                 aa.description, aa.description_status, aa.transcript, aa.transcript_status,
-                aa.interpretation, aa.interpretation_status, aa.source_verification_status, aa.limitations${_cs ? ', aa.csscpsg_json' : ''}
+                aa.interpretation, aa.interpretation_status, aa.source_verification_status, aa.limitations, aa.links_json${_cs ? ', aa.csscpsg_json' : ''}
            FROM evidence_catalogue ec
            LEFT JOIN evidence_text et ON et.aid=ec.artifact_id
            LEFT JOIN artifacts a ON a.id=ec.artifact_id
@@ -560,7 +568,7 @@
           assessment: { description: r.description || '', descriptionStatus: r.description_status || 'not_assessed',
             transcript: r.transcript || '', transcriptStatus: r.transcript_status || 'not_assessed',
             interpretation: r.interpretation || '', interpretationStatus: r.interpretation_status || 'not_assessed',
-            sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', csscpsg: parseCsscpsg(r.csscpsg_json) },
+            sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', links: parseLinks(r.links_json), csscpsg: parseCsscpsg(r.csscpsg_json) },
           sourcePageText: r.record_text || '',
           entryTextChars: r.body_chars || 0, entryTextTruncated: !!r.truncated,
           locations: locations, chronologyAndLayerReferences: refs, graphRelations: relations
@@ -726,10 +734,12 @@
       conversation_id: String(args.conversation_id || '').slice(0, 100),
       related_task_id: String(args.related_task_id || '').slice(0, 20),
       artifact_ids: Array.isArray(args.artifact_ids) ? args.artifact_ids.slice(0, 40).map(function (x) { return String(x).slice(0, 100); }) : [],
+      catalogue_links: Array.isArray(args.catalogue_links) ? Array.from(new Set(args.catalogue_links.slice(0, 40).map(function (x) { return String(x).trim().toUpperCase(); }))) : [],
       body: String(args.body || '').trim().slice(0, 4000)
     };
     if (allowedPlatforms.indexOf(payload.platform) < 0) return Promise.reject(new Error('Unsupported platform.'));
     if (allowedTypes.indexOf(payload.activity_type) < 0) return Promise.reject(new Error('Unsupported activity type.'));
+    if (payload.catalogue_links.some(function (x) { return !/^EV-[0-9]{4}$/.test(x); })) return Promise.reject(new Error('Catalogue links must use canonical EV-0000 identifiers.'));
     if (payload.body.length < 12) return Promise.reject(new Error('Add a source-aware summary of at least 12 characters.'));
     if (payload.platform === 'x') {
       try {
