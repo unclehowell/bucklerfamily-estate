@@ -1,6 +1,6 @@
 {
-  "schema": "cedwyn_artifact_assessments/v1",
-  "policy": "Descriptions state what the catalogue record or source contains. Transcription status describes whether source wording has been transcribed and checked. Interpretation is separate and must cite the artifact IDs on which it relies. Empty or unassessed fields mean work remains; they do not mean the source contains nothing.",
+  "schema": "cedwyn_artifact_assessments/v2",
+  "policy": "Descriptions state what the catalogue record or source contains. Transcription status describes whether source wording has been transcribed and checked. Interpretation is separate and must cite the artifact IDs on which it relies. The links array contains reciprocal references to other catalogue EV records; every relationship must be recorded in both records. Empty or unassessed fields mean work remains; they do not mean the source contains nothing.",
   "defaults": {
     "description": "",
     "description_status": "not_assessed",
@@ -8,6 +8,7 @@
     "transcript_status": "not_assessed",
     "interpretation": "",
     "interpretation_status": "not_assessed",
+    "links": [],
     "source_verification_status": "not_assessed",
     "limitations": ""
   },
