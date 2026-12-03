@@ -12,14 +12,15 @@ The agent reads only:
 
 The catalogue repository metadata is used only to understand the catalogue's data contract and discover record IDs/classification; record text and substantive claims must come from the catalogue API or an allowlisted app MCP result.
 
-It does not read Gmail, HubSpot, Hive, private drafts, other GitHub repositories, or the open web. The allowlist is deliberately limited to the public FOI, authorities, review, research, Dartboard, wiki, and docs apps. Each MCP endpoint is read-only; unsupported or unavailable endpoints are recorded as failures and ignored.
+It does not read Gmail, HubSpot, Hive, private drafts, other GitHub repositories, or the open web. Human-reviewed inbox correspondence is maintained in a separate curated addendum at static/qa/qa-addenda.json and static/qa/api/qa-addenda.json. New questions are added as items; status corrections to existing base records are applied through stable-ID updates. Email-only sources are labelled as private correspondence until they are ingested into the public catalogue. The browser and API merge this addendum with the base snapshot; the daily job does not overwrite it. The allowlist is deliberately limited to the public FOI, authorities, review, research, Dartboard, wiki, and docs apps. Each MCP endpoint is read-only; unsupported or unavailable endpoints are recorded as failures and ignored.
 
 The model must only extract explicit questions and source-supported replies. It must not infer answers, treat an empty result as proof that no record exists, or publish a "not held" / "no reply" status without an express basis in the supplied records. All proposed entries need catalogue IDs or allowlisted source-app citations.
 
 ## What gets released
 
 - `static/qa/kb.json`: searchable Q&A page data.
-- `static/qa/api/qa.json`: same dataset for `/api/ask`, `/api/mcp`, and `/api/graphql`.
+- `static/qa/api/qa.json`: base dataset for the public APIs.
+- `static/qa/qa-addenda.json` and `static/qa/api/qa-addenda.json`: human-reviewed Gmail and follow-up correspondence supplement, merged into the browser, `/api/qa.json`, `/api/ask`, `/api/mcp`, and `/api/graphql`.
 - `automation/state.json`: catalogue source-version cursor and last successful refresh.
 - `automation/last-run.json`: source availability, model usage, and new/updated/skipped counts.
 

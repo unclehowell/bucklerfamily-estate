@@ -30,11 +30,11 @@ const TOOLS = [
   },
   {
     name: 'get_qa',
-    description: 'Fetch a single Q&A record by its stable UID (qa-…).',
+    description: 'Fetch a single Q&A record by its stable ID from the published Q&A dataset.',
     inputSchema: {
       type: 'object',
       properties: {
-        id: { type: 'string', description: 'QA UID, e.g. qa-559240cdf50d' },
+        id: { type: 'string', description: 'Stable Q&A record ID, copied from a search result' },
       },
       required: ['id'],
     },
@@ -60,7 +60,17 @@ async function loadQa(request, env) {
   const url = new URL('/api/qa.json', request.url);
   const res = env.ASSETS ? await env.ASSETS.fetch(url) : await fetch(url);
   const data = await res.json();
-  return data.qa || [];
+  const extraUrl = new URL('/api/qa-addenda.json', request.url);
+  const extraRes = env.ASSETS ? await env.ASSETS.fetch(extraUrl) : await fetch(extraUrl);
+  const extra = extraRes.ok ? await extraRes.json() : { qa: [], updates: [] };
+  const updates = new Map((extra.updates || []).map(x => [x.id, x]));
+  const merged = (data.qa || []).map(x => {
+    const patch = updates.get(x.id);
+    if (!patch) return x;
+    updates.delete(x.id);
+    return { ...x, ...patch, refs: [...(x.refs || []), ...(patch.refs || [])] };
+  });
+  return [...merged, ...(extra.qa || [])];
 }
 
 function score(q, x) {

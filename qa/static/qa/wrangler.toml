@@ -1,3 +1,4 @@
-# Historical configuration note only.
-# The Q&A app is served from /qa/ by the main bucklerfamily.estate Pages site.
-# Do not deploy this directory as a separate Pages project or bind a subdomain.
+# Cloudflare Pages config for qa-datro.bucklerfamily.estate
+name = "datro-qa"
+pages_build_output_dir = "."
+compatibility_date = "2025-09-01"
