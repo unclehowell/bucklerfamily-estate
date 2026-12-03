@@ -181,6 +181,7 @@
           artifact_ids: { type: 'array', items: { type: 'string', maxLength: 100 }, maxItems: 40 },
           catalogue_links: { type: 'array', items: { type: 'string', pattern: '^EV-[0-9]{4}$' }, maxItems: 40, uniqueItems: true, description: 'Proposed reciprocal cross-references to existing catalogue EV records; reviewers must add the reverse link before publishing.' },
           body: { type: 'string', minLength: 12, maxLength: 4000 }
+        },
         required: ['platform', 'activity_type', 'body'],
         additionalProperties: false
       },
