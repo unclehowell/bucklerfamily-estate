@@ -75,6 +75,25 @@ async function main() {
   vm.runInNewContext(source, {
     window, document, navigator: {}, location, URL, console: quietConsole,
     fetch: async (url) => {
+      if (String(url).endsWith('/dartboard/data/dartboard-db.json')) {
+        return {
+          ok: true,
+          headers: { get: () => 'application/json' },
+          json: async () => ({
+            built: '2026-12-03T15:00:00Z',
+            source: { updated: '2026-12-03T15:08:00Z' },
+            bodies: [{
+              name: 'Network Rail', short: 'Network Rail', type: 'public', group: 'Utilities and transport',
+              first: '2026-12-01', last: '2026-12-02', sent: 1, recv: 1,
+              ramps: [{ key: 'request', applicable: true }],
+              events: [
+                { id: 'EV-0001', d: '2026-12-01', t: '2026-12-01T14:27:17Z', dir: 's', ramp: 'request', thread: 'gt-test', s: 'Fresh narrowed railway land plans request', refs: ['FOI202603143'] },
+                { id: 'EV-0002', d: '2026-12-02', t: '2026-12-02T13:11:30Z', dir: 'r', ramp: 'request', thread: 'gt-test', s: 'Network Rail acknowledgement for railway plans', refs: ['FOI202603143'] }
+              ]
+            }]
+          })
+        };
+      }
       if (String(url).endsWith('/nomenclature/lexicon.json')) {
         return {
           ok: true,
@@ -110,7 +129,7 @@ async function main() {
   assert.equal(status.api, 'document.modelContext');
   assert.equal(status.verified, true);
   assert.equal(status.registered, true);
-  assert.equal(registered.length, 17, 'all seventeen tools must register');
+  assert.equal(registered.length, 19, 'all nineteen tools must register');
   for (const name of [
     'get_cedwyn_flow_watch_health',
     'get_cedwyn_flow_watch_events',
@@ -129,6 +148,20 @@ async function main() {
   assert.match(nomenclatureResult.results[0].caution, /not proof of property identity/i);
   assert.equal(nomenclatureResult.results[0].not_same[0].term, 'Llandough near Cowbridge');
 
+  const dartboardSearch = registered.find(item => item.name === 'search_dartboard_correspondence');
+  assert.ok(dartboardSearch, 'Dartboard correspondence search tool should be registered');
+  const dartboardHits = await dartboardSearch.execute({ q: 'FOI202603143' }, {});
+  assert.equal(dartboardHits.count, 2);
+  assert.equal(dartboardHits.results[0].institution, 'Network Rail');
+  assert.equal(dartboardHits.results[0].direction, 'received');
+
+  const institutionTool = registered.find(item => item.name === 'get_dartboard_institution');
+  assert.ok(institutionTool, 'Dartboard institution timeline tool should be registered');
+  const institutionResult = await institutionTool.execute({ name: 'Network Rail' }, {});
+  assert.equal(institutionResult.found, true);
+  assert.equal(institutionResult.events.length, 2);
+  assert.equal(institutionResult.events[1].emailId, 'EV-0002');
+
   const tool = registered.find(item => item.name === 'get_central_evidence_record');
   assert.ok(tool, 'central evidence read tool should be registered');
   const result = await tool.execute({ key: 'EV-0001' }, {});
@@ -138,6 +171,6 @@ async function main() {
   assert.equal(result.record.assessment.interpretation, 'Interpretation kept separate.');
   assert.equal(clientLoads, 1, 'registered tool should lazy-load the catalogue client');
   assert.ok(queries.length >= 5, 'registered tool must issue central database queries');
-  console.log('WebMCP smoke test passed: 17 registered and verified, including nomenclature lookup and three flow-watch resources; Level 1 record read through registered tool.');
+  console.log('WebMCP smoke test passed: 19 registered and verified, including Dartboard search and institution timeline tools.');
 }
 main().catch(err => { console.error(err); process.exitCode = 1; });
