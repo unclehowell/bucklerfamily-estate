@@ -1,9 +1,3 @@
-# Cloudflare Pages config for qa.bucklerfamily.estate
-name = "qa"
-pages_build_output_dir = "."
-compatibility_date = "2025-09-01"
-
-[[d1_databases]]
-binding = "DB"
-database_name = "qa-graph"
-database_id = "b49ebd69-3e98-4e96-837d-7b4c41b23674"
+# Historical configuration note only.
+# The Q&A app is served from /qa/ by the main bucklerfamily.estate Pages site.
+# Do not deploy this directory as a separate Pages project or bind a subdomain.
