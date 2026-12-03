@@ -2,21 +2,21 @@
   "schema": "dartboard-agent-index/1.0.0",
   "title": "Disclosure Dartboard — Great House Farm / Tŷ Mawr",
   "description": "Public, read-only correspondence and escalation metadata by institution. Email bodies and private addresses are not published.",
-  "generatedAt": "2026-12-03T18:35:39.530Z",
+  "generatedAt": "2026-12-03T19:38:32.459Z",
   "catalogue": {
     "repository": "unclehowell/bucklerfamily-estate",
-    "updated": "2026-12-03T17:08:05Z",
-    "rows": 1556,
-    "latestEmail": "2026-12-03T17:08:05Z"
+    "updated": "2026-12-03T18:40:01Z",
+    "rows": 1594,
+    "latestEmail": "2026-12-03T18:40:01Z"
   },
   "summary": {
-    "institutions": 101,
-    "catalogueRows": 1556,
-    "sentEmails": 786,
-    "receivedEmails": 769,
-    "institutionEvents": 1603,
-    "institutionSent": 797,
-    "institutionReceived": 758,
+    "institutions": 105,
+    "catalogueRows": 1594,
+    "sentEmails": 809,
+    "receivedEmails": 784,
+    "institutionEvents": 1640,
+    "institutionSent": 819,
+    "institutionReceived": 773,
     "groups": [
       "Local government",
       "Welsh Government",
@@ -34,7 +34,9 @@
   },
   "resources": {
     "database": "data/dartboard-db.json",
-    "openapi": "openapi.json",
+    "apiSpec": "api-spec.json",
+    "openapi": "api-spec.json",
+    "resourceDirectory": "resources.json",
     "llms": "llms.txt",
     "webmcp": "mcp.json"
   },
@@ -137,8 +139,8 @@
       "regime": null,
       "first": "2026-09-20",
       "last": "2026-12-01",
-      "sent": 11,
-      "received": 15,
+      "sent": 15,
+      "received": 16,
       "ramps": [
         {
           "key": "preserve",
@@ -407,7 +409,7 @@
       "regime": null,
       "first": "2025-11-02",
       "last": "2026-12-01",
-      "sent": 55,
+      "sent": 57,
       "received": 43,
       "ramps": [
         {
@@ -542,8 +544,8 @@
       "regime": null,
       "first": "2026-02-01",
       "last": "2026-12-03",
-      "sent": 24,
-      "received": 34,
+      "sent": 26,
+      "received": 35,
       "ramps": [
         {
           "key": "preserve",
@@ -767,7 +769,7 @@
       "regime": null,
       "first": "2026-10-20",
       "last": "2026-12-03",
-      "sent": 10,
+      "sent": 11,
       "received": 11,
       "ramps": [
         {
@@ -1036,9 +1038,9 @@
       "group": "Justice",
       "regime": null,
       "first": "2025-06-28",
-      "last": "2026-12-01",
-      "sent": 25,
-      "received": 44,
+      "last": "2026-12-03",
+      "sent": 27,
+      "received": 46,
       "ramps": [
         {
           "key": "preserve",
@@ -1345,6 +1347,51 @@
       ]
     },
     {
+      "name": "Falcon Chambers",
+      "short": "Falcon Chambers",
+      "type": "private",
+      "group": "Justice",
+      "regime": null,
+      "first": "2026-09-28",
+      "last": "2026-09-28",
+      "sent": 0,
+      "received": 1,
+      "ramps": [
+        {
+          "key": "preserve",
+          "applicable": true
+        },
+        {
+          "key": "request",
+          "applicable": true
+        },
+        {
+          "key": "chase",
+          "applicable": true
+        },
+        {
+          "key": "review",
+          "applicable": false
+        },
+        {
+          "key": "complaint",
+          "applicable": true
+        },
+        {
+          "key": "regulator",
+          "applicable": true
+        },
+        {
+          "key": "ombudsman",
+          "applicable": true
+        },
+        {
+          "key": "court",
+          "applicable": true
+        }
+      ]
+    },
+    {
       "name": "Judicial Appointments and Conduct Ombudsman",
       "short": "JACO",
       "type": "oversight",
@@ -1378,6 +1425,51 @@
         {
           "key": "regulator",
           "applicable": false
+        },
+        {
+          "key": "ombudsman",
+          "applicable": true
+        },
+        {
+          "key": "court",
+          "applicable": true
+        }
+      ]
+    },
+    {
+      "name": "Landmark Chambers",
+      "short": "Landmark Chambers",
+      "type": "private",
+      "group": "Justice",
+      "regime": null,
+      "first": "2026-09-28",
+      "last": "2026-09-28",
+      "sent": 0,
+      "received": 1,
+      "ramps": [
+        {
+          "key": "preserve",
+          "applicable": true
+        },
+        {
+          "key": "request",
+          "applicable": true
+        },
+        {
+          "key": "chase",
+          "applicable": true
+        },
+        {
+          "key": "review",
+          "applicable": false
+        },
+        {
+          "key": "complaint",
+          "applicable": true
+        },
+        {
+          "key": "regulator",
+          "applicable": true
         },
         {
           "key": "ombudsman",
@@ -1532,7 +1624,7 @@
       "regime": null,
       "first": "2026-07-22",
       "last": "2026-12-03",
-      "sent": 6,
+      "sent": 7,
       "received": 6,
       "ramps": [
         {
@@ -1577,8 +1669,8 @@
       "regime": null,
       "first": "2025-10-05",
       "last": "2026-12-02",
-      "sent": 3,
-      "received": 7,
+      "sent": 4,
+      "received": 8,
       "ramps": [
         {
           "key": "preserve",
@@ -1623,6 +1715,51 @@
       "first": "2026-08-29",
       "last": "2026-12-02",
       "sent": 7,
+      "received": 3,
+      "ramps": [
+        {
+          "key": "preserve",
+          "applicable": true
+        },
+        {
+          "key": "request",
+          "applicable": true
+        },
+        {
+          "key": "chase",
+          "applicable": true
+        },
+        {
+          "key": "review",
+          "applicable": true
+        },
+        {
+          "key": "complaint",
+          "applicable": true
+        },
+        {
+          "key": "regulator",
+          "applicable": true
+        },
+        {
+          "key": "ombudsman",
+          "applicable": true
+        },
+        {
+          "key": "court",
+          "applicable": true
+        }
+      ]
+    },
+    {
+      "name": "Arts Council England",
+      "short": "Arts Council",
+      "type": "public",
+      "group": "Central government",
+      "regime": null,
+      "first": "2026-10-29",
+      "last": "2026-12-02",
+      "sent": 5,
       "received": 3,
       "ramps": [
         {
@@ -1714,51 +1851,6 @@
       "last": "2026-11-02",
       "sent": 2,
       "received": 6,
-      "ramps": [
-        {
-          "key": "preserve",
-          "applicable": true
-        },
-        {
-          "key": "request",
-          "applicable": true
-        },
-        {
-          "key": "chase",
-          "applicable": true
-        },
-        {
-          "key": "review",
-          "applicable": true
-        },
-        {
-          "key": "complaint",
-          "applicable": true
-        },
-        {
-          "key": "regulator",
-          "applicable": true
-        },
-        {
-          "key": "ombudsman",
-          "applicable": true
-        },
-        {
-          "key": "court",
-          "applicable": true
-        }
-      ]
-    },
-    {
-      "name": "Arts Council England",
-      "short": "Arts Council",
-      "type": "public",
-      "group": "Central government",
-      "regime": null,
-      "first": "2026-10-29",
-      "last": "2026-12-02",
-      "sent": 4,
-      "received": 3,
       "ramps": [
         {
           "key": "preserve",
@@ -2028,7 +2120,7 @@
       "first": "2026-04-30",
       "last": "2026-12-03",
       "sent": 30,
-      "received": 33,
+      "received": 34,
       "ramps": [
         {
           "key": "preserve",
@@ -2162,8 +2254,8 @@
       "regime": null,
       "first": "2026-05-20",
       "last": "2026-12-03",
-      "sent": 27,
-      "received": 23,
+      "sent": 28,
+      "received": 24,
       "ramps": [
         {
           "key": "preserve",
@@ -2295,10 +2387,10 @@
       "type": "public",
       "group": "Archives and heritage",
       "regime": null,
-      "first": "2026-10-19",
+      "first": "2026-10-02",
       "last": "2026-11-19",
       "sent": 5,
-      "received": 4,
+      "received": 5,
       "ramps": [
         {
           "key": "preserve",
@@ -2335,15 +2427,15 @@
       ]
     },
     {
-      "name": "Church of England archives (Lambeth Palace Library)",
-      "short": "Lambeth Palace",
+      "name": "Victorian Society",
+      "short": "Victorian Soc.",
       "type": "private",
       "group": "Archives and heritage",
       "regime": null,
-      "first": "2026-10-20",
-      "last": "2026-11-19",
-      "sent": 4,
-      "received": 4,
+      "first": "2026-11-02",
+      "last": "2026-12-03",
+      "sent": 5,
+      "received": 5,
       "ramps": [
         {
           "key": "preserve",
@@ -2386,9 +2478,54 @@
       "group": "Archives and heritage",
       "regime": null,
       "first": "2026-09-28",
-      "last": "2026-11-19",
-      "sent": 5,
+      "last": "2026-12-03",
+      "sent": 6,
       "received": 3,
+      "ramps": [
+        {
+          "key": "preserve",
+          "applicable": true
+        },
+        {
+          "key": "request",
+          "applicable": true
+        },
+        {
+          "key": "chase",
+          "applicable": true
+        },
+        {
+          "key": "review",
+          "applicable": false
+        },
+        {
+          "key": "complaint",
+          "applicable": true
+        },
+        {
+          "key": "regulator",
+          "applicable": true
+        },
+        {
+          "key": "ombudsman",
+          "applicable": true
+        },
+        {
+          "key": "court",
+          "applicable": true
+        }
+      ]
+    },
+    {
+      "name": "Church of England archives (Lambeth Palace Library)",
+      "short": "Lambeth Palace",
+      "type": "private",
+      "group": "Archives and heritage",
+      "regime": null,
+      "first": "2026-10-20",
+      "last": "2026-11-19",
+      "sent": 4,
+      "received": 4,
       "ramps": [
         {
           "key": "preserve",
@@ -2515,51 +2652,6 @@
       ]
     },
     {
-      "name": "Victorian Society",
-      "short": "Victorian Soc.",
-      "type": "private",
-      "group": "Archives and heritage",
-      "regime": null,
-      "first": "2026-11-02",
-      "last": "2026-12-03",
-      "sent": 3,
-      "received": 5,
-      "ramps": [
-        {
-          "key": "preserve",
-          "applicable": true
-        },
-        {
-          "key": "request",
-          "applicable": true
-        },
-        {
-          "key": "chase",
-          "applicable": true
-        },
-        {
-          "key": "review",
-          "applicable": false
-        },
-        {
-          "key": "complaint",
-          "applicable": true
-        },
-        {
-          "key": "regulator",
-          "applicable": true
-        },
-        {
-          "key": "ombudsman",
-          "applicable": true
-        },
-        {
-          "key": "court",
-          "applicable": true
-        }
-      ]
-    },
-    {
       "name": "British Geological Survey",
       "short": "BGS",
       "type": "public",
@@ -2650,15 +2742,15 @@
       ]
     },
     {
-      "name": "Wildlife Trust of South and West Wales",
-      "short": "Wildlife Trust",
+      "name": "BT Archives",
+      "short": "BT Archives",
       "type": "private",
       "group": "Archives and heritage",
       "regime": null,
-      "first": "2026-11-02",
-      "last": "2026-11-17",
-      "sent": 3,
-      "received": 2,
+      "first": "2026-08-10",
+      "last": "2026-12-01",
+      "sent": 4,
+      "received": 1,
       "ramps": [
         {
           "key": "preserve",
@@ -2695,15 +2787,15 @@
       ]
     },
     {
-      "name": "BT Archives",
-      "short": "BT Archives",
+      "name": "Wildlife Trust of South and West Wales",
+      "short": "Wildlife Trust",
       "type": "private",
       "group": "Archives and heritage",
       "regime": null,
-      "first": "2026-08-10",
-      "last": "2026-12-01",
+      "first": "2026-11-02",
+      "last": "2026-11-17",
       "sent": 3,
-      "received": 1,
+      "received": 2,
       "ramps": [
         {
           "key": "preserve",
@@ -3505,15 +3597,60 @@
       ]
     },
     {
+      "name": "University of Warwick / Modern Records Centre",
+      "short": "Warwick MRC",
+      "type": "public",
+      "group": "Archives and heritage",
+      "regime": null,
+      "first": "2026-10-02",
+      "last": "2026-10-02",
+      "sent": 0,
+      "received": 1,
+      "ramps": [
+        {
+          "key": "preserve",
+          "applicable": true
+        },
+        {
+          "key": "request",
+          "applicable": true
+        },
+        {
+          "key": "chase",
+          "applicable": true
+        },
+        {
+          "key": "review",
+          "applicable": true
+        },
+        {
+          "key": "complaint",
+          "applicable": true
+        },
+        {
+          "key": "regulator",
+          "applicable": true
+        },
+        {
+          "key": "ombudsman",
+          "applicable": true
+        },
+        {
+          "key": "court",
+          "applicable": true
+        }
+      ]
+    },
+    {
       "name": "ITV Archive",
       "short": "ITV Archive",
       "type": "private",
       "group": "Media",
       "regime": null,
       "first": "2025-10-28",
-      "last": "2026-12-01",
-      "sent": 10,
-      "received": 10,
+      "last": "2026-12-03",
+      "sent": 12,
+      "received": 14,
       "ramps": [
         {
           "key": "preserve",
@@ -4495,6 +4632,51 @@
       ]
     },
     {
+      "name": "Hudson Sandler",
+      "short": "Hudson Sandler",
+      "type": "private",
+      "group": "Companies and firms",
+      "regime": null,
+      "first": "2026-12-01",
+      "last": "2026-12-01",
+      "sent": 1,
+      "received": 0,
+      "ramps": [
+        {
+          "key": "preserve",
+          "applicable": true
+        },
+        {
+          "key": "request",
+          "applicable": true
+        },
+        {
+          "key": "chase",
+          "applicable": true
+        },
+        {
+          "key": "review",
+          "applicable": false
+        },
+        {
+          "key": "complaint",
+          "applicable": true
+        },
+        {
+          "key": "regulator",
+          "applicable": true
+        },
+        {
+          "key": "ombudsman",
+          "applicable": true
+        },
+        {
+          "key": "court",
+          "applicable": true
+        }
+      ]
+    },
+    {
       "name": "National Federation of Demolition Contractors",
       "short": "NFDC",
       "type": "private",
@@ -4586,7 +4768,7 @@
     }
   ],
   "excluded": {
-    "unassigned": 11,
+    "unassigned": 13,
     "unknownNames": []
   },
   "interpretation": [

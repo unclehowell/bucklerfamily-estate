@@ -1,0 +1,40 @@
+{
+  "schema": "cedwyn-resource-directory/1.0",
+  "title": "Disclosure Dartboard machine-readable resources",
+  "generatedAt": "2026-12-03T19:38:32.459Z",
+  "baseUrl": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/",
+  "readOnly": true,
+  "resources": [
+    {
+      "path": "agent-index.json",
+      "type": "application/json",
+      "description": "Institution index, freshness and counts"
+    },
+    {
+      "path": "data/dartboard-db.json",
+      "type": "application/json",
+      "description": "Complete public correspondence metadata"
+    },
+    {
+      "path": "api-spec.json",
+      "type": "application/json",
+      "description": "OpenAPI 3.1 read-only API specification"
+    },
+    {
+      "path": "mcp.json",
+      "type": "application/json",
+      "description": "WebMCP tool and resource manifest"
+    },
+    {
+      "path": "llms.txt",
+      "type": "text/plain",
+      "description": "Agent instructions and interpretation cautions"
+    },
+    {
+      "path": "index.html",
+      "type": "text/html",
+      "description": "Human-readable interactive Dartboard"
+    }
+  ],
+  "privacy": "Metadata only; no email bodies, private addresses, attachment contents or mailbox credentials."
+}

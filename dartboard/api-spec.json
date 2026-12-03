@@ -1,0 +1,131 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Disclosure Dartboard read-only API",
+    "version": "1.0.5",
+    "description": "Static JSON resources generated from the public email metadata catalogue. All operations are read-only."
+  },
+  "servers": [
+    {
+      "url": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard"
+    }
+  ],
+  "paths": {
+    "/agent-index.json": {
+      "get": {
+        "operationId": "getDartboardAgentIndex",
+        "summary": "Get the Dartboard machine index",
+        "responses": {
+          "200": {
+            "description": "Machine-readable institution index and freshness metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/dartboard-db.json": {
+      "get": {
+        "operationId": "getDartboardDatabase",
+        "summary": "Get the complete public Dartboard database",
+        "responses": {
+          "200": {
+            "description": "Institution and correspondence metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema",
+                    "source",
+                    "bodies",
+                    "ramps"
+                  ],
+                  "properties": {
+                    "schema": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "object"
+                    },
+                    "bodies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "ramps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getDartboardAgentGuide",
+        "summary": "Get the agent guide",
+        "responses": {
+          "200": {
+            "description": "Plain-text agent guide",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp.json": {
+      "get": {
+        "operationId": "getDartboardWebMCPManifest",
+        "summary": "Get WebMCP tool and resource manifest",
+        "responses": {
+          "200": {
+            "description": "Read-only WebMCP manifest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resources.json": {
+      "get": {
+        "operationId": "getDartboardResourceDirectory",
+        "summary": "Get the machine-readable resource directory",
+        "responses": {
+          "200": {
+            "description": "JSON resource directory",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -9,11 +9,15 @@ Public, read-only metadata about correspondence concerning Great House Farm (Tŷ
 ## Machine-readable resources
 - Agent index: https://bucklerfamily.estate/dartboard/agent-index.json
 - Full database: https://bucklerfamily.estate/dartboard/data/dartboard-db.json
-- OpenAPI: https://bucklerfamily.estate/dartboard/openapi.json
-- WebMCP resource manifest: https://bucklerfamily.estate/dartboard/mcp.json
+- OpenAPI specification: https://bucklerfamily.estate/dartboard/api-spec.json
+- Machine-readable resource directory: https://bucklerfamily.estate/dartboard/resources.json
+- WebMCP manifest: https://bucklerfamily.estate/dartboard/mcp.json
 
 ## Agent access
-The central BucklerFamily.estate WebMCP bridge exposes search_dartboard_correspondence and get_dartboard_institution. Read-only fallback: fetch the JSON resources above.
+The estate's first-party WebMCP bridge registers search_dartboard_correspondence, get_dartboard_institution, list_case_public_resources and read_case_public_resource in browsers exposing document.modelContext. Bridge: https://bucklerfamily.estate/_cedwyn/agent-tools.js. For ordinary HTTP agents, fetch the read-only JSON database and api-spec.json; no remote MCP-over-HTTP transport is claimed.
 
 ## Interpretation
-This is a dated metadata snapshot, not a live inbox or task register. An acknowledgement is not a substantive answer; a withdrawal is the requester’s closure of a line. Verify full source threads and legal regimes before acting. The board makes no findings about motive, wrongdoing, title or legal effect.
+This is a dated metadata snapshot, not a live inbox or task register. An acknowledgement is not a substantive answer; a withdrawal is the requester's closure of a line. Verify full source threads and legal regimes before acting. The board makes no findings about motive, wrongdoing, title or legal effect.
+
+## Privacy
+Metadata only: no email bodies, private addresses, attachment contents or mailbox credentials.

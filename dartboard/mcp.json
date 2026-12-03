@@ -1,0 +1,99 @@
+{
+  "schema": "cedwyn-webmcp-resource/1.1",
+  "name": "Disclosure Dartboard",
+  "version": "1.0.5",
+  "host": "https://cedwyn.bucklerfamily.estate/dartboard/",
+  "page": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/",
+  "readOnly": true,
+  "transport": "Browser WebMCP via document.modelContext, registered by the estate's first-party agent-tools.js; static HTTP JSON resources are the fallback. This is not a standalone remote MCP-over-HTTP endpoint.",
+  "bridge": "https://cedwyn.bucklerfamily.estate/dartboard/_cedwyn/agent-tools.js",
+  "resources": {
+    "agentIndex": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/agent-index.json",
+    "database": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/data/dartboard-db.json",
+    "apiSpec": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/api-spec.json",
+    "openapi": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/api-spec.json",
+    "resourceDirectory": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/resources.json",
+    "llms": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/llms.txt"
+  },
+  "tools": [
+    {
+      "name": "search_dartboard_correspondence",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string"
+          },
+          "institution": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Search public correspondence metadata by subject, institution, reference or date."
+    },
+    {
+      "name": "get_dartboard_institution",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Read an institution's public correspondence timeline, counts, escalation ramps and metadata."
+    },
+    {
+      "name": "list_case_public_resources",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "List the machine-readable resources available for the current section or whole estate site, including Dartboard data and API documents."
+    },
+    {
+      "name": "read_case_public_resource",
+      "readOnly": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Fetch a public same-origin JSON or text resource."
+    }
+  ],
+  "privacy": "Metadata only: no email bodies, private addresses, attachment contents or mailbox credentials."
+}
