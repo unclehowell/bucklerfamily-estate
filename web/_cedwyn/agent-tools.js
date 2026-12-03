@@ -180,7 +180,6 @@
           related_task_id: { type: 'string', maxLength: 20 },
           artifact_ids: { type: 'array', items: { type: 'string', maxLength: 100 }, maxItems: 40 },
           catalogue_links: { type: 'array', items: { type: 'string', pattern: '^EV-[0-9]{4}
-        },
         required: ['platform', 'activity_type', 'body'],
         additionalProperties: false
       },
@@ -567,7 +566,7 @@
           assessment: { description: r.description || '', descriptionStatus: r.description_status || 'not_assessed',
             transcript: r.transcript || '', transcriptStatus: r.transcript_status || 'not_assessed',
             interpretation: r.interpretation || '', interpretationStatus: r.interpretation_status || 'not_assessed',
-            sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', csscpsg: parseCsscpsg(r.csscpsg_json) },
+            sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', links: parseLinks(r.links_json), csscpsg: parseCsscpsg(r.csscpsg_json) },
           sourcePageText: r.record_text || '',
           entryTextChars: r.body_chars || 0, entryTextTruncated: !!r.truncated,
           locations: locations, chronologyAndLayerReferences: refs, graphRelations: relations
@@ -1000,7 +999,6 @@
   }
 })(); }, maxItems: 40, uniqueItems: true, description: 'Proposed reciprocal cross-references to existing catalogue EV records; reviewers must add the reverse link before publishing.' },
           body: { type: 'string', minLength: 12, maxLength: 4000 }
-        },
         required: ['platform', 'activity_type', 'body'],
         additionalProperties: false
       },
@@ -1274,7 +1272,7 @@
                 snippet(fts, 1, '[', ']', ' … ', 18) AS match_snippet,
                 substr(et.body, 1, 1800) AS excerpt, et.body_chars, et.truncated,
                 aa.description, aa.description_status, aa.transcript, aa.transcript_status,
-                aa.interpretation, aa.interpretation_status, aa.source_verification_status, aa.limitations${_cs ? ', aa.csscpsg_json' : ''}
+                aa.interpretation, aa.interpretation_status, aa.source_verification_status, aa.limitations, aa.links_json${_cs ? ', aa.csscpsg_json' : ''}
            FROM fts
            JOIN evidence_catalogue ec ON ec.artifact_id=CAST(fts.aid AS INTEGER)
            LEFT JOIN evidence_text et ON et.aid=ec.artifact_id
@@ -1298,7 +1296,7 @@
             assessment: { description: r.description || '', descriptionStatus: r.description_status || 'not_assessed',
               transcript: r.transcript || '', transcriptStatus: r.transcript_status || 'not_assessed',
               interpretation: r.interpretation || '', interpretationStatus: r.interpretation_status || 'not_assessed',
-              sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', csscpsg: parseCsscpsg(r.csscpsg_json) }
+              sourceVerificationStatus: r.source_verification_status || 'not_assessed', limitations: r.limitations || '', links: parseLinks(r.links_json), csscpsg: parseCsscpsg(r.csscpsg_json) }
           };
         })
       };
