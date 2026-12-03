@@ -2,21 +2,21 @@
   "schema": "dartboard-agent-index/1.0.0",
   "title": "Disclosure Dartboard — Great House Farm / Tŷ Mawr",
   "description": "Public, read-only correspondence and escalation metadata by institution. Email bodies and private addresses are not published.",
-  "generatedAt": "2026-12-03T17:21:40.458Z",
+  "generatedAt": "2026-12-03T18:35:39.530Z",
   "catalogue": {
     "repository": "unclehowell/bucklerfamily-estate",
-    "updated": "2026-12-03T15:17:00Z",
-    "rows": 1548,
-    "latestEmail": "2026-12-03T14:59:44Z"
+    "updated": "2026-12-03T17:08:05Z",
+    "rows": 1556,
+    "latestEmail": "2026-12-03T17:08:05Z"
   },
   "summary": {
     "institutions": 101,
-    "catalogueRows": 1548,
+    "catalogueRows": 1556,
     "sentEmails": 786,
-    "receivedEmails": 761,
-    "institutionEvents": 1595,
+    "receivedEmails": 769,
+    "institutionEvents": 1603,
     "institutionSent": 797,
-    "institutionReceived": 750,
+    "institutionReceived": 758,
     "groups": [
       "Local government",
       "Welsh Government",
@@ -541,9 +541,9 @@
       "group": "Elected",
       "regime": null,
       "first": "2026-02-01",
-      "last": "2026-12-01",
+      "last": "2026-12-03",
       "sent": 24,
-      "received": 33,
+      "received": 34,
       "ramps": [
         {
           "key": "preserve",
@@ -1570,6 +1570,51 @@
       ]
     },
     {
+      "name": "Prime Minister's Office / Cabinet Office",
+      "short": "Cabinet Office",
+      "type": "public",
+      "group": "Central government",
+      "regime": null,
+      "first": "2025-10-05",
+      "last": "2026-12-02",
+      "sent": 3,
+      "received": 7,
+      "ramps": [
+        {
+          "key": "preserve",
+          "applicable": true
+        },
+        {
+          "key": "request",
+          "applicable": true
+        },
+        {
+          "key": "chase",
+          "applicable": true
+        },
+        {
+          "key": "review",
+          "applicable": true
+        },
+        {
+          "key": "complaint",
+          "applicable": true
+        },
+        {
+          "key": "regulator",
+          "applicable": true
+        },
+        {
+          "key": "ombudsman",
+          "applicable": true
+        },
+        {
+          "key": "court",
+          "applicable": true
+        }
+      ]
+    },
+    {
       "name": "Wales Office",
       "short": "Wales Office",
       "type": "public",
@@ -1669,51 +1714,6 @@
       "last": "2026-11-02",
       "sent": 2,
       "received": 6,
-      "ramps": [
-        {
-          "key": "preserve",
-          "applicable": true
-        },
-        {
-          "key": "request",
-          "applicable": true
-        },
-        {
-          "key": "chase",
-          "applicable": true
-        },
-        {
-          "key": "review",
-          "applicable": true
-        },
-        {
-          "key": "complaint",
-          "applicable": true
-        },
-        {
-          "key": "regulator",
-          "applicable": true
-        },
-        {
-          "key": "ombudsman",
-          "applicable": true
-        },
-        {
-          "key": "court",
-          "applicable": true
-        }
-      ]
-    },
-    {
-      "name": "Prime Minister's Office / Cabinet Office",
-      "short": "Cabinet Office",
-      "type": "public",
-      "group": "Central government",
-      "regime": null,
-      "first": "2025-10-05",
-      "last": "2026-12-02",
-      "sent": 3,
-      "received": 5,
       "ramps": [
         {
           "key": "preserve",
@@ -2020,15 +2020,15 @@
       ]
     },
     {
-      "name": "The National Archives",
-      "short": "Nat. Archives",
+      "name": "National Library of Wales",
+      "short": "NLW",
       "type": "public",
       "group": "Archives and heritage",
       "regime": null,
-      "first": "2026-01-31",
-      "last": "2026-12-02",
-      "sent": 35,
-      "received": 28,
+      "first": "2026-04-30",
+      "last": "2026-12-03",
+      "sent": 30,
+      "received": 33,
       "ramps": [
         {
           "key": "preserve",
@@ -2065,15 +2065,15 @@
       ]
     },
     {
-      "name": "National Library of Wales",
-      "short": "NLW",
+      "name": "The National Archives",
+      "short": "Nat. Archives",
       "type": "public",
       "group": "Archives and heritage",
       "regime": null,
-      "first": "2026-04-30",
-      "last": "2026-12-01",
-      "sent": 30,
-      "received": 32,
+      "first": "2026-01-31",
+      "last": "2026-12-02",
+      "sent": 35,
+      "received": 28,
       "ramps": [
         {
           "key": "preserve",
@@ -2161,9 +2161,9 @@
       "group": "Archives and heritage",
       "regime": null,
       "first": "2026-05-20",
-      "last": "2026-12-01",
+      "last": "2026-12-03",
       "sent": 27,
-      "received": 21,
+      "received": 23,
       "ramps": [
         {
           "key": "preserve",
@@ -2523,7 +2523,7 @@
       "first": "2026-11-02",
       "last": "2026-12-03",
       "sent": 3,
-      "received": 4,
+      "received": 5,
       "ramps": [
         {
           "key": "preserve",
@@ -3145,6 +3145,51 @@
       ]
     },
     {
+      "name": "Collections Trust",
+      "short": "Collections Trust",
+      "type": "private",
+      "group": "Archives and heritage",
+      "regime": null,
+      "first": "2026-12-02",
+      "last": "2026-12-03",
+      "sent": 1,
+      "received": 1,
+      "ramps": [
+        {
+          "key": "preserve",
+          "applicable": true
+        },
+        {
+          "key": "request",
+          "applicable": true
+        },
+        {
+          "key": "chase",
+          "applicable": true
+        },
+        {
+          "key": "review",
+          "applicable": false
+        },
+        {
+          "key": "complaint",
+          "applicable": true
+        },
+        {
+          "key": "regulator",
+          "applicable": true
+        },
+        {
+          "key": "ombudsman",
+          "applicable": true
+        },
+        {
+          "key": "court",
+          "applicable": true
+        }
+      ]
+    },
+    {
       "name": "Council for British Archaeology",
       "short": "CBA",
       "type": "private",
@@ -3287,51 +3332,6 @@
       "regime": null,
       "first": "2026-11-27",
       "last": "2026-11-27",
-      "sent": 1,
-      "received": 0,
-      "ramps": [
-        {
-          "key": "preserve",
-          "applicable": true
-        },
-        {
-          "key": "request",
-          "applicable": true
-        },
-        {
-          "key": "chase",
-          "applicable": true
-        },
-        {
-          "key": "review",
-          "applicable": false
-        },
-        {
-          "key": "complaint",
-          "applicable": true
-        },
-        {
-          "key": "regulator",
-          "applicable": true
-        },
-        {
-          "key": "ombudsman",
-          "applicable": true
-        },
-        {
-          "key": "court",
-          "applicable": true
-        }
-      ]
-    },
-    {
-      "name": "Collections Trust",
-      "short": "Collections Trust",
-      "type": "private",
-      "group": "Archives and heritage",
-      "regime": null,
-      "first": "2026-12-02",
-      "last": "2026-12-02",
       "sent": 1,
       "received": 0,
       "ramps": [
