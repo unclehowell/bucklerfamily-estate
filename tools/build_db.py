@@ -261,6 +261,7 @@ con.execute('''CREATE TABLE IF NOT EXISTS artifact_assessments(
  description_status TEXT NOT NULL DEFAULT 'not_assessed',
  transcript TEXT NOT NULL DEFAULT '', transcript_status TEXT NOT NULL DEFAULT 'not_assessed',
  interpretation TEXT NOT NULL DEFAULT '', interpretation_status TEXT NOT NULL DEFAULT 'not_assessed',
+ links_json TEXT NOT NULL DEFAULT '[]',
  source_verification_status TEXT NOT NULL DEFAULT 'not_assessed',
  limitations TEXT NOT NULL DEFAULT '', csscpsg_json TEXT NOT NULL DEFAULT '', updated_at TEXT
 ) WITHOUT ROWID''')
@@ -281,13 +282,36 @@ if _assessment_path.exists():
         _catalogue_row = con.execute('SELECT artifact_id FROM evidence_catalogue WHERE ev=?', (_ev,)).fetchone()
         _aid = _catalogue_row[0] if _catalogue_row else None
         _values = [_item.get(_field, _defaults.get(_field, '')) for _field in _assessment_fields]
+        _links = _item.get('links', _defaults.get('links', []))
+        if not isinstance(_links, list) or any(not isinstance(x, str) for x in _links):
+            raise ValueError(f'{_ev}: links must be an array of EV identifiers')
+        _links = sorted({x.strip().upper() for x in _links if x.strip()})
+        if _ev in _links:
+            raise ValueError(f'{_ev}: a catalogue record cannot link to itself')
+        if any(not re.fullmatch(r'EV-[0-9]{4}', x) for x in _links):
+            raise ValueError(f'{_ev}: links must contain canonical EV-0000 identifiers')
+        _links_json = json.dumps(_links, ensure_ascii=False)
         _csscpsg = _item.get('csscpsg')
         _csscpsg_json = json.dumps(_csscpsg, ensure_ascii=False) if _csscpsg else ''
         con.execute('''INSERT OR REPLACE INTO artifact_assessments
           (ev, artifact_id, description, description_status, transcript, transcript_status,
-           interpretation, interpretation_status, source_verification_status, limitations, csscpsg_json, updated_at)
-          VALUES(?,?,?,?,?,?,?,?,?,?,?,?)''',
-          (_ev, _aid, *_values, _csscpsg_json, _assessment_doc.get('date', '2026-10-29')))
+           interpretation, interpretation_status, links_json, source_verification_status, limitations, csscpsg_json, updated_at)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+          (_ev, _aid, *_values[:6], _links_json, *_values[6:], _csscpsg_json, _assessment_doc.get('date', '2026-10-29')))
+
+
+# Catalogue cross-references are reciprocal by design: if A links to B, B must link to A.
+_link_rows = con.execute('SELECT ev, links_json FROM artifact_assessments').fetchall()
+_link_map = {}
+for _link_ev, _raw_links in _link_rows:
+    try: _link_map[_link_ev] = json.loads(_raw_links or '[]')
+    except Exception as _err: raise ValueError(f'{_link_ev}: invalid links JSON') from _err
+for _link_ev, _targets in _link_map.items():
+    for _target in _targets:
+        if _target not in _link_map:
+            raise ValueError(f'{_link_ev}: linked catalogue record {_target} does not exist')
+        if _link_ev not in _link_map[_target]:
+            raise ValueError(f'Non-reciprocal catalogue link: {_link_ev} -> {_target}; add {_link_ev} to {_target} links')
 
 # Level 2: derived observations cite the Level 1 records without replacing them.
 con.execute('''CREATE TABLE IF NOT EXISTS observations(
