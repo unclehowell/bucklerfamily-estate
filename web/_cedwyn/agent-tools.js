@@ -497,7 +497,7 @@
                 et.body AS record_text, et.body_chars, et.truncated,
                 a.sha, a.kind, a.mime, a.bytes, a.year_min, a.year_max,
                 aa.description, aa.description_status, aa.transcript, aa.transcript_status,
-                aa.interpretation, aa.interpretation_status, aa.source_verification_status, aa.limitations${_cs ? ', aa.csscpsg_json' : ''}
+                aa.interpretation, aa.interpretation_status, aa.source_verification_status, aa.limitations, aa.links_json${_cs ? ', aa.csscpsg_json' : ''}
            FROM evidence_catalogue ec
            LEFT JOIN evidence_text et ON et.aid=ec.artifact_id
            LEFT JOIN artifacts a ON a.id=ec.artifact_id
