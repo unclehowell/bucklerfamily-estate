@@ -55,7 +55,7 @@ def seed_schema(con):
     con.execute("INSERT INTO evidence_text VALUES(?,?,?,?,?,?)", (2, "/research/evidence/ev-0001-order/", "1955 order entry", "Order known by recital", 22, 0))
     con.executemany("INSERT INTO artifact_assessments VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", [
         ("EV-0001", 2, "", "not_assessed", "", "not_assessed", "", "not_assessed", "[]", "not_assessed", "", "2026-10-29"),
-        ("EV-0002", None, "", "not_assessed", "", "not_assessed", "", "not_assessed", "not_assessed", "", "2026-10-29"),
+        ("EV-0002", None, "", "not_assessed", "", "not_assessed", "", "not_assessed", "[]", "not_assessed", "", "2026-10-29"),
     ])
     con.execute("INSERT INTO observations VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
         "OBS-0001", "twelve-year-period-recurrence", 1, "Twelve-year recurrence", "wiki",
