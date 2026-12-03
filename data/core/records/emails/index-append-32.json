@@ -1,0 +1,702 @@
+{
+  "schema": "cedwyn-core/0.4.0",
+  "collection": "emails-index-append",
+  "updated": "2026-12-03T18:40:01Z",
+  "append_count": 38,
+  "parts": 32,
+  "instruction": "Merge these rows into data/core/records/emails/index.json after part 31; set count += 38 and parts=32.",
+  "fields": [
+    "id",
+    "datetime",
+    "direction(s/r)",
+    "institutions",
+    "from",
+    "subject",
+    "thread_id",
+    "transcript_public",
+    "part",
+    "attachments",
+    "message_id",
+    "ev",
+    "redactions",
+    "headers_only"
+  ],
+  "note": "Thread-level Gmail audit of 24 farm-related correspondence threads found 38 messages missing from the master index: 15 received and 23 sent, including older preservation-notice responses, delivery-failure notices, resumed enquiries, ITV Wales and NLW replies, and four self-directed research emails. Metadata only; no message bodies, private addresses or attachment contents are published.",
+  "records": [
+    [
+      "EV-2466",
+      "2026-09-28T21:39:51Z",
+      "r",
+      [],
+      "",
+      "Delivery Status Notification (Failure)",
+      "gt-1a0e9e9889be4e6a",
+      0,
+      32,
+      0,
+      "gm-1a0e9f5c18e07962",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2467",
+      "2026-09-28T21:39:51Z",
+      "r",
+      [
+        "Falcon Chambers"
+      ],
+      "",
+      "Delivery Status Notification (Failure)",
+      "gt-1a0e9e9889be4e6a",
+      0,
+      32,
+      0,
+      "gm-1a0e9f5c1bad4582",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2468",
+      "2026-09-28T21:40:02Z",
+      "r",
+      [
+        "Landmark Chambers"
+      ],
+      "",
+      "RE: Preservation notice — Great House Farm (Tŷ Mawr), Llandough — do not destroy records — Matter of public interest",
+      "gt-1a0e9e9889be4e6a",
+      0,
+      32,
+      0,
+      "gm-1a0e9f6143cff952",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2469",
+      "2026-10-02T08:05:08Z",
+      "r",
+      [
+        "Archaeology Data Service"
+      ],
+      "",
+      "Re: Preservation notice — Great House Farm (Tŷ Mawr), Llandough — do not destroy records — Matter of public interest",
+      "gt-1a0e9e9889be4e6a",
+      0,
+      32,
+      0,
+      "gm-1a0fba5dd05cd41b",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2470",
+      "2026-10-02T13:43:37Z",
+      "r",
+      [
+        "University of Warwick / Modern Records Centre"
+      ],
+      "",
+      "RE: Preservation notice — Great House Farm (Tŷ Mawr), Llandough — do not destroy records — Matter of public interest",
+      "gt-1a0e9e9889be4e6a",
+      0,
+      32,
+      0,
+      "gm-1a0fcdb463c39b37",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2471",
+      "2026-10-14T11:23:43Z",
+      "r",
+      [
+        "ITV Archive"
+      ],
+      "",
+      "You can search ITV Wales database on National Library of Wales website",
+      "gt-1a13a27945463893",
+      0,
+      32,
+      0,
+      "gm-1a13a27945463893",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2472",
+      "2026-11-04T18:24:53Z",
+      "r",
+      [
+        "ITV Archive"
+      ],
+      "",
+      "Fwd: You can search ITV Wales database on National Library of Wales website",
+      "gt-1a13a27945463893",
+      0,
+      32,
+      0,
+      "gm-1a1a7cf21d5aca50",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2473",
+      "2026-11-19T16:41:42Z",
+      "r",
+      [
+        "Prime Minister's Office / Cabinet Office"
+      ],
+      "",
+      "Re: Withdrawal — Freedom of Information request concerning Great House Farm / Tŷ Mawr",
+      "gt-1a1f4af6bef41c72",
+      0,
+      32,
+      0,
+      "gm-1a1f4af7bcf01c70",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2474",
+      "2026-12-01T15:39:19Z",
+      "r",
+      [
+        "Vale of Glamorgan Council (Scrutiny)"
+      ],
+      "",
+      "RE: Withdrawal of scrutiny request VOG891174215",
+      "gt-1a1f4ad45ee93fd9",
+      0,
+      32,
+      0,
+      "gm-1a23242bb16e7b91",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2475",
+      "2026-12-01T20:00:13Z",
+      "r",
+      [
+        "Member of Parliament"
+      ],
+      "",
+      "Delivery Status Notification (Failure)",
+      "gt-1a1f4ad45ee93fd9",
+      0,
+      32,
+      2,
+      "gm-1a23331871666d5a",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2476",
+      "2026-12-01T21:28:58Z",
+      "r",
+      [
+        "Heneb (formerly GGAT) / Historic Environment Record"
+      ],
+      "",
+      "Delivery Status Notification (Failure)",
+      "gt-1a23382bd69b3013",
+      0,
+      32,
+      2,
+      "gm-1a23382c8d0ed454",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2477",
+      "2026-12-02T10:12:43Z",
+      "r",
+      [
+        "ITV Archive"
+      ],
+      "",
+      "Re: You can search ITV Wales database on National Library of Wales website",
+      "gt-1a13a27945463893",
+      0,
+      32,
+      0,
+      "gm-1a2363e96bcd0217",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2478",
+      "2026-12-03T15:20:35Z",
+      "r",
+      [
+        "Ministry of Justice / HMCTS"
+      ],
+      "",
+      "***Auto Response***",
+      "gt-1a23c7e4613bb54f",
+      0,
+      32,
+      0,
+      "gm-1a23c7e4613bb54f",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2479",
+      "2026-12-03T16:02:37Z",
+      "r",
+      [
+        "ITV Archive"
+      ],
+      "",
+      "Re: You can search ITV Wales database on National Library of Wales website",
+      "gt-1a13a27945463893",
+      0,
+      32,
+      0,
+      "gm-1a23ca548d3abd76",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2480",
+      "2026-12-03T18:40:01Z",
+      "r",
+      [
+        "National Library of Wales"
+      ],
+      "",
+      "[NLW English] Re: FOI/2026/16 — resume narrow catalogue-reference follow-up only",
+      "gt-1a1f4ad51a7f35ad",
+      0,
+      32,
+      0,
+      "gm-1a23d34d5c0fd4f7",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2481",
+      "2026-12-01T15:31:02Z",
+      "s",
+      [
+        "Hudson Sandler"
+      ],
+      "",
+      "Great House Farm / Tŷ Mawr, Llandough — property records and preservation enquiry",
+      "gt-1a2323b11dce8cdd",
+      0,
+      32,
+      0,
+      "gm-1a2323b154448a9b",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2482",
+      "2026-12-01T15:37:37Z",
+      "s",
+      [
+        "Arts Council England"
+      ],
+      "",
+      "Re: Year-end withdrawal — Great House Farm / Cardiff Castle furniture FOI",
+      "gt-1a1f4ac401599744",
+      0,
+      32,
+      0,
+      "gm-1a232411a3170d2d",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2483",
+      "2026-12-01T15:37:39Z",
+      "s",
+      [
+        "Vale of Glamorgan Council (Scrutiny)"
+      ],
+      "",
+      "Re: Withdrawal of scrutiny request VOG891174215",
+      "gt-1a1f4ad45ee93fd9",
+      0,
+      32,
+      0,
+      "gm-1a2324124979f7aa",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2484",
+      "2026-12-01T15:37:42Z",
+      "s",
+      [
+        "BT Archives"
+      ],
+      "",
+      "Re: Withdrawal — second Great House Farm / Marconi records enquiry",
+      "gt-1a1f4adbe870fde6",
+      0,
+      32,
+      0,
+      "gm-1a232412e45d75d4",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2485",
+      "2026-12-01T15:37:50Z",
+      "s",
+      [
+        "Victorian Society"
+      ],
+      "",
+      "Re: Withdrawal — Tŷ Mawr / Great House Farm archive enquiry",
+      "gt-1a1f4aec2ca7212c",
+      0,
+      32,
+      0,
+      "gm-1a232414f3682a65",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2486",
+      "2026-12-01T15:37:53Z",
+      "s",
+      [
+        "Prime Minister's Office / Cabinet Office"
+      ],
+      "",
+      "Re: Withdrawal — Freedom of Information request concerning Great House Farm / Tŷ Mawr",
+      "gt-1a1f4af6bef41c72",
+      0,
+      32,
+      0,
+      "gm-1a2324158cf6edc5",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2487",
+      "2026-12-01T20:00:09Z",
+      "s",
+      [
+        "Vale of Glamorgan Council (Scrutiny)",
+        "Member of Parliament"
+      ],
+      "",
+      "Re: Withdrawal of scrutiny request VOG891174215",
+      "gt-1a1f4ad45ee93fd9",
+      0,
+      32,
+      0,
+      "gm-1a2333178201ff6a",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2488",
+      "2026-12-01T20:04:04Z",
+      "s",
+      [
+        "Vale of Glamorgan Council (Scrutiny)"
+      ],
+      "",
+      "Re: Withdrawal of scrutiny request VOG891174215",
+      "gt-1a1f4ad45ee93fd9",
+      0,
+      32,
+      0,
+      "gm-1a233350e61a9d82",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2489",
+      "2026-12-01T20:29:47Z",
+      "s",
+      [
+        "Vale of Glamorgan Council (Scrutiny)"
+      ],
+      "",
+      "Re: Withdrawal of scrutiny request VOG891174215",
+      "gt-1a1f4ad45ee93fd9",
+      0,
+      32,
+      0,
+      "gm-1a2334c9a2bb359f",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2490",
+      "2026-12-01T20:45:40Z",
+      "s",
+      [],
+      "",
+      "Great House Farm, Llandough — combined archaeological evidence and chronology",
+      "gt-1a2335b2317fc9a5",
+      0,
+      32,
+      0,
+      "gm-1a2335b2317fc9a5",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2491",
+      "2026-12-01T20:48:13Z",
+      "s",
+      [],
+      "",
+      "Great House Farm — complete pre-demolition evidence, Cadw non-listing and the 1994 cemetery",
+      "gt-1a2335d7b3b83e14",
+      0,
+      32,
+      0,
+      "gm-1a2335d7b3b83e14",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2492",
+      "2026-12-01T20:49:53Z",
+      "s",
+      [],
+      "",
+      "Further addition: 1978–79 Llandough Roman villa excavation and earlier burial evidence",
+      "gt-1a2335f0135ac4b2",
+      0,
+      32,
+      0,
+      "gm-1a2335f0135ac4b2",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2493",
+      "2026-12-01T20:54:36Z",
+      "s",
+      [],
+      "",
+      "Great House Farm — consolidated evidence on Cadw's 1988 non-listing and the 1994 cemetery",
+      "gt-1a2336351f9ac04a",
+      0,
+      32,
+      0,
+      "gm-1a2336351f9ac04a",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2494",
+      "2026-12-03T14:59:33Z",
+      "s",
+      [
+        "Department for Culture, Media and Sport"
+      ],
+      "",
+      "HANDLING REVIEW REQUEST – FOI2026/11260 / IR2026/06711 / FOI2026/06174 – failure to address complaint and search methodology",
+      "gt-1a23c6af8ea93884",
+      0,
+      32,
+      0,
+      "gm-1a23c6af8ea93884",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2495",
+      "2026-12-03T15:18:27Z",
+      "s",
+      [
+        "Victorian Society"
+      ],
+      "",
+      "Re: Withdrawal — Tŷ Mawr / Great House Farm archive enquiry",
+      "gt-1a1f4aec2ca7212c",
+      0,
+      32,
+      0,
+      "gm-1a23c7c482cd2873",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2496",
+      "2026-12-03T15:18:28Z",
+      "s",
+      [
+        "Government Legal Department (Bona Vacantia)"
+      ],
+      "",
+      "Clarification requested: FOIR26#25631/1 (BVFOI/79/26) and related references",
+      "gt-1a1f4af8ad34634c",
+      0,
+      32,
+      0,
+      "gm-1a23c7c4d151d21e",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2497",
+      "2026-12-03T15:20:30Z",
+      "s",
+      [
+        "Ministry of Justice / HMCTS"
+      ],
+      "",
+      "Re: CWTO137103 — no further response required",
+      "gt-1a1f4ada49185369",
+      0,
+      32,
+      0,
+      "gm-1a23c7e29deb2357",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2498",
+      "2026-12-03T15:20:31Z",
+      "s",
+      [
+        "Member of Parliament"
+      ],
+      "",
+      "Re: Great House Farm / Tŷ Mawr — please treat 18 November update as FYI only",
+      "gt-1a1f4ade9b1a4eab",
+      0,
+      32,
+      0,
+      "gm-1a23c7e2aee641c7",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2499",
+      "2026-12-03T15:20:33Z",
+      "s",
+      [
+        "Heneb (formerly GGAT) / Historic Environment Record"
+      ],
+      "",
+      "Re: Year-end closure — Great House Farm HER records and GGAT consultation enquiry",
+      "gt-1a1f4b12d3a2ba94",
+      0,
+      32,
+      0,
+      "gm-1a23c7e32e6ef9c9",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2500",
+      "2026-12-03T15:22:16Z",
+      "s",
+      [
+        "Ministry of Justice / HMCTS"
+      ],
+      "",
+      "Re: Preservation notice — Great House Farm (Tŷ Mawr), Llandough — do not destroy records — Matter of public interest",
+      "gt-1a0e9e9889be4e6a",
+      0,
+      32,
+      0,
+      "gm-1a23c7fc546c0521",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2501",
+      "2026-12-03T15:59:44Z",
+      "s",
+      [
+        "ITV Archive"
+      ],
+      "",
+      "Re: You can search ITV Wales database on National Library of Wales website",
+      "gt-1a13a27945463893",
+      0,
+      32,
+      0,
+      "gm-1a23ca21453b7f1e",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2502",
+      "2026-12-03T17:34:34Z",
+      "s",
+      [
+        "Cotswold Archaeology"
+      ],
+      "",
+      "Request for a copy of the 1994 press release and press coverage record — Llandough excavation (LLAN94)",
+      "gt-1a23cf8e5ccac103",
+      0,
+      32,
+      0,
+      "gm-1a23cf8e6c538170",
+      "",
+      0,
+      0
+    ],
+    [
+      "EV-2503",
+      "2026-12-03T18:05:11Z",
+      "s",
+      [
+        "ITV Archive"
+      ],
+      "",
+      "Re: You can search ITV Wales database on National Library of Wales website",
+      "gt-1a13a27945463893",
+      0,
+      32,
+      0,
+      "gm-1a23d14ed2a13c8c",
+      "",
+      0,
+      0
+    ]
+  ]
+}
