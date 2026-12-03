@@ -23,7 +23,7 @@ async function main() {
     description: 'Neutral record description.', description_status: 'assessed',
     transcript: '', transcript_status: 'not_assessed',
     interpretation: 'Interpretation kept separate.', interpretation_status: 'assessed',
-    source_verification_status: 'reviewed',
+    source_verification_status: 'reviewed', links_json: '["EV-0002"]',
     limitations: 'Underlying order copy not independently inspected.'
   };
   const observation = {
@@ -120,10 +120,12 @@ async function main() {
   const evidenceSearch = await api.run('search_central_evidence_catalogue', { q: 'EV-0001', limit: 5 });
   assert.equal(evidenceSearch.results[0].ev, 'EV-0001', 'central evidence search should return the record');
   assert.equal(evidenceSearch.results[0].assessment.interpretation, 'Interpretation kept separate.');
+  assert.deepEqual(Array.from(evidenceSearch.results[0].assessment.links), ['EV-0002']);
 
   const record = await api.run('get_central_evidence_record', { key: 'EV-0001' });
   assert.equal(record.found, true, 'central evidence record lookup should succeed');
   assert.equal(record.record.sourcePageText, 'Full published catalogue entry text.');
+  assert.deepEqual(Array.from(record.record.assessment.links), ['EV-0002']);
   assert.equal(record.record.chronologyAndLayerReferences.length, 0);
 
   const foundObservation = await api.run('get_central_observation', { key: 'OBS-0001' });
