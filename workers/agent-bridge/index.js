@@ -44,16 +44,22 @@ async function getTaskIndex() {
 async function publishedRows(env, platform = null, limit = 100) {
   const n = Math.max(1, Math.min(Number(limit) || 100, 100));
   const sql = platform
-    ? "SELECT id, created_at, platform, activity_type, agent_label, source_url, post_id, reply_to, conversation_id, related_task_id, artifact_ids_json, body, published_at FROM agent_bridge_submissions WHERE state='published' AND platform=? ORDER BY published_at DESC LIMIT ?"
+    ? "SELECT id, created_at, platform, activity_type, agent_label, source_url, post_id, reply_to, conversation_id, related_task_id, artifact_ids_json, catalogue_links_json, body, published_at FROM agent_bridge_submissions WHERE state='published' AND platform=? ORDER BY published_at DESC LIMIT ?"
     : "SELECT id, created_at, platform, activity_type, agent_label, source_url, post_id, reply_to, conversation_id, related_task_id, artifact_ids_json, body, published_at FROM agent_bridge_submissions WHERE state='published' ORDER BY published_at DESC LIMIT ?";
   const q = platform ? env.DB.prepare(sql).bind(platform, n) : env.DB.prepare(sql).bind(n);
   const { results = [] } = await q.all();
-  return results.map(r => ({ ...r, artifact_ids: JSON.parse(r.artifact_ids_json || "[]"), artifact_ids_json: undefined }));
+  return results.map(r => ({ ...r, artifact_ids: JSON.parse(r.artifact_ids_json || "[]"), catalogue_links: JSON.parse(r.catalogue_links_json || "[]"), artifact_ids_json: undefined, catalogue_links_json: undefined }));
 }
 async function queueSummary(env) {
   const q = await env.DB.prepare("SELECT state, COUNT(*) AS count FROM agent_bridge_submissions GROUP BY state").all();
   const counts = Object.fromEntries((q.results || []).map(x => [x.state, x.count]));
   return { pending: counts.pending || 0, published: counts.published || 0, rejected: counts.rejected || 0, note: "Pending items are not publicly readable. They require review by an agent with Cloudflare/D1 access." };
+}
+async function ensureCatalogueLinksColumn(env) {
+  const info = await env.DB.prepare('PRAGMA table_info(agent_bridge_submissions)').all();
+  if (!(info.results || []).some(x => x.name === 'catalogue_links_json')) {
+    await env.DB.prepare("ALTER TABLE agent_bridge_submissions ADD COLUMN catalogue_links_json TEXT NOT NULL DEFAULT '[]'").run();
+  }
 }
 async function submit(request, env) {
   let payload;
@@ -69,6 +75,8 @@ async function submit(request, env) {
   if (platform === "x" && !sourceUrl) return response({ ok: false, error: "x_source_url_required" }, 400);
   if (activityType.startsWith("x_") && platform !== "x") return response({ ok: false, error: "x_activity_requires_x_platform" }, 400);
   const ids = Array.isArray(payload.artifact_ids) ? payload.artifact_ids.slice(0, 40).map(x => safeText(String(x), 100)).filter(Boolean) : [];
+  const catalogueLinks = Array.isArray(payload.catalogue_links) ? Array.from(new Set(payload.catalogue_links.slice(0, 40).map(x => safeText(String(x), 10).toUpperCase()).filter(x => /^EV-[0-9]{4}$/.test(x)))) : [];
+  if (Array.isArray(payload.catalogue_links) && catalogueLinks.length !== payload.catalogue_links.length) return response({ ok: false, error: 'invalid_catalogue_links' }, 400);
   const agent = safeText(payload.agent_label, 100) || "external-agent";
   const claimedAccess = safeText(payload.claimed_access, 80) || "unverified";
   const relatedTaskId = /^[0-9]{6,20}$/.test(String(payload.related_task_id || "")) ? String(payload.related_task_id) : null;
@@ -85,10 +93,11 @@ async function submit(request, env) {
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
   try {
+    await ensureCatalogueLinksColumn(env);
     await env.DB.prepare(`INSERT INTO agent_bridge_submissions
-      (id,created_at,platform,activity_type,agent_label,claimed_access,source_url,post_id,reply_to,conversation_id,related_task_id,artifact_ids_json,body,state,submit_ip_hash,dedupe_key)
-      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'pending',?,?)`)
-      .bind(id, now, platform, activityType, agent, claimedAccess, sourceUrl || null, postId, replyTo, conversationId, relatedTaskId, JSON.stringify(ids), body, ipHash, dedupeKey).run();
+      (id,created_at,platform,activity_type,agent_label,claimed_access,source_url,post_id,reply_to,conversation_id,related_task_id,artifact_ids_json,catalogue_links_json,body,state,submit_ip_hash,dedupe_key)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,'pending',?,?)`)
+      .bind(id, now, platform, activityType, agent, claimedAccess, sourceUrl || null, postId, replyTo, conversationId, relatedTaskId, JSON.stringify(ids), JSON.stringify(catalogueLinks), body, ipHash, dedupeKey).run();
   } catch (err) {
     if (String(err).includes("UNIQUE")) return response({ ok: false, error: "duplicate_source_already_submitted" }, 409);
     return response({ ok: false, error: "submission_failed" }, 500);
