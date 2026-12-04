@@ -1,3 +1,17 @@
+## 4 December 2026 — ship carousel nav fixes (#143, #144)
+
+Purpose: request one full production build so Pages origin serves the merged main tip that contains:
+- data/nav-aliases.json (#143): /catalogue/ and /theories/ → slot 20, /gallery/ → fb
+- web/_cedwyn/ghf/ghf-boot.js (#144): no "Choose your destination" over Dartboard/Estate; Coming-soon placeholders honour ‹ direction
+
+Required acceptance: build-cedwyn succeeds; live `/_cedwyn/ghf/ghf-boot.js` contains the "bug 3" and "bug 6" comments; `/catalogue/` header resolves as Research (20 of …).
+
+No private correspondence or case material included.
+
+# Publish trigger ledger
+
+This file is deliberately metadata-only. A change under tools/ triggers the BucklerFamily.estate site build, which assembles the dedicated application repositories listed in split-repos.json. Never add email text, private names, contact details, case identifiers, or case evidence here.
+
 ## 29 November 2026 — refresh three dedicated app sources
 
 Purpose: request one full production build so the active central site re-assembles the merged Old Bill, Research Library and E-book Shelf application sources.
@@ -13,10 +27,6 @@ All three sources are on their dedicated `main` branches and are assembled from 
 Required acceptance: the production `build-cedwyn` workflow succeeds; its assemble report pins the three source commits above; `/oldbill/`, `/research/search/` and `/ebooks/` are present on the published `site` branch; and the three Old Bill JSON files under `/oldbill/data/` are served and parse as JSON.
 
 No private correspondence, contact details, case evidence or source-document contents are included in this trigger record.
-
-# Publish trigger ledger
-
-This file is deliberately metadata-only. A change under tools/ triggers the BucklerFamily.estate site build, which assembles the dedicated application repositories listed in split-repos.json. Never add email text, private names, contact details, case identifiers, or case evidence here.
 
 ## 24 November 2026 — refresh dedicated app source
 
@@ -57,4 +67,3 @@ The following dedicated application `main` tips were merged after the initial tr
 The separate `cedwyn-hive` repository has a non-theme governance/tooling merge (#33) for append-only HubSpot TASK-body safety; it is not assembled as a site theme and is not included in this Pages trigger table.
 
 Acceptance checks remain: the production workflow succeeds, the assembly report identifies the source commits above, the generated app routes are present, Old Bill's JSON data links resolve and parse, and the Docs catalogue includes EV-0629. Do not treat this log entry itself as evidence that those checks have passed.
-
