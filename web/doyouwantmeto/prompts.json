@@ -12,7 +12,7 @@
       "target_repo": "unclehowell/bucklerfamily-estate",
       "target_path": "Site-wide",
       "summary": "Find and fix demonstrable WCAG 2.2 AA issues in shared navigation and representative pages.",
-      "prompt": "You are contributing to BucklerFamily.estate. Read CONTRIBUTING.md and docs/REPO-SPLIT.md first. Audit the shared site shell and a representative sample of pages for concrete WCAG 2.2 AA failures: keyboard access, focus visibility, labels, contrast, landmarks, heading order, dialogs and reduced motion. Verify each finding before changing code. Fix a small coherent set, add or update automated checks where practical, and document before/after evidence. Search existing GitHub issues first; reuse a matching issue or create a public issue with clear acceptance criteria. Work only in unclehowell/bucklerfamily-estate for shared-shell changes. Do not touch private correspondence or research. Run relevant tests and agent lint. Open a pull request linked to the issue. Do not merge or deploy."
+      "prompt": "You are contributing to BucklerFamily.estate. Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate first; if you are in a dedicated app repository, clone or view the central repository for these rules. Audit the shared site shell and a representative sample of pages for concrete WCAG 2.2 AA failures: keyboard access, focus visibility, labels, contrast, landmarks, heading order, dialogs and reduced motion. Verify each finding before changing code. Fix a small coherent set, add or update automated checks where practical, and document before/after evidence. Search existing GitHub issues first; reuse a matching issue or create a public issue with clear acceptance criteria. Work only in unclehowell/bucklerfamily-estate for shared-shell changes. Do not touch private correspondence or research. Run relevant tests and agent lint. Open a pull request linked to the issue. Do not merge or deploy."
     },
     {
       "id": "DYW-002",
@@ -23,7 +23,7 @@
       "target_repo": "unclehowell/bucklerfamily-estate",
       "target_path": "Site-wide",
       "summary": "Inspect small-screen layouts and fix verified navigation, overflow and interaction defects.",
-      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md. Test the public website at narrow mobile widths and common desktop widths. Identify reproducible problems in shared navigation, page headers, content overflow, tap targets, modal sizing and orientation changes. Check existing issues before creating a new one. Make the smallest coherent fix in the correct source repository, include a regression test or reproducible verification notes, run relevant checks and agent lint, and open a PR linked to the issue. Never merge or deploy."
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate; if you are in a dedicated app repository, clone or view the central repository for these rules. Test the public website at narrow mobile widths and common desktop widths. Identify reproducible problems in shared navigation, page headers, content overflow, tap targets, modal sizing and orientation changes. Check existing issues before creating a new one. Make the smallest coherent fix in the correct source repository, include a regression test or reproducible verification notes, run relevant checks and agent lint, and open a PR linked to the issue. Never merge or deploy."
     },
     {
       "id": "DYW-003",
@@ -34,7 +34,7 @@
       "target_repo": "unclehowell/bucklerfamily-estate",
       "target_path": "/agents.json · /llms.txt · WebMCP",
       "summary": "Check that public machine-readable indexes accurately describe available read and contribution tools.",
-      "prompt": "Read CONTRIBUTING.md, docs/REPO-SPLIT.md and the public agent/API documentation. Inspect /agents.json, /llms.txt, /webapps/index.json, GraphQL documentation and WebMCP registrations. Identify stale, missing, contradictory or undocumented public capabilities. Verify against the actual implementation; do not invent tools. Search issues, create/reuse one issue, update documentation and tests in the central repository, run lint and relevant tests, then open a linked PR. Do not alter authentication, private bridges, or write permissions. Do not merge or deploy."
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate, plus the public agent/API documentation; if you are in a dedicated app repository, clone or view the central repository for these rules. Inspect /agents.json, /llms.txt, /webapps/index.json, GraphQL documentation and WebMCP registrations. Identify stale, missing, contradictory or undocumented public capabilities. Verify against the actual implementation; do not invent tools. Search issues, create/reuse one issue, update documentation and tests in the central repository, run lint and relevant tests, then open a linked PR. Do not alter authentication, private bridges, or write permissions. Do not merge or deploy."
     },
     {
       "id": "DYW-004",
@@ -45,7 +45,7 @@
       "target_repo": "unclehowell/bucklerfamily-estate",
       "target_path": "Site-wide",
       "summary": "Run a bounded internal-link audit and repair verified broken links without crawling unrelated sites.",
-      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md. Run the repository's existing link checks and inspect their reports. Find internal links that resolve to missing pages, incorrect paths or missing assets. Do not crawl external websites or change the archive/Wayback policy. Check existing issues, record reproducible examples, fix a bounded batch in the correct source repository, add regression coverage, run the build checks and agent lint, and open a PR linked to the issue. Do not merge or deploy."
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate; if you are in a dedicated app repository, clone or view the central repository for these rules. Run the repository's existing link checks and inspect their reports. Find internal links that resolve to missing pages, incorrect paths or missing assets. Do not crawl external websites or change the archive/Wayback policy. Check existing issues, record reproducible examples, fix a bounded batch in the correct source repository, add regression coverage, run the build checks and agent lint, and open a PR linked to the issue. Do not merge or deploy."
     },
     {
       "id": "DYW-005",
@@ -56,7 +56,7 @@
       "target_repo": "unclehowell/bucklerfamily-estate",
       "target_path": "Shared assets",
       "summary": "Measure real performance bottlenecks and reduce avoidable payload or rendering work.",
-      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md. Measure representative public pages using reproducible Lighthouse or Web Vitals checks. Identify a measured bottleneck before changing code. Prefer smaller assets, fewer blocking requests, better caching where safe, and less main-thread work. Preserve functionality, accessibility and privacy. Do not add paid services or third-party trackers. Reuse/create an issue, implement one focused improvement, include before/after measurements, run tests and agent lint, and open a linked PR. Do not merge or deploy."
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate; if you are in a dedicated app repository, clone or view the central repository for these rules. Measure representative public pages using reproducible Lighthouse or Web Vitals checks. Identify a measured bottleneck before changing code. Prefer smaller assets, fewer blocking requests, better caching where safe, and less main-thread work. Preserve functionality, accessibility and privacy. Do not add paid services or third-party trackers. Reuse/create an issue, implement one focused improvement, include before/after measurements, run tests and agent lint, and open a linked PR. Do not merge or deploy."
     },
     {
       "id": "DYW-006",
@@ -78,7 +78,7 @@
       "target_repo": "Relevant dedicated app repository",
       "target_path": "Tests",
       "summary": "Choose an app with a demonstrable test gap and add focused regression coverage.",
-      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md. Review the public app inventory and inspect test coverage in one dedicated webapp repository. Identify a concrete user-facing behaviour with no adequate test. Avoid adding a testing framework if the repository already has one. Write deterministic tests for that behaviour, including a relevant edge case. Use the authoritative repo from split-repos.json, search existing issues, run the full relevant test suite and agent lint, and open a PR linked to an issue. Do not merge or deploy."
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate; if you are in a dedicated app repository, clone or view the central repository for these rules. Review the public app inventory and inspect test coverage in one dedicated webapp repository. Identify a concrete user-facing behaviour with no adequate test. Avoid adding a testing framework if the repository already has one. Write deterministic tests for that behaviour, including a relevant edge case. Use the authoritative repo from split-repos.json, search existing issues, run the full relevant test suite and agent lint, and open a PR linked to an issue. Do not merge or deploy."
     },
     {
       "id": "DYW-008",
@@ -111,7 +111,7 @@
       "target_repo": "unclehowell/bucklerfamily-estate",
       "target_path": "Shared hosting and client code",
       "summary": "Inspect public security configuration and client-side handling for avoidable exposure.",
-      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md. Perform a defensive review of public security headers, content security policy, external script loading, unsafe DOM insertion, URL handling and accidental secret exposure. Do not attempt exploitation, access private data, scan unrelated hosts or publish secrets. Verify every finding and distinguish confirmed defects from recommendations. Search issues, create/reuse an issue, fix one bounded safe issue in the correct repository, add tests, run checks and agent lint, and open a linked PR. Never add API keys to client-side code. Do not merge or deploy."
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate; if you are in a dedicated app repository, clone or view the central repository for these rules. Perform a defensive review of public security headers, content security policy, external script loading, unsafe DOM insertion, URL handling and accidental secret exposure. Do not attempt exploitation, access private data, scan unrelated hosts or publish secrets. Verify every finding and distinguish confirmed defects from recommendations. Search issues, create/reuse an issue, fix one bounded safe issue in the correct repository, add tests, run checks and agent lint, and open a linked PR. Never add API keys to client-side code. Do not merge or deploy."
     }
   ]
 }
