@@ -1,7 +1,7 @@
 {
   "schema": "cedwyn_page_areas/v1",
   "generated_for": "visitor-facing page area grouping; build/source themes remain intact for backward compatibility",
-  "area_count": 42,
+  "area_count": 41,
   "source_theme_count": 47,
   "parcel_total": 59,
   "parcel_label_rule": "Every webapp shows 'NN of 59' in its header (NN = serendipity_slot, 59 = parcel_total), linked to the shared parcel modal /_cedwyn/parcel-modal.js. Each webapp's secondary duty is to gather everything about its parcel. Slots 1-36 are the original page areas; new webapps take the next free slot (37 = HubSpot · Task Control, 1 Nov 2026; 38 = That Old Chestnut, 31 Oct 2026; 39 = Forensic Assessments, 1 Nov 2026). The canonical list of the estate's 59 parcels is still to be fixed; until then NN is an editorial index, not a plot number.",
@@ -433,10 +433,11 @@
       "id": "directory",
       "title": "Cedwyn Directory",
       "source_themes": [
-        "directory"
+        "directory",
+        "doyouwantmeto"
       ],
       "path": "/directory/",
-      "description": "Page and resource directory.",
+      "description": "Page and resource directory, including the community-driven agent improvement prompt library at /doyouwantmeto/.",
       "serendipity_slot": 29,
       "parcel_record": "/research/evidence/ev-0215-tithe-apportionment-john-williams-c1841/",
       "tithe_parcel_number": null,
@@ -597,19 +598,6 @@
       "serendipity_slot": 41,
       "tithe_parcel_number": null,
       "parcel_record": "/research/evidence/ev-0215-tithe-apportionment-john-williams-c1841/",
-      "parcel_mapping_status": "historic_plot_number_pending_verification"
-    },
-    {
-      "id": "doyouwantmeto",
-      "title": "Do You Want Me To?",
-      "source_themes": [
-        "doyouwantmeto"
-      ],
-      "path": "/doyouwantmeto/",
-      "description": "Community-driven, agent-ready prompts for improving the website through reviewed pull requests.",
-      "serendipity_slot": 40,
-      "parcel_record": "/research/evidence/ev-0215-tithe-apportionment-john-williams-c1841/",
-      "tithe_parcel_number": null,
       "parcel_mapping_status": "historic_plot_number_pending_verification"
     }
   ]
