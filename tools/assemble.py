@@ -205,6 +205,20 @@ def fetch_split_repo(repo, out, theme):
 
 def one(t):
     tid = t['id']; out = DIST / tid; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
+    t0 = time.time()
+    # Site-wide app sources live in this central repository and are copied directly.
+    if t.get('local_dir'):
+        src = ROOT / t['local_dir']
+        if not (src / 'index.html').is_file():
+            report[tid] = {'how': 'local-source-failed', 'files': 0, 'bytes': 0, 'has_index': False, 'error': f'missing {t["local_dir"]}/index.html'}
+            print(tid, 'LOCAL SOURCE FAILED — missing index.html', flush=True)
+            return
+        shutil.copytree(src, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns('.git', 'node_modules', '.github', 'worker'))
+        n = sum(1 for p in out.rglob('*') if p.is_file())
+        size = sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
+        report[tid] = {'how': 'central-local-source:' + t['local_dir'], 'files': n, 'bytes': size, 'has_index': True, 'secs': round(time.time() - t0)}
+        print(tid, report[tid]['how'], n, round(size / 1e6, 2), 'MB', flush=True)
+        return
     t0 = time.time(); how = None; n = 0
     # REPO SPLIT step 3 (#311): prefer the dedicated source repository when marked deploy=repo.
     # A content push to that app repository is not itself a Cloudflare Pages publication.

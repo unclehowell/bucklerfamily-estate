@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Do You Want Me To? · BucklerFamily.Estate</title>
+<meta name="description" content="Choose an agent-ready task and invite your AI agent to improve BucklerFamily.Estate through a reviewed pull request.">
+<meta name="theme-color" content="#101820">
+<link rel="stylesheet" href="style.css?v=1.0.0">
+<script>(function(){function go(){if(document.querySelector('script[src*="ghf-lang.js"]'))return;var s=document.createElement("script");s.src="/ghf-lang/ghf-lang.js";s.setAttribute("data-site","doyouwantmeto");s.async=true;document.head.appendChild(s);}if(document.readyState==="complete")setTimeout(go,500);else window.addEventListener("load",function(){setTimeout(go,500)});})();</script>
+<script src="/ghf-lang/ghf-boot.js?v=2.1.1"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./">DO YOU WANT ME TO?</a><span class="edition">OPEN CONTRIBUTION LIBRARY</span></header>
+<main>
+<section class="hero"><p class="eyebrow">A community-powered improvement loop</p><h1>See something we could do better?</h1><p class="lead">Pick a task. Give the prompt to your own AI agent. Let it investigate, make a focused improvement and open a pull request for review. The community proposes; maintainers decide what ships.</p>
+<div class="stats"><div><strong id="count">—</strong><span>ready-to-run prompts</span></div><div><strong>Open</strong><span>to everyone</span></div><div><strong>PR</strong><span>review before release</span></div></div></section>
+<section class="controls"><label class="search"><span class="sr">Search prompts</span><input id="q" type="search" placeholder="Search improvements, apps or skills…"></label><select id="category" aria-label="Filter by category"><option value="">All categories</option></select><select id="impact" aria-label="Filter by impact"><option value="">Any impact</option><option>High</option><option>Medium</option><option>Low</option></select></section>
+<p id="status" class="status" aria-live="polite">Loading the prompt library…</p>
+<section id="list" class="list" aria-label="Available improvement prompts"></section>
+<section class="how"><h2>How this works</h2><div class="steps"><article><b>01 / Choose</b><p>Find a specific, bounded improvement. Each prompt explains the expected work and its guardrails.</p></article><article><b>02 / Run with your agent</b><p>Copy the prompt into ChatGPT, Claude, Gemini, Grok, Codex or another coding agent with access to GitHub.</p></article><article><b>03 / Review the pull request</b><p>Your agent must use the correct source repository, tests and issue ledger. Nothing merges or deploys automatically.</p></article></div></section>
+<section class="generator"><div><p class="eyebrow">CONTINUOUS DISCOVERY</p><h2>Fresh ideas, grounded in the live site</h2><p>The prompt catalogue can be refreshed periodically by an NVIDIA-powered analysis job. It reads public website material and the public app/repository inventory, then proposes new bounded tasks. Generated suggestions are checked and published through a pull request.</p><p class="small" id="freshness">Prompt list: starter set</p></div><div class="guard"><strong>Key safety</strong><p>The NVIDIA API key belongs in the repository's GitHub Actions secret named <code>NVIDIA_API_KEY</code>. It is never entered into this page, shipped to browsers or committed to source control.</p><p>Scheduled generation stays disabled until the repository secret is configured.</p></div></section>
+<footer><a href="/library/">Architecture &amp; agent guidance</a><span>·</span><a href="/agents.json">Agent index</a><span>·</span><a href="https://github.com/unclehowell/bucklerfamily-estate">Public engineering repository</a><p>All contributions are proposals. Review, tests and maintainer approval remain mandatory.</p></footer>
+</main><script src="app.js?v=1.0.0"></script></body></html>

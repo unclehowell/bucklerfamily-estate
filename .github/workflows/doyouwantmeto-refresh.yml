@@ -1,0 +1,55 @@
+name: Refresh Do You Want Me To prompt library
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: doyouwantmeto-prompt-refresh
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check for the NVIDIA API secret
+        id: keycheck
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          if [ -n "$NVIDIA_API_KEY" ]; then echo "configured=true" >> "$GITHUB_OUTPUT"; else echo "configured=false" >> "$GITHUB_OUTPUT"; echo "::notice::NVIDIA_API_KEY is not configured; scheduled generation is skipped."; fi
+      - name: Generate evidence-grounded prompts
+        if: steps.keycheck.outputs.configured == 'true'
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL }}
+        run: python3 web/doyouwantmeto/generate.py
+      - name: Validate generated data and generator syntax
+        if: steps.keycheck.outputs.configured == 'true'
+        run: |
+          python3 -m json.tool web/doyouwantmeto/prompts.json >/dev/null
+          python3 -m py_compile web/doyouwantmeto/generate.py
+      - name: Open or update review pull request
+        if: steps.keycheck.outputs.configured == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C automation/doyouwantmeto-refresh
+          git add web/doyouwantmeto/prompts.json
+          if git diff --cached --quiet; then echo "No prompt changes"; exit 0; fi
+          git commit -m "Refresh agent improvement prompt library"
+          git push --force origin automation/doyouwantmeto-refresh
+          if gh pr view automation/doyouwantmeto-refresh --json number >/dev/null 2>&1; then
+            gh pr edit automation/doyouwantmeto-refresh --title "Refresh Do You Want Me To prompt library" --body "Automated NVIDIA-generated prompt refresh. Please review prompt quality, target repositories, evidence and safety before merging."
+          else
+            gh pr create --base main --head automation/doyouwantmeto-refresh --title "Refresh Do You Want Me To prompt library" --body "Automated NVIDIA-generated prompt refresh. Please review prompt quality, target repositories, evidence and safety before merging."
+          fi

@@ -1,0 +1,117 @@
+{
+  "schema": "doyouwantmeto-prompts/v1",
+  "generated_at": "2026-12-04T04:00:00Z",
+  "generator": "curated-starter-set",
+  "items": [
+    {
+      "id": "DYW-001",
+      "title": "Audit accessibility across the public site",
+      "category": "Accessibility",
+      "impact": "High",
+      "effort": "Medium",
+      "target_repo": "unclehowell/bucklerfamily-estate",
+      "target_path": "Site-wide",
+      "summary": "Find and fix demonstrable WCAG 2.2 AA issues in shared navigation and representative pages.",
+      "prompt": "You are contributing to BucklerFamily.estate. Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate first; if you are in a dedicated app repository, clone or view the central repository for these rules. Audit the shared site shell and a representative sample of pages for concrete WCAG 2.2 AA failures: keyboard access, focus visibility, labels, contrast, landmarks, heading order, dialogs and reduced motion. Verify each finding before changing code. Fix a small coherent set, add or update automated checks where practical, and document before/after evidence. Search existing GitHub issues first; reuse a matching issue or create a public issue with clear acceptance criteria. Work only in unclehowell/bucklerfamily-estate for shared-shell changes. Do not touch private correspondence or research. Run relevant tests and agent lint. Open a pull request linked to the issue. Do not merge or deploy."
+    },
+    {
+      "id": "DYW-002",
+      "title": "Improve mobile navigation and page consistency",
+      "category": "Usability",
+      "impact": "High",
+      "effort": "Medium",
+      "target_repo": "unclehowell/bucklerfamily-estate",
+      "target_path": "Site-wide",
+      "summary": "Inspect small-screen layouts and fix verified navigation, overflow and interaction defects.",
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate; if you are in a dedicated app repository, clone or view the central repository for these rules. Test the public website at narrow mobile widths and common desktop widths. Identify reproducible problems in shared navigation, page headers, content overflow, tap targets, modal sizing and orientation changes. Check existing issues before creating a new one. Make the smallest coherent fix in the correct source repository, include a regression test or reproducible verification notes, run relevant checks and agent lint, and open a PR linked to the issue. Never merge or deploy."
+    },
+    {
+      "id": "DYW-003",
+      "title": "Make the public API easier for agents to discover",
+      "category": "Agent access",
+      "impact": "High",
+      "effort": "Medium",
+      "target_repo": "unclehowell/bucklerfamily-estate",
+      "target_path": "/agents.json · /llms.txt · WebMCP",
+      "summary": "Check that public machine-readable indexes accurately describe available read and contribution tools.",
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate, plus the public agent/API documentation; if you are in a dedicated app repository, clone or view the central repository for these rules. Inspect /agents.json, /llms.txt, /webapps/index.json, GraphQL documentation and WebMCP registrations. Identify stale, missing, contradictory or undocumented public capabilities. Verify against the actual implementation; do not invent tools. Search issues, create/reuse one issue, update documentation and tests in the central repository, run lint and relevant tests, then open a linked PR. Do not alter authentication, private bridges, or write permissions. Do not merge or deploy."
+    },
+    {
+      "id": "DYW-004",
+      "title": "Find broken internal links and missing pages",
+      "category": "Reliability",
+      "impact": "High",
+      "effort": "Low",
+      "target_repo": "unclehowell/bucklerfamily-estate",
+      "target_path": "Site-wide",
+      "summary": "Run a bounded internal-link audit and repair verified broken links without crawling unrelated sites.",
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate; if you are in a dedicated app repository, clone or view the central repository for these rules. Run the repository's existing link checks and inspect their reports. Find internal links that resolve to missing pages, incorrect paths or missing assets. Do not crawl external websites or change the archive/Wayback policy. Check existing issues, record reproducible examples, fix a bounded batch in the correct source repository, add regression coverage, run the build checks and agent lint, and open a PR linked to the issue. Do not merge or deploy."
+    },
+    {
+      "id": "DYW-005",
+      "title": "Improve page performance without changing behaviour",
+      "category": "Performance",
+      "impact": "Medium",
+      "effort": "Medium",
+      "target_repo": "unclehowell/bucklerfamily-estate",
+      "target_path": "Shared assets",
+      "summary": "Measure real performance bottlenecks and reduce avoidable payload or rendering work.",
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate; if you are in a dedicated app repository, clone or view the central repository for these rules. Measure representative public pages using reproducible Lighthouse or Web Vitals checks. Identify a measured bottleneck before changing code. Prefer smaller assets, fewer blocking requests, better caching where safe, and less main-thread work. Preserve functionality, accessibility and privacy. Do not add paid services or third-party trackers. Reuse/create an issue, implement one focused improvement, include before/after measurements, run tests and agent lint, and open a linked PR. Do not merge or deploy."
+    },
+    {
+      "id": "DYW-006",
+      "title": "Check every webapp's metadata and social previews",
+      "category": "Content quality",
+      "impact": "Medium",
+      "effort": "Low",
+      "target_repo": "Relevant dedicated app repository",
+      "target_path": "Webapp metadata",
+      "summary": "Find missing or misleading titles, descriptions, language declarations and Open Graph metadata.",
+      "prompt": "Read the root repository's CONTRIBUTING.md and docs/REPO-SPLIT.md. Inspect the public webapp inventory and select one app with verifiable metadata defects. Use split-repos.json to identify its authoritative source repository; do not edit a legacy branch or a different app. Check title, description, canonical path, language, viewport, theme colour and Open Graph/Twitter preview fields. Keep descriptions factual and concise. Search for an existing issue, fix only verified defects, test the rendered page and open a linked PR in the correct repository. Do not merge or deploy."
+    },
+    {
+      "id": "DYW-007",
+      "title": "Add meaningful automated tests to an under-tested webapp",
+      "category": "Quality",
+      "impact": "High",
+      "effort": "Medium",
+      "target_repo": "Relevant dedicated app repository",
+      "target_path": "Tests",
+      "summary": "Choose an app with a demonstrable test gap and add focused regression coverage.",
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate; if you are in a dedicated app repository, clone or view the central repository for these rules. Review the public app inventory and inspect test coverage in one dedicated webapp repository. Identify a concrete user-facing behaviour with no adequate test. Avoid adding a testing framework if the repository already has one. Write deterministic tests for that behaviour, including a relevant edge case. Use the authoritative repo from split-repos.json, search existing issues, run the full relevant test suite and agent lint, and open a PR linked to an issue. Do not merge or deploy."
+    },
+    {
+      "id": "DYW-008",
+      "title": "Improve plain-language explanations and wayfinding",
+      "category": "Content design",
+      "impact": "Medium",
+      "effort": "Low",
+      "target_repo": "Relevant dedicated app repository",
+      "target_path": "Visitor-facing copy",
+      "summary": "Find confusing interface copy and improve it without changing evidential meaning.",
+      "prompt": "Read CONTRIBUTING.md and the Academy editorial guidance. Review one public webapp for confusing labels, unexplained acronyms, missing instructions or unclear empty/error states. Keep historical and evidential wording faithful; do not strengthen uncertain claims or alter source quotations. Propose concise plain-language improvements and preserve Welsh/Spanish translations where present. Check existing issues, make a small focused change in the app's authoritative repository, verify it on desktop and mobile, and open a linked PR. Do not merge or deploy."
+    },
+    {
+      "id": "DYW-009",
+      "title": "Check data freshness indicators and provenance",
+      "category": "Data quality",
+      "impact": "High",
+      "effort": "Medium",
+      "target_repo": "Relevant dedicated app repository",
+      "target_path": "Public data views",
+      "summary": "Ensure public datasets show when they were generated and where their data comes from.",
+      "prompt": "Read CONTRIBUTING.md and the relevant app documentation. Select a public data-driven page. Trace each displayed dataset to its actual source and refresh process. Identify missing, stale or misleading generated-at timestamps, provenance labels, coverage notes or empty-state handling. Do not infer facts or import private HubSpot/email data. Use the authoritative repository, create/reuse an issue, add a focused correction and tests, and open a linked PR. Do not merge or deploy."
+    },
+    {
+      "id": "DYW-010",
+      "title": "Review security headers and browser-side data handling",
+      "category": "Security",
+      "impact": "High",
+      "effort": "Medium",
+      "target_repo": "unclehowell/bucklerfamily-estate",
+      "target_path": "Shared hosting and client code",
+      "summary": "Inspect public security configuration and client-side handling for avoidable exposure.",
+      "prompt": "Read CONTRIBUTING.md and docs/REPO-SPLIT.md in the central repository unclehowell/bucklerfamily-estate; if you are in a dedicated app repository, clone or view the central repository for these rules. Perform a defensive review of public security headers, content security policy, external script loading, unsafe DOM insertion, URL handling and accidental secret exposure. Do not attempt exploitation, access private data, scan unrelated hosts or publish secrets. Verify every finding and distinguish confirmed defects from recommendations. Search issues, create/reuse an issue, fix one bounded safe issue in the correct repository, add tests, run checks and agent lint, and open a linked PR. Never add API keys to client-side code. Do not merge or deploy."
+    }
+  ]
+}
