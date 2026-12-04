@@ -205,6 +205,7 @@ def fetch_split_repo(repo, out, theme):
 
 def one(t):
     tid = t['id']; out = DIST / tid; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
+    t0 = time.time()
     # Site-wide app sources live in this central repository and are copied directly.
     if t.get('local_dir'):
         src = ROOT / t['local_dir']
