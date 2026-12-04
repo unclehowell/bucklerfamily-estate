@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene 127 · The footage nobody saw · Cedwyn</title>
+<meta name="description" content="A timed, multilingual visual reconstruction using Cedwyn's existing artwork. Not the original ITV broadcast footage.">
+<style>
+:root{color-scheme:dark;--bg:#101316;--panel:#1a2024;--ink:#f2eee6;--muted:#b9c0c3;--gold:#d6b56e;--line:#394247}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 18px 56px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+a{color:var(--gold)}.eyebrow{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:.76rem}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1.02;margin:.35em 0}.sub{color:var(--muted);max-width:70ch}
+.notice{border:1px solid var(--gold);background:#29251b;padding:12px 15px;border-radius:8px;margin:20px 0}
+.stage{position:relative;background:#050607;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center}
+.stage img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000b);pointer-events:none}
+.recon{position:absolute;z-index:2;top:14px;left:14px;background:#171717dd;border:1px solid var(--gold);padding:6px 10px;border-radius:4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.caption{position:absolute;z-index:3;left:5%;right:5%;bottom:7%;text-align:center;text-shadow:0 2px 8px #000;font-size:clamp(1rem,2.7vw,1.8rem);font-weight:600;line-height:1.25;white-space:pre-line}
+.controls{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;margin:14px 0}
+button,select,input{font:inherit}button,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 13px}
+input[type=range]{width:100%;accent-color:var(--gold)}.clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}.card h2{font-size:1.1rem;margin:0 0 8px}.muted{color:var(--muted)}.sources{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+footer{color:var(--muted);font-size:.85rem;margin-top:32px}
+@media(max-width:650px){.controls{grid-template-columns:auto auto 1fr}.clock{grid-column:1/-1}.grid{grid-template-columns:1fr}.stage{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><a href="../">← Cedwyn documentary</a><span class="eyebrow">A tab.bot production · Scene 127</span></div>
+ <h1 id="title">The footage nobody saw</h1>
+ <p class="sub" id="intro">25 July 2025 · Part 9 — The search · Great House Farm / Tŷ Mawr, Llandough</p>
+ <div class="notice" id="notice"><strong>Reconstruction — not the broadcast footage.</strong> This timed sequence uses the documentary's existing artwork and character portrait. It does not reproduce or claim to show the 1988 ITV recording.</div>
+ <div class="stage" aria-label="Timed visual reconstruction">
+  <span class="recon" id="recon">Reconstruction · not the broadcast footage</span>
+  <img id="plate" src="https://raw.githubusercontent.com/unclehowell/cedwyn-movie/main/bible/sets/s12.jpg" alt="Cedwyn documentary artwork showing the site today">
+  <div class="caption" id="caption" aria-live="polite">In 1988 a television crew filmed the farm. Who ever saw it?</div>
+ </div>
+ <div class="controls">
+  <button id="play" type="button">Play</button><button id="restart" type="button">Restart</button>
+  <input id="seek" type="range" min="0" max="126" step=".1" value="0" aria-label="Scene position">
+  <span class="clock"><span id="now">00:00</span> / 02:06</span>
+ </div>
+ <div class="top"><label for="language" id="language-label">On-screen language</label>
+  <select id="language"><option value="en">English</option><option value="cy">Cymraeg</option><option value="es">Español</option></select>
+ </div>
+ <div class="grid">
+  <section class="card"><h2 id="record-heading">What the records establish</h2><p id="record-copy">GHF-E113 is a viewing copy published online on 25 July 2025. Its uploader has not been established. NLW Watch and Listen 507738 describes “Eviction News Material, 30 November 1988”; its catalogue note says “Not viewed”.</p></section>
+  <section class="card"><h2 id="open-heading">What remains open</h2><p id="open-copy">Whether the report was broadcast in 1988, the programme identity, date and time, and the complete master tape remain unresolved. ITV Wales has neither confirmed nor denied the broadcast.</p></section>
+ </div>
+ <section class="sources"><h2 id="sources-heading">Sources</h2>
+  <ul><li><a href="https://research.bucklerfamily.estate/evidence-library/ghf-e113-itv-wales-report-great-house-farm-1988/">GHF-E113 · ITV Wales report on Great House Farm (1988)</a></li>
+  <li><a href="https://gwylio-gwrando.llyfrgell.cymru/detail/507738">National Library of Wales · Watch and Listen 507738</a></li></ul>
+  <p class="muted" id="method">The house imagery is the film's own plate. The portrait is an invented cast face. No original ITV footage is included.</p>
+ </section>
+ <footer>Cedwyn · Diwedd · The end · Fin · A tab.bot production</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const raw="https://raw.githubusercontent.com/unclehowell/cedwyn-movie/main/";
+const images=[
+ {at:0,src:raw+"bible/sets/s12.jpg",alt:"The site today"},
+ {at:24,src:raw+"bible/sets/s08.jpg",alt:"The Grandson's desk"},
+ {at:37,src:raw+"bible/cast/D_BILLY.jpg",alt:"Invented cast portrait of the Grandson"},
+ {at:49,src:raw+"bible/sets/s11.jpg",alt:"Cedwyn's farmhouse plate, used as a reconstruction"},
+ {at:83,src:raw+"bible/sets/s11.jpg",alt:"The film's own farmhouse plate"},
+ {at:97,src:raw+"bible/cast/D_BILLY.jpg",alt:"Invented cast portrait of the Grandson"},
+ {at:109,src:raw+"bible/sets/s11.jpg",alt:"The film's own farmhouse plate"}
+];
+const copy={
+en:{title:"The footage nobody saw",intro:"25 July 2025 · Part 9 — The search · Great House Farm / Tŷ Mawr, Llandough",notice:"Reconstruction — not the broadcast footage. This timed sequence uses the documentary's existing artwork and character portrait. It does not reproduce or claim to show the 1988 ITV recording.",recon:"Reconstruction · not the broadcast footage",lang:"On-screen language",record:"What the records establish",recordCopy:"GHF-E113 is a viewing copy published online on 25 July 2025. Its uploader has not been established. NLW Watch and Listen 507738 describes “Eviction News Material, 30 November 1988”; its catalogue note says “Not viewed”.",open:"What remains open",openCopy:"Whether the report was broadcast in 1988, the programme identity, date and time, and the complete master tape remain unresolved. ITV Wales has neither confirmed nor denied the broadcast.",sources:"Sources",method:"The house imagery is the film's own plate. The portrait is an invented cast face. No original ITV footage is included.",play:"Play",pause:"Pause",restart:"Restart",captions:[
+[0,6.5,"In 1988 a television crew filmed the farm. Who ever saw it?"],
+[6.5,12,"25 July 2025 · Part 9 · The search · Scene 127"],
+[12,24,"Llandough, 2025. Houses stand where Tŷ Mawr stood until 1988."],
+[24,37,"A month earlier, in June 2025, an email asked for the farm’s records to be disclosed."],
+[37,49,"25 July 2025: an ITV Wales report on Great House Farm, filmed in 1988, is published online as a viewing copy."],
+[49,83,"Visual reconstruction using the film's own farmhouse plate. Not the broadcast recording."],
+[83,97,"GHF-E113: viewing copy published online 25 July 2025; uploader not established. NLW 507738: catalogue note “Not viewed”. "],
+[97,109,"Did it air in 1988? ITV Wales has neither confirmed nor denied. The programme, date, time and master tape remain open."],
+[109,119,"On the film's reconstruction plate, the house is still standing."],
+[119,126,"Cedwyn · Diwedd · The end · Fin · A tab.bot production"]
+]},
+cy:{title:"Y ffilm na welodd neb",intro:"25 Gorffennaf 2025 · Rhan 9 — Y chwilio · Great House Farm / Tŷ Mawr, Llandough",notice:"Ail-gread — nid y ffilm a ddarlledwyd. Mae'r dilyniant amseredig hwn yn defnyddio gwaith celf a phortread cymeriad sydd eisoes yn y rhaglen ddogfen. Nid yw'n atgynhyrchu nac yn honni dangos recordiad ITV 1988.",recon:"Ail-gread · nid y ffilm a ddarlledwyd",lang:"Iaith y testun",record:"Beth mae'r cofnodion yn ei sefydlu",recordCopy:"Copi gwylio yw GHF-E113, a gyhoeddwyd ar-lein ar 25 Gorffennaf 2025. Nid yw pwy a'i lanlwythodd wedi'i sefydlu. Mae NLW Watch and Listen 507738 yn disgrifio “Eviction News Material, 30 November 1988”; nodyn y catalog yw “Not viewed”.",open:"Beth sy'n parhau'n agored",openCopy:"Nid yw'n eglur a ddarlledwyd yr adroddiad yn 1988, beth oedd enw'r rhaglen, ei dyddiad a'i hamser, na ble mae'r prif dâp cyflawn. Nid yw ITV Cymru wedi cadarnhau na gwadu'r darllediad.",sources:"Ffynonellau",method:"Plât y ffilm ei hun yw'r delweddau o'r tŷ. Wyneb dychmygol o'r cast yw'r portread. Nid oes ffilm ITV wreiddiol wedi'i chynnwys.",play:"Chwarae",pause:"Oedi",restart:"Ailddechrau",captions:[
+[0,6.5,"Yn 1988 ffilmiodd criw teledu'r fferm. Pwy a'i gwelodd erioed?"],
+[6.5,12,"25 Gorffennaf 2025 · Rhan 9 · Y chwilio · Golygfa 127"],
+[12,24,"Llandough, 2025. Mae tai'n sefyll lle safai Tŷ Mawr tan 1988."],
+[24,37,"Fis ynghynt, ym Mehefin 2025, gofynnodd e-bost am gofnodion y fferm."],
+[37,49,"25 Gorffennaf 2025: cyhoeddir adroddiad ITV Cymru am Great House Farm, a ffilmiwyd yn 1988, ar-lein fel copi gwylio."],
+[49,83,"Ail-gread gweledol gan ddefnyddio plât fferm y ffilm ei hun. Nid y recordiad darlledu."],
+[83,97,"GHF-E113: copi gwylio a gyhoeddwyd ar-lein 25 Gorffennaf 2025; ni sefydlwyd pwy a'i lanlwythodd. NLW 507738: nodyn y catalog “Not viewed”."],
+[97,109,"A gafodd ei ddarlledu yn 1988? Nid yw ITV Cymru wedi cadarnhau na gwadu. Mae'r rhaglen, y dyddiad, yr amser a'r prif dâp yn parhau'n agored."],
+[109,119,"Ar blât ail-gread y ffilm, mae'r tŷ yn dal i sefyll."],
+[119,126,"Cedwyn · Diwedd · The end · Fin · A tab.bot production"]
+]},
+es:{title:"Las imágenes que nadie vio",intro:"25 de julio de 2025 · Parte 9 — La búsqueda · Great House Farm / Tŷ Mawr, Llandough",notice:"Reconstrucción — no son las imágenes emitidas. Esta secuencia temporizada utiliza el arte y el retrato de personaje que ya existen en el documental. No reproduce ni afirma mostrar la grabación de ITV de 1988.",recon:"Reconstrucción · no son las imágenes emitidas",lang:"Idioma en pantalla",record:"Qué establecen los registros",recordCopy:"GHF-E113 es una copia de visionado publicada en internet el 25 de julio de 2025. No se ha establecido quién la subió. NLW Watch and Listen 507738 describe “Eviction News Material, 30 November 1988”; la nota del catálogo dice “Not viewed”.",open:"Qué sigue sin resolverse",openCopy:"Sigue sin resolverse si el reportaje se emitió en 1988, la identidad del programa, la fecha y la hora, y la cinta máster completa. ITV Wales no ha confirmado ni negado la emisión.",sources:"Fuentes",method:"Las imágenes de la casa son una lámina propia del documental. El retrato es un rostro ficticio del reparto. No se incluye metraje original de ITV.",play:"Reproducir",pause:"Pausa",restart:"Reiniciar",captions:[
+[0,6.5,"En 1988 un equipo de televisión filmó la granja. ¿Quién llegó a verlo?"],
+[6.5,12,"25 de julio de 2025 · Parte 9 · La búsqueda · Escena 127"],
+[12,24,"Llandough, 2025. Hay casas donde estuvo Tŷ Mawr hasta 1988."],
+[24,37,"Un mes antes, en junio de 2025, un correo pidió que se dieran a conocer los registros de la granja."],
+[37,49,"25 de julio de 2025: un informe de ITV Wales sobre Great House Farm, filmado en 1988, se publica en internet como copia de visionado."],
+[49,83,"Reconstrucción visual con la lámina de la casa del propio documental. No es la grabación emitida."],
+[83,97,"GHF-E113: copia de visionado publicada el 25 de julio de 2025; no se ha establecido quién la subió. NLW 507738: nota del catálogo “Not viewed”."],
+[97,109,"¿Se emitió en 1988? ITV Wales no lo ha confirmado ni negado. Siguen pendientes el programa, la fecha, la hora y la cinta máster."],
+[109,119,"En la lámina de reconstrucción del documental, la casa sigue en pie."],
+[119,126,"Cedwyn · Diwedd · The end · Fin · A tab.bot production"]
+]}};
+const $=id=>document.getElementById(id);
+let lang="en",time=0,timer=null,lastImage=-1;
+function duration(v){return String(Math.floor(v/60)).padStart(2,"0")+":"+String(Math.floor(v%60)).padStart(2,"0")}
+function imageAt(t){let i=0;for(let n=0;n<images.length;n++)if(t>=images[n].at)i=n;return i}
+function render(){const c=copy[lang],cap=c.captions.find(x=>time>=x[0]&&time<x[1])||c.captions[c.captions.length-1];$("caption").textContent=cap[2];$("seek").value=time;$("now").textContent=duration(time);const ix=imageAt(time);if(ix!==lastImage){$("plate").src=images[ix].src;$("plate").alt=images[ix].alt;lastImage=ix}}
+function setLanguage(v){lang=v;const c=copy[lang];$("title").textContent=c.title;$("intro").textContent=c.intro;$("notice").innerHTML="<strong>"+c.notice.split(". ")[0]+".</strong> "+c.notice.split(". ").slice(1).join(". ");$("recon").textContent=c.recon;$("language-label").textContent=c.lang;$("record-heading").textContent=c.record;$("record-copy").textContent=c.recordCopy;$("open-heading").textContent=c.open;$("open-copy").textContent=c.openCopy;$("sources-heading").textContent=c.sources;$("method").textContent=c.method;$("play").textContent=timer?c.pause:c.play;$("restart").textContent=c.restart;lastImage=-1;render()}
+function stop(){if(timer){clearInterval(timer);timer=null} $("play").textContent=copy[lang].play}
+$("play").addEventListener("click",()=>{if(timer){stop();return}if(time>=126)time=0;$("play").textContent=copy[lang].pause;timer=setInterval(()=>{time=Math.min(126,time+.1);render();if(time>=126)stop()},100)});
+$("restart").addEventListener("click",()=>{stop();time=0;render()});
+$("seek").addEventListener("input",e=>{time=Number(e.target.value);render()});
+$("language").addEventListener("change",e=>setLanguage(e.target.value));
+setLanguage("en");render();
+})();
+</script>
+</body></html>
