@@ -27,9 +27,9 @@ def main():
             if not isinstance(path,str) or not path.startswith("/") or path.startswith("//") or ".." in path.split("/"):
                 continue
             raw=fetch(path,limit=7000)
-            raw=re.sub(r"(?is)<(script|style|noscript|svg)\\b[^>]*>.*?</\\1\\s*>"," ",raw)
+            raw=re.sub(r"(?is)<(script|style|noscript|svg)\b[^>]*>.*?</\1\s*>"," ",raw)
             visible=html.unescape(re.sub(r"<[^>]+>"," ",raw))
-            visible=re.sub(r"\\s+"," ",visible).strip()
+            visible=re.sub(r"\s+"," ",visible).strip()
             pages.append({"id":str(app.get("id",""))[:60],"title":str(app.get("title",""))[:120],"path":path[:180],"text":visible[:1000]})
     except Exception as e:
         pages=[{"warning":"Could not parse public webapp manifest: "+str(e)[:180]}]
