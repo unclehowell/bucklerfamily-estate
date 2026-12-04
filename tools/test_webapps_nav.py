@@ -2,6 +2,7 @@
 """Deterministic tests for the 59-slot webapp navigation contract."""
 import unittest
 
+import webapps_nav
 from webapps_nav import build_manifest, resolve_index, step, validate_manifest
 
 
@@ -81,6 +82,23 @@ class WebappNavigationTests(unittest.TestCase):
     def test_missing_app_is_rejected(self):
         with self.assertRaises(ValueError):
             build_manifest(sample_nav()[:-1])
+
+    def test_nav_aliases_route_pages_without_a_slot_to_their_owner(self):
+        saved = webapps_nav.NAV_ALIASES
+        try:
+            webapps_nav.NAV_ALIASES = {"app-20": ["/catalogue/", "/theories/"]}
+            manifest = build_manifest(sample_nav())
+            validate_manifest(manifest)
+            self.assertEqual(manifest["count"], 59)
+            self.assertEqual(resolve_index(manifest, "/catalogue/"), 19)
+            self.assertEqual(resolve_index(manifest, "/catalogue/?q=williams"), 19)
+            self.assertEqual(resolve_index(manifest, "/wales/theories/"), 19)
+        finally:
+            webapps_nav.NAV_ALIASES = saved
+
+    def test_repository_nav_aliases_file_is_valid(self):
+        for app_id, routes in webapps_nav._load_nav_aliases().items():
+            self.assertTrue(routes, app_id)
 
 
 if __name__ == "__main__":

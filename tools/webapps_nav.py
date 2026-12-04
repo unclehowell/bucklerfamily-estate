@@ -8,10 +8,34 @@ import re
 from typing import Any
 
 SCHEMA = "bucklerfamily.webapps/v1"
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 TOTAL = 59
 DEFAULT_ID = "directory"
 _ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+# 2.0.1 (4 Dec 2026, bucklerfamily-estate#136/#141): extra routes a slot owns, kept as data, so a page with no slot of its own
+# (/catalogue/, /theories/, /gallery/) shows the header of the slot it belongs to instead of the default id's number.
+NAV_ALIASES_FILE = pathlib.Path(__file__).resolve().parent.parent / "data" / "nav-aliases.json"
+
+
+def _load_nav_aliases(path: pathlib.Path = NAV_ALIASES_FILE) -> dict[str, list[str]]:
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    aliases = raw.get("aliases", raw) if isinstance(raw, dict) else {}
+    if not isinstance(aliases, dict):
+        raise ValueError("data/nav-aliases.json must map app ids to lists of routes")
+    out: dict[str, list[str]] = {}
+    for app_id, routes in aliases.items():
+        if app_id.startswith("_"):
+            continue
+        if not _ID.match(app_id) or not isinstance(routes, list):
+            raise ValueError("bad nav alias entry: %r" % app_id)
+        out[app_id] = [str(r) for r in routes]
+    return out
+
+
+NAV_ALIASES = _load_nav_aliases()
 
 
 def _route(value: Any) -> str:
@@ -42,7 +66,7 @@ def _add_route(routes: list[str], value: Any) -> None:
 def _app_routes(app: dict[str, Any]) -> list[str]:
     routes: list[str] = []
     source_paths: list[str] = []
-    for value in [app.get("path"), app.get("apex"), app.get("href")] + list(app.get("aliases") or []):
+    for value in [app.get("path"), app.get("apex"), app.get("href")] + list(app.get("aliases") or []) + NAV_ALIASES.get(app["id"], []):
         if value:
             _add_route(routes, value)
             _add_route(source_paths, value)
