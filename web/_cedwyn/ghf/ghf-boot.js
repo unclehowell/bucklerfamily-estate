@@ -8,6 +8,17 @@
   // and the header search icon always opens https://bucklerfamily.estate/catalogue/, whatever copy of the header drew it.
   if (/^\/dartboard\/catalogue(\/|$)/.test(location.pathname)) { location.replace("https://bucklerfamily.estate/catalogue/" + location.search + location.hash); return; }
   d.addEventListener("click", function (e) { var a = e.target && e.target.closest ? e.target.closest("a.ghf-v2-srch") : null; if (a) a.setAttribute("href", "https://bucklerfamily.estate/catalogue/"); }, true);
+  // 4 Dec 2026 (bucklerfamily-estate#141 bug 6): the automatic "Choose your destination" chooser belongs to base camp ("/") only.
+  // Dartboard (/dartboard/) and Cedwyn Estate (/estate/) are carousel webapps that reuse base camp's address in data-ghf-path, so
+  // basecamp.js opened the full-screen chooser over their header and the arrows could not be pressed. On any other address the
+  // automatic chooser is removed (scroll restored) until the page has loaded; one the visitor opens later, or ?choose, still works.
+  if (!/^\/(index\.html)?$|^\/cedwyn\/?$/.test(location.pathname) && !/[?&]choose\b/.test(location.search) && window.MutationObserver) {
+    var choMo = new MutationObserver(function (ms) { ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) {
+      if (n.nodeType === 1 && n.classList && n.classList.contains("ghf-cho")) { n.parentNode.removeChild(n); de.style.overflow = ""; }
+    }); }); });
+    choMo.observe(de, { childList: true, subtree: true });
+    window.addEventListener("load", function () { setTimeout(function () { choMo.disconnect(); }, 2000); });
+  }
   // 2.1.28 (8 Nov 2026): one central catalogue of artifacts and evidence at bucklerfamily.estate/catalogue/. A link that cites a record on the
   // older evidence lists (Docs evidence and media registers, the Legal Wiki evidence pages, the older /catalogue/ search) opens that record there.
   // Header and webapp navigation links are left as they are. Source: the central records catalogue (bucklerfamily.estate/api/catalogue).
