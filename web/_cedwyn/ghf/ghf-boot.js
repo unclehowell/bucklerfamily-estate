@@ -19,6 +19,30 @@
     choMo.observe(de, { childList: true, subtree: true });
     window.addEventListener("load", function () { setTimeout(function () { choMo.disconnect(); }, 2000); });
   }
+  // 4 Dec 2026 (bucklerfamily-estate#141 bug 3): a "Coming soon" placeholder moves the visitor on after 2 s, in the direction it
+  // last sent them (sessionStorage "cw-cs-sent"). A visitor who pressed ‹ on a real webapp (Maps → Wayback) was sent forward again,
+  // straight back where they came from, because the placeholder never saw that click and the site sends no Referer. So: remember
+  // which way a header or no-script-bar arrow was pressed, and on the page it leads to, tell the placeholder before its script runs.
+  (function () {
+    var K = "cw-nav-dir";
+    function np(p) { return String(p || "/").replace(/index\.html$/, "").replace(/\/?$/, "/"); }
+    d.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a.ghf-v2-prev,a.ghf-v2-next,.cw-slotnav a[rel~=prev],.cw-slotnav a[rel~=next]") : null;
+      if (!a || !a.href) return;
+      var dir = /ghf-v2-prev|(^|\s)prev(\s|$)/.test(a.className + " " + (a.getAttribute("rel") || "")) ? "prev" : "next", u;
+      try { u = new URL(a.href, location.href); sessionStorage.setItem(K, JSON.stringify({ dir: dir, path: np(u.pathname), at: Date.now() })); } catch (x) {}
+    }, true);
+    var m = null; try { m = JSON.parse(sessionStorage.getItem(K) || "null"); } catch (x) {}
+    if (!m || m.path !== np(location.pathname) || Date.now() - m.at > 60000 || !window.MutationObserver) return;
+    try { sessionStorage.removeItem(K); } catch (x) {}
+    var csMo = new MutationObserver(function () {
+      var box = d.querySelector(".cwcs[data-slot]"); if (!box) return; csMo.disconnect();
+      // MutationObserver callbacks run before the parser executes the placeholder's inline script, so this is read first
+      try { sessionStorage.setItem("cw-cs-sent", JSON.stringify({ from: 0, to: +box.getAttribute("data-slot"), dir: m.dir, at: Date.now(), hops: 0 })); } catch (x) {}
+    });
+    csMo.observe(de, { childList: true, subtree: true });
+    d.addEventListener("DOMContentLoaded", function () { csMo.disconnect(); });
+  })();
   // 2.1.28 (8 Nov 2026): one central catalogue of artifacts and evidence at bucklerfamily.estate/catalogue/. A link that cites a record on the
   // older evidence lists (Docs evidence and media registers, the Legal Wiki evidence pages, the older /catalogue/ search) opens that record there.
   // Header and webapp navigation links are left as they are. Source: the central records catalogue (bucklerfamily.estate/api/catalogue).
