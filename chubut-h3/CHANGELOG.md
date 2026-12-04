@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.3 (4 Dec 2026)
+The page no longer writes its own name and position number into the shared header (`chubut-h3.js` used to put a fixed number there whenever the header did not already show Chubut H3). The shared header and menu are the only source of the number, so it is always right and changes in one place (bucklerfamily-estate#141). The Garden-strip rule is kept.
+
 ## v0.2.2 (7 Nov 2026)
 Map usable after zooming in. The tiles were loading (every request HTTP 200, direct from a/b/c.tile.openstreetmap.org, no 403 or policy tile), but this stretch of the Chubut coast is open steppe that OpenStreetMap has not mapped in detail: from zoom 15 every standard tile around the outline is one plain land colour (#F2EFE9, a 103-byte PNG), so the map turned pale and blank after one zoom, with only faint seams between identical tiles. Both maps now carry a Satellite / Street map switch (Leaflet layers control, expanded); the Chubut map opens on Esri World Imagery (`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}`, already listed in cedwyn `themes.json` `allowed_tile_templates` and used on /maps/; imagery to zoom 17, enlarged beyond, with its attribution), and Llandough keeps the OpenStreetMap layer first. Both layers keep `referrerPolicy: strict-origin-when-cross-origin`. Issue #2.
 

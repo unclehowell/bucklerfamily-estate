@@ -1,16 +1,6 @@
-/* Header: the page writes its own name and provisional number (46 of 59) in the header slot until the area registry lists it; the header's third row shows only the shared Garden banner. - Cedwyn editors */
+/* Header: the header's third row shows only the shared Garden banner. v0.2.3 (4 Dec 2026, bucklerfamily-estate#141): the page no longer writes its own name and position number into the header; the shared header owns the number. - Cedwyn editors */
 (function(){
-var d=document,NAME="Chubut H3",SLOT="46",OF="59",WORD={en:"of",cy:"o",es:"de"};
-function lg(){var l=(d.documentElement.getAttribute("lang")||"en").slice(0,2).toLowerCase();return WORD[l]?l:"en";}
-function num(){var n=d.querySelector(".ghf-v2-chain .ghf-v2-name");if(!n)return false;
- var b=n.querySelector("b"),s=n.querySelector("small");
- if(s&&!s.hasAttribute("data-ch3-slot")&&b&&b.textContent.trim()===NAME)return true;
- if(b&&b.textContent!==NAME)b.textContent=NAME;
- var t=SLOT+" "+WORD[lg()]+" "+OF;
- if(!s){s=d.createElement("small");n.appendChild(s);}
- s.setAttribute("data-ch3-slot","");
- if(s.textContent!==t||!s.querySelector("a")){s.textContent="";var a=d.createElement("a");a.className="cw-parcel-link";a.href="/parcels/";a.setAttribute("data-parcel-slot",SLOT);a.setAttribute("data-parcel-of",OF);a.style.color="inherit";a.style.textDecoration="none";a.textContent=t;s.appendChild(a);}
- return true;}
+var d=document;
 function strip(){var up=d.querySelector(".ghf-v2-up");if(!up)return false;
  var want=up.classList.contains("cw-gdn-on")?"":"none";
  if((up.style.getPropertyValue("display")||"")!==want){
@@ -18,7 +8,7 @@ function strip(){var up=d.querySelector(".ghf-v2-up");if(!up)return false;
   else{up.style.removeProperty("display");up.removeAttribute("aria-hidden");}
   try{window.dispatchEvent(new Event("resize"));}catch(e){}}
  return true;}
-function both(){var a=num(),b=strip();return a&&b;}
+function both(){return strip();}
 var n=0,iv=setInterval(function(){if(both()||++n>150){clearInterval(iv);var h=d.querySelector(".ghf-v2");
  if(h)new MutationObserver(both).observe(h,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style"]});}},100);
 d.addEventListener("ghf-lang-change",function(){setTimeout(both,0);});

@@ -1,4 +1,4 @@
-# Peekaboo — webapp 47 of 59
+# Peekaboo
 
 Records found despite their labels: records about Great House Farm / Tŷ Mawr, Llandough and its neighbours that turned up
 where a catalogue, a label or a reply said they were not. Each entry gives what the label said, what was there, who found it
@@ -29,9 +29,9 @@ After PR #141 is merged, run it against `main` alone and commit `data/peekaboo.j
 
 ## Hallmarks
 - Standard header and burger (`ghf-boot.js`), day/night theme from the header toggle (`html[data-ghf-mode]`), the Garden banner
-  (loaded by `ghf-boot.js`, the one site-wide promotion), slot "47 of 59" from the area registry (`themes.json` `"slot": 47`);
-  until the registry carries it, `peekaboo.js` writes "47 of 59" into the header's numbering slot.
-- Header ‹ › step to slots 46 and 48 in the one nav chain (`/areas.json` "nav"); with no slot 48 built yet, › wraps to slot 1.
+  (loaded by `ghf-boot.js`, the one site-wide promotion), its number in the carousel comes only from the shared header
+  (`/webapps/index.json`); the page never hard-codes it (bucklerfamily-estate#141).
+- Header ‹ › step to the previous and next webapp in the one shared list.
 - Agent guest book in the footer: injected by the site build (collapsed by default, rows from this branch's commit history).
 - Version v0.1.0, changelog table in the ⓘ modal and `CHANGELOG.md`, release tag `peekaboo-v0.1.0`.
 - WebMCP tools `peekaboo_list` and `peekaboo_notice` (read-only).

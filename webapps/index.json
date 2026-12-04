@@ -1,6 +1,6 @@
 {
   "schema": "bucklerfamily.webapps/v1",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "source": "data/site-areas.json + themes.json slots + data/coming-soon.json",
   "order": "ascending stable slot; previous and next wrap exactly once at 59/1",
   "wrap": true,
@@ -202,8 +202,11 @@
       "worker": false,
       "built": true,
       "routes": [
+        "/argentina/gallery/",
+        "/wales/gallery/",
         "/argentina/fb/",
         "/wales/fb/",
+        "/gallery/",
         "/fb/"
       ]
     },
@@ -456,9 +459,15 @@
       "worker": false,
       "built": true,
       "routes": [
+        "/argentina/catalogue/",
         "/argentina/research/",
+        "/argentina/theories/",
+        "/wales/catalogue/",
         "/wales/research/",
-        "/research/"
+        "/wales/theories/",
+        "/catalogue/",
+        "/research/",
+        "/theories/"
       ]
     },
     {
