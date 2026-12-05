@@ -1,6 +1,6 @@
 {
   "schema": "changelog-roadmap/v1",
-  "generated_at": "2026-12-05T16:30:00Z",
+  "generated_at": "2026-12-05T16:40:00Z",
   "source": "GitHub API snapshot",
   "scope": {
     "central_repo": "unclehowell/bucklerfamily-estate",
@@ -82,7 +82,7 @@
       "unclehowell/cedwyn-tweak"
     ],
     "global_open_pr_search": "org:unclehowell is:open",
-    "note": "Initial snapshot: global open PRs plus all 48 non-main branches in the central repository. Branch comparisons shown where measured; other branch-only refs are explicitly unreviewed, not asserted to be deployable."
+    "note": "Initial snapshot: organisation-wide open PR search plus the first 100 closed-unmerged PR search results, and all 48 non-main branches in the central estate repository. The daily flywheel scans the 75 split-app repositories; branch-only refs are candidates until compared, and merged PRs are not proof of deployment."
   },
   "metrics": {
     "open_pull_requests": 96,
