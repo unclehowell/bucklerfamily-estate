@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Fail the public site build if a published forensic assessment lacks a live catalogue record.
 
+The dedicated assessment directory, page header and catalogue-record register must carry
+one identical SemVer value; update all three together when publishing an assessment.
+
 The assessment source is the dedicated unclehowell/cedwyn-forensic repository assembled at
 DIST/forensic/. The public catalogue API is checked as well as both local registration files.
 """
