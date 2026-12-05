@@ -9,7 +9,16 @@ API="https://api.github.com"
 TOKEN=os.getenv("GH_READ_TOKEN") or os.getenv("GITHUB_TOKEN","")
 def get(url):
     headers={"Accept":"application/vnd.github+json","User-Agent":"BucklerFamily-Changelog/1.0","X-GitHub-Api-Version":"2022-11-28"}
-    if TOKEN: headers["Authorization"]="Bearer "+TOKEN
+    if TOKEN:
+        auth_headers=dict(headers)
+        auth_headers["Authorization"]="Bearer "+TOKEN
+        try:
+            req=urllib.request.Request(url,headers=auth_headers)
+            with urllib.request.urlopen(req,timeout=35) as r: return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 404: raise
+            # The workflow token may be scoped to this repository. Retry unauthenticated
+            # so public split repositories remain discoverable without widening access.
     req=urllib.request.Request(url,headers=headers)
     with urllib.request.urlopen(req,timeout=35) as r: return json.load(r)
 def pages(url):
@@ -34,7 +43,7 @@ def main():
             pr_heads={}
             for p in prs:
                 head=p.get("head") or {}; branch=head.get("ref","")
-                row={"repo":repo,"number":p["number"],"title":p["title"],"url":p["html_url"],"state":p["state"],"merged":bool(p.get("merged_at")),"merged_at":p.get("merged_at"),"updated_at":p.get("updated_at"),"head_branch":branch,"head_sha":head.get("sha"),"base_branch":(p.get("base") or {}).get("ref"),"status":"implemented-merged" if p.get("merged_at") else ("unmerged" if p["state"]=="open" else "closed-unmerged")}
+                row={"repo":repo,"number":p["number"],"title":p["title"],"url":p["html_url"],"state":p["state"],"merged":bool(p.get("merged_at")),"merged_at":p.get("merged_at"),"updated_at":p.get("updated_at"),"head_branch":branch,"head_sha":head.get("sha"),"base_branch":(p.get("base") or {}).get("ref"),"status":"merged-deployment-unverified" if p.get("merged_at") else ("unmerged" if p["state"]=="open" else "closed-unmerged")}
                 pull_requests.append(row)
                 if branch: pr_heads[branch]=row["status"]
             for b in refs:
