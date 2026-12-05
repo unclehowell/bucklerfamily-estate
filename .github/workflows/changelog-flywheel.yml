@@ -1,5 +1,11 @@
 name: Changelog flywheel
 on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/changelog_scan.py"
+      - "split-repos.json"
+      - ".github/workflows/changelog-flywheel.yml"
   schedule:
     - cron: "35 5 * * *"
   workflow_dispatch:
