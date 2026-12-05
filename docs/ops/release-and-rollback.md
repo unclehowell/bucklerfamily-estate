@@ -140,3 +140,10 @@ This is an example release record, **not** a permanent rollback instruction. Alw
 - Never give PR code Cloudflare tokens or a `contents: write` publisher token.
 - Do not close an incident until the public site and deployment state have been verified.
 - Keep this runbook updated when the deployment workflow, Pages project, domains or build-check names change.
+
+
+## 7. 5 December 2026 — Q&A dashboard release
+
+- Q&A source release: `unclehowell/cedwyn-qa` PR #11 (merged); follow-up contrast/metric correction PR #13 (merged).
+- Forensic assessment catalogue consistency: `unclehowell/cedwyn-forensic` PR #16 (merged), aligning the National Archives FA-0008 register and data version to v1.4.0 to match its published assessment and directory.
+- The full site build must pass the forensic catalogue publication guard before this release is considered deployed. Verify the generated `site` commit, Cloudflare Pages production deployment and public `/qa/` route using section 2; do not mark the release live on source merges alone.
