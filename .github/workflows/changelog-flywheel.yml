@@ -1,0 +1,40 @@
+name: Changelog flywheel
+on:
+  schedule:
+    - cron: "35 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: changelog-flywheel
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan split app repositories
+        env:
+          GH_READ_TOKEN: ${{ secrets.GH_READ_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/changelog_scan.py
+      - name: Validate roadmap JSON
+        run: python3 -m json.tool web/changelog/roadmap.json > /dev/null
+      - name: Open review PR for changed roadmap
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B bot/changelog-refresh
+          git add web/changelog/roadmap.json
+          if git diff --cached --quiet; then echo "No roadmap changes"; exit 0; fi
+          git commit -m "Refresh Changelog repository and branch inventory"
+          git push --force-with-lease origin bot/changelog-refresh
+          gh pr create --title "Refresh Changelog flywheel snapshot" --body "Automated read-only inventory of split app repositories, pull requests and branches. This PR changes only the Changelog snapshot; it does not merge application changes." --base main --head bot/changelog-refresh || gh pr edit bot/changelog-refresh --title "Refresh Changelog flywheel snapshot"
