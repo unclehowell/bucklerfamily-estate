@@ -1,0 +1,40 @@
+name: Changelog source validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "web/changelog/**"
+      - "tools/changelog_scan.py"
+      - ".github/workflows/changelog-flywheel.yml"
+      - "themes.json"
+      - "data/site-areas.json"
+  push:
+    branches: [main]
+    paths:
+      - "web/changelog/**"
+      - "tools/changelog_scan.py"
+      - ".github/workflows/changelog-flywheel.yml"
+      - "themes.json"
+      - "data/site-areas.json"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate Python scanner
+        run: python3 -m py_compile tools/changelog_scan.py
+      - name: Validate roadmap JSON
+        run: |
+          python3 -m json.tool web/changelog/roadmap.json > /dev/null
+          python3 -m json.tool themes.json > /dev/null
+          python3 -m json.tool data/site-areas.json > /dev/null
+      - name: Validate browser JavaScript
+        run: node --check web/changelog/app.js
