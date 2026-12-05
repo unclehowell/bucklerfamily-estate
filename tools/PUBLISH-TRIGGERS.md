@@ -1,3 +1,18 @@
+## 5 December 2026 — republish E-book Shelf and unblock full build
+
+Purpose: rebuild the production site from the current dedicated app sources after the latest ebook commits were ahead of the published assembly. The prior build stopped at the forensic catalogue guard before publishing.
+
+| App | Dedicated repository | Source commit | App version / change |
+|---|---|---|---|
+| E-book Shelf | `unclehowell/cedwyn-ebooks` | `864065d54c3a271aaacec3598bdb7198298d3d56` | 0.1.2 app source; adds the Latest Working Theory e-book page and catalogue entry |
+| Forensic Assessments | `unclehowell/cedwyn-forensic` | `974206d7761cacf97a662f1598f0fa3b46b148da` | Align FA-0059 Parliamentary Archives catalogue record and data version to 1.2.0, matching its directory and page |
+
+The forensic change repairs the exact build guard mismatch observed in build-cedwyn run 177. The E-book Shelf is assembled at `/ebooks/` from the dedicated repository's `public/` tree.
+
+Required acceptance: build-cedwyn succeeds; its assemble report pins both source commits; `/ebooks/latest-working-theory/` is present in the published `site` branch; and the live URL returns the ebook page rather than 404.
+
+No private correspondence, contact details or case-document contents included.
+
 ## 4 December 2026 — ship carousel nav fixes (#143, #144)
 
 Purpose: request one full production build so Pages origin serves the merged main tip that contains:
