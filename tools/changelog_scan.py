@@ -40,7 +40,7 @@ def main():
             for b in refs:
                 name=b["name"]
                 if name==base: continue
-                branches.append({"repo":repo,"branch":name,"sha":(b.get("commit") or {}).get("sha"),"url":"https://github.com/"+repo+"/tree/"+name,"status":"linked-to-"+pr_heads[name] if name in pr_heads else "branch-only-review-required"})
+                branches.append({"repo":repo,"branch":name,"sha":(b.get("commit") or {}).get("sha"),"url":"https://github.com/"+repo+"/tree/"+name,"commit_url":"https://github.com/"+repo+"/commit/"+((b.get("commit") or {}).get("sha") or ""),"status":"linked-to-"+pr_heads[name] if name in pr_heads else "branch-only-review-required"})
         except Exception as e:
             failures.append({"repo":repo,"error":str(e)[:250]})
         time.sleep(0.15)
