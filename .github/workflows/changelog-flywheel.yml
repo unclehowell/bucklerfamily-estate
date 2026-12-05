@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin bot/changelog-refresh || true
+          git fetch origin +refs/heads/bot/changelog-refresh:refs/remotes/origin/bot/changelog-refresh || true
           git checkout -B bot/changelog-refresh
           git add web/changelog/roadmap.json
           if git diff --cached --quiet; then echo "No roadmap changes"; exit 0; fi
