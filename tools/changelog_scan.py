@@ -40,7 +40,21 @@ def main():
             for b in refs:
                 name=b["name"]
                 if name==base: continue
-                branches.append({"repo":repo,"branch":name,"sha":(b.get("commit") or {}).get("sha"),"url":"https://github.com/"+repo+"/tree/"+name,"commit_url":"https://github.com/"+repo+"/commit/"+((b.get("commit") or {}).get("sha") or ""),"status":"linked-to-"+pr_heads[name] if name in pr_heads else "branch-only-review-required"})
+                sha=(b.get("commit") or {}).get("sha")
+                row={"repo":repo,"branch":name,"sha":sha,"url":"https://github.com/"+repo+"/tree/"+name,"commit_url":"https://github.com/"+repo+"/commit/"+(sha or "")}
+                if name in pr_heads:
+                    row["status"]="linked-to-"+pr_heads[name]
+                else:
+                    try:
+                        cmp=get(API+"/repos/"+repo+"/compare/"+base+"..."+name)
+                        row["ahead_commits"]=cmp.get("ahead_by",0)
+                        row["behind_commits"]=cmp.get("behind_by",0)
+                        row["compare_status"]=cmp.get("status")
+                        row["status"]="orphaned-candidate" if row["ahead_commits"]>0 else "branch-only-no-new-commits"
+                    except Exception as ce:
+                        row["status"]="compare-unavailable"
+                        row["compare_error"]=str(ce)[:180]
+                branches.append(row)
         except Exception as e:
             failures.append({"repo":repo,"error":str(e)[:250]})
         time.sleep(0.15)
