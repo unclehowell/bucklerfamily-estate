@@ -1,17 +1,17 @@
 {
   "audit": "Cedwyn internal HTML/CSS links and fragments",
-  "pages_scanned": 14818,
+  "pages_scanned": 14820,
   "references_checked": {
-    "resource": 368433,
-    "nav": 713631
+    "resource": 368474,
+    "nav": 714785
   },
-  "database_backed_paths": 7747,
-  "unique_missing_destinations": 15300,
-  "missing_references": 87867,
-  "missing_navigation_references": 61132,
-  "missing_resource_references": 26735,
+  "database_backed_paths": 7748,
+  "unique_missing_destinations": 15298,
+  "missing_references": 87873,
+  "missing_navigation_references": 61146,
+  "missing_resource_references": 26727,
   "unique_broken_fragments": 2542,
-  "broken_fragment_references": 5568,
+  "broken_fragment_references": 5566,
   "form_or_endpoint_actions_not_checked": {
     "form[action]": 6747
   },
@@ -19,7 +19,7 @@
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14786,
+      "references": 14788,
       "examples": [
         {
           "from": "/404.html",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14782,
+      "references": 14784,
       "examples": [
         {
           "from": "/404.html",
@@ -73,7 +73,7 @@
     {
       "kind": "resource",
       "path": "/blog/rss.xml",
-      "references": 12043,
+      "references": 12044,
       "examples": [
         {
           "from": "/chess/404.html",
@@ -100,7 +100,7 @@
     {
       "kind": "resource",
       "path": "/blog/atom.xml",
-      "references": 12043,
+      "references": 12044,
       "examples": [
         {
           "from": "/chess/404.html",
@@ -127,7 +127,7 @@
     {
       "kind": "nav",
       "path": "/subscribe/",
-      "references": 11333,
+      "references": 11334,
       "examples": [
         {
           "from": "/",
@@ -235,7 +235,7 @@
     {
       "kind": "nav",
       "path": "/catalogue/",
-      "references": 248,
+      "references": 252,
       "examples": [
         {
           "from": "/404.html",
@@ -2393,33 +2393,6 @@
       ]
     },
     {
-      "kind": "resource",
-      "path": "/dartboard/fonts/barlow-latin-300-normal.woff2",
-      "references": 9,
-      "examples": [
-        {
-          "from": "/estate/",
-          "attribute": "style-block[url()]",
-          "url": "/dartboard/fonts/barlow-latin-300-normal.woff2"
-        },
-        {
-          "from": "/patagonia/",
-          "attribute": "link[href]",
-          "url": "/dartboard/fonts/barlow-latin-300-normal.woff2"
-        },
-        {
-          "from": "/patagonia/",
-          "attribute": "style-block[url()]",
-          "url": "/dartboard/fonts/barlow-latin-300-normal.woff2"
-        },
-        {
-          "from": "/cyberspace/",
-          "attribute": "link[href]",
-          "url": "/dartboard/fonts/barlow-latin-300-normal.woff2"
-        }
-      ]
-    },
-    {
       "kind": "nav",
       "path": "/research/scrutiny-and-accountability/government-public-authority-involvement/dcms-forensic-institutional-review/",
       "references": 9,
@@ -2578,6 +2551,33 @@
           "from": "/forensic/itv-cymru-wales/",
           "attribute": "a[href]",
           "url": "/forensic/wiki/evidence-library/ghf-e113-itv-wales-report-great-house-farm-1988/"
+        }
+      ]
+    },
+    {
+      "kind": "resource",
+      "path": "/dartboard/fonts/barlow-latin-300-normal.woff2",
+      "references": 8,
+      "examples": [
+        {
+          "from": "/patagonia/",
+          "attribute": "link[href]",
+          "url": "/dartboard/fonts/barlow-latin-300-normal.woff2"
+        },
+        {
+          "from": "/patagonia/",
+          "attribute": "style-block[url()]",
+          "url": "/dartboard/fonts/barlow-latin-300-normal.woff2"
+        },
+        {
+          "from": "/cyberspace/",
+          "attribute": "link[href]",
+          "url": "/dartboard/fonts/barlow-latin-300-normal.woff2"
+        },
+        {
+          "from": "/cyberspace/",
+          "attribute": "style-block[url()]",
+          "url": "/dartboard/fonts/barlow-latin-300-normal.woff2"
         }
       ]
     },
@@ -3041,60 +3041,6 @@
       ]
     },
     {
-      "kind": "resource",
-      "path": "/dartboard/fonts/barlow-latin-400-normal.woff2",
-      "references": 6,
-      "examples": [
-        {
-          "from": "/estate/",
-          "attribute": "link[href]",
-          "url": "/dartboard/fonts/barlow-latin-400-normal.woff2"
-        },
-        {
-          "from": "/estate/",
-          "attribute": "style-block[url()]",
-          "url": "/dartboard/fonts/barlow-latin-400-normal.woff2"
-        },
-        {
-          "from": "/patagonia/",
-          "attribute": "style-block[url()]",
-          "url": "/dartboard/fonts/barlow-latin-400-normal.woff2"
-        },
-        {
-          "from": "/cyberspace/",
-          "attribute": "style-block[url()]",
-          "url": "/dartboard/fonts/barlow-latin-400-normal.woff2"
-        }
-      ]
-    },
-    {
-      "kind": "resource",
-      "path": "/dartboard/fonts/barlow-latin-700-normal.woff2",
-      "references": 6,
-      "examples": [
-        {
-          "from": "/estate/",
-          "attribute": "link[href]",
-          "url": "/dartboard/fonts/barlow-latin-700-normal.woff2"
-        },
-        {
-          "from": "/estate/",
-          "attribute": "style-block[url()]",
-          "url": "/dartboard/fonts/barlow-latin-700-normal.woff2"
-        },
-        {
-          "from": "/patagonia/",
-          "attribute": "style-block[url()]",
-          "url": "/dartboard/fonts/barlow-latin-700-normal.woff2"
-        },
-        {
-          "from": "/cyberspace/",
-          "attribute": "style-block[url()]",
-          "url": "/dartboard/fonts/barlow-latin-700-normal.woff2"
-        }
-      ]
-    },
-    {
       "kind": "nav",
       "path": "/peekaboo/watchtower/",
       "references": 6,
@@ -3469,33 +3415,6 @@
           "from": "/kissed-frogs/kf-11-ev-0234-15-june-1878-agreement-and/",
           "attribute": "a[href]",
           "url": "/kissed-frogs/values/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/maps/",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/estate/",
-          "attribute": "a[href]",
-          "url": "/dartboard/maps/"
-        },
-        {
-          "from": "/estate/",
-          "attribute": "a[href]",
-          "url": "/dartboard/maps/"
-        },
-        {
-          "from": "/estate/",
-          "attribute": "a[href]",
-          "url": "/dartboard/maps/"
-        },
-        {
-          "from": "/estate/",
-          "attribute": "a[href]",
-          "url": "/dartboard/maps/"
         }
       ]
     },
@@ -4063,6 +3982,87 @@
           "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index2.html",
           "attribute": "script[src]",
           "url": "./js/menu-loader.js"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/wiki/project-management/prince2-control-registers/",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/fcg/case/october-2026-highlight-report-forensic-reframe-control-point-baseline.html",
+          "attribute": "a[href]",
+          "url": "/wiki/project-management/prince2-control-registers/"
+        },
+        {
+          "from": "/fcg/case/october-2026-highlight-report-forensic-reframe-control-point-baseline.html",
+          "attribute": "a[href]",
+          "url": "/wiki/project-management/prince2-control-registers/"
+        },
+        {
+          "from": "/fcg/case/1983-first-registration-parcel-a-title-basis-alleged-hmlr-mistake.html",
+          "attribute": "a[href]",
+          "url": "/wiki/project-management/prince2-control-registers/"
+        },
+        {
+          "from": "/fcg/case/p2-title-justice-accountability-pid.html",
+          "attribute": "a[href]",
+          "url": "/wiki/project-management/prince2-control-registers/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/wiki/>*",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/wiki/records-access-chronology/foi-reply-register/welsh-government-and-cadw-email-correspondence-catalogue-part-3/",
+          "attribute": "a[href]",
+          "url": "/wiki/>*"
+        },
+        {
+          "from": "/wiki/evidence/bp-correspondence/",
+          "attribute": "a[href]",
+          "url": "/wiki/>*"
+        },
+        {
+          "from": "/wiki/evidence/justice-courts-correspondence/",
+          "attribute": "a[href]",
+          "url": "/wiki/>*"
+        },
+        {
+          "from": "/wiki/evidence/mps-parliament-correspondence/",
+          "attribute": "a[href]",
+          "url": "/wiki/>*"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/forensic/wiki/evidence-library/ghf-e106-r51-npcc-foi-3065-2026-search-disclosure-response-9-october-2026/",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/forensic/south-wales-police/",
+          "attribute": "a[href]",
+          "url": "/forensic/wiki/evidence-library/ghf-e106-r51-npcc-foi-3065-2026-search-disclosure-response-9-october-2026/"
+        },
+        {
+          "from": "/forensic/nctso/",
+          "attribute": "a[href]",
+          "url": "/forensic/wiki/evidence-library/ghf-e106-r51-npcc-foi-3065-2026-search-disclosure-response-9-october-2026/"
+        },
+        {
+          "from": "/forensic/npcc/",
+          "attribute": "a[href]",
+          "url": "/forensic/wiki/evidence-library/ghf-e106-r51-npcc-foi-3065-2026-search-disclosure-response-9-october-2026/"
+        },
+        {
+          "from": "/forensic/npcc/",
+          "attribute": "a[href]",
+          "url": "/forensic/wiki/evidence-library/ghf-e106-r51-npcc-foi-3065-2026-search-disclosure-response-9-october-2026/"
         }
       ]
     }
@@ -6558,25 +6558,6 @@
       ]
     },
     {
-      "path": "/dartboard/",
-      "fragment": "shop",
-      "references": 3,
-      "examples": [
-        {
-          "from": "/estate/",
-          "url": "/dartboard/#shop"
-        },
-        {
-          "from": "/estate/",
-          "url": "/dartboard/#shop"
-        },
-        {
-          "from": "/dartboard/1d/",
-          "url": "/dartboard/#shop"
-        }
-      ]
-    },
-    {
       "path": "/fb/index.html",
       "fragment": "p-1988-07-29",
       "references": 3,
@@ -6915,6 +6896,25 @@
         {
           "from": "/wiki/evidence/ev-0602-whatdotheyknow-the-national-archives-great-house-farm-llandough/",
           "url": "/wayback/artifacts/#WB-0402"
+        }
+      ]
+    },
+    {
+      "path": "/wayback/artifacts/",
+      "fragment": "EV-0171",
+      "references": 3,
+      "examples": [
+        {
+          "from": "/research/evidence/ev-0171-wa513690-title-register-september-2026/",
+          "url": "/wayback/artifacts/#EV-0171"
+        },
+        {
+          "from": "/docs/ghf_evidence/ev_0171/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0171"
+        },
+        {
+          "from": "/wiki/evidence/ev-0171-wa513690-title-register-september-2026/",
+          "url": "/wayback/artifacts/#EV-0171"
         }
       ]
     }

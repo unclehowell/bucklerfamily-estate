@@ -1,7 +1,7 @@
 {
   "schema": "cedwyn_mr_wolf_leaderboard/v2",
-  "version": "4.1.0",
-  "updated": "2026-11-17",
+  "version": "4.2.0",
+  "updated": "2026-12-06",
   "slot": 40,
   "of": 59,
   "threshold": 100,
@@ -78,6 +78,10 @@
         {
           "t": "The 1987 judgment mentions no agreement dated 1939 and no signature. Its history runs from a February 1916 tenancy to a 1949 surrender and new tenancy.",
           "rec": "EV-0080"
+        },
+        {
+          "t": "The DBDT/123 catalogue places the 1939 item among small Llandough plot lets. That is consistent with a separate grazing let and does not establish a tenancy or title to the farmhouse and garden (A2).",
+          "rec": "EV-0683"
         }
       ],
       "pending": [
@@ -96,15 +100,23 @@
         {
           "t": "A record that the 1939 agreement was relied on in the 1955, 1962 or 1984–87 proceedings.",
           "rec": null
+        },
+        {
+          "t": "The owner reports that the alleged witness has not confirmed witnessing the agreement or the alleged witness name. Obtain and catalogue the source communication before treating this as evidence.",
+          "rec": "MR-0076"
+        },
+        {
+          "t": "Lloyds Banking Group Archives could not identify a matching employee, but said staff records are not extant and it holds no customer or day-to-day branch records. This is inconclusive: it does not prove the alleged witness never existed or did not witness the document. Catalogue the reply.",
+          "rec": null
         }
       ],
       "why": {
         "a": "Two held images differ in visible form (EV-0023 and the research-mirror comparator). Neither is authenticated and no examiner has compared the originals.",
         "b": "No held record shows the 1987 court relied on the 1939 agreement; the judgment does not mention it (EV-0080).",
         "c": "The judgment mentions no signature (EV-0080); the comparator was catalogued on 30 October 2026 (research-mirror comparator).",
-        "d": "Photographs only: page 1 is not held (EV-0023) and the inscription is not authenticated (research-mirror comparator)."
+        "d": "Photographs only: page 1 and the originals are not held; the inscription and alleged witness are not authenticated. The Lloyds search was inconclusive because staff records are not extant."
       },
-      "status": "Held: two photographs. Pending: originals and an examiner",
+      "status": "Two photographs differ in visible form; no examiner. Witness identity and attestation remain unresolved",
       "records": [
         {
           "id": "EV-0023",
@@ -121,6 +133,14 @@
         {
           "id": "MR-0075",
           "href": "/catalogue/?id=MR-0075"
+        },
+        {
+          "id": "EV-0683",
+          "href": "/catalogue/?id=EV-0683"
+        },
+        {
+          "id": "MR-0076",
+          "href": "/catalogue/?id=MR-0076"
         }
       ],
       "rank": 1
@@ -143,6 +163,10 @@
         "d": 0
       },
       "facts": [
+        {
+          "t": "The judgment records a 1949 tenancy for Frederick Buckler after John Williams's arrears. That is distinct from the later 1959 and 1965 offers to Mary; do not collapse them into one tenancy or attribute the 1949 arrangement to Mary.",
+          "rec": "EV-0080"
+        },
         {
           "t": "The 1987 judgment records that WGR's 1959 tenancy offer to Mary was refused. It also recounts a further weekly-tenancy offer in 1965; the original offers and plans are needed to verify their terms and land extent.",
           "rec": "EV-0080"
@@ -336,6 +360,10 @@
         {
           "t": "Compare Linklaters & Paines' 1974 licence correspondence and knowledge with the firm's 1982–83 Form 1E/Form 1C submissions, D23 examination and 12 May 1983 letters. Establish whether the firm acted in both periods and what the registration team knew.",
           "rec": "EV-0147"
+        },
+        {
+          "t": "Overlay the WA231076 and WA240304 original plans separately against the working A1/A2/B/C parcel model. The farmhouse-and-garden identification for A2 and the wider-land identification for WA231076 remain a working reconstruction until the plans and forms are inspected.",
+          "rec": "EV-0161"
         }
       ],
       "why": {
@@ -723,7 +751,7 @@
     },
     {
       "id": "MW-20",
-      "title": "Western Ground Rents: company records",
+      "title": "Western Ground Rents and Mountjoy: company records",
       "era": "post",
       "score": 0,
       "limbs": {
@@ -760,6 +788,10 @@
         {
           "t": "The National Archives company file volume BT 31/87651, 1938–1982 (catalogued, not viewed).",
           "rec": "EV-0701"
+        },
+        {
+          "t": "Companies House reply of 2 December 2026 (not yet linked to a central catalogue record): Mountjoy Ltd (00179977) paper and microfiche records were destroyed between July 2024 and July 2025 and were not transferred to The National Archives; WGR Ltd (00342092) records were destroyed in October 2022. The reply says no company-specific destruction record exists for WGR and supplies two 4 November 2011 Bona Vacantia disclaimers for Mountjoy. Catalogue the reply and attachments before treating them as held evidence.",
+          "rec": null
         }
       ],
       "why": {
@@ -768,7 +800,7 @@
         "c": "Not scored until limb 1 has a held record.",
         "d": "Not scored until limb 1 has a held record."
       },
-      "status": "Companies House reply held; National Archives files not viewed",
+      "status": "WGR archive reply held; later Companies House detail on Mountjoy and WGR awaits catalogue linkage; TNA files not viewed",
       "records": [
         {
           "id": "EV-0249",
@@ -1008,6 +1040,10 @@
         {
           "t": "The writ of possession, execution record and officer's return.",
           "rec": "EV-0034"
+        },
+        {
+          "t": "Overlay the original 1955 order and execution return against the working A1/A2/B/C parcel model. The judgment says the farmhouse and garden were excepted; do not treat the order's 'whole farm' wording as including A2 without the primary plan.",
+          "rec": "EV-0032"
         }
       ],
       "why": {
@@ -1144,6 +1180,202 @@
         }
       ],
       "rank": 15
+    },
+    {
+      "id": "MW-21",
+      "title": "1982–94 archaeology: warning, assessment and later cemetery",
+      "era": "mixed",
+      "score": 0,
+      "limbs": {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 0
+      },
+      "limbs_0_5": {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 0
+      },
+      "facts": [
+        {
+          "t": "EV-0058 identifies a 1 October 1982 GGAT letter or note warning of archaeological sensitivity at Great House Farm. It is a placeholder: the original, scan and transcript are not held; the catalogue says a copy was served on Cadw on 17 September 2026. Its addressee, distribution and exact contents remain unverified.",
+          "rec": "EV-0058"
+        },
+        {
+          "t": "EV-0126 identifies the August 1990 GGAT archaeological assessment for Great House Farm as a primary document held (a 16-page scan was supplied but is not attached to the catalogue entry; no transcript is added). Its NMR reference is 6524751.",
+          "rec": "EV-0126"
+        },
+        {
+          "t": "RCAHMW's 29 September 2026 reply identifies Archive 6048941 as included in the 1990 GGAT assessment and provides the NMR archive context. This is a later archive response, not a substitute for reading the assessment itself.",
+          "rec": "EV-1539"
+        },
+        {
+          "t": "The catalogue identifies the 1994 excavation north of St Dochdwy's, HER GGAT02272s / event GGATE003875, the 2005 Holbrook & Thomas publication and Museum accession records. The full report text has not yet been read.",
+          "rec": "EV-0293"
+        },
+        {
+          "t": "A held Cotswold Archaeological Trust letter dated 4 May 1994 is catalogued as correspondence to the National Museum about the Llandough cemetery. Its transcript is not yet added and the document was identified from its first two pages with medium confidence.",
+          "rec": "EV-0134"
+        },
+        {
+          "t": "EV-0054 is a held copy of April 1980 GGAT / Wales & West Housing Association correspondence about Llandough Roman-villa finds. Its original archive/reference and source context are unverified; it is not evidence that the Roman-villa site was Great House Farm.",
+          "rec": "EV-0054"
+        },
+        {
+          "t": "EV-0068 is a held 18 March 1983 South Wales Echo report about a warehouse fire affecting Glamorgan-Gwent Archaeological Trust finds. The associated research record identifies these as finds from the separate 1978–79 Llandough Roman-villa excavation, not Great House Farm.",
+          "rec": "EV-0068"
+        },
+        {
+          "t": "EV-0899 is a catalogue navigation record for the 1990 GGAT evaluation and 1994 excavation, but its description and transcript are blank; it is a retrieval lead, not independent confirmation.",
+          "rec": "EV-0899"
+        }
+      ],
+      "pending": [
+        {
+          "t": "Obtain the original 1 October 1982 GGAT warning (EV-0058) from Heneb; establish author, addressee, exact wording, attachments, distribution and whether BP, Bute, Cadw or the Council received it before the 1986–87 proceedings.",
+          "rec": "EV-0058"
+        },
+        {
+          "t": "Read the complete 1990 GGAT assessment (EV-0126 / NMR 6524751) page by page. Verify the reported references to disarticulated bone, archaeological potential and recommended action; link exact pages and wording.",
+          "rec": "EV-0126"
+        },
+        {
+          "t": "Obtain and read the complete 27 July 1992 GGAT letter to the Council. The surviving copy is reported incomplete; verify exact wording, recipient and receipt, then catalogue it separately.",
+          "rec": null
+        },
+        {
+          "t": "Read the full Cotswold 1994 letter and Report 94213; reconcile Museum accessions 95.56H and 95.64H without assuming they are the same deposit.",
+          "rec": "EV-0134"
+        },
+        {
+          "t": "Reconcile the 22 November 1931 Cogan Pill letter and Museum objects 63.24/1–2 (spearhead and spur, reported c.1858). The proposed link to Great House Farm / Llandough Church Farm remains an assumption unless the source says so.",
+          "rec": null
+        },
+        {
+          "t": "Keep the separate 1978–79 Llandough Farm Roman-villa excavation (GGAT00768s / GGATE001109, ST 168 732) distinct from Great House Farm (GGAT02038s / GGAT02272s, around ST 168 733). Its possible Iron Age roundhouse, Roman villa and later burials are wider-area context, not proof of the Great House Farm findspot.",
+          "rec": "EV-0054"
+        },
+        {
+          "t": "Keep the separate 1979 excavation on land formerly part of Great House Farm (Museum accession 82.44H / Owen-John 1988) distinct from the 1978–79 Llandough Farm Roman-villa excavation and from the 1994 cemetery.",
+          "rec": null
+        }
+      ],
+      "why": {
+        "a": "No discrepancy in a document or statement is established by these archaeological records.",
+        "b": "The 1 October 1982 warning could pre-date the 1987 judgment, but its original is not held and no receipt by BP or the court is established. The 1990 and 1994 records post-date the judgment.",
+        "c": "A pre-trial document linking BP to the farmhouse archaeology, or showing what the court was told, has not been established. The later burial count cannot itself prove earlier knowledge.",
+        "d": "EV-0058 is a placeholder; EV-0126 is held but not attached or transcribed; the 1992 letter is incomplete; and the 1994 Cotswold letter/report need full review."
+      },
+      "status": "1982 warning placeholder; 1990 assessment held but not transcribed; 1994 records identified; BP/court knowledge not established",
+      "records": [
+        {
+          "id": "EV-0058",
+          "href": "/catalogue/?id=EV-0058"
+        },
+        {
+          "id": "EV-0126",
+          "href": "/catalogue/?id=EV-0126"
+        },
+        {
+          "id": "EV-1539",
+          "href": "/catalogue/?id=EV-1539"
+        },
+        {
+          "id": "EV-0293",
+          "href": "/catalogue/?id=EV-0293"
+        },
+        {
+          "id": "EV-0134",
+          "href": "/catalogue/?id=EV-0134"
+        },
+        {
+          "id": "EV-0054",
+          "href": "/catalogue/?id=EV-0054"
+        },
+        {
+          "id": "EV-0068",
+          "href": "/catalogue/?id=EV-0068"
+        },
+        {
+          "id": "EV-0899",
+          "href": "/catalogue/?id=EV-0899"
+        }
+      ],
+      "rank": 16
+    },
+    {
+      "id": "MW-22",
+      "title": "1986–88 archive gap: Suggett note, 1974 survey and missing correspondence",
+      "era": "mixed",
+      "score": 0,
+      "limbs": {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 0
+      },
+      "limbs_0_5": {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 0
+      },
+      "facts": [
+        {
+          "t": "RCAHMW's 29 September 2026 reply identifies Archive 6048945 as Richard F. Suggett's December 1988 post-demolition note. The reply says the note contains no comment on the reported c.1880 armour find; this is the Commission's account, not inspection of the original note.",
+          "rec": "EV-1539"
+        },
+        {
+          "t": "The same reply identifies Archive 6048941 as included in GGAT's 1990 Great House Farm archaeological assessment, and Archives 6048942 and 6048944 as separate records containing earlier accounts of a reported soldier, horse, lance and shield beneath the dining-room floor. The c.1870 find attribution remains reported, not independently verified.",
+          "rec": "EV-1539"
+        },
+        {
+          "t": "The HER description reproduced in the reply says H. J. Thomas's 1974 survey was incomplete because access difficulties arose from an ownership dispute, and records demolition of the farmhouse and farm buildings on 6 December 1988.",
+          "rec": "EV-1539"
+        },
+        {
+          "t": "The March 1989 Sites and Monuments Record card describes the building as 'destroyed by owners'. This is a later HER record, not a finding about motive or legality.",
+          "rec": "EV-0118"
+        }
+      ],
+      "pending": [
+        {
+          "t": "Obtain and inspect the complete Archive 6048945 (Suggett, December 1988) and all enclosures. Verify the exact wording and context of the reported note that C. N. Johns / Mrs Buckler correspondence had been lost from the file since 1986/87.",
+          "rec": null
+        },
+        {
+          "t": "Obtain Archive 6048943 (H. J. Thomas's 1974 survey and notes), and inspect Archives 6048941, 6048942 and 6048944. Keep each source and reported find episode distinct.",
+          "rec": null
+        },
+        {
+          "t": "Obtain the NA/GL/88/49 and NA/GL/89/208 file schedules, wrappers, loan/handling trail and any records about the missing correspondence or the absence of photographs.",
+          "rec": null
+        },
+        {
+          "t": "Establish whether the reported missing correspondence relates to BP's 1986–87 proceedings or only to the later heritage/demolition file. No link to the 1987 litigation, a defendant, or a deliberate act is presently established.",
+          "rec": null
+        }
+      ],
+      "why": {
+        "a": "The 2026 reply and later HER card identify an archive gap; neither establishes a false statement or dishonest act.",
+        "b": "The 1988 note post-dates the 1987 judgment. Its reported reference to correspondence lost since 1986–87 does not establish that the correspondence was before the court or material to the judgment.",
+        "c": "No actor, cause, intent or chain of custody for the reported missing correspondence is established.",
+        "d": "RCAHMW's reply is held; the underlying Suggett note, 1974 survey and file-handling records remain outstanding."
+      },
+      "status": "RCAHMW reply held; underlying Suggett note and missing correspondence not yet obtained",
+      "records": [
+        {
+          "id": "EV-1539",
+          "href": "/catalogue/?id=EV-1539"
+        },
+        {
+          "id": "EV-0118",
+          "href": "/catalogue/?id=EV-0118"
+        }
+      ],
+      "rank": 17
     }
   ]
 }

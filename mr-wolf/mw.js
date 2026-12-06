@@ -122,7 +122,7 @@
         '<div class="m-next"><h3>Evidence pending (' + r.pending.length + ')</h3>' + items(r.pending, 'fx-p') + '<p class="m-note">Nothing pending counts towards the score.</p></div>' +
         '<h3>The four limbs</h3>' + limbs + '<h3>Catalogue records</h3>' + recs, '#' + r.rank + ' · ' + E(r.id));
       return '<tr data-open="L-' + E(r.id) + '" tabindex="0"><td class="rk">' + (n + 1) + '</td><td class="ld">' + E(r.title) +
-        '<span class="v">' + r.facts.length + ' held · ' + r.pending.length + ' pending' + (r.era === 'post' ? ' · after 1987' : '') + '</span>' + bar(r.score, MAX, TRIAGE) +
+        '<span class="v">' + r.facts.length + ' held · ' + r.pending.length + ' pending' + (r.era === 'post' ? ' · after 1987' : (r.era === 'mixed' ? ' · pre- and post-1987' : '')) + '</span>' + bar(r.score, MAX, TRIAGE) +
         '</td><td class="n"><b>' + r.score + '</b></td></tr>';
     }).join('');
 

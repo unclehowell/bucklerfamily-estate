@@ -1,7 +1,7 @@
 {
   "schema": "cedwyn_mr_wolf_evidence_links/v1",
-  "version": "4.1.0",
-  "updated": "2026-11-17",
+  "version": "4.2.0",
+  "updated": "2026-12-06",
   "note": "One row per relationship between a legal node and a record. A record can sit on several nodes with a different relevance and strength on each. Strength is assessed against that node's requirement only.",
   "relations": {
     "supports": "Supports",
@@ -1206,6 +1206,76 @@
         "date": "2026-11-17",
         "by": "Mr Wolf 4.1 source verification"
       }
+    },
+    {
+      "node": "F2",
+      "record": "MR-0076",
+      "relation": "missing",
+      "strength": "grey",
+      "reason": "The alleged witness's identity and attestation remain unresolved. The owner reports that the person has not confirmed witnessing the agreement or the alleged name; the source communication must be obtained and catalogued. This is not proof of forgery."
+    },
+    {
+      "node": "G1",
+      "record": "EV-1539",
+      "relation": "neutral",
+      "strength": "green",
+      "reason": "RCAHMW's 29 September 2026 reply identifies the NMR archive records for Great House Farm, including Suggett's 1988 note and the 1990 GGAT assessment. This shows later institutional custody and record references only."
+    },
+    {
+      "node": "G2",
+      "record": "EV-1539",
+      "relation": "neutral",
+      "strength": "orange",
+      "reason": "The reply reports no separate correspondence records for the site and identifies the 1988 Suggett note. The underlying note, missing correspondence, handling history and cause of loss remain unverified; no deliberate concealment is established."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0293",
+      "relation": "neutral",
+      "strength": "green",
+      "reason": "The catalogue identifies official HER and Museum records and the 2005 publication for the 1994 excavation. These are later archaeological records, not proof of what was known in 1987."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0134",
+      "relation": "neutral",
+      "strength": "orange",
+      "reason": "A held 4 May 1994 Cotswold letter is identified, but its transcript is not yet added and the document was only partly identified. It cannot yet support a detailed conclusion."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0899",
+      "relation": "neutral",
+      "strength": "orange",
+      "reason": "The catalogue entry points to the 1990 evaluation and 1994 excavation but has no description or transcript. It is a retrieval lead only."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0058",
+      "relation": "neutral",
+      "strength": "orange",
+      "reason": "The catalogue identifies a 1 October 1982 GGAT warning about archaeological sensitivity at Great House Farm, but the original, scan and transcript are not held. Its addressee, distribution and content are unverified."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0126",
+      "relation": "neutral",
+      "strength": "orange",
+      "reason": "The 1990 GGAT assessment is catalogued as a primary document held, but the scan is not attached to the catalogue entry and no transcript is available. It post-dates the 1987 judgment."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0054",
+      "relation": "neutral",
+      "strength": "orange",
+      "reason": "The April 1980 correspondence concerns Llandough Roman-villa finds; original archive/reference and source context are unverified. It must not be conflated with Great House Farm."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0068",
+      "relation": "neutral",
+      "strength": "green",
+      "reason": "The 1983 newspaper report records a warehouse fire affecting GGAT finds. The associated research identifies the finds as from the separate Llandough Roman-villa excavation, not Great House Farm."
     }
   ]
 }

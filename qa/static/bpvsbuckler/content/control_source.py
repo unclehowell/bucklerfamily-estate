@@ -23,7 +23,7 @@ shown as overdue by the page itself.
 import json
 import os
 
-AS_AT = '2026-10-07'
+AS_AT = '2026-12-05'
 SITE = 'https://bpvsbuckler.bucklerfamily.estate'
 WIKI = 'https://greathousefarmwiki.wordpress.com'
 RAC = WIKI + '/records-access-chronology/'
@@ -172,10 +172,11 @@ PARTIES = [
       ),
     P('tna', 'The National Archives', 'heritage',
       L('foi', 'CAS-347296-M0V4Y1', 'Existence, transfer and disposal of records',
-        'd|18 Feb; widened 13 Aug, 20 Aug, 2 Sep', 'd', 'd|23 Sep|House of Lords judicial papers, transfer paperwork, NFS, War Ag',
-        'u|drafted 28 Sep; wiki lists it open on 2 Oct; confirm it was sent', 'a', 'a', 'a', 'a', url=RAC),
+        'd|13 Aug|request received', 'd|acknowledged', 'd|23 Sep|partial disclosure: Judicial Papers A–C 1–63; three redacted transfer/release schedules',
+        'd|25 Sep|internal review requested', 'd|18 Nov (received 2 Dec)|review completed; relocation list supplied 22 Sep 2025; exact physical move date unknown; 20 May 2026 is Discovery publication; audit searches 2 Sep; earlier search limited to four terms and PRO/RW',
+        'a', 'a', 'a', url=RAC),
       L('rec', 'YHL/PO/JO/10/11/2536', 'House of Lords bundle, National Farm Survey, War Ag minutes',
-        'd|Feb–Sep', 'd|23 Sep', 'y|visit Kew or order copies', 'a'),
+        'd|Feb–Sep', 'd|23 Sep|identified in Judicial Papers A–C 1–63', 'y|inspect at Kew; four working days’ production notice; no paid copy order authorised', 'd|18 Nov|TNA confirms collection relocated from Parliamentary Archives; Item 19 contents still uninspected'),
       L('pres', '28 Sep notice', 'Keep transferred and judicial records',
         'd|28 Sep', 'u|no acknowledgement recorded', 'a'),
       ),

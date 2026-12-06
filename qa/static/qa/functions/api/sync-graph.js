@@ -1,4 +1,4 @@
-// The Q&A Hall is now generated from this repository's static/qa/kb.json and
+// The Q&A is now generated from this repository's static/qa/kb.json and
 // static/qa/api/qa.json by the daily GitHub Actions release. The former graph
 // import from the Datro repository has been retired; the public API uses the
 // released JSON snapshot and no longer imports Q&A data from another project.
