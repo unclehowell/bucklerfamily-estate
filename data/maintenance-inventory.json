@@ -2,14 +2,16 @@
   "schema": "bucklerfamily.maintenance-inventory/v1",
   "generated_from": [
     "split-repos.json",
-    "dist/webapps/index.json"
+    "data/site-areas.json",
+    "themes.json",
+    "data/nav-aliases.json",
+    "data/coming-soon.json"
   ],
   "navigation_contract": "59 visitor-facing slots; separate from maintenance app count",
   "manifest_entries": 75,
   "unique_repositories": 73,
   "deploy_repo_repositories": 72,
   "manual_review_repositories": 1,
-  "nav_manifest_reconstruction_valid": true,
   "order": "mapped NAV slot ascending; unmapped applications alphabetical",
   "apps": [
     {
@@ -1178,5 +1180,7 @@
         "unclehowell/cedwyn-patagonia"
       ]
     }
-  }
+  },
+  "generation_status": "bootstrap source reconstruction; regenerate from dist/webapps/index.json before activation",
+  "source_nav_reconstruction_valid": true
 }
