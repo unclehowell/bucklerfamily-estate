@@ -186,9 +186,9 @@ async function catalogue(req, env, url) {
   async function cachePublic(response, ttl) {
     if (response.status !== 200) return response;
     const headers = new Headers(response.headers);
-    headers.set("cache-control", "public, max-age=300");
+    headers.set("cache-control", "public, max-age=" + ttl);
     const stored = new Response(response.body, { status: response.status, headers });
-    try { await edge.put(cacheKey, stored.clone(), { expirationTtl: ttl }); } catch (e) { /* best-effort edge cache */ }
+    try { await edge.put(cacheKey, stored.clone()); } catch (e) { /* best-effort edge cache */ }
     return stored;
   }
   const m = url.pathname.match(/^\/api\/catalogue\/([A-Za-z0-9._-]+)\/?$/);
