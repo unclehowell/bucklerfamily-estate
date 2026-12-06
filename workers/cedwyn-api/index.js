@@ -174,6 +174,23 @@ async function catKinds(env) {
   return v;
 }
 async function catalogue(req, env, url) {
+  // Public catalogue responses are read-only. Cache them at the edge as well as in
+  // browsers: max-age alone does not populate the Workers Cache API. Without this,
+  // every record opened in every session spends D1 row reads again.
+  const edge = caches.default;
+  const cacheKey = new Request(url.toString(), { method: "GET" });
+  try {
+    const hit = await edge.match(cacheKey);
+    if (hit) return hit;
+  } catch (e) { /* cache failure must not make the catalogue unavailable */ }
+  async function cachePublic(response, ttl) {
+    if (response.status !== 200) return response;
+    const headers = new Headers(response.headers);
+    headers.set("cache-control", "public, max-age=" + ttl);
+    const stored = new Response(response.body, { status: response.status, headers });
+    try { await edge.put(cacheKey, stored.clone()); } catch (e) { /* best-effort edge cache */ }
+    return stored;
+  }
   const m = url.pathname.match(/^\/api\/catalogue\/([A-Za-z0-9._-]+)\/?$/);
   if (m) {
     const id = m[1].toUpperCase().startsWith("GHF-") ? null : m[1];
@@ -182,21 +199,21 @@ async function catalogue(req, env, url) {
     if (!r) return J({ error: "not found" }, 404);
     // 1.0.4 (D1 read cap): two indexed lookups (PK prefix on src, core_links_dst on dst) instead of one OR scan of core_links; same rows for a public item.
     const links = (await env.DB.prepare("SELECT l.src, l.dst, l.rel FROM core_links l LEFT JOIN core_items b ON b.id=l.dst WHERE l.src=? AND COALESCE(b.public,1)=1 UNION ALL SELECT l.src, l.dst, l.rel FROM core_links l LEFT JOIN core_items a ON a.id=l.src WHERE l.dst=? AND l.src<>? AND COALESCE(a.public,1)=1").bind(r.id, r.id, r.id).all()).results;
-    return J({ item: row(r), links }, 200, { "cache-control": "public, max-age=300" });
+    return cachePublic(J({ item: row(r), links }, 200, { "cache-control": "public, max-age=300" }), 21600);
   }
   const kind = url.searchParams.get("kind"), qq = url.searchParams.get("q");
   const lim = Math.min(+(url.searchParams.get("limit") || 50), 500), off = Math.max(+(url.searchParams.get("offset") || 0), 0);
   let w = "public=1", a = [];
   if (kind) { w += " AND kind=?"; a.push(kind); }
   if (qq) { w += " AND (title LIKE ? OR id LIKE ? OR alias LIKE ?)"; a.push("%" + qq + "%", qq + "%", qq + "%"); }
-  // 1.0.4 (D1 read cap): the per-kind counts are read once a minute per location (each read scans every row); the total comes
-  // from them unless a search term is given; the item rows themselves are always read live.
+  // Counts are memoised separately; cache each public listing/search response to avoid
+  // repeating the full row scan for every identical visitor request.
   const [cnt, items, kinds] = await Promise.all([
     qq ? env.DB.prepare("SELECT COUNT(*) n FROM core_items WHERE " + w).bind(...a).first() : null,
     env.DB.prepare("SELECT " + PUB + " FROM core_items WHERE " + w + " ORDER BY kind, date_sort LIMIT ? OFFSET ?").bind(...a, lim, off).all(),
     catKinds(env)]);
   const total = cnt ? cnt.n : kind ? ((kinds.results.find(k => k.kind === kind) || {}).n || 0) : kinds.results.reduce((s, k) => s + k.n, 0);
-  return J({ db: "cedwyn core catalogue (phase 1)", kinds: kinds.results, total: total, limit: lim, offset: off, items: items.results.map(row) }, 200, { "cache-control": "public, max-age=300" });
+  return cachePublic(J({ db: "cedwyn core catalogue (phase 1)", kinds: kinds.results, total: total, limit: lim, offset: off, items: items.results.map(row) }, 200, { "cache-control": "public, max-age=300" }), 600);
 }
 
 // --- membership: a £49.99/month subscription (Academy, or the Case Office plan) makes a browser a member ---
