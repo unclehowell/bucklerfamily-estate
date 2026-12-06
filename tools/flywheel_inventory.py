@@ -52,6 +52,11 @@ def build(split_doc: dict, nav_doc: dict) -> dict:
         item["deployment_status"] = "configured" if item["deploy"] == "repo" else "manual-review"
         apps.append(item)
     apps.sort(key=lambda x: (x["nav_slot"] is None, x["nav_slot"] or 999, x["app"].casefold(), x["repo"]))
+    slot_groups = {}
+    for item in apps:
+        if item["nav_slot"] is not None:
+            slot_groups.setdefault(str(item["nav_slot"]), []).append(item["repo"])
+    mapped_slots = sorted(int(slot) for slot in slot_groups)
     return {
         "schema": "bucklerfamily.maintenance-inventory/v1",
         "generated_from": ["split-repos.json", "dist/webapps/index.json"],
@@ -61,6 +66,13 @@ def build(split_doc: dict, nav_doc: dict) -> dict:
         "unique_repositories": len(apps),
         "deploy_repo_repositories": sum(x["deploy"] == "repo" for x in apps),
         "manual_review_repositories": sum(x["deploy"] != "repo" for x in apps),
+        "mapped_repositories": sum(x["nav_slot"] is not None for x in apps),
+        "unmapped_repositories": sum(x["nav_slot"] is None for x in apps),
+        "nav_slot_coverage": {
+            "distinct_slots_mapped": len(mapped_slots),
+            "missing_slots": [slot for slot in range(1, 60) if slot not in mapped_slots],
+            "shared_slots": {slot: repos for slot, repos in slot_groups.items() if len(repos) > 1}
+        },
         "order": "mapped NAV slot ascending; unmapped applications alphabetical",
         "apps": apps
     }
