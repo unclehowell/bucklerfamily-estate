@@ -1,8 +1,8 @@
 # Intellectual property and licence notice
 
-**Rights holder and sole licensing authority:** Williams–Buckler Family Estate and Trust.
+**Rights holders and sole licensing authority:** the trustee(s) from time to time of the Williams–Buckler Family Estate and Trust, acting in their capacity as trustees.
 
-Copyright © Williams–Buckler Family Estate and Trust, in respect of original Family Materials and intellectual-property rights owned by or lawfully vested in it. All such rights are reserved.
+Copyright notice: the trustee(s) from time to time of the Williams–Buckler Family Estate and Trust hold copyright only in original Family Materials validly assigned to or otherwise vested in them on the trusts of the Family Estate. All such rights are reserved.
 
 ## Scope
 
@@ -10,7 +10,7 @@ This repository is a mixed archive/build project. The trustee(s) from time to ti
 
 DATRO CONSORTIUM LIMITED is not the Family IP rights holder, copyright owner, database-right holder or licensor. Any separate technical, hosting, administrative, payment-processing, merchant-of-record or data-controller function does not transfer or confer Family intellectual-property rights or authority to grant, transfer, vary or revoke a licence.
 
-This notice does not grant an open-source licence to Family-owned Materials. No permission beyond acts the law permits is granted by publication of this repository. Any licence must be in writing and issued by the Williams–Buckler Family Estate and Trust, or by a representative expressly authorised by it in writing. Full terms and licence applications are at:
+This notice does not grant an open-source licence to Family-owned Materials. No permission beyond acts the law permits is granted by publication of this repository. Any licence must be in writing and issued by the trustee(s) in their capacity as trustees of the Williams–Buckler Family Estate and Trust, or by a representative they have expressly authorised in accordance with the trust instrument. Full terms and licence applications are at:
 
 - Rights and licence terms: https://bucklerfamily.estate/licence/
 - Licence enquiries: https://bucklerfamily.estate/enquire/
