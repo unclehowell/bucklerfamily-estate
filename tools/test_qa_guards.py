@@ -33,7 +33,7 @@ REDIRECTS = ('/wales/tour /wales/#stop-1 301\n'
 
 def page(attrs=True, beta=True, alpha_answered='#Cadw', dup=False, marker=True):
     h = '<html lang="en"%s><body>' % (' data-cw-noclip data-cw-nolevels' if attrs else '')
-    h += ('<input id="q" type="search"><div id="stats"></div><div id="list">' if marker else '<div id="list">')
+    h += ('<input id="qx" type="search"><div id="stats"></div><div id="list">' if marker else '<div id="list">')
     h += ('<button class="tg" data-ft="Cadw">#Cadw<span>1</span></button>'
           '<button class="tg" data-ft="Heneb">#Heneb<span>1</span></button>')
     a1 = ('<article class="q" id="q-alpha" data-tags="Cadw" data-st="ans"><h3>Alpha?</h3>'
