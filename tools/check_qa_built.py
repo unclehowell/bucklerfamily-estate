@@ -23,8 +23,9 @@ plus the manual/agent rendered-layer runbook.
 Fails closed (exit 1): dist/qa/questions.json missing/unparseable/empty; canonical page
 missing, markerless, or with any ID/chip multiset mismatch or wrong class="tg" total;
 dist/_redirects missing or lacking either generic section rewrite (a lost rule means dead
-aliases on publish); no Q&A page found at all. Any REAL dist/<section>/qa/index.html that
-ever materializes with id="qx" is checked too.
+aliases on publish); no Q&A page found at all. The current Q&A template marker is the
+search input id="q" together with the stats and list containers; the retired id="qx"
+wrapper remains accepted for compatible legacy copies.
 
 Usage: python3 tools/check_qa_built.py [dist]"""
 import argparse, json, pathlib, sys
@@ -36,6 +37,14 @@ REQUIRED_REWRITES = [
     '/wales/:theme/* /:theme/:splat 200',
     '/argentina/:theme/* /:theme/:splat 200',
 ]   # tools/sections.py step 5 - the routes behind /wales/qa/ and /argentina/qa/
+
+def has_qa_marker(text):
+    """Recognise both the current search/stats/list template and the legacy wrapper."""
+    legacy = 'id="qx"' in text
+    current = ('id="q"' in text and 'id="stats"' in text and 'id="list"' in text
+               and ('type="search"' in text or "type='search'" in text))
+    return legacy or current
+
 
 def main():
     ap = argparse.ArgumentParser(description='Build-time Q&A completeness guard.')
@@ -63,19 +72,19 @@ def main():
         print('FAIL qa/index.html             canonical page missing')
     else:
         txt = canon.read_text(errors='ignore')
-        if 'id="qx"' not in txt:
-            failures.append('qa/index.html: expected Q&A app marker id="qx" absent (template replaced?)')
-            print('FAIL qa/index.html             marker id="qx" absent')
+        if not has_qa_marker(txt):
+            failures.append('qa/index.html: current Q&A search/stats/list marker or legacy id="qx" wrapper absent (template replaced?)')
+            print('FAIL qa/index.html             Q&A template marker absent')
         else:
             pages['qa/index.html'] = txt
     for p in sorted(dist.glob('*/qa/index.html')) + sorted(dist.glob('*/*/qa/index.html')):
         rel = p.relative_to(dist).as_posix()
         if rel not in pages and p.is_file():
             txt = p.read_text(errors='ignore')
-            if 'id="qx"' in txt:
+            if has_qa_marker(txt):
                 pages[rel] = txt
     if not pages:
-        print('FAIL: no dist Q&A page with id="qx" found - nothing was checked')
+        print('FAIL: no recognised dist Q&A page found - nothing was checked')
         return 1
 
     rd = dist / '_redirects'
