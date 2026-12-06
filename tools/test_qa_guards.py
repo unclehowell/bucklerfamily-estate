@@ -157,15 +157,16 @@ def main():
     qa_dist = tmp / 'dist-renderer'
     write(qa_dist / 'email' / 'view' / 'index.json', json.dumps(INDEX))
     current_template = ('<html lang="en"><head><title>Questions</title></head><body>'
-                        '<main class="wrap"><input id="q" type="search"><div id="stats"></div>'
-                        '<div id="list"></div></main></body></html>')
+                        '<header><input id="q" type="search"><div class="stats" id="stats"></div></header>'
+                        '<main class="wrap"><div id="list"></div></main></body></html>')
     write(qa_dist / 'qa' / 'index.html', current_template)
     write(qa_dist / 'qa' / 'static' / 'qa' / 'index.html', current_template)
     write(qa_dist / '_redirects', REDIRECTS)
     qa_questions.run(qa_dist)
     renderer_pages = [qa_dist / 'qa' / 'index.html', qa_dist / 'qa' / 'static' / 'qa' / 'index.html']
     renderer_ok = all(p.is_file() and 'data-cw-noclip' in p.read_text()
-                      and 'data-cw-nolevels' in p.read_text() and 'id="q-alpha"' in p.read_text()
+                      and 'data-cw-nolevels' in p.read_text() and 'id="q"' in p.read_text()
+                      and 'id="qx"' in p.read_text() and 'id="q-alpha"' in p.read_text()
                       and 'id="q-beta"' in p.read_text() for p in renderer_pages)
     write(qa_root / 'web' / '_cedwyn' / 'cw-graph.js', CW)
 
