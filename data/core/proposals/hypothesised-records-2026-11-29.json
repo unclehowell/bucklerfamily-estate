@@ -1,0 +1,272 @@
+{
+ "schema": "cedwyn-proposal/0.1.0",
+ "kind": "catalogue_change_proposal",
+ "created": "2026-11-29",
+ "title": "Hypothesised records: what should exist, or has existed, to test the title-theory H1 (owner request, 29 Nov 2026)",
+ "note": "Add-only proposal at the owner's request of 29 Nov 2026. Each line is a record that is believed to exist or to have existed, or that should be made, to test the working hypotheses in data/title-theory.json (mainly H1). None has been seen. Status 'PENDING RETRIEVAL — HYPOTHESISED' means exactly that: a working theory, not a finding. Each line states what the record would show either way and what cuts against the theory. No record IDs are minted here; the catalogue importer assigns MR- ids. No existing record is changed. Checked against the live catalogue (86 missing records, MR-0001 to MR-0086) on 29 Nov 2026 so as not to duplicate.",
+ "status_legend": {
+  "PENDING RETRIEVAL — HYPOTHESISED": "believed to exist or have existed; not located or seen",
+  "SHOULD BE MADE — NOT YET COMMISSIONED": "a record that does not exist yet and would have to be created",
+  "HELD BY FAMILY — PENDING CATALOGUE DESCRIPTION": "in private family hands; not yet described"
+ },
+ "proposed_kind": "missing_record",
+ "records": [
+  {
+   "key": "1928-completion-conveyance",
+   "title": "Conveyance completing the 1877 agreement, c.1928, house parcel (Bute estate to John Williams), with plan",
+   "date_display": "c.1928",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "Bute estate papers (Glamorgan Archives DBDT; National Library of Wales Bute Estate Records)",
+    "family papers"
+   ],
+   "why_we_believe_it_exists": "If the house parcel passed in fee simple under the 1877 agreement (MR-0002, EV-0006, EV-0008), a conveyance or completion instrument should exist. Rent for the house parcel is believed to stop in 1928 (MR-0004).",
+   "would_show": "Whether the house parcel left the Bute estate before the 1938 sale to Western Ground Rents (MR-0005), and on what boundaries.",
+   "cuts_against": "The 1938 sale (MR-0005), the 1949 surrender and re-grant (MR-0007), the 1955 and 1962 orders and the 1987 judgment all proceed on the basis that the land was let. Any 1928 conveyance has to be reconciled with those records.",
+   "basis": "Family testimony: the owner's working theory, stated in conversation on 29 Nov 2026 (not a record).",
+   "refs": [
+    "MR-0002",
+    "MR-0004",
+    "MR-0005",
+    "MR-0007",
+    "EV-0006",
+    "EV-0008"
+   ]
+  },
+  {
+   "key": "1928-particulars-delivered",
+   "title": "Stamp-office 'particulars delivered' record for a c.1928 conveyance on sale at Llandough",
+   "date_display": "c.1928",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "The National Archives (Inland Revenue valuation office records)",
+    "Valuation Office Agency"
+   ],
+   "why_we_believe_it_exists": "Under the Finance (1909-10) Act 1910, conveyances on sale were delivered with particulars to the Inland Revenue. If a c.1928 sale took place, a particulars record may survive. Companion to MR-0016 (1938, 1969, 1975).",
+   "would_show": "Parties, date, consideration and land of any c.1928 transfer, independently of the deed itself.",
+   "cuts_against": "Most particulars-delivered forms of this period were not kept. A nil return would not show that no sale took place.",
+   "basis": "Working hypothesis derived from the owner's 1928 freehold theory.",
+   "refs": [
+    "MR-0016"
+   ]
+  },
+  {
+   "key": "rentals-1924-1938",
+   "title": "Bute and Mountjoy Ltd estate rent ledgers for Llandough, 1924-1938 (Great House / Tŷ Mawr entries)",
+   "date_display": "1924-1938",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "National Library of Wales, Bute Estate Records",
+    "Glamorgan Archives (DBDT; Stephenson & Alexander records)"
+   ],
+   "why_we_believe_it_exists": "The Bute estate kept continuous rentals (EV-0278 to 1934; MR-0085 to 1893). Mountjoy Ltd held the Vale estate before the 1938 sale (cedwyn-research#75).",
+   "would_show": "Whether rent for the house parcel was charged, paid or written off after 1928, and how the house and the fields were entered (one holding or two).",
+   "cuts_against": "If the ledgers carry the house as let and paid after 1928, that undercuts the 1928 freehold theory.",
+   "basis": "Working hypothesis; rental series known to exist to 1934.",
+   "refs": [
+    "EV-0278",
+    "MR-0085",
+    "MR-0004"
+   ]
+  },
+  {
+   "key": "rating-valuation-lists-1929-1939",
+   "title": "Rating valuation lists, Penarth Rural District, 1929-1939: owner and occupier of Great House Farm",
+   "date_display": "1929-1939",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "Glamorgan Archives (Penarth Rural District / Vale records)",
+    "Valuation Office Agency"
+   ],
+   "why_we_believe_it_exists": "The Rating and Valuation Act 1925 required valuation lists naming the occupier and usually the owner of every hereditament.",
+   "would_show": "Who the rating authority recorded as owner of the house and of the fields after 1928, and whether they were one hereditament or two.",
+   "cuts_against": "Owner columns were often left blank or filled from the estate office. Either result needs another record to confirm it.",
+   "basis": "Working hypothesis.",
+   "refs": [
+    "MR-0048",
+    "MR-0047"
+   ]
+  },
+  {
+   "key": "electoral-registers-freehold-qualification",
+   "title": "Glamorgan county poll books and electoral registers recording a freehold qualification at Llandough for a Williams, 1789-1915",
+   "date_display": "1789-1915",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "Glamorgan Archives",
+    "National Library of Wales",
+    "Cardiff Central Library (local studies)"
+   ],
+   "why_we_believe_it_exists": "County voters had to show a property qualification. Registers from 1832 state the nature of each voter's qualification (for example 'freehold house and land'), and poll books list who voted as freeholders.",
+   "would_show": "Whether a Williams of Llandough-juxta-Penarth voted or registered as a freeholder before 1918. This is a direct test of the family's freehold from 1667 (MR-0001).",
+   "cuts_against": "A tenant could qualify as an occupier at £50 a year from 1832. A Williams entry as occupier or tenant would cut against the freehold claim, and so would no entry.",
+   "basis": "Working hypothesis.",
+   "refs": [
+    "MR-0001"
+   ]
+  },
+  {
+   "key": "lloyds-1939-security-register",
+   "title": "Lloyds Bank branch record of the May 1939 agreement: attestation, safe custody or securities register",
+   "date_display": "1939",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "Lloyds Banking Group Archives"
+   ],
+   "why_we_believe_it_exists": "The family's account is that a Lloyds Bank official witnessed the May 1939 agreement (EV-0023). A branch may also have recorded deeds held in custody or as security. MR-0076 covers the witness's staff record, which the archive reports does not survive.",
+   "would_show": "When, where and for whom the agreement was executed, independently of the document.",
+   "cuts_against": "Branch registers of this date rarely survive. A nil return does not test the signature.",
+   "basis": "Family testimony: the owner's working theory, stated in conversation on 29 Nov 2026 (not a record). Lloyds Bank as witness: owner statement.",
+   "refs": [
+    "EV-0023",
+    "MR-0075",
+    "MR-0076"
+   ]
+  },
+  {
+   "key": "signature-examination-1939",
+   "title": "Forensic document examination comparing the signature on the May 1939 agreement with known signatures of John Williams",
+   "date_display": "not yet made",
+   "status": "SHOULD BE MADE — NOT YET COMMISSIONED",
+   "holder_candidates": [
+    "an independent forensic document examiner (to be instructed by the family's advisers)"
+   ],
+   "why_we_believe_it_exists": "The family disputes the signature on the 1939 agreement (title-theory H1). A comparison needs the original (EV-0023) and a set of known signatures (MR-0075).",
+   "would_show": "Whether the signature is consistent with John Williams's known hand. Only an expert report could carry that point in court.",
+   "cuts_against": "Examiners need originals and enough comparison material. Until MR-0075 is found, no reliable comparison is possible, and a family view of the signature is not evidence of it.",
+   "basis": "Family testimony: the owner's working theory, stated in conversation on 29 Nov 2026 (not a record).",
+   "refs": [
+    "EV-0023",
+    "MR-0075",
+    "MR-0076"
+   ]
+  },
+  {
+   "key": "family-1939-counterpart",
+   "title": "Family-held copy or counterpart of the May 1939 agreement, salvaged from the house before its demolition in 1988",
+   "date_display": "1939 (salvaged 1988)",
+   "status": "HELD BY FAMILY — PENDING CATALOGUE DESCRIPTION",
+   "holder_candidates": [
+    "the family (private)"
+   ],
+   "why_we_believe_it_exists": "The owner states that a family heirloom bearing on the 1939 agreement was salvaged from the house before its demolition in 1988.",
+   "would_show": "Whether the family's copy and the archive copy (EV-0023, DBDT123/7) match in text, plan and signatures.",
+   "cuts_against": "If it is the same document as EV-0023, record it as a location on EV-0023 rather than as a new record (one label, one record).",
+   "basis": "Family testimony: the owner's working theory, stated in conversation on 29 Nov 2026 (not a record).",
+   "refs": [
+    "EV-0023"
+   ]
+  },
+  {
+   "key": "1971-os-change-request",
+   "title": "Request or correspondence that led to the 1971 Ordnance Survey change at Tŷ Mawr (landowner, agent or surveyor's side)",
+   "date_display": "c.1970-1971",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "Ordnance Survey",
+    "BP Archive (post-1954 records closed to external access)",
+    "the landowner's surveyors"
+   ],
+   "why_we_believe_it_exists": "MR-0019 asks for OS's own revision record. If the change followed a request from the landowner or its agents, the request would sit on the requester's side as well.",
+   "would_show": "Who asked for the change and why, or that it was routine OS revision.",
+   "cuts_against": "Most OS revisions came from OS surveyors' own field revision, not from owners. A change in 1971 is not by itself evidence that anyone asked for it.",
+   "basis": "Family testimony: the owner's working theory, stated in conversation on 29 Nov 2026 (not a record). (1971 OS alteration attributed to BP by the owner).",
+   "refs": [
+    "MR-0019",
+    "MR-0018"
+   ]
+  },
+  {
+   "key": "1962-warrant-return",
+   "title": "Warrant of possession and bailiff's return under the Cardiff County Court order of 11 December 1962 (farmhouse and garden)",
+   "date_display": "1962-1974",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "Glamorgan Archives (Cardiff County Court records, ACA)",
+    "HM Courts & Tribunals Service"
+   ],
+   "why_we_believe_it_exists": "A county court possession order is enforced by warrant. The 1974 application for leave to enforce (MR-0012) implies that no warrant was executed in 1962-74. The plaint and warrant books would record any issue and the bailiff's return.",
+   "would_show": "Whether the 1962 order was ever enforced against the house and garden, and what property description the warrant used.",
+   "cuts_against": "An unenforced order still binds unless set aside. Non-enforcement is not on its own evidence that the order was invalid.",
+   "basis": "Family testimony: the owner's working theory, stated in conversation on 29 Nov 2026 (not a record). Companion to MR-0011, MR-0012 and EV-0030.",
+   "refs": [
+    "MR-0011",
+    "MR-0012",
+    "EV-0030",
+    "EV-0034"
+   ]
+  },
+  {
+   "key": "1815-enrolled-bargain-sale",
+   "title": "Bargain and sale enrolled in the Court of Common Pleas, 10 February 1815 (Bute Glamorgan estate), possibly on CP 40/3892",
+   "date_display": "1815-02-10",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "The National Archives (CP 40/3892; index IND 1/6581)"
+   ],
+   "why_we_believe_it_exists": "The 1818 Bute marriage settlement (Bedfordshire Archives LHE31/16) recites a bargain and sale enrolled in Common Pleas on 10 February 1815. CP 40/3892 is the Chief Justice's roll for Hilary term 1815 (cedwyn-research#82).",
+   "would_show": "What Glamorgan land passed in 1815, and between whom, after the 1st Marquess's death.",
+   "cuts_against": "The roll may not hold this deed, and the deed may not name Llandough or the house.",
+   "basis": "Working hypothesis from a catalogue recital.",
+   "refs": []
+  },
+  {
+   "key": "2nd-marquess-buyback",
+   "title": "Conveyance by which the 2nd Marquess of Bute bought back the 1st Marquess's Glamorgan purchases (reported price £32,000)",
+   "date_display": "c.1815-1830",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "National Library of Wales, Bute Estate Records",
+    "Glamorgan Archives (DA/DB)",
+    "Mount Stuart"
+   ],
+   "why_we_believe_it_exists": "Glamorgan Archives' Bute collection histories report that the 1st Marquess's personal purchases (1780-1814) were left away from his heir and bought back by the 2nd Marquess for £32,000 (cedwyn-research#82).",
+   "would_show": "Whether the Llandough and Cogan purchases of 1793 (EV-0867, EV-0859) were in the bought-back estate, and any schedule of freeholders or tenants.",
+   "cuts_against": "The deed may cover only the lands bought in 1793 and never name the house.",
+   "basis": "Reported by one catalogue description; deed not found in TNA Discovery (29 Nov 2026).",
+   "refs": [
+    "EV-0867",
+    "EV-0859"
+   ]
+  },
+  {
+   "key": "john-williams-probate",
+   "title": "Death registration and probate or estate duty papers for John Williams of Great House Farm (born c.1867)",
+   "date_display": "date of death to be confirmed",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "General Register Office",
+    "Probate Service (Principal Registry)",
+    "The National Archives (estate duty records)"
+   ],
+   "why_we_believe_it_exists": "Every death was registered. If John Williams held the house parcel in fee simple, it would pass by his will or intestacy and appear in any estate duty account as real property.",
+   "would_show": "Whether his estate included freehold land at Llandough.",
+   "cuts_against": "A grant may not have been taken out. An estate listed without land would cut against the 1928 freehold theory.",
+   "basis": "Working hypothesis.",
+   "refs": [
+    "MR-0054",
+    "MR-0075"
+   ]
+  },
+  {
+   "key": "wa240304-occupation-enquiry",
+   "title": "HM Land Registry requisitions and any occupation enquiry or inspection on first registration of WA240304 (farmhouse), 1983",
+   "date_display": "1983",
+   "status": "PENDING RETRIEVAL — HYPOTHESISED",
+   "holder_candidates": [
+    "HM Land Registry"
+   ],
+   "why_we_believe_it_exists": "On first registration the registry can raise requisitions and ask about anyone in occupation. MR-0020 asks for these for WA231076; the WA240304 file items held so far (EV-0063 to EV-0070) do not include them.",
+   "would_show": "Whether the registry was told of, or asked about, the family's occupation of the house when it registered WA240304.",
+   "cuts_against": "Item 11 of the file is a Form 1C application with a solicitor's certificate of title (EV-0063). That points to registration on documentary title, not on a statement of possession. The registry may have made no occupation enquiry at all.",
+   "basis": "Family testimony: the owner's working theory, stated in conversation on 29 Nov 2026 (not a record). (1983 registration without notice of the family's occupation since 1667).",
+   "refs": [
+    "MR-0020",
+    "MR-0021",
+    "EV-0063",
+    "EV-0065",
+    "EV-0066"
+   ]
+  }
+ ]
+}
