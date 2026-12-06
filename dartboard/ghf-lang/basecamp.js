@@ -865,7 +865,8 @@
       ".ghf-lf a{color:#eaeaea!important;text-decoration:underline!important;margin:0 6px;display:inline-block;padding:3px 0;font:inherit!important}.ghf-lf a:focus-visible{outline:2px solid #f2c94c;outline-offset:2px}@media print{.ghf-lf{padding-bottom:16px!important}}";
     (document.head || document.documentElement).appendChild(st);
     var f = el("footer", "ghf-lf ghf-ui"); f.setAttribute("data-ghf-legal-foot", "1");
-    var p1 = el("p"); p1.appendChild(el("b", null, "\u00a9 Williams\u2013Buckler family. All rights reserved. Licence terms apply.")); f.appendChild(p1);
+    var p1 = el("p"); p1.appendChild(el("b", null, "\u00a9 Williams\u2013Buckler Family Estate and Trust. All rights reserved. Licence terms apply.")); f.appendChild(p1);
+    var p2 = el("p", null, "All Family intellectual-property rights and licensing authority are reserved to the Williams–Buckler Family Estate and Trust."); f.appendChild(p2);
     var nv = el("p"); nv.setAttribute("role", "navigation"); nv.setAttribute("aria-label", "Legal");
     L.forEach(function (x) { var a = el("a", null, x[0]); a.href = B + x[1]; nv.appendChild(a); }); f.appendChild(nv);
     document.body.appendChild(f);

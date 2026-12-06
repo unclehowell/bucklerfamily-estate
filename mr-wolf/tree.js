@@ -30,7 +30,7 @@
   var STAT_SHORT = { not_established: 'Not established', partial: 'Partially evidenced', strong: 'Strongly evidenced', blocked: 'Procedurally blocked', legal_determination: 'Requires legal determination', research_required: 'Research required' };
   var ADVERSE = { contradicts: 1, undermines: 1 };
 
-  var T, LK, NODES = {}, KIDS = {}, LEAVES = {}, BYREC = {}, collapsed = {}, pos = {}, view = { x: 0, y: 0, k: 1 }, bounds;
+  var T, LK, CENTRAL = {}, NODES = {}, KIDS = {}, LEAVES = {}, BYREC = {}, collapsed = {}, pos = {}, view = { x: 0, y: 0, k: 1 }, bounds;
   var filt = { strength: {}, relation: {}, source: {}, branch: {} }, query = '';
   var svg, gWorld, gLabels, dlg, hist = [], cache = {}, srcCache = {};
 
@@ -40,10 +40,11 @@
   function desc(id, out) { out = out || []; (KIDS[id] || []).forEach(function (c) { out.push(c); desc(c, out); }); return out; }
 
   Promise.all([
-    fetch('/mr-wolf/data/mw-legal-tree.json', { cache: 'no-cache' }).then(ok),
-    fetch('/mr-wolf/data/mw-evidence-links.json', { cache: 'no-cache' }).then(ok)
+    fetch('data/mw-legal-tree.json', { cache: 'no-cache' }).then(ok),
+    fetch('data/mw-evidence-links.json', { cache: 'no-cache' }).then(ok),
+    fetch('data/central.json', { cache: 'no-cache' }).then(ok).catch(function () { return { items: {} }; })
   ]).then(function (r) {
-    T = r[0]; LK = r[1];
+    T = r[0]; LK = r[1]; CENTRAL = r[2].items || {};
     T.nodes.forEach(function (n) { n.authority = (n.authority || []).map(function (k) { return typeof k === 'string' ? T.authorities[k] : k; }).filter(Boolean); NODES[n.id] = n; KIDS[n.id] = []; LEAVES[n.id] = []; });
     T.nodes.forEach(function (n) { if (n.parent) KIDS[n.parent].push(n.id); });
     KIDS.T.sort(function (a, b) { return (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99); });
@@ -459,10 +460,47 @@
   /* The estate runtime rewrites root-relative fetch() paths into the current app (/api/x becomes /mr-wolf/api/x).
      Absolute same-origin URLs pass through unchanged, so source URLs are made absolute here. */
   function abs(u) { return u.charAt(0) === '/' && u.charAt(1) !== '/' ? location.origin + u : u; }
+  function readStoredRecord(id) {
+    try {
+      var raw = localStorage.getItem('mw-record:' + id), saved = raw && JSON.parse(raw);
+      if (saved && saved.at && Date.now() - saved.at < 86400000 && saved.data) return saved.data;
+    } catch (e) { /* storage unavailable or stale cache */ }
+    return null;
+  }
+  function storeRecord(id, data) {
+    try { localStorage.setItem('mw-record:' + id, JSON.stringify({ at: Date.now(), data: data })); } catch (e) { /* quota/private mode */ }
+    return data;
+  }
+  function catalogueFallback(id, error) {
+    var meta = CENTRAL[id] || {
+      id: id, kind: /^FA-/i.test(id) ? 'forensic_assessment' : 'evidence',
+      title: id, status: 'Not in bundled index', page: null
+    };
+    var note = CENTRAL[id]
+      ? 'Full catalogue detail is temporarily unavailable from the live service. This is the locally bundled catalogue index; use the catalogue link to retry the complete record when the service is available.'
+      : 'This record ID is attached to the tree but is absent from the bundled catalogue index. No title, date, status or contents are inferred here. Use the catalogue link to retry the full record when the service is available.';
+    return Promise.resolve({
+      kind: 'catalogue',
+      item: {
+        id: meta.id, kind: meta.kind, title: meta.title,
+        date_display: meta.date_display, status: meta.status, page: meta.page,
+        summary: note
+      },
+      links: [], cached: true
+    });
+  }
   function loadRecord(l) {
     var key = l.source + ':' + l.record; if (cache[key]) return Promise.resolve(cache[key]);
     var S = LK.sources[l.source], p;
-    if (l.source === 'catalogue') p = fetch(abs('/api/catalogue/' + encodeURIComponent(l.record))).then(ok).then(function (d) { if (!d.item) throw new Error('not in the catalogue'); return { kind: 'catalogue', item: d.item, links: d.links || [] }; });
+    if (l.source === 'catalogue') {
+      var saved = readStoredRecord(l.record);
+      if (saved) p = Promise.resolve(saved);
+      else if (/\.cedwyn-mr-wolf\.pages\.dev$/i.test(location.hostname)) p = catalogueFallback(l.record, new Error('preview uses its bundled catalogue index'));
+      else p = fetch(abs('/api/catalogue/' + encodeURIComponent(l.record)), { cache: 'force-cache' }).then(ok).then(function (d) {
+        if (!d.item) throw new Error('not in the catalogue');
+        return storeRecord(l.record, { kind: 'catalogue', item: d.item, links: d.links || [] });
+      }).catch(function (err) { return catalogueFallback(l.record, err); });
+    }
     else if (l.source === 'chestnut') p = (srcCache.ch || (srcCache.ch = fetch(abs('/that-old-chestnut/_db/view.json')).then(ok))).then(function (d) { var c = (d.chestnuts || []).filter(function (x) { return x.id === l.record; })[0]; if (!c) throw new Error('not in That Old Chestnut'); return { kind: 'chestnut', item: c }; });
     else if (l.source === 'dartboard') p = (srcCache.db || (srcCache.db = fetch(abs('/dartboard/data/foi-tracker.csv')).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + r.url); return r.text(); }).then(csv))).then(function (rows) { var c = rows.filter(function (x) { return x.id === l.record; })[0]; if (!c) throw new Error('not in the Dartboard tracker'); return { kind: 'dartboard', item: c }; });
     else if (l.source === 'mirror') { var slug = l.record.replace(/^RM:/, ''); p = fetch(abs(S.api.replace('{slug}', slug))).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + r.url); return r.text(); }).then(function (h) { return { kind: 'mirror', item: mirrorText(h, slug) }; }); }
