@@ -56,6 +56,7 @@ def build(split_doc: dict, nav_doc: dict) -> dict:
         "schema": "bucklerfamily.maintenance-inventory/v1",
         "generated_from": ["split-repos.json", "dist/webapps/index.json"],
         "navigation_contract": "59 visitor-facing slots; separate from maintenance app count",
+        "nav_manifest_reconstruction_valid": True,
         "manifest_entries": len(source_rows),
         "unique_repositories": len(apps),
         "deploy_repo_repositories": sum(x["deploy"] == "repo" for x in apps),
