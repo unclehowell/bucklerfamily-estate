@@ -229,9 +229,19 @@ def render_main(qs):
 
 def patch_page(p, main_html):
     s = p.read_text(errors='ignore')
-    if 'Questions &amp; answers' not in s and 'id="qx"' not in s: return False
-    s2 = re.sub(r'<main class="wrap"[^>]*>.*?</main>', lambda m: main_html, s, count=1, flags=re.S)
-    if s2 == s: return False
+    # The current Q&A template uses id="q" (search), id="stats" and id="list";
+    # the retired wrapper uses id="qx". Accept both, so a valid current page is
+    # actually refreshed instead of silently reporting zero pages.
+    current = ('id="q"' in s and 'id="stats"' in s and 'id="list"' in s
+               and ('type="search"' in s or "type='search'" in s))
+    if 'Questions &amp; answers' not in s and 'id="qx"' not in s and not current:
+        return False
+    # Match the page's main element regardless of attribute order/class. The
+    # current source page is <main class="wrap">, while archived copies vary.
+    m = re.search(r'<main\b[^>]*>.*?</main>', s, flags=re.S)
+    if not m:
+        return False
+    s2 = s[:m.start()] + main_html + s[m.end():]
     s2 = re.sub(r'<script>(?:(?!</script>).)*fetch\(\'/kb\.json\'.*?</script>', '', s2, count=1, flags=re.S)  # the old loader
     s2 = re.sub(r'<script[^>]*src="[^"]*/qa/ledger\.js"[^>]*></script>', '', s2)
     s2 = re.sub(r'<style id="qa-questions-css">.*?</style>', '', s2, flags=re.S)
@@ -244,9 +254,17 @@ def patch_page(p, main_html):
     # QA pages render their own card list with search, filters and coloured
     # hashtag chips; the cw-graph clip/levels "Read more" passes must not
     # collapse them into plain-text preview cards (30 Oct regression).
-    s2 = re.sub(r'<html\b(?![^>]*data-cw-noclip)', '<html data-cw-noclip data-cw-nolevels', s2, count=1)
+    def opt_out(match):
+        tag = match.group(0)
+        for attr in ('data-cw-noclip', 'data-cw-nolevels'):
+            if attr not in tag:
+                tag = tag[:-1] + ' ' + attr + '>'
+        return tag
+    s2 = re.sub(r'<html\b[^>]*>', opt_out, s2, count=1)
     i = s2.rfind('</body>')
     s2 = s2[:i] + JS + s2[i:] if i >= 0 else s2 + JS
+    if s2 == s:
+        return False
     p.write_text(s2)
     return True
 
@@ -269,7 +287,7 @@ def run(dist):
     qs = build(base, idx)
     made = ensure_stubs(dist, qs)
     main_html = render_main(qs)
-    pages = [p for p in dist.glob('qa/index.html')] + [p for p in dist.glob('*/qa/index.html')]
+    pages = sorted(set(dist.rglob('qa/index.html')))  # canonical page plus nested static/overlay copies
     n = sum(1 for p in pages if patch_page(p, main_html))
     out = {'title': 'Great House Farm: questions asked and answers received', 'generated': idx.get('generated', ''),
            'count': len(qs), 'questions': [{k: x.get(k) for k in ('id', 'question', 'asked', 'status', 'answer', 'reference', 'asked_by', 'answered_by')} for x in qs]}
