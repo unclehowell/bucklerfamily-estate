@@ -1,3 +1,4 @@
+- **2026-12-06** · Agent Library: added a critical-reasoning skill, source-bounded MEMORY entry and Academy guide based on general inquiry heuristics discussed in the supplied *Dianetics* text; explicitly excluded unvalidated therapeutic claims and added mental-health/LLM boundaries. Harness and machine discovery updated; implementation is in review on the agents branch.
 # CHANGELOG
 
 - **2026-10-31 23:43 UTC** · v1.1.0 · Added mandatory anti-stagnation flow-watch contract; OIDC-verified GitHub build-state events; live status/event/contract WebMCP resources; source-to-live and Agent Library publication proof; agent-branch publish handoff; recorded private Gmail and per-product artifact verification as explicit integration gaps.
