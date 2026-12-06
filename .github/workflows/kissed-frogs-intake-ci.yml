@@ -1,0 +1,37 @@
+name: Kissed Frogs intake validation
+
+on:
+  push:
+    branches:
+      - "kissed-frogs-review"
+    paths:
+      - "data/review/kissed-frogs/**"
+      - "tools/validate_kissed_frogs_intake.py"
+      - ".github/workflows/kissed-frogs-intake-ci.yml"
+  pull_request:
+    paths:
+      - "data/review/kissed-frogs/**"
+      - "tools/validate_kissed_frogs_intake.py"
+      - ".github/workflows/kissed-frogs-intake-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate pending screening batches
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(data/review/kissed-frogs/*.json)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No intake batch is present in this change."
+          else
+            python3 tools/validate_kissed_frogs_intake.py "${files[@]}"
+          fi
