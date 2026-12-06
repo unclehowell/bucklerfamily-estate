@@ -6,7 +6,7 @@ Copyright © Williams–Buckler Family Estate and Trust, in respect of original 
 
 ## Scope
 
-This repository is a mixed archive/build project. The Family Estate holds and reserves copyright, database rights and other intellectual-property rights in original Family Materials that are owned by or lawfully vested in it, including original research, selection and arrangement, compilations, chronology, evidence registers, written material, original images and original code.
+This repository is a mixed archive/build project. The trustee(s) from time to time of the Family Estate and Trust hold and reserve copyright, database rights and other intellectual-property rights in original Family Materials only where those rights are validly assigned to or otherwise vested in them on the trusts of the Family Estate, including original research, selection and arrangement, compilations, chronology, evidence registers, written material, original images and original code. “Family Estate” is a collective description of the trust property and its trustees, not a separate incorporated legal person.
 
 DATRO CONSORTIUM LIMITED is not the Family IP rights holder, copyright owner, database-right holder or licensor. Any separate technical, hosting, administrative, payment-processing, merchant-of-record or data-controller function does not transfer or confer Family intellectual-property rights or authority to grant, transfer, vary or revoke a licence.
 
