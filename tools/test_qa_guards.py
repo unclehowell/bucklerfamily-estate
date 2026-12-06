@@ -148,10 +148,36 @@ def main():
                            capture_output=True, text=True, timeout=120, env=env)
         return p.returncode, p.stdout + p.stderr
 
+    # Renderer regression: the current template uses id="q" (not the retired
+    # id="qx") and the theme overlay places a second copy several levels down.
+    import qa_questions
+    qa_root = tmp / 'qa-root'
+    write(qa_root / 'data' / 'qa' / 'questions-base.json', json.dumps(BASE))
+    qa_questions.ROOT = qa_root
+    qa_dist = tmp / 'dist-renderer'
+    write(qa_dist / 'email' / 'view' / 'index.json', json.dumps(INDEX))
+    current_template = ('<html lang="en"><head><title>Questions</title></head><body>'
+                        '<header><input id="q" type="search"><div class="stats" id="stats"></div></header>'
+                        '<main class="wrap"><div id="list"></div></main></body></html>')
+    write(qa_dist / 'qa' / 'index.html', current_template)
+    write(qa_dist / 'qa' / 'static' / 'qa' / 'index.html', current_template)
+    write(qa_dist / '_redirects', REDIRECTS)
+    qa_questions.run(qa_dist)
+    renderer_pages = [qa_dist / 'qa' / 'index.html', qa_dist / 'qa' / 'static' / 'qa' / 'index.html']
+    renderer_ok = all(p.is_file() and 'data-cw-noclip' in p.read_text()
+                      and 'data-cw-nolevels' in p.read_text() and 'id="q"' in p.read_text()
+                      and 'id="qx"' in p.read_text() and 'id="q-alpha"' in p.read_text()
+                      and 'id="q-beta"' in p.read_text() for p in renderer_pages)
+    write(qa_root / 'web' / '_cedwyn' / 'cw-graph.js', CW)
+
     full = 'http://127.0.0.1:%d/site-full' % port
     nostamp = 'http://127.0.0.1:%d/site-nostamp' % port
     bf, inf = str(tmp / 'base.json'), str(tmp / 'index.json')
     T = [
+        ('renderer: current template and nested overlay patched', 0 if renderer_ok else 1,
+         'renderer_ok=' + str(renderer_ok), 0, 'renderer_ok=True'),
+        ('renderer: generated Q&A pages pass build guard', *run('check_qa_built.py', str(qa_dist)), 0, 'OK (2 page file(s)'),
+        ('renderer: generated Q&A pages declare app opt-outs', *run('check_app_pages.py', str(qa_dist), '--site-root', str(qa_root)), 0, 'OK'),
         # --- check_app_pages.py
         ('app: missing dist fails closed', *run('check_app_pages.py', str(tmp / 'no-such')), 1, 'does not exist'),
         ('app: empty dist fails closed', *run('check_app_pages.py', str(tmp / 'root-empty' / 'dist')), 1, 'no HTML files'),
