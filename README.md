@@ -8,6 +8,14 @@ The central SQLite database remains the source of truth. The browser reads it th
 
 The private `unclehowell/datro` security/technology project is outside the BucklerFamily.Estate build. The manual DATRO-to-Cedwyn mirror workflow has been removed. Existing Pages projects and custom-domain bindings are left untouched: this separation does not detach domains, edit DNS or redirect traffic.
 
+## Family intellectual property and licensing authority
+
+The trustee(s) from time to time of the Williams–Buckler Family Estate and Trust are the designated rights holders and sole licensing authority for original Family Materials and intellectual-property rights validly assigned to or otherwise vested in them on the trusts of the Family Estate. “Family Estate” is a collective description of the trust property and its trustees, not a separate incorporated legal person. This includes the Family's original research, selection and arrangement of records, compilations, chronology, evidence registers, written material, original images and original code, but only to the extent the relevant rights are owned by or validly vested in the Family Estate.
+
+DATRO CONSORTIUM LIMITED is not the Family IP rights holder, copyright owner, database-right holder or licensor. Any separate technical, hosting, administrative, payment-processing, merchant-of-record or data-controller function does not confer Family IP ownership or licensing authority. References elsewhere in this repository to DATRO, its former technical project, legacy mirrors or historical repository operations describe provenance or project history only; they do not evidence IP ownership, assignment or licence rights.
+
+Third-party components, contributor works not assigned to the Family Estate, public records, Crown copyright material, archive items and open-licensed works remain subject to their respective owners' rights and licences. This notice does not itself assign any right held by an individual author or contributor. Any transfer into the Family Estate must be supported by a valid written assignment or other legally effective instrument. The detailed Family licence terms are published at https://bucklerfamily.estate/licence/.
+
 ## What is in this repo
 
 | Branch | What it holds |
