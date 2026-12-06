@@ -33,7 +33,7 @@ REDIRECTS = ('/wales/tour /wales/#stop-1 301\n'
 
 def page(attrs=True, beta=True, alpha_answered='#Cadw', dup=False, marker=True):
     h = '<html lang="en"%s><body>' % (' data-cw-noclip data-cw-nolevels' if attrs else '')
-    h += '<main id="qx">' if marker else '<main>'
+    h += ('<input id="q" type="search"><div id="stats"></div><div id="list">' if marker else '<div id="list">')
     h += ('<button class="tg" data-ft="Cadw">#Cadw<span>1</span></button>'
           '<button class="tg" data-ft="Heneb">#Heneb<span>1</span></button>')
     a1 = ('<article class="q" id="q-alpha" data-tags="Cadw" data-st="ans"><h3>Alpha?</h3>'
@@ -47,7 +47,7 @@ def page(attrs=True, beta=True, alpha_answered='#Cadw', dup=False, marker=True):
     if beta:
         h += ('<article class="q" id="q-beta" data-tags="Heneb" data-st="open"><h3>Beta?</h3>'
               '<div class="tags"><a class="tg" href="/email/reference/s2/">#Heneb</a></div></article>')
-    return h + '</main></body></html>'
+    return h + '</div></body></html>'
 
 def write(p, text):
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -114,14 +114,14 @@ def main():
         {k: x.get(k) for k in ('id', 'question', 'asked', 'status', 'answer', 'reference', 'asked_by', 'answered_by')}
         for x in ent_qs]})
     ent_id = 'q-' + _html.escape('a&b<c>"q"'[:70])
-    ent_page = ('<html lang="en" data-cw-noclip data-cw-nolevels><body><main id="qx">'
+    ent_page = ('<html lang="en" data-cw-noclip data-cw-nolevels><body><input id="q" type="search"><div id="stats"></div><div id="list">'
                 '<button class="tg" data-ft="Cadw">#Cadw<span>1</span></button>'
                 '<button class="tg" data-ft="Heneb">#Heneb<span>1</span></button>'
                 '<article class="q" id="%s" data-tags="Cadw Heneb" data-st="ans"><h3>Entity?</h3>'
                 '<div class="tags"><a class="tg" href="/email/reference/s1/">#Cadw</a>'
                 '<a class="tg" href="/email/reference/s2/">#Heneb</a></div>'
                 '<div class="ans"><div class="tags"><a class="tg" href="/email/reference/r1/">#Cadw</a></div></div>'
-                '</article></main></body></html>' % ent_id)
+                '</article></div></body></html>' % ent_id)
     d = tmp / 'dist-entity'
     write(d / 'qa' / 'index.html', ent_page)
     write(d / 'qa' / 'questions.json', ent_qj)
@@ -172,7 +172,7 @@ def main():
         ('built: no Q&A pages fails closed', *run('check_qa_built.py', str(tmp / 'dist-no-pages')), 1, 'nothing was checked'),
         ('built: missing _redirects fails', *run('check_qa_built.py', str(tmp / 'dist-no-redirects')), 1, '_redirects missing'),
         ('built: lost wales rewrite rule fails', *run('check_qa_built.py', str(tmp / 'dist-one-rule')), 1, 'wales/:theme'),
-        ('built: markerless alias fails', *run('check_qa_built.py', str(tmp / 'dist-no-marker')), 1, 'id="qx" absent'),
+        ('built: markerless alias fails', *run('check_qa_built.py', str(tmp / 'dist-no-marker')), 1, 'template marker absent'),
         ('built: entity-containing question ID round-trips', *run('check_qa_built.py', str(tmp / 'dist-entity')), 0, 'OK'),
         # --- check_qa_served.py
         ('served: full site passes (pinned via stamp)', *run('check_qa_served.py', full), 0, 'published build stamp'),
