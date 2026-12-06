@@ -82,3 +82,11 @@ The following dedicated application `main` tips were merged after the initial tr
 The separate `cedwyn-hive` repository has a non-theme governance/tooling merge (#33) for append-only HubSpot TASK-body safety; it is not assembled as a site theme and is not included in this Pages trigger table.
 
 Acceptance checks remain: the production workflow succeeds, the assembly report identifies the source commits above, the generated app routes are present, Old Bill's JSON data links resolve and parse, and the Docs catalogue includes EV-0629. Do not treat this log entry itself as evidence that those checks have passed.
+
+## 6 December 2026 — Mr Wolf dedicated branch deployment
+
+| App | Dedicated repository | Source branch | Change |
+|---|---|---|---|
+| Mr Wolf 4.1.4 | `unclehowell/cedwyn-mr-wolf` | `mr-wolf` | Build from the dedicated production branch; serve the same-origin tree and gauge JSON assets; exclude the legacy Cedwyn section branch |
+
+Acceptance: production build succeeds; `_assemble_report.json` records `repo_branch: mr-wolf` and a source commit; `/mr-wolf/` reports v4.1.4; Tree and Gauge both load their JSON assets.
