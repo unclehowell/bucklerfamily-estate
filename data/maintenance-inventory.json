@@ -1,0 +1,1161 @@
+{
+  "schema": "bucklerfamily.maintenance-inventory/v1",
+  "generated_from": [
+    "split-repos.json",
+    "data/site-areas.json",
+    "themes.json",
+    "data/nav-aliases.json",
+    "data/coming-soon.json"
+  ],
+  "navigation_contract": "59 visitor-facing slots; separate from maintenance app count",
+  "manifest_entries": 75,
+  "unique_repositories": 73,
+  "deploy_repo_repositories": 72,
+  "manual_review_repositories": 1,
+  "nav_manifest_reconstruction_valid": true,
+  "order": "mapped NAV slot ascending; unmapped applications alphabetical",
+  "apps": [
+    {
+      "app": "Legal Wiki & Evidence",
+      "repo": "unclehowell/cedwyn-wiki",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/wiki/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        1
+      ],
+      "nav_slot": 1,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Docs / Evidence Catalogue",
+      "repo": "unclehowell/cedwyn-docs",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/docs/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        2
+      ],
+      "nav_slot": 2,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Wayback Vault",
+      "repo": "unclehowell/cedwyn-wayback",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/wayback/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        3
+      ],
+      "nav_slot": 3,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Map Room",
+      "repo": "unclehowell/cedwyn-maps",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/maps/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        4
+      ],
+      "nav_slot": 4,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Land Changing Hands",
+      "repo": "unclehowell/cedwyn-infographic",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/infographic/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        5
+      ],
+      "nav_slot": 5,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "E-book Shelf",
+      "repo": "unclehowell/cedwyn-ebooks",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/ebooks/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        6
+      ],
+      "nav_slot": 6,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "The Story & Documentary",
+      "repo": "unclehowell/cedwyn-story",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/story/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        7
+      ],
+      "nav_slot": 7,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Farm Album",
+      "repo": "unclehowell/cedwyn-fb",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/fb/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        9
+      ],
+      "nav_slot": 9,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Gallery",
+      "repo": "unclehowell/cedwyn-gallery",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/gallery/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        9
+      ],
+      "nav_slot": 9,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Arcade",
+      "repo": "unclehowell/cedwyn-arcade",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/arcade/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        10
+      ],
+      "nav_slot": 10,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Chessboard",
+      "repo": "unclehowell/cedwyn-chess",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/chess/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        11
+      ],
+      "nav_slot": 11,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Grammar House",
+      "repo": "unclehowell/cedwyn-csscpsg",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/csscpsg/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        12
+      ],
+      "nav_slot": 12,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Court Drills",
+      "repo": "unclehowell/cedwyn-courtdrills",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/courtdrills/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        13
+      ],
+      "nav_slot": 13,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "FCG",
+      "repo": "unclehowell/cedwyn-fcg",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/fcg/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        14
+      ],
+      "nav_slot": 14,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Old Bill",
+      "repo": "unclehowell/cedwyn-oldbill",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/oldbill/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        15
+      ],
+      "nav_slot": 15,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Counting House",
+      "repo": "unclehowell/cedwyn-accounts",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/accounts/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        16
+      ],
+      "nav_slot": 16,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Public Authorities & Council Chamber",
+      "repo": "unclehowell/cedwyn-authorities",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/authorities/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        17
+      ],
+      "nav_slot": 17,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "FOI Requests",
+      "repo": "unclehowell/cedwyn-wdtk",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/wdtk/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        18
+      ],
+      "nav_slot": 18,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Independent Review",
+      "repo": "unclehowell/cedwyn-review",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/review/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        19
+      ],
+      "nav_slot": 19,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Research Library",
+      "repo": "unclehowell/cedwyn-research",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/research/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        20
+      ],
+      "nav_slot": 20,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Theories",
+      "repo": "unclehowell/cedwyn-theories",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/theories/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        20
+      ],
+      "nav_slot": 20,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Q&A Hall",
+      "repo": "unclehowell/cedwyn-qa",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/qa/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        21
+      ],
+      "nav_slot": 21,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Project Office",
+      "repo": "unclehowell/cedwyn-projects",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/projects/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        22
+      ],
+      "nav_slot": 22,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Case Office",
+      "repo": "unclehowell/cedwyn-app",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/app/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        23
+      ],
+      "nav_slot": 23,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Ask the Archive",
+      "repo": "unclehowell/cedwyn-chat",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/chat/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        24
+      ],
+      "nav_slot": 24,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Watchtower",
+      "repo": "unclehowell/cedwyn-watchtower",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/watchtower/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        25
+      ],
+      "nav_slot": 25,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Post Office & Calendar",
+      "repo": "unclehowell/cedwyn-emails",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/email/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        26
+      ],
+      "nav_slot": 26,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Dartboard",
+      "repo": "unclehowell/cedwyn-dartboard",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/dartboard/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        27
+      ],
+      "nav_slot": 27,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Estate hub",
+      "repo": "unclehowell/cedwyn-estate",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/estate/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        28
+      ],
+      "nav_slot": 28,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Directory",
+      "repo": "unclehowell/cedwyn-directory",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/directory/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        29
+      ],
+      "nav_slot": 29,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Argentina Tŷ Mawr 3D world",
+      "repo": "unclehowell/cedwyn-argentina-3d",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/argentina/",
+        "/argentina-3d/"
+      ],
+      "manifest_records": 2,
+      "nav_slots": [
+        30
+      ],
+      "nav_slot": 30,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Patagonia",
+      "repo": "unclehowell/cedwyn-patagonia",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/patagonia/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        30
+      ],
+      "nav_slot": 30,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Wales 3D world",
+      "repo": "unclehowell/cedwyn-wales-3d",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/wales/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        31
+      ],
+      "nav_slot": 31,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Gift Shop",
+      "repo": "unclehowell/cedwyn-shop",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/shop/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        32
+      ],
+      "nav_slot": 32,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Family Tree",
+      "repo": "unclehowell/cedwyn-familytree",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/familytree/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        33
+      ],
+      "nav_slot": 33,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Kissed Frogs",
+      "repo": "unclehowell/cedwyn-kissed-frogs",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/kissed-frogs/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        34
+      ],
+      "nav_slot": 34,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "What They Don't Say",
+      "repo": "unclehowell/cedwyn-whattheydontsay",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/whattheydontsay/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        35
+      ],
+      "nav_slot": 35,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Blog",
+      "repo": "unclehowell/cedwyn-blog",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/blog/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        36
+      ],
+      "nav_slot": 36,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "HubSpot Task Control",
+      "repo": "unclehowell/cedwyn-hubspot",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/hubspot/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        37
+      ],
+      "nav_slot": 37,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "That Old Chestnut",
+      "repo": "unclehowell/cedwyn-that-old-chestnut",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/that-old-chestnut/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        38
+      ],
+      "nav_slot": 38,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Forensic Assessments",
+      "repo": "unclehowell/cedwyn-forensic",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/forensic/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        39
+      ],
+      "nav_slot": 39,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Mr Wolf",
+      "repo": "unclehowell/cedwyn-mr-wolf",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/mr-wolf/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        40
+      ],
+      "nav_slot": 40,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "The Release Machine",
+      "repo": "unclehowell/cedwyn-releases",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/releases/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        41
+      ],
+      "nav_slot": 41,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Tithe H3 map",
+      "repo": "unclehowell/cedwyn-tithe-h3",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/tithe-h3/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        42
+      ],
+      "nav_slot": 42,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Cloudflare",
+      "repo": "unclehowell/cedwyn-cloudflare",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/cloudflare/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        43
+      ],
+      "nav_slot": 43,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Spill",
+      "repo": "unclehowell/cedwyn-spill",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/spill/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        44
+      ],
+      "nav_slot": 44,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Analytics",
+      "repo": "unclehowell/cedwyn-analytics",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/analytics/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        45
+      ],
+      "nav_slot": 45,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Chubut H3 map",
+      "repo": "unclehowell/cedwyn-chubut-h3",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/chubut-h3/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        46
+      ],
+      "nav_slot": 46,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Flower Garden",
+      "repo": "unclehowell/cedwyn-garden",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/garden/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        47
+      ],
+      "nav_slot": 47,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Cedwyn documentary",
+      "repo": "unclehowell/cedwyn-documentary",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/documentary/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        48
+      ],
+      "nav_slot": 48,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Nomenclature",
+      "repo": "unclehowell/cedwyn-nomenclature",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/nomenclature/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        49
+      ],
+      "nav_slot": 49,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Primary Records",
+      "repo": "unclehowell/cedwyn-records",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/records/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        50
+      ],
+      "nav_slot": 50,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "NFT Art",
+      "repo": "unclehowell/cedwyn-nft-art",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/nft-art/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        52
+      ],
+      "nav_slot": 52,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Cyberspace",
+      "repo": "unclehowell/cedwyn-cyberspace",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/cyberspace/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        53
+      ],
+      "nav_slot": 53,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "The Council Chamber",
+      "repo": "unclehowell/cedwyn-meeting",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/2026-10-22/",
+        "/meeting/"
+      ],
+      "manifest_records": 2,
+      "nav_slots": [
+        54
+      ],
+      "nav_slot": 54,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Preservation Register",
+      "repo": "unclehowell/cedwyn-preservation",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/preservation/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        56
+      ],
+      "nav_slot": 56,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Language Forensics",
+      "repo": "unclehowell/coming-soon-57",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/language-forensics/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        57
+      ],
+      "nav_slot": 57,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Piano Hero",
+      "repo": "unclehowell/cedwyn-piano-hero",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/piano-hero/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        58
+      ],
+      "nav_slot": 58,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Uptime",
+      "repo": "unclehowell/cedwyn-uptime",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/uptime/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [
+        59
+      ],
+      "nav_slot": 59,
+      "nav_mapping_status": "mapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Bloculous",
+      "repo": "unclehowell/cedwyn-bloculous",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/bloculous/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Display settings",
+      "repo": "unclehowell/cedwyn-settings",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/settings/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "ERP",
+      "repo": "unclehowell/cedwyn-erp",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/erp/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Garden Store",
+      "repo": "unclehowell/cedwyn-garden-store",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/garden-store/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Gifts",
+      "repo": "unclehowell/cedwyn-gifts",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/gifts/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Hive",
+      "repo": "unclehowell/cedwyn-hive",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/hive/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Internet Archive Sources",
+      "repo": "unclehowell/cedwyn-internetarchive",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/internetarchive/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Military",
+      "repo": "unclehowell/cedwyn-military",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/military/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Molt",
+      "repo": "unclehowell/cedwyn-molt",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/molt/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Peekaboo",
+      "repo": "unclehowell/cedwyn-peekaboo",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/peekaboo/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Revival AR",
+      "repo": "unclehowell/cedwyn-revival-ar",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/revival-ar/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Storytime",
+      "repo": "unclehowell/cedwyn-storytime",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/storytime/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    },
+    {
+      "app": "Terrain",
+      "repo": "unclehowell/terrain",
+      "mode": "split-repo",
+      "deploy": null,
+      "pages": [
+        "/terrain/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "manual-review"
+    },
+    {
+      "app": "Tweak",
+      "repo": "unclehowell/cedwyn-tweak",
+      "mode": "split-repo",
+      "deploy": "repo",
+      "pages": [
+        "/tweak/"
+      ],
+      "manifest_records": 1,
+      "nav_slots": [],
+      "nav_slot": null,
+      "nav_mapping_status": "unmapped",
+      "deployment_status": "configured"
+    }
+  ]
+}
