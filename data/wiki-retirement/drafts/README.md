@@ -1,20 +1,31 @@
 # Legal Wiki salvage drafts
 
-These JSON files preserve structured migration payloads for three Legal Wiki pages. All three have been staged in the production catalogue database `cedwyn-apps` as **unpublished drafts** (`public=0`). They are hidden from the public catalogue; no legal analysis or evidence summary has been published by this migration step.
+This folder preserves working migration payloads and their source provenance. The source repository remains intact.
 
-## Staged records
+## Canonical Level 2 observation IDs
 
-- `OBS-0001-bute-lordship-courts-llandough.json` — source-led research synthesis on Bute lordship courts, reported venues and archival limits. Preserves the distinction between manorial jurisdiction and parcel title; links EV-0243, EV-0283, EV-0278, EV-0238 and EV-0614.
-- `OBS-0002-1987-judgment-reconstruction-matrix.json` — working matrix for reconstructing BP v Buckler from pleadings, evidence, submissions, judgments, appeal papers and later material. Links EV-0073, EV-0074, EV-0076 and EV-0080.
-- `EV-0900-archaeology-1990-ggat-evaluation-and-1994-excavation.json` — composite archaeological chronology and source index, previously referenced by the Wiki but absent from the central catalogue snapshot of 24 November 2026. Links EV-0126, EV-0113, EV-0114, EV-0124, EV-0128, EV-0131, EV-0132, EV-0293 and EV-0301.
+- `OBS-0013` — Bute lordship courts at Llandough: venue, participants, archive leads and the strict distinction between manorial jurisdiction and parcel title.
+- `OBS-0014` — 1987 BP v Buckler judgment reconstruction matrix.
+- `OBS-0015` — claimant-standing register; remedy-specific claimant identification and missing evidence.
+- `OBS-0016` — Mary Williams estate, identity, title and successor evidence checklist.
 
-## Publication gate
+The first two were drafted earlier under provisional file names `OBS-0001` and `OBS-0002`. Those identifiers already existed in the central Level 2 register and were not suitable for these records. The canonical records are now appended to `data/observations.json` using fresh IDs 0013–0016. The older JSON payload files remain as historical working drafts and must not be imported under their old IDs.
 
-Do not change any record to public until:
-1. Its source page and revision are verified against the preserved Wiki repository.
-2. Every linked catalogue ID and destination resolves to the intended record.
-3. Source wording, interpretation, uncertainty and counter-evidence remain distinct.
-4. The catalogue's actual record renderer has been checked for the proposed record structure and long-form detail fields.
-5. A reviewer confirms the public-safe text and corrects any stale conclusions.
+## Archaeology cross-reference
 
-The production D1 rows are audited in `core_changes` and linked through `core_links`. The source Wiki repository remains the immutable source for the original pages. These records are staged, not published, and the original source pages remain intact until the acceptance criteria in issue #166 are met.
+The archaeological chronology formerly labelled `EV-0900` is represented in the current catalogue by `EV-0899`, whose migration metadata says “formerly numbered EV-0900”. The source Docs edition and the original Legal Wiki page are retained in the pinned archive. The hidden D1 `EV-0900` draft is not to be published as a duplicate.
+
+## D1 staging is not the central static catalogue
+
+Earlier hidden D1 rows were staged under provisional IDs. They are separate from the central static SQLite catalogue built from the compiled site. The D1 rows remain unpublished and are not evidence of public visibility. The authoritative migration path is the structured Level 2 source data plus the archived source pages/assets ingested into the central static catalogue. Do not publish any D1 record until IDs, renderer, links and public-safety review are complete.
+
+## Publication / purge gate
+
+Do not purge the Legal Wiki Pages app or source repository until:
+1. The build reproduces every file in the pinned source inventory and verifies its Git blob SHA.
+2. The central SQLite catalogue contains all archive files, media and full page-text rows, with automated count and search checks.
+3. Level 2 observations and every linked Level 1 reference resolve.
+4. The EV-0900 → EV-0899 identity is consistent; no duplicate is made public.
+5. Every legacy Legal Wiki URL has a tested destination; no path-only match is treated as parity.
+6. Privacy, mobile layout, accessibility, full-text search and static asset loading checks pass.
+7. The source repository and Git history remain preserved independently of the webapp purge.

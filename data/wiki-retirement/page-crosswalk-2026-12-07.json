@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.0.4",
+  "schema_version": "1.0.5",
   "generated_utc": "2026-12-07",
   "source_repository": "unclehowell/cedwyn-wiki",
   "source_branch": "main",
-  "source_tree_sha": "9570d2177f33f593edeaf31baad2621f6b3d3e0e",
+  "source_tree_sha": "5cf7ef961d5ca8f03b27bfdb96be9916cb9f1c92",
   "comparison_repositories": {
     "research": "unclehowell/cedwyn-research",
     "fcg": "unclehowell/cedwyn-fcg"
@@ -20,9 +20,14 @@
     "pages_without_candidate": 35,
     "forensic_assessment_slug_matches": 61,
     "public_forensic_assessment_records": 64,
-    "catalogue_drafts_staged_unpublished": 3
+    "catalogue_drafts_staged_unpublished": 3,
+    "verified_source_archive_entries": 1146,
+    "level_2_observations_salvaged": 4,
+    "binary_assets_preserved_byte_identically": 75,
+    "source_export_files_preserved_by_archive_build": 1146,
+    "missing_source_export_pdfs": 2
   },
-  "method": "Path/slug comparison against Git trees only. A matching path is a candidate for content comparison, not proof of content parity or an approved redirect. The Research repo README describes mirror mode while the current main-repo split-repos.json lists it as split-repo; route authority needs verification. FCG candidate paths are inferred from the FCG case file slug; confirm live route before redirecting. Institutional Wiki pages ending in -forensic-institutional-review or -forensic-review were additionally matched to public core catalogue FA records by the institution_slug field; this is a strong destination match, but content parity still requires checking. Two unique pages have since been structured as OBS-0001 and OBS-0002 and inserted into production D1 core_items with public=0; they are hidden drafts, not published catalogue results. The previously unlisted EV-0900 archaeology chronology has been staged in core_items as public=0; it remains hidden pending review.",
+  "method": "Path/slug comparison against Git trees only. A matching path is a candidate for content comparison, not proof of content parity or an approved redirect. The Research repo README is stale about mirror mode: main split-repos.json is authoritative and lists it as a split repo. FCG candidate paths are inferred from the FCG case-file slug; confirm live route before redirecting. Institutional Wiki pages ending in -forensic-institutional-review or -forensic-review were matched to public core catalogue FA records by institution_slug; this is a strong destination match, but content parity still requires checking. Exact Git blob hashes differ for all 918 exact-path Research candidates sampled from the pinned trees; these require content-level comparison. Four source legal control pages are structured as Level 2 observations OBS-0013–0016 in data/observations.json. The archaeological chronology is already represented by current EV-0899 (formerly EV-0900); do not create or publish a duplicate EV-0900. A separate pinned-source archive copies every one of the 1,146 inventory entries into /legal-wiki-archive/; two PDF URLs are missing from the source export and are not represented as recovered. The central searchable static SQLite build must index the legal-wiki-archive theme, and its archive-count tests are part of the build.",
   "entries": [
     {
       "source_path": "1877-agreement/index.html",
@@ -17538,5 +17543,6 @@
       "disposition": "candidate_existing_content_review_required",
       "parity_verified": false
     }
-  ]
+  ],
+  "source_commit": "9570d2177f33f593edeaf31baad2621f6b3d3e0e"
 }
