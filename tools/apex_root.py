@@ -4,6 +4,7 @@ project (unclehowell/BucklerFamilyFarm, folder public/, read-only) at its ROOT, 
 apex bucklerfamily.estate can be served straight from this static Pages project with no Worker in the path:
   /enquire/  root licensing and estate-item enquiry form (public/enquire/index.html in BucklerFamilyFarm).
 The form source and legal/build_legal.py generator must be kept in sync; include this root-copy step in releases that change the enquiry form or shared legal footer.
+The enquiry form and /privacy/ policy identify the trustee(s) of the Williams–Buckler Family Estate and Trust as the personal-data controller; both are sourced from BucklerFamilyFarm/public and must be copied verbatim in production builds.
   /ghf-lang/  shared language switcher + base-camp scripts that the other GHF sites load from the apex (cross-origin)
   /brand/     flags and icons;  /fonts/  web fonts;  /ebook/api/return(.html)  the after-payment thank-you page
   favicons, the web manifest and basecamp.json.
