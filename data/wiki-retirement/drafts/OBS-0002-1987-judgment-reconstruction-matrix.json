@@ -1,0 +1,139 @@
+{
+  "id": "OBS-0002",
+  "kind": "observation",
+  "title": "1987 Judgment Reconstruction Matrix",
+  "date": {
+    "display": "18 October 2026",
+    "sort": "2026-10-18",
+    "precision": "day"
+  },
+  "status": "DRAFT — migration candidate; not yet published",
+  "summary": "A working matrix for reconstructing the 1986–87 BP v Buckler litigation from primary court records, separating pleadings, evidence, submissions, findings, appeal, later material, materiality and any available remedy.",
+  "description": "Reconstruct the litigation from the court record rather than from later summaries. This is a research-control matrix, not a primary court record, a finding that material was withheld, or a legal opinion.",
+  "interpretation": "The matrix identifies the record groups and questions needed before drawing conclusions about what the High Court or Court of Appeal decided, what was omitted or left undecided, and whether later-discovered material could be material. The existence of a question in the matrix does not establish that the corresponding document exists, that any party concealed it, or that a procedural remedy remains available.",
+  "scope": {
+    "disposition": "precedent",
+    "label": "Judgment and proceedings reconstruction control",
+    "reason": "A research matrix for examining BP v Buckler against the pleadings, evidence, submissions, judgments and appeal papers. It is not itself a judgment or a determination of title."
+  },
+  "evidence": [
+    "EV-0073",
+    "EV-0074",
+    "EV-0076",
+    "EV-0080"
+  ],
+  "related": [
+    "EV-0073",
+    "EV-0074",
+    "EV-0076",
+    "EV-0080"
+  ],
+  "links": [
+    {
+      "rel": "relevant_record",
+      "to": "EV-0073"
+    },
+    {
+      "rel": "relevant_record",
+      "to": "EV-0074"
+    },
+    {
+      "rel": "relevant_record",
+      "to": "EV-0076"
+    },
+    {
+      "rel": "relevant_record",
+      "to": "EV-0080"
+    }
+  ],
+  "sources": [
+    {
+      "text": "EV-0073 — Family / solicitors' litigation file, 1984–87 proceedings.",
+      "href": "/catalogue/?id=EV-0073"
+    },
+    {
+      "text": "EV-0074 — High Court (QBD Cardiff) trial and judgment in BP v Buckler possession claim.",
+      "href": "/catalogue/?id=EV-0074"
+    },
+    {
+      "text": "EV-0076 — House of Lords petition for leave to appeal and committee papers.",
+      "href": "/catalogue/?id=EV-0076"
+    },
+    {
+      "text": "EV-0080 — Court of Appeal judgment: BP Properties Ltd v Buckler [1987] EWCA Civ 2.",
+      "href": "/catalogue/?id=EV-0080"
+    }
+  ],
+  "detail": [
+    {
+      "heading": "1. Pleadings",
+      "text": "Required record: claim, defence, counterclaim and amendments. Question: What exactly was each party asking the court to decide?",
+      "form": "section"
+    },
+    {
+      "heading": "2. Evidence",
+      "text": "Required record: witness statements, exhibits, plans, deeds and correspondence. Question: What evidence was actually before the court?",
+      "form": "section"
+    },
+    {
+      "heading": "3. Submissions",
+      "text": "Required record: skeleton arguments and written/oral submissions where retained. Question: What propositions were advanced and answered?",
+      "form": "section"
+    },
+    {
+      "heading": "4. Findings",
+      "text": "Required record: High Court judgment and reasons. Question: Which propositions were actually decided?",
+      "form": "section"
+    },
+    {
+      "heading": "5. Appeal",
+      "text": "Required record: Court of Appeal judgment and papers. Question: What was affirmed, rejected, omitted or left undecided?",
+      "form": "section"
+    },
+    {
+      "heading": "6. Later material",
+      "text": "Required record: records discovered after judgment. Question: Was the material unavailable then, undisclosed, misunderstood or merely overlooked?",
+      "form": "section"
+    },
+    {
+      "heading": "7. Materiality",
+      "text": "Required record: document-to-proposition analysis. Question: Could the new or suppressed material realistically change a material finding?",
+      "form": "section"
+    },
+    {
+      "heading": "8. Remedy",
+      "text": "Required record: procedural/legal route. Question: What route, if any, remains legally open?",
+      "form": "section"
+    }
+  ],
+  "provenance": {
+    "holder": "Great House Farm Legal Wiki (source repository)",
+    "reference": "family-legal-case-control-room/1987-judgment-reconstruction-matrix/index.html; WordPress page ID 1484; Git blob 5e576595c4d8d3e6f2fca441f4224b3fa75db147",
+    "date": "18 October 2026",
+    "obtained": "Migration audit 7 December 2026"
+  },
+  "origin": "https://bucklerfamily.estate/wiki/family-legal-case-control-room/1987-judgment-reconstruction-matrix/",
+  "version": "0.1.1",
+  "reworded": true,
+  "public": false,
+  "updated": "2026-12-07",
+  "rev": 1,
+  "migration": {
+    "source_repository": "unclehowell/cedwyn-wiki",
+    "source_path": "family-legal-case-control-room/1987-judgment-reconstruction-matrix/index.html",
+    "source_git_blob_sha": "5e576595c4d8d3e6f2fca441f4224b3fa75db147",
+    "source_page_id": 1484,
+    "source_page_version": "0.1.1",
+    "source_page_date": "2026-10-18",
+    "draft_created_utc": "2026-12-07",
+    "target_kind": "observation",
+    "target_id": "OBS-0002",
+    "publication_gate": "Do not publish until catalogue rendering, evidence links and source text are checked."
+  },
+  "editorial_controls": [
+    "Keep the matrix as a checklist of records and questions, not a statement of what the court decided.",
+    "Do not infer concealment, suppression or procedural reopening from the existence of a checklist question.",
+    "Do not treat the later-discovered-material question as proof of materiality.",
+    "Confirm the underlying pleadings, trial record and appeal papers independently."
+  ]
+}
