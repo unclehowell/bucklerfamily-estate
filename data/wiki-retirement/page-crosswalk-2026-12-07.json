@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.2",
+  "schema_version": "1.0.3",
   "generated_utc": "2026-12-07",
   "source_repository": "unclehowell/cedwyn-wiki",
   "source_branch": "main",
@@ -19,9 +19,10 @@
     "pages_with_any_candidate": 942,
     "pages_without_candidate": 35,
     "forensic_assessment_slug_matches": 61,
-    "public_forensic_assessment_records": 64
+    "public_forensic_assessment_records": 64,
+    "catalogue_drafts_staged_unpublished": 2
   },
-  "method": "Path/slug comparison against Git trees only. A matching path is a candidate for content comparison, not proof of content parity or an approved redirect. The Research repo README describes mirror mode while the current main-repo split-repos.json lists it as split-repo; route authority needs verification. FCG candidate paths are inferred from the FCG case file slug; confirm live route before redirecting. Institutional Wiki pages ending in -forensic-institutional-review or -forensic-review were additionally matched to public core catalogue FA records by the institution_slug field; this is a strong destination match, but content parity still requires checking.",
+  "method": "Path/slug comparison against Git trees only. A matching path is a candidate for content comparison, not proof of content parity or an approved redirect. The Research repo README describes mirror mode while the current main-repo split-repos.json lists it as split-repo; route authority needs verification. FCG candidate paths are inferred from the FCG case file slug; confirm live route before redirecting. Institutional Wiki pages ending in -forensic-institutional-review or -forensic-review were additionally matched to public core catalogue FA records by the institution_slug field; this is a strong destination match, but content parity still requires checking. Two unique pages have since been structured as OBS-0001 and OBS-0002 and inserted into production D1 core_items with public=0; they are hidden drafts, not published catalogue results.",
   "entries": [
     {
       "source_path": "1877-agreement/index.html",
@@ -398,7 +399,12 @@
       "size_bytes": 14924,
       "candidate_targets": [],
       "disposition": "unmatched_content_review_required",
-      "parity_verified": false
+      "parity_verified": false,
+      "catalogue_migration": {
+        "id": "OBS-0001",
+        "status": "staged_unpublished",
+        "public": 0
+      }
     },
     {
       "source_path": "claim-parcel-a-parcel-b-distinct-histories-1987-amalgamation/index.html",
@@ -12639,7 +12645,12 @@
       "size_bytes": 113642,
       "candidate_targets": [],
       "disposition": "unmatched_content_review_required",
-      "parity_verified": false
+      "parity_verified": false,
+      "catalogue_migration": {
+        "id": "OBS-0002",
+        "status": "staged_unpublished",
+        "public": 0
+      }
     },
     {
       "source_path": "family-legal-case-control-room/claimant-standing-register/index.html",
