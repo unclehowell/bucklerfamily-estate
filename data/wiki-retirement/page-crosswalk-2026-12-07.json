@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.1",
+  "schema_version": "1.0.2",
   "generated_utc": "2026-12-07",
   "source_repository": "unclehowell/cedwyn-wiki",
   "source_branch": "main",
@@ -17,9 +17,11 @@
     "fcg_basename_unique": 102,
     "fcg_basename_ambiguous": 0,
     "pages_with_any_candidate": 942,
-    "pages_without_candidate": 35
+    "pages_without_candidate": 35,
+    "forensic_assessment_slug_matches": 61,
+    "public_forensic_assessment_records": 64
   },
-  "method": "Path/slug comparison against Git trees only. A matching path is a candidate for content comparison, not proof of content parity or an approved redirect. The Research repo README describes mirror mode while the current main-repo split-repos.json lists it as split-repo; route authority needs verification. FCG candidate paths are inferred from the FCG case file slug; confirm live route before redirecting.",
+  "method": "Path/slug comparison against Git trees only. A matching path is a candidate for content comparison, not proof of content parity or an approved redirect. The Research repo README describes mirror mode while the current main-repo split-repos.json lists it as split-repo; route authority needs verification. FCG candidate paths are inferred from the FCG case file slug; confirm live route before redirecting. Institutional Wiki pages ending in -forensic-institutional-review or -forensic-review were additionally matched to public core catalogue FA records by the institution_slug field; this is a strong destination match, but content parity still requires checking.",
   "entries": [
     {
       "source_path": "1877-agreement/index.html",
@@ -14534,6 +14536,13 @@
           "repo_paths": [
             "case/amgueddfa-cymru-museum-wales-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0009",
+          "target_path": "/forensic/amgueddfa-cymru-museum-wales/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14558,6 +14567,13 @@
           "repo_paths": [
             "case/archaeology-data-service-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0019",
+          "target_path": "/forensic/archaeology-data-service/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14582,6 +14598,13 @@
           "repo_paths": [
             "case/barry-preservation-society-civic-trust-forensic-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0038",
+          "target_path": "/forensic/barry-preservation-society-civic-trust/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14599,6 +14622,13 @@
           "repo_paths": [
             "case/bbc-cymru-wales-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0039",
+          "target_path": "/forensic/bbc-cymru-wales/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14616,6 +14646,13 @@
           "repo_paths": [
             "case/blake-morgan-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0020",
+          "target_path": "/forensic/blake-morgan/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14640,6 +14677,13 @@
           "repo_paths": [
             "case/bp-archive-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0040",
+          "target_path": "/forensic/bp-archive/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14664,6 +14708,13 @@
           "repo_paths": [
             "case/bp-properties-bp-pension-trust-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0010",
+          "target_path": "/forensic/bp-properties-bp-pension-trust/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14688,6 +14739,13 @@
           "repo_paths": [
             "case/bute-estate-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0015",
+          "target_path": "/forensic/bute-estate/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14736,6 +14794,13 @@
           "repo_paths": [
             "case/cardiff-city-council-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0017",
+          "target_path": "/forensic/cardiff-city-council/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14760,6 +14825,13 @@
           "repo_paths": [
             "case/cardiff-county-court-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0041",
+          "target_path": "/forensic/cardiff-county-court/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14784,6 +14856,13 @@
           "repo_paths": [
             "case/cardiff-registration-service-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0042",
+          "target_path": "/forensic/cardiff-registration-service/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14808,6 +14887,13 @@
           "repo_paths": [
             "case/companies-house-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0016",
+          "target_path": "/forensic/companies-house/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14832,6 +14918,13 @@
           "repo_paths": [
             "case/cotswold-archaeological-trust-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0031",
+          "target_path": "/forensic/cotswold-archaeological-trust/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14856,6 +14949,13 @@
           "repo_paths": [
             "case/court-of-appeal-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0043",
+          "target_path": "/forensic/court-of-appeal/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14904,6 +15004,13 @@
           "repo_paths": [
             "case/crown-prosecution-service-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0022",
+          "target_path": "/forensic/crown-prosecution-service/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14928,6 +15035,13 @@
           "repo_paths": [
             "case/darwin-gray-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0032",
+          "target_path": "/forensic/darwin-gray/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14945,6 +15059,13 @@
           "repo_paths": [
             "case/dcms-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0023",
+          "target_path": "/forensic/dcms/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14969,6 +15090,13 @@
           "repo_paths": [
             "case/debenham-tewson-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0044",
+          "target_path": "/forensic/debenham-tewson/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -14993,6 +15121,13 @@
           "repo_paths": [
             "case/dwr-cymru-welsh-water-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0033",
+          "target_path": "/forensic/dwr-cymru-welsh-water/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15017,6 +15152,13 @@
           "repo_paths": [
             "case/european-commission-human-rights-strasbourg-forensic-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0045",
+          "target_path": "/forensic/european-commission-human-rights-strasbourg/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15041,6 +15183,13 @@
           "repo_paths": [
             "case/european-court-human-rights-echr-archives-forensic-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0046",
+          "target_path": "/forensic/european-court-human-rights-echr-archives/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15065,6 +15214,13 @@
           "repo_paths": [
             "case/forest-of-cardiff-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0028",
+          "target_path": "/forensic/forest-of-cardiff/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15113,6 +15269,13 @@
           "repo_paths": [
             "case/glamorgan-archives-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0006",
+          "target_path": "/forensic/glamorgan-archives/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15137,6 +15300,13 @@
           "repo_paths": [
             "case/glamorgan-county-council-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0048",
+          "target_path": "/forensic/glamorgan-county-council/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15161,6 +15331,13 @@
           "repo_paths": [
             "case/goldsworthy-homes-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0049",
+          "target_path": "/forensic/goldsworthy-homes/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15185,6 +15362,13 @@
           "repo_paths": [
             "case/heneb-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0011",
+          "target_path": "/forensic/heneb/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15209,6 +15393,13 @@
           "repo_paths": [
             "case/high-court-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0050",
+          "target_path": "/forensic/high-court/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15257,6 +15448,13 @@
           "repo_paths": [
             "case/hmcts-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0034",
+          "target_path": "/forensic/hmcts/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15274,6 +15472,13 @@
           "repo_paths": [
             "case/hmlr-independent-complaints-reviewer-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0029",
+          "target_path": "/forensic/hmlr-independent-complaints-reviewer/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15298,6 +15503,13 @@
           "repo_paths": [
             "case/home-office-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0051",
+          "target_path": "/forensic/home-office/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15322,6 +15534,13 @@
           "repo_paths": [
             "case/house-of-lords-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0052",
+          "target_path": "/forensic/house-of-lords/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15339,6 +15558,13 @@
           "repo_paths": [
             "case/ico-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0012",
+          "target_path": "/forensic/ico/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15363,6 +15589,13 @@
           "repo_paths": [
             "case/ideal-homes-wales-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0053",
+          "target_path": "/forensic/ideal-homes-wales/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15459,6 +15692,13 @@
           "repo_paths": [
             "case/itv-cymru-wales-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0025",
+          "target_path": "/forensic/itv-cymru-wales/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15483,6 +15723,13 @@
           "repo_paths": [
             "case/lakeside-and-llandough-development-company-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0054",
+          "target_path": "/forensic/lakeside-and-llandough-development-company/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15507,6 +15754,13 @@
           "repo_paths": [
             "case/landmark-chambers-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0055",
+          "target_path": "/forensic/landmark-chambers/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15531,6 +15785,13 @@
           "repo_paths": [
             "case/linklaters-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0035",
+          "target_path": "/forensic/linklaters/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15555,6 +15816,13 @@
           "repo_paths": [
             "case/llandough-community-council-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0007",
+          "target_path": "/forensic/llandough-community-council/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15579,6 +15847,13 @@
           "repo_paths": [
             "case/media-wales-reach-plc-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0056",
+          "target_path": "/forensic/media-wales-reach-plc/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15603,6 +15878,13 @@
           "repo_paths": [
             "case/ministry-of-defence-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0030",
+          "target_path": "/forensic/ministry-of-defence/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15627,6 +15909,13 @@
           "repo_paths": [
             "case/ministry-of-justice-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0018",
+          "target_path": "/forensic/ministry-of-justice/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15651,6 +15940,13 @@
           "repo_paths": [
             "case/mountjoy-ltd-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0004",
+          "target_path": "/forensic/mountjoy-ltd/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15675,6 +15971,13 @@
           "repo_paths": [
             "case/national-archives-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0008",
+          "target_path": "/forensic/national-archives/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15699,6 +16002,13 @@
           "repo_paths": [
             "case/national-library-of-wales-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0005",
+          "target_path": "/forensic/national-library-of-wales/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15723,6 +16033,13 @@
           "repo_paths": [
             "case/nctso-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0058",
+          "target_path": "/forensic/nctso/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15747,6 +16064,13 @@
           "repo_paths": [
             "case/npcc-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0057",
+          "target_path": "/forensic/npcc/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15764,6 +16088,13 @@
           "repo_paths": [
             "case/office-of-stephen-doughty-mp-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0026",
+          "target_path": "/forensic/office-of-stephen-doughty-mp/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15788,6 +16119,13 @@
           "repo_paths": [
             "case/parliamentary-archives-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0059",
+          "target_path": "/forensic/parliamentary-archives/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15805,6 +16143,13 @@
           "repo_paths": [
             "case/persimmon-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0027",
+          "target_path": "/forensic/persimmon/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15829,6 +16174,13 @@
           "repo_paths": [
             "case/post-office-limited-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0060",
+          "target_path": "/forensic/post-office-limited/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15853,6 +16205,13 @@
           "repo_paths": [
             "case/rcahmw-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0013",
+          "target_path": "/forensic/rcahmw/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15901,6 +16260,13 @@
           "repo_paths": [
             "case/royal-mail-group-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0061",
+          "target_path": "/forensic/royal-mail-group/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15925,6 +16291,13 @@
           "repo_paths": [
             "case/senedd-culture-committee-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0062",
+          "target_path": "/forensic/senedd-culture-committee/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15949,6 +16322,13 @@
           "repo_paths": [
             "case/south-wales-police-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0003",
+          "target_path": "/forensic/south-wales-police/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15973,6 +16353,13 @@
           "repo_paths": [
             "case/south-western-brick-and-tile-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0063",
+          "target_path": "/forensic/south-western-brick-and-tile/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -15997,6 +16384,13 @@
           "repo_paths": [
             "case/vale-of-glamorgan-council-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0001",
+          "target_path": "/forensic/vale-of-glamorgan-council/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -16014,6 +16408,13 @@
           "repo_paths": [
             "case/wales-and-west-housing-association-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0064",
+          "target_path": "/forensic/wales-and-west-housing-association/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -16038,6 +16439,13 @@
           "repo_paths": [
             "case/warwick-modern-records-centre-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0036",
+          "target_path": "/forensic/warwick-modern-records-centre/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -16062,6 +16470,13 @@
           "repo_paths": [
             "case/welsh-government-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0014",
+          "target_path": "/forensic/welsh-government/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -16086,6 +16501,13 @@
           "repo_paths": [
             "case/welsh-office-wales-office-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0037",
+          "target_path": "/forensic/welsh-office-wales-office/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
@@ -16110,6 +16532,13 @@
           "repo_paths": [
             "case/western-ground-rents-forensic-institutional-review.html"
           ]
+        },
+        {
+          "system": "forensic-assessment-candidate",
+          "match": "institution_slug",
+          "catalogue_record_id": "FA-0002",
+          "target_path": "/forensic/western-ground-rents/",
+          "parity_verified": false
         }
       ],
       "disposition": "candidate_existing_content_review_required",
