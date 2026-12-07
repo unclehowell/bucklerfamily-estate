@@ -1,8 +1,8 @@
 # Apex router
 
-Source snapshot for the deployed Cloudflare Worker `bfe-apex-router`.
+Historical bootstrap source for the deployed Cloudflare Worker `bfe-apex-router`.
 
-This is a platform routing Worker, not a webapp. It presents the estate's site at `https://bucklerfamily.estate/<app>/`, reads `/areas.json` from the configured `ORIGIN`, and proxies or rewrites requests. Its Cloudflare route table is managed in the account and is deliberately not recreated by this source file.
+This is a platform routing Worker, not a webapp. It presents the estate's site at `https://bucklerfamily.estate/<app>/`, reads `/areas.json` from the configured `ORIGIN`, and proxies or rewrites requests. Its Cloudflare route table is managed in the account and is deliberately not recreated by this source file.\n\n**Important source-drift warning (7 December 2026):** `router.js` below is the original compact bootstrap snapshot at version `1.1.3`; it is not a full export of the current production script and must not be uploaded over production by itself. The live script has since accumulated additional inlined overlays, app handlers and routing fixes. Cloudflare's immutable Worker version history is the authoritative rollback record until this repository is synchronised with a complete export.
 
 ## Current bindings
 
@@ -12,6 +12,14 @@ This is a platform routing Worker, not a webapp. It presents the estate's site a
 | `APEX_PAGES` | Plain text | `https://bucklerfamilyfarm.pages.dev` |
 
 `APEX_PAGES` remains the separate BucklerFamilyFarm Pages origin for paths in `KEEP`. `ORIGIN` currently remains the old Cedwyn origin and must not be changed until the successor Pages project has a successful deployment and all staging routes have passed smoke checks.
+
+## Production release record — 7 December 2026
+
+- Live Worker: `bfe-apex-router`, code version **1.3.47**, Cloudflare version **66** (`fbd1ef7b-1624-4be4-a8aa-146bca33c7a8`), deployed at 100% traffic.
+- Change: exact apex path `/dartboard/terms/` is served from the successful dedicated Dartboard Pages release at `https://cedwyn-dartboard.pages.dev/terms/`, rather than the stale `cedwyn-274.pages.dev` site build.
+- Immutable pre-change backup: Cloudflare version **65**, tag `backup-1.3.46-before-1.3.47` (`865b39b5-5e30-492b-b44c-d1fe5c75476b`). Previous production version **64** remains available (`a19a1d9a-3144-4a42-9130-29140e678bf6`).
+- Rollback: redeploy Worker version 64 or backup version 65 through the Cloudflare Worker deployments API; do not replace the live script with the historical `router.js` snapshot.
+- Verification: production route returned the new Family Estate/trustee terms in a rendered 390px mobile viewport with no DATRO company-name occurrence; cache was purged for apex and www terms URLs.
 
 ## Handover order
 
