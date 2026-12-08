@@ -80,3 +80,27 @@ No record has been published. The catalogue's long-form renderer and public sear
 ## Current decision
 
 **Retire the standalone Wiki application after salvage; retain its repository as the immutable historical source archive.** The retirement is not yet safe to deploy.
+
+
+## 7 December 2026 — archive and catalogue integration
+
+- Verified the source repository's pinned main commit: `9570d2177f33f593edeaf31baad2621f6b3d3e0e` (Git tree `5cf7ef961d5ca8f03b27bfdb96be9916cb9f1c92`).
+- Preserved all 75 available PDF and image assets as exact Git blobs under `web/legal-wiki-archive/`; every copied binary blob ID matches the source inventory.
+- Added a build-time archive copier that verifies and copies all 1,146 inventory entries (977 HTML pages, 39 PDFs, 36 images and 94 other documentation/data/runtime files). It fails the site build if the pin, count or any source/copy blob hash differs.
+- Added archive-aware URL rewriting so links back to the original WordPress Wiki resolve within `/legal-wiki-archive/`, without injecting the live-app runtime into archived pages.
+- Added a non-navigation `legal-wiki-archive` theme to the central static SQLite catalogue build, including full-text rows for each unique archived page artefact.
+- Added build tests for all source blobs and central catalogue coverage: all 1,146 locations, 977 HTML pages, 39 PDFs and 36 images. Tests also require OBS-0013–OBS-0016 in the built catalogue.
+- Structured four unique Legal Wiki controls as Level 2 observations: Bute lordship courts, 1987 judgment reconstruction, claimant standing, and Mary Williams estate evidence. Each links to existing Level 1 EV records and its original page in the archive.
+- The archaeology item remains canonical as EV-0899 (formerly EV-0900); the old EV-0900 draft is not to be published as a duplicate.
+- Two absent PDF URLs remain unresolved and are explicitly marked missing, not recovered.
+
+### Still required before the separate Wiki app can be purged
+
+1. Run the full GitHub Actions build and resolve any failures from archive rewriting, privacy scrub, link guards, section database generation or Pages file limits.
+2. Test the live deployed `/legal-wiki-archive/` route on desktop and phone; test representative HTML pages and all PDF/image downloads.
+3. Verify the four observations display in the Level 2 catalogue and their linked EV rows resolve.
+4. Audit every old Wiki route and produce explicit redirects to the matching archived page or canonical catalogue record; do not rely on path similarity alone.
+5. Review the 35 pages without Research/FCG candidates and the remaining 942 candidate pages for proper destinations and content parity; the full archived content is preserved even where a duplicate exists.
+6. Verify embedded/internal links, media and historical citations from the archive after the root build rewrites them.
+7. Decide separately whether the missing PDFs can be recovered from another source; their absence does not block preservation of the rest but must remain visible.
+8. Keep `cedwyn-wiki` and its Git history intact as the source-of-record archive. This task does not authorise repository deletion.

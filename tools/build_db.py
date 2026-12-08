@@ -16,7 +16,7 @@ OUT = DIST / 'db'; OUT.mkdir(parents=True, exist_ok=True)
 DBF = pathlib.Path('cedwyn.sqlite3'); DBF.unlink(missing_ok=True)
 CHUNK = int(os.environ.get('DB_CHUNK', 256 * 1024))   # Pages serves whole files (no Range), so each chunk file = one request; 256 KB since stage 3 (theme pages read single files from the DB)
 BLOB_MAX = int(os.environ.get('BLOB_MAX', 2_500_000)); BLOB_TOTAL = int(os.environ.get('BLOB_TOTAL', 700_000_000))
-TIDS = [t['id'] for t in CFG['themes']]; D = len(DIST.parts)
+TIDS = [t['id'] for t in CFG['themes']]; ARCHIVE_TID = 'legal-wiki-archive'; D = len(DIST.parts)
 KIND = {'.html':'page','.htm':'page','.json':'data','.geojson':'data','.csv':'data','.xml':'data','.txt':'text','.md':'text','.css':'style','.js':'script','.mjs':'script',
         '.jpg':'image','.jpeg':'image','.png':'image','.gif':'image','.webp':'image','.svg':'image','.avif':'image','.ico':'image','.bmp':'image','.tif':'image','.tiff':'image',
         '.pdf':'document','.doc':'document','.docx':'document','.mp3':'audio','.m4a':'audio','.ogg':'audio','.wav':'audio','.mp4':'video','.webm':'video','.mov':'video',
@@ -63,12 +63,13 @@ def node(nid, kind, label): con.execute('INSERT OR IGNORE INTO nodes VALUES(?,?,
 def edge(s, r, d): con.execute('INSERT OR IGNORE INTO edges VALUES(?,?,?)', (s, r, d))
 for t in CFG['themes']:
     node('theme:' + t['id'], 'theme', t['title'])
+node('theme:' + ARCHIVE_TID, 'theme', 'Legal Wiki source archive')
 for g in CFG.get('groups', []):
     node('group:' + g['id'], 'group', g['title'])
 for t in CFG['themes']:
     if t.get('group'): edge('theme:' + t['id'], 'in_group', 'group:' + t['group'])
 sha_id = {}; blob_total = 0; blob_skipped = 0; path_aid = {}; pending = []
-files = sorted(p for p in DIST.rglob('*') if p.is_file() and len(p.parts) > D + 1 and (p.parts[D] in TIDS or p.parts[D] == '_blob') and not (p.parent.name == '_db' and p.name.startswith('section.sqlite')))
+files = sorted(p for p in DIST.rglob('*') if p.is_file() and len(p.parts) > D + 1 and (p.parts[D] in TIDS or p.parts[D] in (ARCHIVE_TID, '_blob')) and not (p.parent.name == '_db' and p.name.startswith('section.sqlite')))
 for p in files:
     rel = '/' + '/'.join(p.parts[D:]); theme = p.parts[D]; ext = p.suffix.lower(); kind = KIND.get(ext, 'other')
     data = p.read_bytes(); sha = hashlib.sha256(data).hexdigest()
@@ -98,7 +99,7 @@ for p in files:
             else: blob_skipped += 1
     con.execute('INSERT OR IGNORE INTO locations VALUES(?,?,?,?)', (aid, theme, rel, rel)); path_aid[rel] = aid
     # Preserve the complete plain-text evidence entry in the central DB; generic FTS text is short.
-    if kind == 'page' and re.search(r'/(?:research|wiki)/evidence/ev-[0-9]{4}-[^/]+/index\.html$', rel, re.I):
+    if kind == 'page' and (re.search(r'/(?:research|wiki)/evidence/ev-[0-9]{4}-[^/]+/index\.html$', rel, re.I) or theme == ARCHIVE_TID):
         evidence_title, evidence_body = text_of_html(data.decode('utf-8', 'ignore'))
         evidence_body = evidence_body or ''
         con.execute('INSERT OR REPLACE INTO evidence_text VALUES(?,?,?,?,?,?)',
@@ -378,6 +379,11 @@ for t in CFG['themes']:
     npg = con.execute("SELECT count(*) FROM locations l JOIN artifacts a ON a.id=l.aid WHERE l.theme=? AND a.kind='page'", (t['id'],)).fetchone()[0]
     con.execute('INSERT INTO themes VALUES(?,?,?,?,?,?,?,?)', (t['id'], t['title'], t.get('cy'), t.get('es'), t['live'],
                  ('branch ' + t['branch']) if t.get('branch') else ('crawl of ' + (t.get('crawl') or 'unspecified')), nf, npg))
+
+ # The immutable Legal Wiki archive is searchable in the central catalogue but is not a visitor-navigation theme.
+_archive_nf = con.execute('SELECT count(*) FROM locations WHERE theme=?', (ARCHIVE_TID,)).fetchone()[0]
+_archive_np = con.execute("SELECT count(*) FROM locations l JOIN artifacts a ON a.id=l.aid WHERE l.theme=? AND a.kind='page'", (ARCHIVE_TID,)).fetchone()[0]
+con.execute('INSERT INTO themes VALUES(?,?,?,?,?,?,?,?)', (ARCHIVE_TID, 'Legal Wiki source archive', None, None, '/legal-wiki-archive/', 'pinned Git source export', _archive_nf, _archive_np))
 
 # Title Theory: normalized, testable hypothesis data in the master catalogue, with graph edges to Level 1 artifacts.
 con.executescript("""

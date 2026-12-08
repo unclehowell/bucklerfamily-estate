@@ -134,6 +134,19 @@ with tempfile.TemporaryDirectory(prefix="cedwyn-db-check-") as td:
     if len(refs) < 6 or not any(r["ev"] == "EV-0617" for r in refs):
         raise SystemExit("FAIL: Level 2 observation references are not joined to Level 1 evidence")
 
+    archive_theme = con.execute("SELECT title, n_files, n_pages FROM themes WHERE id='legal-wiki-archive'").fetchone()
+    if not archive_theme or int(archive_theme["n_files"] or 0) < 1146 or int(archive_theme["n_pages"] or 0) < 977:
+        raise SystemExit("FAIL: the Legal Wiki source archive is not fully included in the central catalogue")
+    archive_pages = con.execute("SELECT count(*) FROM locations l JOIN artifacts a ON a.id=l.aid WHERE l.theme='legal-wiki-archive' AND a.kind='page'").fetchone()[0]
+    archive_pdfs = con.execute("SELECT count(*) FROM locations l JOIN artifacts a ON a.id=l.aid WHERE l.theme='legal-wiki-archive' AND a.mime='application/pdf'").fetchone()[0]
+    archive_images = con.execute("SELECT count(*) FROM locations l JOIN artifacts a ON a.id=l.aid WHERE l.theme='legal-wiki-archive' AND a.kind='image'").fetchone()[0]
+    archive_text = con.execute("SELECT count(*) FROM evidence_text WHERE path LIKE '/legal-wiki-archive/%'").fetchone()[0]
+    if archive_pages < 977 or archive_pdfs < 39 or archive_images < 36 or archive_text < 900:
+        raise SystemExit(f"FAIL: Legal Wiki archive coverage is incomplete: pages={archive_pages}, pdfs={archive_pdfs}, images={archive_images}, full_text_rows={archive_text}")
+    for oid in ("OBS-0013", "OBS-0014", "OBS-0015", "OBS-0016"):
+        record = con.execute("SELECT title, page_path FROM observations WHERE id=?", (oid,)).fetchone()
+        if not record or not record["page_path"]:
+            raise SystemExit(f"FAIL: salvaged Legal Wiki Level 2 record {oid} is missing from the static catalogue")
     meta = con.execute("SELECT key, value FROM evidence_catalogue_meta").fetchall()
     con.close()
 
@@ -147,5 +160,7 @@ with tempfile.TemporaryDirectory(prefix="cedwyn-db-check-") as td:
         "level_1_record": "EV-0617",
         "level_2_observation": "OBS-0001",
         "observation_reference_count": len(refs),
-        "catalogue_metadata_rows": len(meta)
+        "catalogue_metadata_rows": len(meta),
+        "wiki_archive": {"pages": archive_pages, "pdfs": archive_pdfs, "images": archive_images, "full_text_rows": archive_text},
+        "salvaged_legal_observations": ["OBS-0013", "OBS-0014", "OBS-0015", "OBS-0016"]
     }, ensure_ascii=False))

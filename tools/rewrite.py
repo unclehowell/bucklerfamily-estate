@@ -12,6 +12,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.load(open(ROOT / 'themes.json'))
 DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'dist')
 TIDS = [t['id'] for t in CFG['themes']]
+ARCHIVE_TID = 'legal-wiki-archive'
+INDEXED_TIDS = TIDS + [ARCHIVE_TID]
 HOST = {}
 for t in CFG['themes']:
     for h in t.get('hosts', []):
@@ -31,7 +33,7 @@ D = len(DIST.parts)
 import time as _tt; _T0 = _tt.time()
 
 # ---------- 1. dedupe plan
-files = [p for p in DIST.rglob('*') if p.is_file() and len(p.parts) > D + 1 and p.parts[D] in TIDS]
+files = [p for p in DIST.rglob('*') if p.is_file() and len(p.parts) > D + 1 and p.parts[D] in INDEXED_TIDS]
 NAMERX = re.compile(r'[\w\-.%]+\.(?:jpe?g|png|gif|webp|svg|avif|ico|pdf|mp3|m4a|ogg|wav|mp4|webm|mov|woff2?|ttf|otf|eot)', re.I)
 # Hashing every binary and scanning every data file used to run one file at a time (674 s of a 14 min step on the live
 # site; the rewrite itself is 3 s). Each file is independent, so both jobs run in a process pool; imap keeps input order,
@@ -87,8 +89,10 @@ blob_bytes = sum(f.stat().st_size for f in BLOB.iterdir())
 json.dump(moved, open(DIST / '_blob_map.json', 'w'))
 
 # ---------- 2. URL rewriting
-def theme_url_for(host, path):
+def theme_url_for(host, path, tid):
     host = host.lower()
+    if tid == ARCHIVE_TID and HOST.get(host) == 'wiki':
+        return '/' + ARCHIVE_TID + (path if path.startswith('/') else '/' + path)
     if host in ('bucklerfamily.estate', 'www.bucklerfamily.estate'):
         for pre, tid in APEX:
             if path.startswith(pre) or path + '/' == pre:
@@ -116,7 +120,7 @@ def rw(u, tid, link, page_rel):
     m = re.match(r'(?i)https?://([^/?#:]+)(?::\d+)?([^?#]*)(.*)$', s, re.S)
     if m:
         host, path, rest = m.group(1).lower(), m.group(2), m.group(3)
-        tu = theme_url_for(host, path or '/')
+        tu = theme_url_for(host, path or '/', tid)
         if tu is not None:
             stats['cross'] += 1; return resolve_blob(tu + rest, page_rel)
         if host in MEDIA and not link: return u
@@ -192,14 +196,15 @@ def rw_html(html, tid, page_rel):
     html = TAG.sub(lambda m: rw_tag(m, tid, page_rel), html)
     html = re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], html)
     html = MOVED.sub(_moved, html)   # P-115
-    inj = '<script src="/_cedwyn/runtime.js?v=18" data-theme="%s"></script>' % tid
-    if 'href="/blog/rss.xml"' not in html: inj += BLOG_FEEDS   # 27 Oct 2026: blog feed autodiscovery on every page
-    mh = re.search(r'<head\b[^>]*>', html, re.I)
-    if mh: html = html[:mh.end()] + inj + html[mh.end():]
-    else:
-        mh = re.search(r'<html\b[^>]*>', html, re.I)
-        html = (html[:mh.end()] + inj + html[mh.end():]) if mh else inj + html
-    stats['injected'] += 1
+    if tid != ARCHIVE_TID:
+        inj = '<script src="/_cedwyn/runtime.js?v=18" data-theme="%s"></script>' % tid
+        if 'href="/blog/rss.xml"' not in html: inj += BLOG_FEEDS
+        mh = re.search(r'<head\b[^>]*>', html, re.I)
+        if mh: html = html[:mh.end()] + inj + html[mh.end():]
+        else:
+            mh = re.search(r'<html\b[^>]*>', html, re.I)
+            html = (html[:mh.end()] + inj + html[mh.end():]) if mh else inj + html
+        stats['injected'] += 1
     return html
 def do_file(p):
     st0 = dict.fromkeys(stats, 0); stats.clear(); stats.update(st0)
@@ -217,7 +222,7 @@ def do_file(p):
     return dict(stats)
 import time as _t, multiprocessing as _mp
 _t0 = _t.time()
-todo = [p for p in DIST.rglob('*') if p.is_file() and len(p.parts) > D + 1 and p.parts[D] in TIDS and p.suffix.lower() in ('.html', '.htm', '.css')]
+todo = [p for p in DIST.rglob('*') if p.is_file() and len(p.parts) > D + 1 and p.parts[D] in INDEXED_TIDS and p.suffix.lower() in ('.html', '.htm', '.css')]
 print('rewrite: files', len(todo), 'dedupe done in', round(_t.time() - _T0), 's', flush=True)
 tot = dict.fromkeys(stats, 0); tot['errors'] = 0
 # The Ubuntu runner uses Python 3.14, whose default POSIX start method is forkserver.

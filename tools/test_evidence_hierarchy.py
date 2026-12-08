@@ -135,6 +135,12 @@ def main():
 
     obs_doc = json.loads((ROOT / "data" / "observations.json").read_text())
     assert len(obs_doc["items"]) >= 3
+    obs_ids = {str(o.get("id")) for o in obs_doc["items"]}
+    for expected in ("OBS-0013", "OBS-0014", "OBS-0015", "OBS-0016"):
+        assert expected in obs_ids, f"missing salvaged Legal Wiki observation {expected}"
+    migrated = [o for o in obs_doc["items"] if o.get("id") in {"OBS-0013", "OBS-0014", "OBS-0015", "OBS-0016"}]
+    assert len(migrated) == 4 and all(o.get("refs") and o.get("limits") and o.get("test_questions") for o in migrated)
+    assert all(any(str(r.get("path","")).startswith("/legal-wiki-archive/") for r in o["refs"]) for o in migrated)
     assert all(o.get("refs") for o in obs_doc["items"]), "every seeded observation must cite artifact records"
     print(f"Evidence hierarchy tests passed: {area_count} areas / {source_theme_count} source themes, no invented parcel IDs.")
 
