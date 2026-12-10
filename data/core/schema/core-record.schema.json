@@ -1,542 +1,783 @@
 {
- "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://cedwyn.bucklerfamily.estate/_cedwyn/core/core-record.schema.json",
- "title": "Cedwyn core record",
- "version": "0.5.0",
- "description": "One record in the BucklerFamily.estate central catalogue. Public text: neutral third person; provenance names the source document only. Version 0.5.0 adds the forensic_assessment record kind and FA identifier series.",
- "type": "object",
- "required": [
-  "id",
-  "kind",
-  "title",
-  "public"
- ],
- "properties": {
-  "id": {
-   "type": "string",
-   "pattern": "^(FA|EV|MR|CC|KF|RET|PL|PE|EVT|AR|TS|OBS|TOC)-[A-Z0-9-]+$",
-   "description": "One numbering format throughout the catalogue: PREFIX-NNNN, the number zero-padded to at least 4 digits. Past 9999 the number simply gets longer; existing IDs are never rewritten or re-padded. FA-NNNN is reserved for published Forensic Assessment reports, each retaining its ID across SemVer revisions. Other record series keep their established numbering rules."
-  },
-  "kind": {
-   "enum": [
-    "evidence",
-    "artifact",
-    "place",
-    "person_or_body",
-    "event",
-    "screening_lead",
-    "missing_record",
-    "observation",
-    "testimony",
-    "catalogue_candidate",
-    "foi_finding",
-    "email",
-    "forensic_assessment"
-   ]
-  },
-  "slug": {
-   "type": "string",
-   "pattern": "^[a-z0-9-]+$"
-  },
-  "title": {
-   "type": "string",
-   "minLength": 3,
-   "maxLength": 200
-  },
-  "aliases": {
-   "type": "array",
-   "items": {
-    "type": "string"
-   }
-  },
-  "date": {
-   "type": "object",
-   "properties": {
-    "display": {
-     "type": "string"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cedwyn.bucklerfamily.estate/_cedwyn/core/core-record.schema.json",
+  "title": "Cedwyn core record",
+  "version": "0.5.0",
+  "description": "One record in the BucklerFamily.estate central catalogue. Public text: neutral third person; provenance names the source document only. Version 0.5.0 adds the forensic_assessment record kind and FA identifier series.",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "public"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(FA|EV|MR|CC|KF|RET|PL|PE|EVT|AR|TS|OBS|TOC)-[A-Z0-9-]+$",
+      "description": "One numbering format throughout the catalogue: PREFIX-NNNN, the number zero-padded to at least 4 digits. Past 9999 the number simply gets longer; existing IDs are never rewritten or re-padded. FA-NNNN is reserved for published Forensic Assessment reports, each retaining its ID across SemVer revisions. Other record series keep their established numbering rules."
     },
-    "sort": {
-     "type": [
-      "integer",
-      "string",
-      "null"
-     ]
+    "kind": {
+      "enum": [
+        "evidence",
+        "artifact",
+        "place",
+        "person_or_body",
+        "event",
+        "screening_lead",
+        "missing_record",
+        "observation",
+        "testimony",
+        "catalogue_candidate",
+        "foi_finding",
+        "email",
+        "forensic_assessment"
+      ]
     },
-    "precision": {
-     "type": "string"
-    }
-   }
-  },
-  "place_text": {
-   "type": "string"
-  },
-  "description": {
-   "type": "string"
-  },
-  "transcript": {
-   "type": "string"
-  },
-  "transcript_status": {
-   "type": "string"
-  },
-  "interpretation": {
-   "type": "string"
-  },
-  "provenance": {
-   "type": "object",
-   "properties": {
-    "holder": {
-     "type": "string"
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
     },
-    "reference": {
-     "type": "string"
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     },
     "date": {
-     "type": "string"
-    },
-    "obtained": {
-     "type": "string"
-    },
-    "independent_origin_id": {
-     "type": "string"
-    }
-   },
-   "additionalProperties": false
-  },
-  "grade": {
-   "type": [
-    "integer",
-    "null"
-   ],
-   "minimum": 0,
-   "maximum": 5
-  },
-  "scope": {
-   "type": "object",
-   "required": [
-    "disposition"
-   ],
-   "properties": {
-    "disposition": {
-     "enum": [
-      "in_scope",
-      "not_this_property",
-      "separate_property",
-      "out_of_scope",
-      "name_correction",
-      "dating_correction",
-      "assertion_only",
-      "context_only",
-      "catalogue_only",
-      "lead_only",
-      "hypothesis",
-      "on_hold",
-      "outside_title_question",
-      "precedent",
-      "secondary_copy",
-      "unexplained"
-     ]
-    },
-    "label": {
-     "type": "string"
-    },
-    "reason": {
-     "type": "string"
-    },
-    "distinct_from": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "tags": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    }
-   }
-  },
-  "places": {
-   "type": "array",
-   "items": {
-    "type": "string"
-   }
-  },
-  "evidence": {
-   "type": "array",
-   "items": {
-    "type": "string"
-   }
-  },
-  "detail": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "required": [
-     "heading"
-    ],
-    "properties": {
-     "heading": {
-      "type": "string"
-     },
-     "text": {
-      "type": "string"
-     },
-     "items": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
-     },
-     "form": {
-      "enum": [
-       "section",
-       "term"
-      ]
-     },
-     "runs": {
-      "type": "array",
-      "items": {
-       "type": "object",
-       "required": [
-        "text"
-       ],
-       "properties": {
-        "text": {
-         "type": "string"
+      "type": "object",
+      "properties": {
+        "display": {
+          "type": "string"
         },
-        "href": {
-         "type": "string"
+        "sort": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "precision": {
+          "type": "string"
         }
-       }
       }
-     }
-    }
-   }
-  },
-  "sources": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "required": [
-     "text"
-    ],
-    "properties": {
-     "text": {
+    },
+    "place_text": {
       "type": "string"
-     },
-     "href": {
+    },
+    "description": {
+      "type": "string"
+    },
+    "transcript": {
+      "type": "string"
+    },
+    "transcript_status": {
+      "type": "string"
+    },
+    "interpretation": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "holder": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "obtained": {
+          "type": "string"
+        },
+        "independent_origin_id": {
+          "type": "string"
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Source or record IDs from which this record is copied, transcribed, summarised, quoted or otherwise derived."
+        }
+      },
+      "additionalProperties": false
+    },
+    "grade": {
       "type": [
-       "string",
-       "null"
+        "integer",
+        "null"
       ],
+      "minimum": 0,
+      "maximum": 5
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "disposition"
+      ],
+      "properties": {
+        "disposition": {
+          "enum": [
+            "in_scope",
+            "not_this_property",
+            "separate_property",
+            "out_of_scope",
+            "name_correction",
+            "dating_correction",
+            "assertion_only",
+            "context_only",
+            "catalogue_only",
+            "lead_only",
+            "hypothesis",
+            "on_hold",
+            "outside_title_question",
+            "precedent",
+            "secondary_copy",
+            "unexplained"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "distinct_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "detail": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "heading"
+        ],
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "form": {
+            "enum": [
+              "section",
+              "term"
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "text"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "href": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^/"
+          }
+        }
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rel",
+          "to"
+        ],
+        "properties": {
+          "rel": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "page": {
+      "type": "string",
       "pattern": "^/"
-     }
-    }
-   }
-  },
-  "related": {
-   "type": "array",
-   "items": {
-    "type": "string"
-   }
-  },
-  "links": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "required": [
-     "rel",
-     "to"
-    ],
-    "properties": {
-     "rel": {
-      "type": "string"
-     },
-     "to": {
-      "type": "string"
-     }
-    }
-   }
-  },
-  "page": {
-   "type": "string",
-   "pattern": "^/"
-  },
-  "origin": {
-   "type": "string"
-  },
-  "reworded": {
-   "type": "boolean"
-  },
-  "finding": {
-   "type": "object",
-   "description": "kind=foi_finding only (That Old Chestnut, webapp 38 of 59): one public body's reply to an information request, read for refusal-setup wording and for 'not held' answers that later became records found. Role titles only; quotes pass the public gate.",
-   "properties": {
-    "class": {
-     "enum": [
-      "clear",
-      "borderline",
-      "language"
-     ]
-    },
-    "institution": {
-     "type": "string"
-    },
-    "negative_date": {
-     "type": "string"
-    },
-    "positive_date": {
-     "type": "string"
-    },
-    "months_elapsed": {
-     "type": [
-      "number",
-      "null"
-     ]
-    },
-    "email_volume": {
-     "type": "string"
-    },
-    "negative_quote": {
-     "type": "string"
-    },
-    "positive_quote": {
-     "type": "string"
-    },
-    "positive_nature": {
-     "type": "string"
-    },
-    "trigger": {
-     "type": "string"
-    },
-    "disclosure_type": {
-     "type": "string"
-    },
-    "conduct": {
-     "type": "string"
-    },
-    "interim_disclosure": {
-     "type": "string"
-    },
-    "terms": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "properties": {
-       "term": {
-        "type": "string"
-       },
-       "statute": {
-        "type": "string"
-       },
-       "note": {
-        "type": "string"
-       }
-      }
-     }
-    },
-    "open": {
-     "type": "boolean"
-    },
-    "held_back": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    }
-   }
-  },
-  "email": {
-   "type": "object",
-   "description": "kind=email only (schema 0.4.0): one email message, catalogued as an artifact with an id in the EV series (EV-0906 onwards). Metadata for read-models (ERP, email archive); the redacted text sits in transcript. Redacted passages are black blocks (U+2588); the originals are not published.",
-   "properties": {
-    "message_id": {
-     "type": [
-      "string",
-      "null"
-     ],
-     "description": "Archive id gm-<mailbox message id>; first dedupe key. Null where the id is withheld."
-    },
-    "thread_id": {
-     "type": [
-      "string",
-      "null"
-     ]
-    },
-    "thread_slug": {
-     "type": [
-      "string",
-      "null"
-     ]
-    },
-    "conversation": {
-     "type": [
-      "string",
-      "null"
-     ]
-    },
-    "direction": {
-     "enum": [
-      "sent",
-      "received"
-     ]
-    },
-    "datetime": {
-     "type": "string"
-    },
-    "from": {
-     "type": "string",
-     "description": "Sender as shown (officials by name or role); empty for sent mail."
-    },
-    "institutions": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "properties": {
-       "id": {
-        "type": [
-         "string",
-         "null"
-        ]
-       },
-       "name": {
-        "type": "string"
-       }
-      }
-     }
-    },
-    "subject": {
-     "type": [
-      "string",
-      "null"
-     ],
-     "description": "Verbatim subject line; null while held for editorial review."
-    },
-    "attachments": {
-     "type": "integer"
-    },
-    "dedupe_key": {
-     "type": "string",
-     "description": "sha1(date to the minute | sender | subject), normalised; second dedupe key."
     },
     "origin": {
-     "type": "string"
+      "type": "string"
     },
-    "transcript_public": {
-     "type": "boolean"
+    "reworded": {
+      "type": "boolean"
     },
-    "ev": {
-     "type": [
-      "string",
-      "null"
-     ],
-     "description": "The evidence record (EV-…) of the request this message belongs to, where the case-mail index names one."
+    "finding": {
+      "type": "object",
+      "description": "kind=foi_finding only (That Old Chestnut, webapp 38 of 59): one public body's reply to an information request, read for refusal-setup wording and for 'not held' answers that later became records found. Role titles only; quotes pass the public gate.",
+      "properties": {
+        "class": {
+          "enum": [
+            "clear",
+            "borderline",
+            "language"
+          ]
+        },
+        "institution": {
+          "type": "string"
+        },
+        "negative_date": {
+          "type": "string"
+        },
+        "positive_date": {
+          "type": "string"
+        },
+        "months_elapsed": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "email_volume": {
+          "type": "string"
+        },
+        "negative_quote": {
+          "type": "string"
+        },
+        "positive_quote": {
+          "type": "string"
+        },
+        "positive_nature": {
+          "type": "string"
+        },
+        "trigger": {
+          "type": "string"
+        },
+        "disclosure_type": {
+          "type": "string"
+        },
+        "conduct": {
+          "type": "string"
+        },
+        "interim_disclosure": {
+          "type": "string"
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "type": "string"
+              },
+              "statute": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "open": {
+          "type": "boolean"
+        },
+        "held_back": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     },
-    "redactions": {
-     "type": "integer",
-     "description": "How many passages of this message are black-blocked in the public text."
+    "email": {
+      "type": "object",
+      "description": "kind=email only (schema 0.4.0): one email message, catalogued as an artifact with an id in the EV series (EV-0906 onwards). Metadata for read-models (ERP, email archive); the redacted text sits in transcript. Redacted passages are black blocks (U+2588); the originals are not published.",
+      "properties": {
+        "message_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Archive id gm-<mailbox message id>; first dedupe key. Null where the id is withheld."
+        },
+        "thread_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "thread_slug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conversation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "sent",
+            "received"
+          ]
+        },
+        "datetime": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string",
+          "description": "Sender as shown (officials by name or role); empty for sent mail."
+        },
+        "institutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Verbatim subject line; null while held for editorial review."
+        },
+        "attachments": {
+          "type": "integer"
+        },
+        "dedupe_key": {
+          "type": "string",
+          "description": "sha1(date to the minute | sender | subject), normalised; second dedupe key."
+        },
+        "origin": {
+          "type": "string"
+        },
+        "transcript_public": {
+          "type": "boolean"
+        },
+        "ev": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The evidence record (EV-…) of the request this message belongs to, where the case-mail index names one."
+        },
+        "redactions": {
+          "type": "integer",
+          "description": "How many passages of this message are black-blocked in the public text."
+        },
+        "headers_only": {
+          "type": "boolean",
+          "description": "True for subject-access correspondence: sender, date and subject are shown, no transcript is published."
+        }
+      }
     },
-    "headers_only": {
-     "type": "boolean",
-     "description": "True for subject-access correspondence: sender, date and subject are shown, no transcript is published."
-    }
-   }
-  },
-  "public": {
-   "type": "boolean"
-  },
-  "updated": {
-   "type": "string"
-  },
-  "rev": {
-   "type": "integer"
-  },
-  "notes": {
-   "type": "array",
-   "description": "Short paragraphs as runs of text, some linked (root-relative or relative links only).",
-   "items": {
-    "type": "object",
-    "required": [
-     "runs"
-    ],
-    "properties": {
-     "class": {
-      "enum": [
-       "kf-origin",
-       "kf-note"
-      ]
-     },
-     "runs": {
+    "public": {
+      "type": "boolean"
+    },
+    "updated": {
+      "type": "string"
+    },
+    "rev": {
+      "type": "integer"
+    },
+    "notes": {
+      "type": "array",
+      "description": "Short paragraphs as runs of text, some linked (root-relative or relative links only).",
+      "items": {
+        "type": "object",
+        "required": [
+          "runs"
+        ],
+        "properties": {
+          "class": {
+            "enum": [
+              "kf-origin",
+              "kf-note"
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "text"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "type": "string",
+      "description": "The single dated event a recreation depicts."
+    },
+    "version": {
+      "type": "string",
+      "description": "Record version, shown with the catalogue number."
+    },
+    "media": {
+      "type": "object",
+      "description": "Asset paths for generated recreations: photo, hologram, alt, label."
+    },
+    "made": {
+      "type": "object",
+      "description": "How a generated asset was made: model, date, hologram_method, prompt."
+    },
+    "excluded": {
+      "type": "array",
+      "description": "What a recreation does not show; visible uncertainty."
+    },
+    "description_cited": {
+      "type": "array",
+      "description": "Description paragraphs with citations, A2UI RichParas shape."
+    },
+    "interpretation_cited": {
+      "type": "array",
+      "description": "Interpretation paragraphs with citations, A2UI RichParas shape."
+    },
+    "changes": {
       "type": "array",
       "items": {
-       "type": "object",
-       "required": [
-        "text"
-       ],
-       "properties": {
-        "text": {
-         "type": "string"
+        "type": "object",
+        "required": [
+          "note"
+        ],
+        "properties": {
+          "rev": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
         },
-        "href": {
-         "type": "string"
-        }
-       }
+        "additionalProperties": false
       }
-     }
-    }
-   }
-  },
-  "event": {
-   "type": "string",
-   "description": "The single dated event a recreation depicts."
-  },
-  "version": {
-   "type": "string",
-   "description": "Record version, shown with the catalogue number."
-  },
-  "media": {
-   "type": "object",
-   "description": "Asset paths for generated recreations: photo, hologram, alt, label."
-  },
-  "made": {
-   "type": "object",
-   "description": "How a generated asset was made: model, date, hologram_method, prompt."
-  },
-  "excluded": {
-   "type": "array",
-   "description": "What a recreation does not show; visible uncertainty."
-  },
-  "description_cited": {
-   "type": "array",
-   "description": "Description paragraphs with citations, A2UI RichParas shape."
-  },
-  "interpretation_cited": {
-   "type": "array",
-   "description": "Interpretation paragraphs with citations, A2UI RichParas shape."
-  },
-  "changes": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "required": [
-     "note"
-    ],
-    "properties": {
-     "rev": {
-      "type": "string"
-     },
-     "date": {
-      "type": "string"
-     },
-     "note": {
-      "type": "string"
-     }
     },
-    "additionalProperties": false
-   }
+    "source_assessments": {
+      "type": "array",
+      "description": "One or more separate assessments attached to a record. Multiple propositions require separate objects. Do not combine the letter and number into a composite score.",
+      "items": {
+        "$ref": "#/definitions/source_assessment"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "source_assessment": {
+      "type": "object",
+      "required": [
+        "assessment_scope",
+        "source_relationship",
+        "source_reliability",
+        "information_credibility",
+        "source_reliability_basis",
+        "information_credibility_basis",
+        "assessment_status",
+        "source_relationship_basis",
+        "source_kind"
+      ],
+      "properties": {
+        "assessment_id": {
+          "type": "string"
+        },
+        "proposition": {
+          "type": "string",
+          "description": "Exact proposition being assessed. Required in statement-level assessments; record-level screens must say that they are only a triage of the record."
+        },
+        "assessment_scope": {
+          "type": "string",
+          "enum": [
+            "statement_level",
+            "record_level_screen"
+          ]
+        },
+        "source_relationship": {
+          "type": "string",
+          "enum": [
+            "first_hand_contemporaneous",
+            "official_record_of_its_own_action",
+            "first_hand_retrospective_testimony",
+            "second_hand_account",
+            "secondary_narrative",
+            "tertiary_summary_or_catalogue_description",
+            "research_inference",
+            "unknown"
+          ]
+        },
+        "source_kind": {
+          "type": "string",
+          "enum": [
+            "official_record",
+            "private_record",
+            "oral_testimony",
+            "press",
+            "diary_or_journal",
+            "secondary_book_or_article",
+            "institutional_catalogue",
+            "web_transcription",
+            "image_or_photograph",
+            "research_note",
+            "other",
+            "unknown"
+          ]
+        },
+        "source_reliability": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "information_credibility": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "source_reliability_basis": {
+          "type": "string",
+          "minLength": 8
+        },
+        "information_credibility_basis": {
+          "type": "string",
+          "minLength": 8
+        },
+        "access_status": {
+          "type": "string",
+          "enum": [
+            "original_inspected",
+            "copy_inspected",
+            "digital_image_inspected",
+            "transcription_inspected",
+            "ocr_only",
+            "catalogue_description_only",
+            "citation_only",
+            "not_inspected",
+            "record_read_in_full",
+            "partial_or_recited_record",
+            "official_description_or_later_record_read",
+            "press_or_contemporary_secondary_record",
+            "diary_record_read",
+            "source_form_not_determined",
+            "retrospective_testimony_or_family_account",
+            "inference_or_source_pending",
+            "not_matched_or_not_inspected",
+            "user_supplied_image_not_authenticated",
+            "ocr_text_only"
+          ]
+        },
+        "authenticity_status": {
+          "type": "string",
+          "enum": [
+            "authenticated_original",
+            "official_certified_copy",
+            "ordinary_copy",
+            "digitised_image",
+            "transcription",
+            "ocr_transcription",
+            "derivative_summary",
+            "not_independently_authenticated_by_this_screen",
+            "unknown"
+          ]
+        },
+        "completeness_status": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "partial",
+            "extract",
+            "redacted",
+            "unknown",
+            "classified_as_read_in_full_by_existing_register",
+            "partial_or_recital",
+            "see_existing_grade_and_note"
+          ]
+        },
+        "independent_origin_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "corroborating_origin_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "corroboration_status": {
+          "type": "string",
+          "enum": [
+            "not_assessed_at_record_level",
+            "unverified",
+            "editor_confirmed",
+            "rejected_as_derivative",
+            "contradictory",
+            "submitter_asserted_pending_verification"
+          ]
+        },
+        "circular_reporting_status": {
+          "type": "string",
+          "enum": [
+            "not_assessed",
+            "checked_no_circularity_found",
+            "possible_circular_reporting",
+            "confirmed_derivative_chain"
+          ]
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "string"
+        },
+        "assessment_status": {
+          "type": "string",
+          "enum": [
+            "unscored",
+            "provisional_metadata_screen",
+            "submitter_provisional",
+            "editor_reviewed",
+            "superseded"
+          ]
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "requires_statement_level_editor_review",
+            "pending_editor_review",
+            "editor_reviewed",
+            "not_applicable"
+          ]
+        },
+        "assessed_by": {
+          "type": "string"
+        },
+        "assessed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "reviewed_by": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "supersedes": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "model": {
+          "type": "string"
+        },
+        "source_relationship_basis": {
+          "type": "string",
+          "description": "Explain who created/said the source, whether they directly observed or participated in the event, the chain by which this item reports it, and which propositions it does not directly prove.",
+          "minLength": 8
+        }
+      },
+      "additionalProperties": false
+    }
   }
- },
- "additionalProperties": false
 }
