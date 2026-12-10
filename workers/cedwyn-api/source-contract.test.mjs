@@ -46,7 +46,8 @@ test("shared journal and guestbook assets use the successor platform", () => {
 test("catalogue responses enrich public evidence rows with the shared source assessment register", () => {
   assert.match(source, /raw\.githubusercontent\.com\/unclehowell\/bucklerfamily-estate\/main\/data\/evidence-grades\.json/);
   assert.match(source, /function attachSourceAssessment\(r, map\)/);
-  assert.match(source, /data\.source_assessments = list/);
+  assert.match(source, /item\.source_assessments = list/);
+  assert.doesNotMatch(source, /data\.source_assessments = list/);
   assert.match(source, /item: attachSourceAssessment\(r, assessmentMap\)/);
   assert.match(source, /items\.results\.map\(r => attachSourceAssessment\(r, assessmentMap\)\)/);
   assert.match(source, /cache-control": "public, max-age=300"/);
