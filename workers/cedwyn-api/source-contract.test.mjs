@@ -103,3 +103,15 @@ test("source assessment is a core-record root property and requires all three ra
   assert.equal(assessmentProperties.source_reliability_basis.minLength, 8);
   assert.equal(assessmentProperties.information_credibility_basis.minLength, 8);
 });
+
+test("untraceable family accounts are not given an assumed C reliability grade", () => {
+  const byId = Object.fromEntries(evidenceRegister.evidence.map(x => [x.ev, x]));
+  for (const id of ["EV-0006","EV-0016","EV-0026","EV-0039","EV-0046","EV-0073","EV-0076","EV-0902"]) {
+    assert.equal(byId[id].source_assessment.source_reliability, "F", id + " has insufficient traceable source provenance");
+    assert.equal(byId[id].source_assessment.information_credibility, 6, id + " remains cannot judge at record level");
+  }
+  assert.equal(byId["EV-0006"].source_assessment.source_relationship, "second_hand_account");
+  for (const id of ["EV-0016","EV-0026","EV-0039","EV-0046","EV-0073","EV-0076"]) {
+    assert.equal(byId[id].source_assessment.source_relationship, "unknown", id + " directness has not been established");
+  }
+});
