@@ -715,7 +715,8 @@
             "unverified",
             "editor_confirmed",
             "rejected_as_derivative",
-            "contradictory"
+            "contradictory",
+            "submitter_asserted_pending_verification"
           ]
         },
         "circular_reporting_status": {
@@ -743,7 +744,8 @@
             "provisional_metadata_screen",
             "submitter_provisional",
             "editor_reviewed",
-            "superseded"
+            "superseded",
+            "unscored"
           ]
         },
         "review_status": {
@@ -752,7 +754,8 @@
             "requires_statement_level_editor_review",
             "pending_editor_review",
             "editor_reviewed",
-            "not_applicable"
+            "not_applicable",
+            "pending_editor_review"
           ]
         },
         "assessed_by": {
@@ -775,6 +778,9 @@
         "revision": {
           "type": "integer",
           "minimum": 1
+        },
+        "model": {
+          "type": "string"
         }
       },
       "additionalProperties": false
