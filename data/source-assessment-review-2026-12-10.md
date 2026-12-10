@@ -22,11 +22,11 @@ The letter and number are never added or averaged. Grade 6 means cannot be judge
 | 2 | 27 | Mostly B3 for later recitals/register descriptions; EV-0023 is first-hand contemporaneous for the held tenancy plan but partial; EV-0019 is derivative of EV-0216 |
 | 3 | 8 | C3 for later official records/catalogues; EV-0038 Hansard is separately B2 for the parliamentary record itself |
 | 4 | 25 | C3 for contemporaneous press reporting; C6 for OCR-only pages; EV-0256 diary separately B2/first-hand contemporaneous; EV-0009 remains F6 |
-| 5 | 8 | C6 or F6 for family/testimony/photo items; directness is explicitly unknown unless the account is demonstrably inherited |
+| 5 | 8 | F6 where family/testimony provenance and speaker access are not identified; EV-0006 is explicitly second-hand, the others remain unknown; photo EV-0902 is also F6 |
 | 6 | 1 | F6 research inference/source pending |
 | Ungraded | 4 | F6 uninspected, unmatched or retrieval-only entries |
 
-No A, D or E source grades, and no information-credibility grade 1, have been assigned. No independently corroborating origins have been editor-verified from this register alone.
+No A, B, C, D or E source grades are assigned to untraceable family/testimony accounts; the current distribution is B45/C31/F14. No A, D or E grades and no information-credibility grade 1 have been assigned. No independently corroborating origins have been editor-verified from this register alone.
 
 ## Important source-chain findings
 
@@ -50,7 +50,7 @@ No A, D or E source grades, and no information-credibility grade 1, have been as
 | EV-0038, Hansard | Official record / official record of its own action | B2 | What was recorded in Parliament, not the truth of every statement made |
 | EV-0220, Leckwith Woods history | Institutional catalogue / tertiary summary | C3 | What the later Cardiff Parks account says, not the missing transfer deed/plan |
 | EV-0256, Kemp diary | Diary / first-hand contemporaneous | B2 | What the diarist recorded/observed in the inspected entry |
-| EV-0006, 1877 arrangement | Oral/family account / second-hand account | C6 | Inherited account; original agreement not located |
+| EV-0006, 1877 arrangement | Oral/family account / second-hand account | F6 | Inherited account; original agreement not located |
 | EV-0902, inscription photograph | Image / unknown | F6 | Photographer, date, object and provenance unverified |
 
 ## Editorial rules now enforced
