@@ -87,7 +87,8 @@
     "Record contradictory and exculpatory evidence. Re-evaluate scores when a source, original, independent corroboration or contradiction is found.",
     "Every score is provisional until reviewed by an editor; record assessor, timestamp, basis and review history.",
     "Keep source kind separate from source relationship/directness. 'Press', 'judgment', 'diary', 'official register' and 'catalogue' are record types, not proof of first-hand access.",
-    "Every assessment must include source_relationship_basis: who created/said the source, whether they observed or participated in the event, and which proposition the record can directly support."
+    "Every assessment must include source_relationship_basis: who created/said the source, whether they observed or participated in the event, and which proposition the record can directly support.",
+    "Require an explanatory basis for all three judgments: source relationship/directness, source reliability and information credibility. F6 still requires explaining why the source or proposition cannot be judged."
   ],
   "review_controls": {
     "score_1_minimum": [
@@ -118,5 +119,24 @@
       "title": "ISO 23081-1:2017, Information and documentation — Records management processes — Metadata for records — Part 1: Principles",
       "url": "https://www.iso.org/standard/73172.html"
     }
+  ],
+  "required_assessment_fields": [
+    "assessment_scope",
+    "source_kind",
+    "source_relationship",
+    "source_relationship_basis",
+    "source_reliability",
+    "source_reliability_basis",
+    "information_credibility",
+    "information_credibility_basis",
+    "access_status",
+    "authenticity_status",
+    "completeness_status",
+    "independent_origin_id",
+    "corroborating_origin_ids",
+    "derived_from",
+    "limitations",
+    "assessment_status",
+    "review_status"
   ]
 }
