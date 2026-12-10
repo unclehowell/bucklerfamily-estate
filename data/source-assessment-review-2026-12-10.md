@@ -1,53 +1,78 @@
-# Initial source assessment review — 10 December 2026
+# Initial item-by-item source assessment audit — 10 December 2026
 
-## Scope and limitations
+## Scope and method
 
-The 90 rows in data/evidence-grades.json were screened using only their existing evidence_grade, record path, independent_origin_id and grade_note. This was not a re-reading of all 90 underlying records. Consequently every new rating is marked provisional and record-level; no score is asserted for every fact that a record might contain.
+All 90 entries in `data/evidence-grades.json` now carry a provisional record-level source assessment. The screen uses the available entry ID, path, legacy grade, note and source-origin ID. It does **not** claim that all 90 underlying originals were re-read during this audit. A statement-level grade must still identify the precise proposition and inspect the source's creator, access, context, integrity and contrary material.
 
-The original evidence_grade field is unchanged. It is a pre-existing record/inspection classification, not an Admiralty credibility rating. The new pair is displayed separately.
+The original `evidence_grade` has not been overwritten. It remains the older catalogue record/inspection category; it is not the A-F / 1-6 score.
 
-## Initial distribution
+The new assessment deliberately separates:
+1. **Source kind** — official record, private record, oral testimony, press, diary, institutional catalogue, OCR/transcription, image, research note, etc.
+2. **Source relationship** — first-hand contemporaneous, official record of its own action, first-hand retrospective testimony, second-hand account, secondary narrative, tertiary catalogue description, research inference or unknown.
+3. **Source reliability A-F** — reliability/provenance/access of the source.
+4. **Information credibility 1-6** — credibility of the precise information, with 1 reserved for editor-verified independent corroboration.
 
-| Existing evidence grade | Count | Initial assessment rule |
+The letter and number are never added or averaged. Grade 6 means cannot be judged, not false.
+
+## Current distribution
+
+| Existing legacy grade | Count | New screening rule |
 |---|---:|---|
-| 1 | 17 | B2 for the record's own contemporaneous content only |
-| 2 | 27 | B3 for a partial record or official recital; underlying instrument remains unexamined |
-| 3 | 8 | C3 for the institutional description or later official record, not automatically for the historical event |
-| 4 | 25 | C3 press reporting, C6 where OCR has not been image-checked; EV-0256 separately flagged as diary |
-| 5 | 8 | C6 where family/testimony directness or independent corroboration is not established; EV-0902 F6 |
-| 6 | 1 | F6: source pending/inference |
-| Ungraded | 4 | F6: attachment/retrieval leads not sufficiently matched or inspected |
+| 1 | 17 | B2 for contemporaneous primary record content, with record-specific directness notes; EV-0199 is reduced to C3/unknown because image dating/provenance are unresolved |
+| 2 | 27 | Mostly B3 for later recitals/register descriptions; EV-0023 is first-hand contemporaneous for the held tenancy plan but partial; EV-0019 is derivative of EV-0216 |
+| 3 | 8 | C3 for later official records/catalogues; EV-0038 Hansard is separately B2 for the parliamentary record itself |
+| 4 | 25 | C3 for contemporaneous press reporting; C6 for OCR-only pages; EV-0256 diary separately B2/first-hand contemporaneous; EV-0009 remains F6 |
+| 5 | 8 | C6 or F6 for family/testimony/photo items; directness is explicitly unknown unless the account is demonstrably inherited |
+| 6 | 1 | F6 research inference/source pending |
+| Ungraded | 4 | F6 uninspected, unmatched or retrieval-only entries |
 
-No A or E ratings and no information credibility 1 have been assigned. The register does not yet document independently verified corroborating origins sufficient to justify a 1.
+No A, D or E source grades, and no information-credibility grade 1, have been assigned. No independently corroborating origins have been editor-verified from this register alone.
 
-## High-value audit observations
+## Important source-chain findings
 
-- **EV-0256 (Kemp diary, Lavernock, 1897)** is currently legacy grade 4, although its title identifies a contemporaneous diary rather than press. It is provisionally classified as a first-hand contemporaneous diary (B2 for the diary entry itself). Review the legacy grade taxonomy and evidence page.
-- **EV-0014, EV-0025, EV-0032, EV-0034, EV-0041, EV-0049, EV-0050, EV-0052, EV-0074 and EV-0080** share independent_origin_id ORIG-EWCA-1987-CIV-2. They must not be counted as ten independent confirmations; they are multiple records/recitals from the same judgment origin.
-- **EV-0908** shares ORIG-TITHE-LLANDOUGH-C1841 with EV-0215. The parish-copy and NLW digitised route are not counted as independent corroboration until the actual archival production and source origin are checked.
-- **EV-0019** is known through the later 1965 contract recital; the 1938 conveyance and plan have not been examined. Its provisional B3 is for the recital, not proof that each Cedfin parcel was included.
-- **EV-0220** is a later official account of the 1940–42 Leckwith Woods gift. It is not the deed or plan and cannot establish parcel overlap with the 1955 proceedings without mapping the original schedules.
-- **EV-0901, EV-0904, EV-0906 and EV-0908** remain F6 because the attachment/reference or local copy has not been sufficiently matched/inspected. This is not an adverse credibility finding.
-- The press entries EV-0088–EV-0107 have separate catalogue IDs/origin labels, but their reporting independence is not established merely because there are multiple articles. Compare authors, wire-copy, quoted sources, publication dates and common underlying interviews before using them as corroboration.
+- **EV-0019 is not a separate corroborating source for EV-0216.** The current EV-0019 description of the 25 December 1938 conveyance is derived from the 1965 contract recital at EV-0216. The two now share `ORIG-EV-0216`, and EV-0019 links `derived_from: [EV-0216]`. The 1938 deed and plan remain unexamined. The contract recital is evidence that the 1965 contract recites the 1938 conveyance, not proof of the missing instrument's full terms or exact parcel schedule.
+- **EV-0014, EV-0025, EV-0032, EV-0034, EV-0041, EV-0049, EV-0050, EV-0052 and EV-0074** are recitals from the 1987 Court of Appeal judgment. Their origin ID is shared with EV-0080. They are not independent confirmations of the earlier tenancy, order, writ or letters. Each is marked as a secondary judicial recital and linked to EV-0080.
+- **EV-0215 and EV-0908** share `ORIG-TITHE-LLANDOUGH-C1841`. EV-0908 is a parallel parish-copy route to the same statutory tithe survey, not a separate independent survey. The original map/schedule and exact archival production still need checking.
+- **Press records EV-0011, EV-0022, EV-0035–EV-0037, EV-0075, EV-0088–EV-0107, EV-0227 and EV-0248** are classed as press/second-hand for underlying property claims unless a reporter's direct observation is established. OCR-only entries are C6 until checked against the original page image. Several articles may repeat the same interview, agency copy or family account; separate article IDs are not proof of independent reporting.
+- **EV-0038 Hansard** is distinguished from press: it is an official record of what Parliament said/did, direct for the parliamentary proceeding, but not necessarily for the truth of statements made there.
+- **EV-0256 Kemp diary** is distinguished from press: it is a contemporaneous diary and potentially first-hand for the diarist's own observations. The entry, author and access to each event still require proposition-level checking.
+- **EV-0220 Leckwith Woods** is a retrospective Cardiff Parks account, not the 1940–42 deed or plan. It cannot establish that the 109-acre gift overlaps land in the 1955 WGR possession proceedings.
+- **EV-0901, EV-0904, EV-0906 and EV-0908** remain F6 where the attachment, will locator, NLW volume or parish-copy item is not yet fully matched/inspected. F6 is not an adverse finding.
 
-## How to read the pair
+## Examples of how the new model reads
 
-- The letter grades the source's reliability and access; the number grades the specified information. They are separate axes, not a score to add or average.
-- For a court judgment, a high-quality judgment is authoritative for what the court decided or recited. It is not an independent copy of every underlying deed, tenancy or event it describes.
-- For an official archive catalogue, a strong source score may support the fact that the archive describes or holds an item, not the truth of the uninspected item.
-- For a newspaper, the article is direct evidence that the paper reported a statement; it may be second-hand evidence for the statement's underlying facts.
-- For family testimony, ask whether the witness personally observed the event or is repeating an inherited account. The distinction is mandatory.
-- A score of 6 means cannot judge, not false. An unscored record should remain available as a lead.
+| Record | Source kind / relationship | Provisional score | What the score is for |
+|---|---|---|---|
+| EV-0080, Court of Appeal judgment | Official record / official record of its own action | B2 | The court's decision and text; not independent proof of each earlier recital |
+| EV-0019, 1938 conveyance summary | Private record / secondary narrative | B3 | The 1965 contract's recital; EV-0216 is the originating item |
+| EV-0023, 1939 WGR plan | Private record / first-hand contemporaneous | B3 | Only the held plan and visible terms; missing page and parcel boundary remain open |
+| EV-0037, 1958 Crichel Down press report | Press / second-hand account | C6 | OCR transcription only; check the original page before grading the text |
+| EV-0038, Hansard | Official record / official record of its own action | B2 | What was recorded in Parliament, not the truth of every statement made |
+| EV-0220, Leckwith Woods history | Institutional catalogue / tertiary summary | C3 | What the later Cardiff Parks account says, not the missing transfer deed/plan |
+| EV-0256, Kemp diary | Diary / first-hand contemporaneous | B2 | What the diarist recorded/observed in the inspected entry |
+| EV-0006, 1877 arrangement | Oral/family account / second-hand account | C6 | Inherited account; original agreement not located |
+| EV-0902, inscription photograph | Image / unknown | F6 | Photographer, date, object and provenance unverified |
 
-## Next review order
+## Editorial rules now enforced
 
-1. Inspect originals and full plans for EV-0019, EV-0023 and the 1955/1961 instruments.
-2. Authenticate and inspect the 1958 newspaper page for EV-0037; image-check OCR entries before grading their text.
-3. Separate the Kemp diary (EV-0256) from the press category and identify exactly which observation it records.
-4. Identify directness and witness access for each grade-5 family account; recover the 1877 instrument and 1928 receipt if extant.
-5. Check same-origin clusters and circular reporting before assigning any score 1.
-6. Convert record-level screens into proposition-level assessments, with contradictory material and scope limits recorded.
+- Always state **who created or said the account**, and whether the person directly witnessed/participated in the event or is relaying someone else's account.
+- A judgment is a primary record of its decision, but can be a secondary narrative of older transactions.
+- A newspaper is a primary record that a report was published; it is not automatically a first-hand record of the event it reports.
+- An institutional catalogue is a primary record of the catalogue's description, not of the underlying deed or archaeological deposit.
+- A family's retrospective statement may be first-hand for the speaker's own experience or second-hand for an inherited event. The catalogue must say which; if unknown, classify it as unknown and explain why.
+- Same-origin documents, extracts, reprints and recitals do not create independent corroboration. Grade 1 is editor-only.
+- Record authenticity, completeness and access separately from the truth of a statement. Do not infer concealment from non-production or destruction alone.
 
-## Method
+## Next decisive reviews
 
-This is a cautious adaptation of the NATO/UK JDP 2-00 two-axis intelligence grading. It is not a legal standard or a title test. ISO 15489-1:2016 provides records-management principles; it does not provide a numerical credibility scale.
+1. Read the 1938 conveyance and plan, then reconcile EV-0019/EV-0216 and the full deed-wallet schedule.
+2. Inspect the complete DBDT/123/7 tenancy instrument and georeference its plan; keep its scope separate from the farmhouse.
+3. Obtain the 1955 order, warrant and execution return; only then assess the ground physically possessed.
+4. Recover the original 1958 newspaper page for EV-0037 and image-check every OCR-only press entry.
+5. Inspect the 1961 WGR / South Western Brick & Tile / Cardiff City Corporation deed and plan.
+6. Compare all 1988 press reports for shared authors, wire copy, repeated interviews and quoted sources.
+7. Convert record-level screens into proposition-level assessments; include contrary evidence and the best alternative explanation.
+
+## Standard basis
+
+This is a cautious adaptation of the NATO / UK JDP 2-00 two-axis intelligence grading, not a legal standard or land-title test. ISO 15489-1 supports record trust and management principles, not numerical credibility scoring.
