@@ -196,3 +196,29 @@ body.su .zoom{display:none}
 .tally .tb{background:#000;color:#fff;padding:1px 6px;border:1px solid #fff}
 .tbar{display:inline-block;width:64px;height:10px;border:1px solid #fff;background:linear-gradient(90deg,#fff 0,#fff var(--w,50%),#000 var(--w,50%),#000 100%)}
 .hint{display:none}
+
+/* Square detail: fit between the measured app header and footer; keep actions fixed. */
+#panel.sqmodal{
+  top:calc(var(--y0,96px) + 8px);
+  bottom:calc(var(--fh,28px) + 8px);
+  transform:none;
+  height:auto;
+  max-height:none;
+}
+#panel.sqmodal>.sheet-h{flex:0 0 auto}
+#panel.sqmodal>.sheet-b{
+  flex:1 1 auto;
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+#panel.sqmodal>.sheet-actions{
+  flex:0 0 auto;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:10px 14px;
+  border-top:1px solid var(--line);
+  background:var(--panel);
+}
+#panel.sqmodal>.sheet-actions .btn{flex:1 1 auto}
