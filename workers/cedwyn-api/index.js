@@ -247,7 +247,7 @@ async function catalogue(req, env, url) {
     // 1.0.4 (D1 read cap): two indexed lookups (PK prefix on src, core_links_dst on dst) instead of one OR scan of core_links; same rows for a public item.
     const links = (await env.DB.prepare("SELECT l.src, l.dst, l.rel FROM core_links l LEFT JOIN core_items b ON b.id=l.dst WHERE l.src=? AND COALESCE(b.public,1)=1 UNION ALL SELECT l.src, l.dst, l.rel FROM core_links l LEFT JOIN core_items a ON a.id=l.src WHERE l.dst=? AND l.src<>? AND COALESCE(a.public,1)=1").bind(r.id, r.id, r.id).all()).results;
     const assessmentMap = await sourceAssessmentIndex();
-    return cachePublic(J({ item: attachSourceAssessment(r, assessmentMap), links }, 200, { "cache-control": "public, max-age=300" }), 21600);
+    return cachePublic(J({ item: attachSourceAssessment(r, assessmentMap), links }, 200, { "cache-control": "public, max-age=300" }), 600);
   }
   const kind = url.searchParams.get("kind"), qq = url.searchParams.get("q");
   const lim = Math.min(+(url.searchParams.get("limit") || 50), 500), off = Math.max(+(url.searchParams.get("offset") || 0), 0);
