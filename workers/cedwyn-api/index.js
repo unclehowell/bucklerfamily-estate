@@ -162,6 +162,53 @@ async function versions(req, env, url, ctx) {
 // --- core DB (read-only, public rows only) ---
 const PUB = "id,kind,alias,title,date_display,date_sort,status,holder,body,summary,page,data,updated,rev";
 function row(r) { if (r && r.data) { try { r.data = JSON.parse(r.data); } catch (e) {} } return r; }
+
+let sourceAssessmentMem = null;
+async function sourceAssessmentIndex() {
+  const now = Date.now();
+  if (sourceAssessmentMem && now - sourceAssessmentMem.at < 300000) return sourceAssessmentMem.map;
+  const key = new Request("https://cedwyn-api.internal/source-assessment-register-v1");
+  try {
+    const hit = await caches.default.match(key);
+    if (hit) {
+      const map = await hit.json();
+      sourceAssessmentMem = { at: now, map };
+      return map;
+    }
+  } catch (e) { /* cache failure must not block the catalogue */ }
+  try {
+    const res = await fetch("https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/data/evidence-grades.json", { cf: { cacheTtl: 300 } });
+    if (!res.ok) throw new Error("assessment register unavailable");
+    const register = await res.json();
+    const map = {};
+    for (const item of (register.evidence || [])) {
+      if (item && item.ev && item.source_assessment) map[String(item.ev).toUpperCase()] = item.source_assessment;
+    }
+    sourceAssessmentMem = { at: now, map };
+    try {
+      await caches.default.put(key, new Response(JSON.stringify(map), {
+        headers: { "content-type": "application/json", "cache-control": "public, max-age=300" }
+      }));
+    } catch (e) { /* best-effort */ }
+    return map;
+  } catch (e) {
+    sourceAssessmentMem = { at: now, map: {} };
+    return {};
+  }
+}
+function attachSourceAssessment(r, map) {
+  const item = row(r);
+  if (!item || !item.id || !map || !map[String(item.id).toUpperCase()]) return item;
+  const data = item.data && typeof item.data === "object" && !Array.isArray(item.data) ? item.data : {};
+  const list = Array.isArray(data.source_assessments) ? data.source_assessments.slice() : [];
+  const assessment = map[String(item.id).toUpperCase()];
+  const existing = list.findIndex(x => x && x.model === assessment.model && x.assessment_scope === "record_level_screen");
+  if (existing >= 0) list[existing] = assessment;
+  else list.push(assessment);
+  data.source_assessments = list;
+  item.data = data;
+  return item;
+}
 let catKindsMem = null;
 async function catKinds(env) {
   const now = Date.now();
@@ -199,7 +246,8 @@ async function catalogue(req, env, url) {
     if (!r) return J({ error: "not found" }, 404);
     // 1.0.4 (D1 read cap): two indexed lookups (PK prefix on src, core_links_dst on dst) instead of one OR scan of core_links; same rows for a public item.
     const links = (await env.DB.prepare("SELECT l.src, l.dst, l.rel FROM core_links l LEFT JOIN core_items b ON b.id=l.dst WHERE l.src=? AND COALESCE(b.public,1)=1 UNION ALL SELECT l.src, l.dst, l.rel FROM core_links l LEFT JOIN core_items a ON a.id=l.src WHERE l.dst=? AND l.src<>? AND COALESCE(a.public,1)=1").bind(r.id, r.id, r.id).all()).results;
-    return cachePublic(J({ item: row(r), links }, 200, { "cache-control": "public, max-age=300" }), 21600);
+    const assessmentMap = await sourceAssessmentIndex();
+    return cachePublic(J({ item: attachSourceAssessment(r, assessmentMap), links }, 200, { "cache-control": "public, max-age=300" }), 21600);
   }
   const kind = url.searchParams.get("kind"), qq = url.searchParams.get("q");
   const lim = Math.min(+(url.searchParams.get("limit") || 50), 500), off = Math.max(+(url.searchParams.get("offset") || 0), 0);
@@ -213,7 +261,8 @@ async function catalogue(req, env, url) {
     env.DB.prepare("SELECT " + PUB + " FROM core_items WHERE " + w + " ORDER BY kind, date_sort LIMIT ? OFFSET ?").bind(...a, lim, off).all(),
     catKinds(env)]);
   const total = cnt ? cnt.n : kind ? ((kinds.results.find(k => k.kind === kind) || {}).n || 0) : kinds.results.reduce((s, k) => s + k.n, 0);
-  return cachePublic(J({ db: "cedwyn core catalogue (phase 1)", kinds: kinds.results, total: total, limit: lim, offset: off, items: items.results.map(row) }, 200, { "cache-control": "public, max-age=300" }), 600);
+  const assessmentMap = await sourceAssessmentIndex();
+  return cachePublic(J({ db: "cedwyn core catalogue (phase 1)", kinds: kinds.results, total: total, limit: lim, offset: off, items: items.results.map(r => attachSourceAssessment(r, assessmentMap)) }, 200, { "cache-control": "public, max-age=300" }), 600);
 }
 
 // --- membership: a £49.99/month subscription (Academy, or the Case Office plan) makes a browser a member ---
