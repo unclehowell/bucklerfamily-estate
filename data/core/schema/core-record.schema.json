@@ -563,7 +563,9 @@
         "information_credibility",
         "source_reliability_basis",
         "information_credibility_basis",
-        "assessment_status"
+        "assessment_status",
+        "source_relationship_basis",
+        "source_kind"
       ],
       "properties": {
         "assessment_id": {
@@ -590,23 +592,7 @@
             "secondary_narrative",
             "tertiary_summary_or_catalogue_description",
             "research_inference",
-            "unknown",
-            "contemporaneous_primary_record",
-            "later_official_judgment_recital",
-            "official_register_or_schedule_recital",
-            "partial_or_later_recital",
-            "later_official_record_or_catalogue_description",
-            "contemporaneous_first_hand_diary",
-            "contemporaneous_press_report",
-            "contemporaneous_press_ocr_transcription",
-            "unclassified_family_or_visual_record",
-            "retrospective_family_account_directness_unverified",
-            "retrospective_testimony_directness_unverified",
-            "family_supplied_photograph_unverified",
-            "uninspected_attachment_or_retrieval_lead",
-            "official_online_index_capture",
-            "partial_contemporaneous_primary_record",
-            "research_inference_or_unverified_lead"
+            "unknown"
           ]
         },
         "source_kind": {
@@ -782,6 +768,10 @@
         },
         "model": {
           "type": "string"
+        },
+        "source_relationship_basis": {
+          "type": "string",
+          "description": "Explain who created/said the source, whether they directly observed or participated in the event, the chain by which this item reports it, and which propositions it does not directly prove."
         }
       },
       "additionalProperties": false
