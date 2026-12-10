@@ -55,7 +55,8 @@ No A, D or E source grades, and no information-credibility grade 1, have been as
 
 ## Editorial rules now enforced
 
-- Always state **who created or said the account**, and whether the person directly witnessed/participated in the event or is relaying someone else's account.
+- Every assessment must include **source_relationship_basis**: who created or said the account, whether the person directly witnessed/participated in the event or is relaying someone else's account, and how that classification is known. A dropdown selection alone is insufficient.
+- Every A–F and 1–6 grade must have its own written rationale. Even F and 6 require an explanation of why the source or proposition cannot be judged.
 - A judgment is a primary record of its decision, but can be a secondary narrative of older transactions.
 - A newspaper is a primary record that a report was published; it is not automatically a first-hand record of the event it reports.
 - An institutional catalogue is a primary record of the catalogue's description, not of the underlying deed or archaeological deposit.
