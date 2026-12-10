@@ -1,0 +1,120 @@
+{
+  "schema": "cedwyn-source-assessment/1.0.0",
+  "title": "Cedwyn source and information assessment",
+  "date": "2026-12-10",
+  "status": "provisional editorial framework",
+  "purpose": "Distinguish source form/directness, source reliability, the credibility of a specific proposition, record authenticity/integrity, and independent corroboration.",
+  "standard_position": {
+    "iso_15489_1": "ISO 15489-1:2016 supplies records-management principles for creation, capture and management of authentic, reliable, integral and usable records. It does not prescribe a numeric source-credibility scale.",
+    "iso_23081": "ISO 23081 metadata principles inform provenance, record context and relationships between records.",
+    "rating_basis": "The A-F / 1-6 two-axis structure is a cautious adaptation of the NATO Intelligence Grading System / UK Ministry of Defence JDP 2-00 Table 3.1. It is an intelligence-analysis aid, not a legal or land-registration standard."
+  },
+  "axes": {
+    "source_reliability": {
+      "label": "Source reliability",
+      "values": {
+        "A": "Completely reliable — supported by a sustained, verified record of accurate reporting and a clear basis of access.",
+        "B": "Usually reliable — strong provenance/access and a generally dependable record, but not infallible.",
+        "C": "Fairly reliable — some basis for reliance, but access, context, reporting method or track record is limited.",
+        "D": "Not usually reliable — material reasons to doubt access, method or reporting history.",
+        "E": "Unreliable — demonstrated material unreliability or serious provenance/reporting defects.",
+        "F": "Cannot be judged — insufficient information to assess the source."
+      },
+      "rule": "Assess the source as it relates to this proposition. An official label, family relationship, professional status or contemporary date does not automatically assign A or B."
+    },
+    "information_credibility": {
+      "label": "Information / proposition credibility",
+      "values": {
+        "1": "Confirmed by other sources — only when at least one genuinely independent source origin confirms the same precise proposition and the chain is checked.",
+        "2": "Probably true — strong internal consistency and/or good supporting evidence; no material unresolved contradiction.",
+        "3": "Possibly true — plausible and supported to a limited degree, but important elements remain unverified.",
+        "4": "Doubtful — material gaps, contradictions, weak access or unsupported inference.",
+        "5": "Improbable — materially conflicts with stronger evidence or is inherently unlikely on the examined record.",
+        "6": "Cannot be judged — not enough information to decide."
+      },
+      "rule": "Rate one exact proposition at a time. Never rate the whole historical narrative as 1 merely because one component has corroboration. Do not treat a judgment recital, catalogue entry, OCR transcript or later narrative as independent of its underlying source."
+    }
+  },
+  "source_relationships": [
+    "first_hand_contemporaneous",
+    "official_record_of_its_own_action",
+    "first_hand_retrospective_testimony",
+    "second_hand_account",
+    "secondary_narrative",
+    "tertiary_summary_or_catalogue_description",
+    "research_inference",
+    "unknown"
+  ],
+  "record_metadata": {
+    "authenticity_status": [
+      "authenticated_original",
+      "official_certified_copy",
+      "ordinary_copy",
+      "digitised_image",
+      "transcription",
+      "ocr_transcription",
+      "derivative_summary",
+      "unknown"
+    ],
+    "completeness_status": [
+      "complete",
+      "partial",
+      "extract",
+      "redacted",
+      "unknown"
+    ],
+    "access_status": [
+      "original_inspected",
+      "copy_inspected",
+      "digital_image_inspected",
+      "transcription_inspected",
+      "ocr_only",
+      "catalogue_description_only",
+      "citation_only",
+      "not_inspected"
+    ]
+  },
+  "rules": [
+    "Keep the existing catalogue evidence_grade field unchanged; it is a separate legacy record/inspection classification and must never be displayed as a source-credibility score.",
+    "Attach scores to an exact proposition, not merely to a document. Record-level screening must be labelled as such.",
+    "Keep source reliability (A-F) independent from information credibility (1-6). Do not add, average, multiply, weight or convert them to a 0-100 score.",
+    "F6 means both cannot currently be judged; it is not zero, not a negative credibility finding and not a reason to discard the item.",
+    "1 requires a verified independent origin ID supporting the same proposition. Copies, later recitals, republications, extracts and documents derived from one underlying source are not independent.",
+    "Preserve source IDs and independent_origin_id. Link derivative material with derived_from. Do not collapse separate records, but do not count them as independent corroboration without a source-chain check.",
+    "State whether the source is direct or second-hand. A witness's own later recollection is first-hand retrospective testimony only for things the witness personally observed; inherited family information is second-hand.",
+    "An official record may be authoritative for what the official body recorded or did, but not automatically for the truth of every historical assertion it repeats.",
+    "Record authenticity, completeness and access separately from information credibility. An authentic letter may contain an inaccurate statement; a faithful copy may reproduce an untrue account.",
+    "Record contradictory and exculpatory evidence. Re-evaluate scores when a source, original, independent corroboration or contradiction is found.",
+    "Every score is provisional until reviewed by an editor; record assessor, timestamp, basis and review history."
+  ],
+  "review_controls": {
+    "score_1_minimum": [
+      "precise proposition text",
+      "primary source origin ID",
+      "at least one genuinely independent corroborating origin ID",
+      "editor-confirmed independence",
+      "explicit statement of what is corroborated and what is not"
+    ],
+    "circular_reporting_check": [
+      "identify whether sources quote/copy/recite one another",
+      "compare dates/authors/citations",
+      "group same-origin and derivative accounts",
+      "do not count the number of documents as the number of independent sources"
+    ],
+    "display": "Show e.g. B2 with the separate axis labels, relationship, assessment scope and review status. Never present it as an aggregate or court finding."
+  },
+  "references": [
+    {
+      "title": "UK Ministry of Defence, Joint Doctrine Publication 2-00, 4th Edition, paragraphs 3.39–3.40 and Table 3.1",
+      "url": "https://www.gov.uk/government/publications/jdp-2-00-understanding-and-intelligence-support-to-joint-operations"
+    },
+    {
+      "title": "ISO 15489-1:2016, Information and documentation — Records management — Part 1: Concepts and principles",
+      "url": "https://www.iso.org/standard/62542.html"
+    },
+    {
+      "title": "ISO 23081-1:2017, Information and documentation — Records management processes — Metadata for records — Part 1: Principles",
+      "url": "https://www.iso.org/standard/73172.html"
+    }
+  ]
+}
