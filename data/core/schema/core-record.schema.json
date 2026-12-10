@@ -629,10 +629,12 @@
           "maximum": 6
         },
         "source_reliability_basis": {
-          "type": "string"
+          "type": "string",
+          "minLength": 8
         },
         "information_credibility_basis": {
-          "type": "string"
+          "type": "string",
+          "minLength": 8
         },
         "access_status": {
           "type": "string",
@@ -771,7 +773,8 @@
         },
         "source_relationship_basis": {
           "type": "string",
-          "description": "Explain who created/said the source, whether they directly observed or participated in the event, the chain by which this item reports it, and which propositions it does not directly prove."
+          "description": "Explain who created/said the source, whether they directly observed or participated in the event, the chain by which this item reports it, and which propositions it does not directly prove.",
+          "minLength": 8
         }
       },
       "additionalProperties": false
