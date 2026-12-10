@@ -199,14 +199,12 @@ async function sourceAssessmentIndex() {
 function attachSourceAssessment(r, map) {
   const item = row(r);
   if (!item || !item.id || !map || !map[String(item.id).toUpperCase()]) return item;
-  const data = item.data && typeof item.data === "object" && !Array.isArray(item.data) ? item.data : {};
-  const list = Array.isArray(data.source_assessments) ? data.source_assessments.slice() : [];
+  const list = Array.isArray(item.source_assessments) ? item.source_assessments.slice() : [];
   const assessment = map[String(item.id).toUpperCase()];
   const existing = list.findIndex(x => x && x.model === assessment.model && x.assessment_scope === "record_level_screen");
   if (existing >= 0) list[existing] = assessment;
   else list.push(assessment);
-  data.source_assessments = list;
-  item.data = data;
+  item.source_assessments = list;
   return item;
 }
 let catKindsMem = null;
