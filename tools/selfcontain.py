@@ -41,6 +41,15 @@ OUT_SITE = ('gardencity.cymru',)
 # 9 Nov 2026 (header search 1.0.1, cedwyn#530): the header magnifier opens the one central catalogue at
 # https://bucklerfamily.estate/catalogue/, an apex route of its own; the apex rule had turned it into /dartboard/catalogue/ (404). — Sion's Tab agent
 APEX_KEEP = ('/garden-store/', '/catalogue/')
+# Root-owned runtime files are not theme pages.
+ROOT_RES = ('/_ext/', '/_cedwyn/', '/_blob/', '/db/', '/wayback/go/', '/graphql', '/areas.json', '/parcels/', '/guestbook/')
+APEX_ABS = 'https://bucklerfamily.estate'
+OWN_HOSTS = ('bucklerfamily.estate', 'www.bucklerfamily.estate', SELF)
+def root_path(host, path):
+    """Return a same-origin root path for one of the site's own hosts."""
+    if host not in OWN_HOSTS: return None
+    if path.startswith('/dartboard/'): path = path[len('/dartboard'):]
+    return path if path.startswith(ROOT_RES) else None
 # 31 Oct 2026 (P-114): the WordPress copy's privacy script asks public-api.wordpress.com/geo/ for the visitor's region with an
 # XHR and JSON.parse()s the answer. Sent to /wayback/go/ it got an HTML page and threw "Unexpected token '<' ... is not valid
 # JSON" on every wiki page. It now gets an empty JSON answer as a data: address (region '' = no state privacy rule applies; no
@@ -88,6 +97,7 @@ def own_media(host, path):
 def classify(m):
     host = m.group(4).lower(); path = (m.group(6) or '').replace('\\/', '/')
     full = m.group(0).replace('\\/', '/')
+    if root_path(host, path) is not None: return 'root', None
     if host == SELF: return 'self', None
     hp = host + path
     if host in NS or any(hp.startswith(n) for n in NS if '/' in n): return 'ns', None
@@ -126,6 +136,13 @@ def replacement(m, absctx, css=False):
     kind, _ = classify(m)
     raw = m.group(0)
     if kind in ('self', 'ns'): return raw, None
+    if kind == 'root':
+        esc_root = '\\/' in raw
+        path_q = (m.group(6) or '').replace('\\/', '/')
+        pm_root = re.match(r'([^?#]*)([?#].*)?$', path_q, re.S)
+        out = (APEX_ABS if absctx else '') + root_path(m.group(4).lower(), pm_root.group(1)) + (pm_root.group(2) or '')
+        if out == raw.replace('\\/', '/'): return raw, None
+        return (out.replace('/', '\\/') if esc_root else out), 'sub'
     if kind == 'geo': return GEO_EMPTY, None
     esc = '\\/' in raw
     host = m.group(4).lower(); full = raw.replace('\\/', '/')
