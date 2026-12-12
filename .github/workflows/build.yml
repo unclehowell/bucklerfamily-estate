@@ -1,5 +1,6 @@
 name: build-cedwyn
 
+# Split-repository deployments are assembled from split-repos.json; owners signal a full rebuild with repository_dispatch type split-repo-deploy.
 on:
   workflow_dispatch:
     inputs:
