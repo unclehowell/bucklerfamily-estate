@@ -64,6 +64,8 @@ jobs:
           git -C mirror.git for-each-ref --format='%(refname:short)' | wc -l
       - name: Assemble themes
         run: MIRROR=mirror.git python3 tools/assemble.py dist
+      - name: Old Bill public-hold guard
+        run: python3 tools/check_oldbill_public_hold.py dist
       - name: Forensic catalogue publication guard (all reports must have an FA ID, SemVer and live public record)
         run: |
           python3 tools/check_forensic_catalogue.py dist
