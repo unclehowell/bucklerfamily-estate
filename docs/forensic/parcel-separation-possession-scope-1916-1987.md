@@ -37,7 +37,7 @@
 - Never state that the 1955 order included all land physically taken. Publish separate fields for **order scope** and **execution footprint**.
 - Never describe the 1962 order as conclusively invalid on the basis of a later recital. Inspect the original proceedings.
 - Never merge WA231076 and WA240304 retrospectively when describing what was registered or before the Court of Appeal in 1987.
-- Distinguish **documented**, **family account**, **working interpretation**, **allegation**, **disputed**, and **not yet verified** on every page.
+- Distinguish **documented**, **family-reported concern**, **working interpretation**, **disputed**, and **not yet verified** on every page.
 - Preserve superseded wording in the correction history; do not silently erase the development of the research.
 
 ## Pages and data requiring linked review

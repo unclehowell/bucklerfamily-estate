@@ -8,6 +8,22 @@ Adopted 25 Oct 2026. Every page, theme, caption, summary and build on cedwyn.buc
 from what the pages set out. Think of the site's text as one long prompt of cited evidence: every factual sentence carries a
 link to its evidence or catalogue page inside Cedwyn, and the reader's own reading does the rest.
 
+
+## Public wording control: suspected matters only (6 Dec 2026)
+
+This rule applies to every public page, title, subtitle, metadata field, search excerpt, navigation label, feed, generated page and machine-readable summary on bucklerfamily.estate and its related Cedwyn case/research pages. It takes precedence over any older wording that conflicts with it.
+
+- The site records research into **suspected** fraud or concealment, possible irregularities, disputed documents, inconsistencies, unanswered questions and working hypotheses. It does not assert that fraud, concealment, forgery, dishonesty, criminality or other misconduct occurred.
+- Do not describe the family as making an “allegation” or “claim” of fraud/concealment. Do not use “allegation”, “alleges”, “alleged” or “claims” as headings, labels, page titles, subtitles, summaries or metadata for these matters.
+- Attribute each proposition precisely: “the family suspects…”, “the records raise a question whether…”, “the signature is disputed / has not been authenticated”, “possible explanation”, “working hypothesis”, or “not established”. Do not imply that suspicion itself is evidence.
+- Name BP or any person or organisation only where necessary to identify a record, proceeding or published statement. Never grammatically attach suspected wrongdoing to a named person or organisation as an established act. Use neutral formulations such as “questions concerning the 1939 agreement” or “the family’s concerns about the registration chronology”.
+- Separate documented events from interpretation. State what the primary record actually says, what remains unavailable or disputed, what evidence points the other way, and what further record would resolve the question. A missing record, discrepancy, refusal or unanswered request is not proof of concealment or intent.
+- Do not turn a question, hypothesis, title, URL slug, image alt text, Open Graph field, JSON-LD field, feed item or AI-facing instruction into an accusation. Apply this control to English, Welsh and Spanish copy.
+- Historical quotations and descriptions of what a third party formally alleged in a separate proceeding may be retained only when necessary, accurately attributed, contextualised and clearly distinguished from any allegation by the family or finding by the site.
+- Preserve source records and correction history. Correct current public wording and generated outputs; do not silently alter quoted primary evidence.
+
+Preferred section heading: **Research into suspected fraud and concealment**. Preferred disclaimer: **These are research questions and working hypotheses only. No finding of fraud, concealment or misconduct is made against BP or any other person or organisation.**
+
 ## Do
 - State what happened, with its date, and link the evidence page (`[EV-xxxx]` → `/research/evidence/ev-xxxx-…/`). Links stay inside Cedwyn (no outbound links).
 - State what an event changed in law or in fact, neutrally, and cite the source for it.
