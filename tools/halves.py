@@ -280,11 +280,13 @@ JS = r"""
       top0();setTimeout(top0,0);window.addEventListener('load',function(){top0();setTimeout(top0,80)})}
     var sy=window.speechSynthesis,btn=document.getElementById('hv-say'),speaking=false;
     function stopSpeak(){if(sy&&speaking){sy.cancel()}speaking=false;if(btn)btn.textContent=tr('w_listen')}
+    function speakCurrent(){if(!sy||!btn)return;var s=stops[cur];if(!s)return;var txt=[].map.call(s.querySelectorAll('h3,.pl,.chap,.ov,ul.rec li .rt,.nw,.op'),function(x){return x.textContent}).join('. ');
+      var u=new SpeechSynthesisUtterance(txt),l=L();u.lang=l==='cy'?'cy-GB':l==='es'?'es-AR':'en-GB';u.rate=.98;
+      u.onend=function(){speaking=false;btn.textContent=tr('w_listen')};u.onerror=function(){speaking=false;btn.textContent=tr('w_listen')};
+      sy.cancel();sy.speak(u);speaking=true;btn.textContent=tr('w_stoplisten')}
     if(!sy&&btn)btn.hidden=true;
-    if(btn)btn.addEventListener('click',function(){if(speaking){stopSpeak();return}var s=stops[cur];var txt=[].map.call(s.querySelectorAll('h3,.pl,.chap,.ov,ul.rec li .rt,.nw,.op'),function(x){return x.textContent}).join('. ');
-      var u=new SpeechSynthesisUtterance(txt);var l=L();u.lang=l==='cy'?'cy-GB':l==='es'?'es-AR':'en-GB';u.rate=.98;u.onend=function(){speaking=false;btn.textContent=tr('w_listen')};
-      sy.cancel();sy.speak(u);speaking=true;btn.textContent=tr('w_stoplisten')});
-    document.addEventListener('ghf-lang-change',function(){setTimeout(function(){if(btn&&!speaking)btn.textContent=tr('w_listen')},50)});
+    if(btn)btn.addEventListener('click',function(){if(speaking){stopSpeak();return}speakCurrent()});
+    document.addEventListener('ghf-lang-change',function(){var resume=speaking;if(resume){stopSpeak();setTimeout(speakCurrent,80)}else setTimeout(function(){if(btn)btn.textContent=tr('w_listen')},50)});
   }
   if(page==='argentina'){
     var B=window.HV_BOOK||{},f=document.getElementById('hv-book');if(!f)return;
