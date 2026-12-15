@@ -4,6 +4,33 @@
 
 **REPO SPLIT (5 Nov 2026):** durable webapps each have their own repository and that repo is the source of truth. Before editing a webapp, read **[docs/REPO-SPLIT.md](docs/REPO-SPLIT.md)** and [\`split-repos.json\`](split-repos.json). Clone the separate repo; do not open feature PRs against the old monorepo theme branches for apps in \`split-repo\` mode. Site-wide work still goes to \`main\` on this repository.
 
+## Research and evidence-source discovery
+
+The repository split applies to research and records audits as well as code changes. A partial search of the central site repository or the retired monolith is not enough to conclude that a source, accession, object, attachment or record is absent.
+
+Before an agent reports that something is missing:
+
+1. Read `README.md`, [`docs/REPO-SPLIT.md`](docs/REPO-SPLIT.md), `split-repos.json` and the relevant theme/route manifest on the current `main` branch.
+2. Identify the relevant active repositories from the manifest. Search the canonical catalogue and every relevant active split-app source; do not substitute the old monolithic repository for those sources.
+3. Record the default branch and commit inspected. Use GitHub code search to discover candidate files, then read the actual files and relevant catalogue/API/generated SQLite output. Search-index excerpts alone do not establish absence.
+4. Classify each result: canonical public catalogue record, active app-source page, generated read-only view, unpublished staging/draft, metadata-only attachment, original bytes held, original bytes pending, redirect/alias, or historical snapshot. Do not conflate these states.
+5. Reuse canonical record IDs and follow explicit redirects/aliases. Do not create duplicate records because a legacy page or former ID differs from the current canonical ID.
+
+### Repository roles
+
+- `unclehowell/bucklerfamily-estate` is the active central site/build repository and holds the central catalogue source and site-wide tooling. The central SQLite catalogue is the record source of truth; theme-local databases are generated read-only views, not independent authoring stores.
+- A dedicated repository listed in `split-repos.json` is the source for that app's code and content when its entry uses `deploy: "repo"`. The `cedwyn-` prefix on a dedicated split repository is a historical naming convention; it does not make that repository obsolete.
+- `unclehowell/cedwyn` is historical only for new central-site work, production builds, issue tracking and fallback-source decisions. Consult it only for a specifically historical/provenance task or where an explicit current manifest entry requires it.
+- A source-app page is not automatically proof that the same item is present as a published record in the central catalogue. Verify the canonical catalogue record and its publication/availability state separately.
+
+### Reporting negative searches
+
+Use bounded wording such as “not located in the repositories and files listed below”. State the repositories, branches/commits, source classes and meaningful search terms/variants checked. A failure to find a string does not establish that an object, record or accession does not exist. Distinguish “not located”, “not catalogued”, “metadata only”, “original bytes not held”, “not yet inspected” and “awaiting an institution's response”.
+
+For archaeological and place-based research, preserve distinctions between separate sites, excavations, findspots, accessions and parcels. Do not infer that similarly named places or records are the same location, or that archaeological evidence establishes title. Record unresolved identity and provenance questions as unresolved.
+
+Material findings, repository coverage, exact IDs, limitations and unresolved gaps belong in the relevant GitHub issue. Do not put private correspondence, restricted source material or confidential identities in public issues.
+
 ## GitHub Issues are the project work ledger
 
 - Search the relevant repository and linked repositories for an existing issue that covers the deliverable. Reuse the matching issue; do not create duplicates.
