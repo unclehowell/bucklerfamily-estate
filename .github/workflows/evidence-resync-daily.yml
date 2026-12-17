@@ -2,9 +2,9 @@ name: evidence-resync-daily
 # bucklerfamily-estate#19. Daily: gathers NEW evidence/artifact CANDIDATES (never records) from mail (box-side export), spills and
 # online search into resync/candidates/ on the orphan branch evidence-resync, then comments on #19 when anything is new.
 # Catalogue lock: add-only review file; never edits/moves/deletes a record, never opens or merges a PR, never applies
-# owner-approved. Never dispatches a site build. Runs without any key; an optional NVIDIA_API_KEY (tried first),
-# ANTHROPIC_API_KEY or OPENAI_API_KEY repo secret adds a scope/kind label to online candidates. A provider that answers
-# 401/429 or times out falls through to the next; the run never fails on a label. — Sion's Tab agent
+# owner-approved. Never dispatches a site build. Optional FEDERATED_LLM_URL uses GitHub OIDC to call the estate's
+# dedicated Cloudflare Worker, which uses Anthropic/OpenAI federated credentials; NVIDIA_API_KEY is a fallback only.
+# The run never fails because a provider is unavailable. — Sion's Tab agent
 on:
   schedule:
     - cron: '20 6 * * *'   # 06:20 UTC daily (after the box-side mail export at ~05:40 London)
@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
   issues: write
+  id-token: write
 concurrency:
   group: evidence-resync   # shared with webapps-refresh-twice-weekly
   cancel-in-progress: false
@@ -34,10 +35,9 @@ jobs:
         run: curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/.github/evidence-resync/resync.py" -o resync.py
       - name: Collect candidates
         env:
+          FEDERATED_LLM_URL: ${{ vars.FEDERATED_LLM_URL }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           RESYNC_LLM_MODEL: ${{ vars.RESYNC_LLM_MODEL }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then python3 resync.py --data data --dry-run; else python3 resync.py --data data --comment-out comment.md; fi
