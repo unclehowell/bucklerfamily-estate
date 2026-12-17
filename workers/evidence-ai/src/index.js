@@ -8,8 +8,8 @@ const ALLOWED_WORKFLOWS = new Set([
 ]);
 
 const ALLOWED_KINDS = new Set(["evidence", "artifact", "place", "event", "person_or_body", "other"]);
-const PRIVATE_RE = /[\\w.+-]+@[\\w-]+\\.[\\w.]+|(?:\\+44|0)\\s?\\d{2,4}[\\s-]?\\d{3,4}[\\s-]?\\d{3,4}|\\bsion\\b|\\bhywel\\b/i;
-const BANNED_RE = /\\b(?:says|claims|according to|hearsay|unverified|alleged|fraud|stolen|testimony|recollection)\\b/i;
+const PRIVATE_RE = /[\w.+-]+@[\w-]+\.[\w.]+|(?:\+44|0)\s?\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4}|\bsion\b|\bhywel\b/i;
+const BANNED_RE = /\b(?:says|claims|according to|hearsay|unverified|alleged|fraud|stolen|testimony|recollection)\b/i;
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -97,7 +97,7 @@ async function verifyGitHubOidc(token) {
 }
 
 function clean(value, max) {
-  return String(value || "").replace(/\\s+/g, " ").trim().slice(0, max);
+  return String(value || "").replace(/\s+/g, " ").trim().slice(0, max);
 }
 
 function safeCandidate(raw) {
@@ -128,7 +128,7 @@ function buildPrompt(candidate) {
 }
 
 function parseLabel(text) {
-  const source = String(text || "").replace(/<think>[\\s\\S]*?<\\/think>/g, "").replace(/```(?:json)?/gi, "").trim();
+  const source = String(text || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/```(?:json)?/gi, "").trim();
   const start = source.indexOf("{");
   const end = source.lastIndexOf("}");
   if (start < 0 || end <= start) return null;
@@ -143,7 +143,7 @@ function parseLabel(text) {
 
   const kind = ALLOWED_KINDS.has(value.kind) ? value.kind : "other";
   const line = clean(value.line, 500);
-  const words = line ? line.split(/\\s+/).length : 0;
+  const words = line ? line.split(/\s+/).length : 0;
   if (!line || words > 25 || PRIVATE_RE.test(line) || BANNED_RE.test(line)) return null;
   return { in_scope: value.in_scope, kind, line };
 }
