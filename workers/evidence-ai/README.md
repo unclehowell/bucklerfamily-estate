@@ -45,6 +45,7 @@ Set these repository Actions variables as the provider setups are completed:
 - `ANTHROPIC_ORGANIZATION_ID`
 - `ANTHROPIC_FEDERATION_RULE_ID`
 - `ANTHROPIC_WORKSPACE_ID` (only when required)
+- `ANTHROPIC_SERVICE_ACCOUNT_ID` (recommended: the exact `svac_...` service account target, so the binding verifies the intended account)
 
 The deployment workflow generates the Wrangler `federated_credentials` configuration from those IDs. They are identifiers, not provider API keys.
 
