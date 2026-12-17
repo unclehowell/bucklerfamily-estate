@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "cedwyn-evidence-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "cedwyn-datro.bucklerfamily.estate/_internal/evidence-ai/*",
+      "zone_name": "bucklerfamily.estate"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 0.1,
+      "persist": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": false
+    }
+  }
+}
