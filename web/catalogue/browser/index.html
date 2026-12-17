@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact Browser · Cedwyn</title>
+<meta name="description" content="Every recovered public artifact in one catalogue: search, filter and review status, provenance and gaps.">
+<script src="/_cedwyn/cat.js"></script>
+<style>
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2rem 0}
+.muted{opacity:.75;font-size:.9rem}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0}
+.filters label{display:flex;flex-direction:column;font-size:.85rem;gap:3px}
+input,select,button{font:inherit;padding:6px 8px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.stat{border:1px solid currentColor;border-radius:6px;padding:4px 8px;background:none;cursor:pointer}
+.stat[aria-pressed="true"]{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:6px;border-bottom:1px solid rgba(127,127,127,.35)}
+th{position:sticky;top:0;background:inherit}
+.gap{color:#b32424;font-weight:600}
+.pill{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 7px;margin:1px 2px 1px 0;font-size:.78rem}
+#status{margin:8px 0}
+</style>
+</head>
+<body>
+<main data-artifact-browser>
+<h1>Artifact Browser</h1>
+<p class="muted">Every recovered public artifact in the central catalogue. Read directly from the catalogue database in your browser. Descriptions state what each record contains; interpretation is separate.</p>
+
+<div class="filters">
+ <label>Search<input id="q" type="search" placeholder="EV id, title, description, transcript"></label>
+ <label>Type (kind)<select id="kind"><option value="">All</option></select></label>
+ <label>Year from<input id="yfrom" type="number" placeholder="e.g. 1824"></label>
+ <label>Year to<input id="yto" type="number" placeholder="e.g. 1990"></label>
+ <label>Transcript status<select id="tstat"><option value="">All</option></select></label>
+ <label>Interpretation status<select id="istat"><option value="">All</option></select></label>
+ <label>Scope tag<select id="scope"><option value="">All</option></select></label>
+</div>
+
+<div class="stats" id="gapchips" role="group" aria-label="Gap filters">
+ <button class="stat" type="button" data-gap="all" aria-pressed="true">All</button>
+ <button class="stat" type="button" data-gap="not_held" aria-pressed="false">Not held</button>
+ <button class="stat" type="button" data-gap="transcript_pending" aria-pressed="false">Transcript pending</button>
+ <button class="stat" type="button" data-gap="interpretation_pending" aria-pressed="false">Interpretation pending</button>
+ <button class="stat" type="button" data-gap="unverified" aria-pressed="false">Source unverified</button>
+</div>
+
+<p id="status" class="muted">Loading catalogue…</p>
+<div style="overflow-x:auto">
+<table aria-describedby="status">
+ <thead><tr>
+  <th>ID</th><th>Title</th><th>Type</th><th>Date</th><th>Holder / reference</th><th>Status</th><th>Description</th><th>Files</th>
+ </tr></thead>
+ <tbody id="rows"></tbody>
+</table>
+</div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var PAGE = 500;
+  var state = { all: [], gap: 'all' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Base query: one row per Level 1 record. Columns confirmed in build_db.py and cat.js.
+  var SQL = "SELECT ec.ev AS ev, ec.title AS title, ec.path AS path, ec.evidence_grade AS grade, " +
+    "ec.independent_origin_id AS origin, ec.grade_note AS grade_note, ec.artifact_id AS aid, " +
+    "a.kind AS kind, a.year_min AS ymin, a.year_max AS ymax, a.mime AS mime, " +
+    "(SELECT l.url FROM locations l WHERE l.aid = ec.artifact_id ORDER BY (l.theme='_blob') DESC LIMIT 1) AS file_url, " +
+    "aa.description AS description, aa.description_status AS dstatus, aa.transcript_status AS tstatus, " +
+    "aa.interpretation_status AS istatus, aa.source_verification_status AS vstatus, aa.limitations AS limits " +
+    "FROM evidence_catalogue ec " +
+    "LEFT JOIN artifacts a ON a.id = ec.artifact_id " +
+    "LEFT JOIN artifact_assessments aa ON lower(aa.ev) = lower(ec.ev) " +
+    "ORDER BY ec.ev LIMIT " + PAGE;
+
+  function text(el, s) { el.textContent = s == null ? '' : String(s); return el; }
+  function cell(tr, s, cls) { var td = document.createElement('td'); text(td, s); if (cls) td.className = cls; tr.appendChild(td); return td; }
+  function pill(parent, s) { var p = document.createElement('span'); p.className = 'pill'; text(p, s); parent.appendChild(p); }
+
+  function gapsOf(r) {
+    var g = [];
+    if (r.aid == null) g.push('not_held');
+    var t = String(r.tstatus || 'not_assessed');
+    if (r.aid != null && !/^transcribed/.test(t) && t.indexOf('verified') < 0) g.push('transcript_pending');
+    var i = String(r.istatus || 'not_assessed');
+    if (i === 'not_assessed' || i === '') g.push('interpretation_pending');
+    var v = String(r.vstatus || 'not_assessed');
+    if (/not_assessed|pending|not inspected|not held|not verified|unverified/i.test(v)) g.push('unverified');
+    return g;
+  }
+
+  function yearOf(r) {
+    if (r.ymin == null && r.ymax == null) return '';
+    if (r.ymin === r.ymax || r.ymax == null) return String(r.ymin);
+    return r.ymin + '–' + r.ymax;
+  }
+
+  function render() {
+    var q = $('q').value.trim().toLowerCase();
+    var k = $('kind').value, ts = $('tstat').value, is = $('istat').value, sc = $('scope').value;
+    var yf = parseInt($('yfrom').value, 10), yt = parseInt($('yto').value, 10);
+    var body = $('rows'); body.textContent = '';
+    var n = 0;
+    state.all.forEach(function (r) {
+      if (k && r.kind !== k) return;
+      if (ts && (r.tstatus || 'not_assessed') !== ts) return;
+      if (is && (r.istatus || 'not_assessed') !== is) return;
+      if (sc && (r.path || '').indexOf(sc) < 0) return;
+      if (!isNaN(yf) && r.ymax != null && r.ymax < yf) return;
+      if (!isNaN(yt) && r.ymin != null && r.ymin > yt) return;
+      if (state.gap !== 'all' && r.gaps.indexOf(state.gap) < 0) return;
+      if (q) {
+        var hay = [r.ev, r.title, r.description, r.kind, r.path].join(' ').toLowerCase();
+        if (hay.indexOf(q) < 0) return;
+      }
+      n++;
+      var tr = document.createElement('tr');
+      cell(tr, r.ev);
+      cell(tr, r.title || '');
+      cell(tr, r.kind || (r.aid == null ? 'not held' : ''));
+      cell(tr, yearOf(r));
+      cell(tr, r.origin || '');
+      var st = cell(tr, '');
+      r.gaps.forEach(function (g) { var s = document.createElement('span'); s.className = 'gap'; text(s, g.replace(/_/g, ' ')); st.appendChild(s); st.appendChild(document.createElement('br')); });
+      if (!r.gaps.length) text(st, 'complete');
+      cell(tr, r.description || (r.dstatus ? 'Status: ' + r.dstatus : ''));
+      var f = cell(tr, '');
+      if (r.file_url) { var a = document.createElement('a'); a.href = r.file_url; text(a, 'file'); f.appendChild(a); }
+      if (r.path) { var p = document.createElement('a'); p.href = r.path; text(p, ' record'); f.appendChild(p); }
+      body.appendChild(tr);
+    });
+    text($('status'), n + ' of ' + state.all.length + ' catalogued records shown. Gap counts: ' + gapSummary() + '.');
+  }
+
+  function gapSummary() {
+    var c = {};
+    state.all.forEach(function (r) { r.gaps.forEach(function (g) { c[g] = (c[g] || 0) + 1; }); });
+    return Object.keys(c).map(function (k) { return k.replace(/_/g, ' ') + ' ' + c[k]; }).join(', ') || 'none';
+  }
+
+  function fillSelect(sel, values) {
+    values.forEach(function (v) { if (!v) return; var o = document.createElement('option'); o.value = v; text(o, v); sel.appendChild(o); });
+  }
+
+  function load() {
+    Cedwyn.db().then(function (db) { return db.query(SQL, []); }).then(function (rows) {
+      state.all = rows.map(function (r) { r.gaps = gapsOf(r); return r; });
+      var kinds = {}, ts = {}, is = {}, sc = {};
+      state.all.forEach(function (r) {
+        if (r.kind) kinds[r.kind] = 1;
+        ts[r.tstatus || 'not_assessed'] = 1;
+        is[r.istatus || 'not_assessed'] = 1;
+        var m = /^\/([^\/]+)\//.exec(r.path || ''); if (m) sc[m[1]] = 1;
+      });
+      fillSelect($('kind'), Object.keys(kinds).sort());
+      fillSelect($('tstat'), Object.keys(ts).sort());
+      fillSelect($('istat'), Object.keys(is).sort());
+      fillSelect($('scope'), Object.keys(sc).sort());
+      render();
+    }).catch(function (err) {
+      text($('status'), 'The catalogue could not be read: ' + (err && err.message ? err.message : err));
+    });
+  }
+
+  ['q', 'kind', 'yfrom', 'yto', 'tstat', 'istat', 'scope'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  document.getElementById('gapchips').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-gap]'); if (!b) return;
+    state.gap = b.getAttribute('data-gap');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    render();
+  });
+  load();
+})();
+</script>
+</body>
+</html>
