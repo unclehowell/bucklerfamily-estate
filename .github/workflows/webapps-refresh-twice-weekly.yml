@@ -39,7 +39,7 @@ jobs:
         id: r
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          FEDERATED_LLM_URL: ${{ vars.FEDERATED_LLM_URL }}
+          FEDERATED_LLM_URL: https://cedwyn-datro.bucklerfamily.estate/_internal/evidence-ai/label-batch
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL }}
           RESYNC_LLM_MODEL: ${{ vars.RESYNC_LLM_MODEL }}
