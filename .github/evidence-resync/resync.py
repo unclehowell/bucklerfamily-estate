@@ -284,6 +284,7 @@ def _github_oidc_token():
 
 def _federated_call(c):
     """Ask the OIDC-gated Cloudflare Worker to label one already-sanitised candidate."""
+    global _GITHUB_OIDC_TOKEN
     endpoint = os.environ.get("FEDERATED_LLM_URL", "").strip()
     if not endpoint:
         raise RuntimeError("Federated LLM endpoint is not configured")
@@ -309,7 +310,6 @@ def _federated_call(c):
             return None
         except urllib.error.HTTPError as error:
             if error.code == 401 and attempt == 0:
-                global _GITHUB_OIDC_TOKEN
                 _GITHUB_OIDC_TOKEN = None
                 continue
             raise
