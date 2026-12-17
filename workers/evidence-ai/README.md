@@ -49,12 +49,13 @@ Set these repository Actions variables as the provider setups are completed:
 
 The deployment workflow generates the Wrangler `federated_credentials` configuration from those IDs. They are identifiers, not provider API keys.
 
-Set `FEDERATED_LLM_URL` to:
+The two scheduled workflows already target this route:
 
 ```
 https://cedwyn-datro.bucklerfamily.estate/_internal/evidence-ai/label-batch
 ```
 
+No separate endpoint variable is required.
 The scheduled workflows request a short-lived GitHub OIDC token with audience `bucklerfamily-evidence-resync`. The Worker verifies the signature, audience, repository, branch and exact workflow reference before making any provider call.
 
 ## Security boundaries
