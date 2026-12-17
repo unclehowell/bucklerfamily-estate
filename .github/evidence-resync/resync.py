@@ -11,8 +11,8 @@ Sources
   (c) online : a fixed query set against free JSON APIs (Internet Archive advanced search, TNA Discovery, Wikidata),
                kept only when a scope term is present, and dropped when the catalogue (/api/catalogue) or the
                online-gap-finder ledger (resync/seen-online-gap-finder.json) already carries the source.
-Optional: with NVIDIA_API_KEY (tried first), ANTHROPIC_API_KEY or OPENAI_API_KEY set, each online candidate gets a
-scope/kind label; a failing provider falls through to the next; with none, labelling is skipped and the run goes on.
+Optional: FEDERATED_LLM_URL enables the estate's GitHub-OIDC-gated Cloudflare Worker, which uses Anthropic/OpenAI
+federated credentials without provider API keys. NVIDIA_API_KEY remains an optional fallback; with neither, labelling is skipped.
 
 Usage: python3 resync.py --data <checkout of branch evidence-resync> [--dry-run] [--max-online 60]
 Stdlib only. — Sion's Tab agent
@@ -241,53 +241,96 @@ NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"   # OpenAI-c
 NVIDIA_DEFAULT_MODEL = "google/gemma-3-12b-it"   # listed on integrate.api.nvidia.com/v1/models, Nov 2026
 NVIDIA_GAP = 1.6   # seconds between NVIDIA calls: keeps a run under the free tier's 40 requests a minute
 _off, _strikes, _last = set(), {}, {}
+_GITHUB_OIDC_TOKEN = None
 
 
 def llm_providers():
-    """Providers to try, in order: NVIDIA (NVIDIA_API_KEY) first, then Anthropic, then OpenAI. Keys are read from the
-    environment only and never printed, logged or written anywhere. A provider switched off this run is left out."""
-    order = [("nvidia", "NVIDIA_API_KEY"), ("anthropic", "ANTHROPIC_API_KEY"), ("openai", "OPENAI_API_KEY")]
-    return [p for p, k in order if os.environ.get(k) and p not in _off]
-
+    """Federated provider first; NVIDIA remains an optional legacy fallback."""
+    order = []
+    if (os.environ.get("FEDERATED_LLM_URL") and os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL")
+            and os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")):
+        order.append("federated")
+    if os.environ.get("NVIDIA_API_KEY"):
+        order.append("nvidia")
+    return [p for p in order if p not in _off]
 
 def _model(p):
     rm = os.environ.get("RESYNC_LLM_MODEL") or ""
-    if p == "nvidia":
-        # NVIDIA ids look like org/model; a RESYNC_LLM_MODEL meant for another provider (no slash) is not used here.
-        return os.environ.get("NVIDIA_MODEL") or (rm if "/" in rm else "") or NVIDIA_DEFAULT_MODEL
-    if p == "anthropic":
-        return (rm if rm.startswith("claude") else "") or "claude-haiku-4-5"
-    return (rm if rm and "/" not in rm and not rm.startswith("claude") else "") or "gpt-4o-mini"
+    return os.environ.get("NVIDIA_MODEL") or (rm if "/" in rm else "") or NVIDIA_DEFAULT_MODEL
+
+
+def _github_oidc_token():
+    """Get one short-lived GitHub Actions identity token for the dedicated evidence Worker."""
+    global _GITHUB_OIDC_TOKEN
+    if _GITHUB_OIDC_TOKEN:
+        return _GITHUB_OIDC_TOKEN
+    endpoint = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL", "")
+    runner_token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN", "")
+    if not endpoint or not runner_token:
+        raise RuntimeError("GitHub Actions OIDC is not enabled for this job")
+    audience = "bucklerfamily-evidence-resync"
+    separator = "&" if "?" in endpoint else "?"
+    url = endpoint + separator + urllib.parse.urlencode({"audience": audience})
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + runner_token,
+                                               "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as response:
+        data = json.loads(response.read().decode("utf-8"))
+    token = data.get("value")
+    if not token:
+        raise RuntimeError("GitHub did not issue an OIDC token")
+    _GITHUB_OIDC_TOKEN = token
+    return token
+
+
+def _federated_call(c):
+    """Ask the OIDC-gated Cloudflare Worker to label one already-sanitised candidate."""
+    endpoint = os.environ.get("FEDERATED_LLM_URL", "").strip()
+    if not endpoint:
+        raise RuntimeError("Federated LLM endpoint is not configured")
+    payload = {"candidates": [{
+        "key": c.get("key"), "title": c.get("title"), "date_display": c.get("date_display"),
+        "holder": c.get("holder"), "summary": c.get("summary")
+    }]}
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    for attempt in range(2):
+        token = _github_oidc_token()
+        req = urllib.request.Request(endpoint, data=body, headers={
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": UA,
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=90) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            for item in data.get("labels", []):
+                if item.get("key") == c.get("key") and isinstance(item.get("label"), dict):
+                    return item["label"]
+            return None
+        except urllib.error.HTTPError as error:
+            if error.code == 401 and attempt == 0:
+                global _GITHUB_OIDC_TOKEN
+                _GITHUB_OIDC_TOKEN = None
+                continue
+            raise
+    return None
 
 
 def _call(p, text):
-    if p == "nvidia":
-        wait = NVIDIA_GAP - (time.time() - _last.get(p, 0))
-        if wait > 0:
-            time.sleep(wait)
-        _last[p] = time.time()
-        body = {"model": _model(p), "messages": [{"role": "user", "content": text}], "max_tokens": 300,
-                "temperature": 0.2}
-        req = urllib.request.Request(NVIDIA_URL, data=json.dumps(body).encode(),
-                                     headers={"authorization": "Bearer " + os.environ["NVIDIA_API_KEY"],
-                                              "content-type": "application/json", "accept": "application/json",
-                                              "user-agent": UA})
-        with urllib.request.urlopen(req, timeout=45) as r:
-            return json.loads(r.read())["choices"][0]["message"].get("content") or ""
-    if p == "anthropic":
-        body = {"model": _model(p), "max_tokens": 200, "messages": [{"role": "user", "content": text}]}
-        req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
-                                     headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"],
-                                              "anthropic-version": "2023-06-01", "content-type": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.loads(r.read())["content"][0]["text"]
-    body = {"model": _model(p), "messages": [{"role": "user", "content": text}], "max_tokens": 200}
-    req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=json.dumps(body).encode(),
-                                 headers={"authorization": "Bearer " + os.environ["OPENAI_API_KEY"],
-                                          "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read())["choices"][0]["message"]["content"]
-
+    if p != "nvidia":
+        raise ValueError("Only NVIDIA uses a direct API-key fallback")
+    wait = NVIDIA_GAP - (time.time() - _last.get(p, 0))
+    if wait > 0:
+        time.sleep(wait)
+    _last[p] = time.time()
+    body = {"model": _model(p), "messages": [{"role": "user", "content": text}], "max_tokens": 300,
+            "temperature": 0.2}
+    req = urllib.request.Request(NVIDIA_URL, data=json.dumps(body).encode(),
+                                 headers={"authorization": "Bearer " + os.environ["NVIDIA_API_KEY"],
+                                          "content-type": "application/json", "accept": "application/json",
+                                          "user-agent": UA})
+    with urllib.request.urlopen(req, timeout=45) as response:
+        return json.loads(response.read())["choices"][0]["message"].get("content") or ""
 
 def _parse(out):
     out = re.sub(r"<think>.*?</think>", "", out or "", flags=re.S)
@@ -302,36 +345,38 @@ def _parse(out):
 
 
 def llm_label(c):
-    """One scope/kind label, or None. Tries each provider in order; a 401/403/404 switches that provider off for the
-    run, a 429, a 5xx or a timeout counts a strike (3 strikes: off for the run) and the next provider is tried. Never
-    raises, so the run never fails here. Error lines carry the provider and the status only."""
-    text = PROMPT + json.dumps({k: c.get(k) for k in ("title", "date_display", "holder", "summary")}, ensure_ascii=False)
+    """One scope/kind label, using federated Anthropic/OpenAI first and NVIDIA only as optional fallback."""
+    prompt = PROMPT + json.dumps({k: c.get(k) for k in ("title", "date_display", "holder", "summary")}, ensure_ascii=False)
     for p in llm_providers():
         why = None
         try:
-            lab = _parse(_call(p, text))
+            if p == "federated":
+                lab = _federated_call(c)
+                provider = (lab or {}).get("by", "federated")
+            else:
+                lab = _parse(_call(p, prompt))
+                provider = p
             _strikes[p] = 0
             if not lab:
                 continue
             if not public_ok(lab.get("line"))[0]:
                 lab["line"] = ""
-            lab["by"] = p
+            lab["by"] = provider
             return lab
-        except urllib.error.HTTPError as e:
-            why = f"HTTP {e.code}"
-            if e.code in (401, 403, 404):
+        except urllib.error.HTTPError as error:
+            why = f"HTTP {error.code}"
+            if error.code in (401, 403, 404):
                 _off.add(p)
             else:
                 _strikes[p] = _strikes.get(p, 0) + 1
-        except Exception as e:   # timeout, connection reset, bad JSON
-            why = type(e).__name__
+        except Exception as error:
+            why = type(error).__name__
             _strikes[p] = _strikes.get(p, 0) + 1
         if _strikes.get(p, 0) >= 3:
             _off.add(p)
         print(f"  label: {p} answered {why}" + ("; off for this run" if p in _off else "") + ", trying the next",
               file=sys.stderr)
     return None
-
 
 def main():
     ap = argparse.ArgumentParser()
