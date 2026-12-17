@@ -34,7 +34,11 @@ if (partialAnthropic || partialOpenAI) {
   throw new Error("Incomplete federated provider configuration. Supply both IDs for each provider, or neither.");
 }
 
-base.federated_credentials = bindings;
+if (bindings.length) {
+  base.federated_credentials = bindings;
+} else {
+  delete base.federated_credentials;
+}
 fs.writeFileSync(new URL("./wrangler.generated.jsonc", import.meta.url), JSON.stringify(base, null, 2) + "\n");
 console.log(bindings.length
   ? "Generated Worker config with " + bindings.length + " federated provider binding(s)."
