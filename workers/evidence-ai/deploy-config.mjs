@@ -13,6 +13,7 @@ if (anthropicOrganization && anthropicRule) {
     federation_rule_id: anthropicRule,
   };
   if (process.env.ANTHROPIC_WORKSPACE_ID) anthropic.workspace_id = process.env.ANTHROPIC_WORKSPACE_ID;
+  if (process.env.ANTHROPIC_SERVICE_ACCOUNT_ID) anthropic.service_account_id = process.env.ANTHROPIC_SERVICE_ACCOUNT_ID;
   bindings.push(anthropic);
 }
 
