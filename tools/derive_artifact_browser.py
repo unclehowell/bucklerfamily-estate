@@ -19,7 +19,9 @@ RECORD_KINDS = {"artifact", "evidence", "media", "missing_record",
 EMAIL_KINDS = {"email"}
 
 # Status is uncontrolled free text mixing holding/workflow/access/publication.
-# Map by prefix/substring, most specific first. Unmatched -> unknown + report.
+# Map by whole-token / token-phrase match ONLY, most specific first.
+# Substring matching misclassifies UNREAD/REOPENED/WITHHELD/UNCATALOGUED as
+# held (Claude review, PR #236, 17 Dec 2026). Unmatched -> unknown + report.
 HELD_RULES = [
     ("held_not_extracted", ("HELD IN GMAIL", "NOT YET EXTRACTED", "LOCKED")),
     ("catalogued_not_viewed", ("CATALOGUED, NOT YET VIEWED", "NOT YET VIEWED")),
@@ -30,16 +32,22 @@ HELD_RULES = [
     ("held", ("HELD", "CATALOGUED", "PUBLISHED", "READ", "VERBATIM", "OPEN", "PAYWALLED")),
 ]
 
+def _tokens(text):
+    return re.findall(r"[A-Z0-9]+", (text or "").upper())
+
+def _phrase_in(phrase, tokens):
+    needle = _tokens(phrase)
+    return any(tokens[i:i+len(needle)] == needle
+               for i in range(len(tokens) - len(needle) + 1))
+
 def held_class(item):
-    if item.get("kind") == "missing_record":
-        s = (item.get("status") or "").upper()
-        for cls, needles in HELD_RULES:
-            if any(n in s for n in needles):
-                return cls
-        return "unknown"
-    s = (item.get("status") or "").upper()
+    tokens = _tokens(item.get("status"))
     for cls, needles in HELD_RULES:
-        if any(n in s for n in needles):
+        if any(_phrase_in(n, tokens) for n in needles):
+            # A missing_record is by definition not held, whatever its
+            # free-text status says (review point 9).
+            if item.get("kind") == "missing_record" and cls == "held":
+                return "unknown"
             return cls
     return "unknown"
 
@@ -59,18 +67,29 @@ def transcript_state(item):
         if "verbatim" in s:
             return "public"
         return "unknown"
-    if item.get("body"):
-        return "public"
+    # Non-email: body presence is NOT a transcript (for catalogue_candidate
+    # it holds an institution name), and absence is not "pending" (a
+    # photograph needs no transcript). Until the API exposes
+    # transcript_status (U4, #235), report unknown, never pending/public.
+    ts = data.get("transcript_status") or item.get("transcript_status")
+    if ts:
+        return str(ts).lower()
     if item.get("kind") in ("artifact", "media", "person", "missing_record"):
         return "not_applicable"
-    return "pending" if item.get("kind") == "evidence" else "unknown"
+    return "unknown"
 
 def interpretation_state(item):
     data = item.get("data") or {}
     if data.get("interpretation") or item.get("interpretation"):
         return "authored"
+    # The API projection does not yet expose interpretation (U4, #235):
+    # field absent != pending. Only an exposed-but-empty field is pending.
+    if "interpretation" in data or "interpretation" in item:
+        if item.get("kind") in ("evidence", "artifact", "media", "forensic_assessment"):
+            return "pending"
+        return "not_applicable"
     if item.get("kind") in ("evidence", "artifact", "media", "forensic_assessment"):
-        return "pending"
+        return "unknown"
     return "not_applicable"
 
 def decade(date_sort):
@@ -101,13 +120,22 @@ def project(item):
         "public": True, "updated": item.get("updated"), "rev": item.get("rev"),
     }
 
-def is_gap(r):
-    return (r["kind"] == "missing_record"
+def gap_classes(r):
+    # Split artifact gaps (we do not hold / have not transcribed it) from
+    # metadata gaps (record lacks summary/holder/date) — review point 6.
+    classes = []
+    if (r["kind"] == "missing_record"
             or r["held_class"] in ("not_found", "should_exist", "located_not_obtained",
-                                   "catalogued_not_viewed", "held_not_extracted")
+                                   "catalogued_not_viewed", "held_not_extracted", "not_held")
             or r["transcript_state"] == "pending"
-            or r["interpretation_state"] == "pending"
-            or not r["summary"] or not r["holder"] or not r["date_sort"])
+            or r["interpretation_state"] == "pending"):
+        classes.append("artifact_gap")
+    if not r["summary"] or not r["holder"] or not r["date_sort"]:
+        classes.append("metadata_gap")
+    return classes
+
+def is_gap(r):
+    return bool(gap_classes(r))
 
 def fetch_api(base):
     items, offset, total = [], 0, None
@@ -148,6 +176,8 @@ def main():
     key = lambda r: (r["date_sort"] is None, str(r["date_sort"] or ""), r["id"])
     records.sort(key=key); emails.sort(key=key)
     allrows = records + emails
+    for r in allrows:
+        r["gap_classes"] = gap_classes(r)
     facets = {f: dict(Counter(str(r[f]) for r in allrows if r.get(f)))
               for f in ("kind", "type", "held_class", "transcript_state",
                         "interpretation_state", "holder", "decade")}
@@ -155,7 +185,9 @@ def main():
         "app": "artifact-browser", "schema": "cedwyn-view/0.1.0", "version": "0.1.0",
         "generated": datetime.now(timezone.utc).isoformat(), "source": source,
         "source_total": total, "counts": {"records": len(records), "emails": len(emails),
-                                          "gaps": sum(1 for r in allrows if is_gap(r))},
+                                          "gaps": sum(1 for r in allrows if is_gap(r)),
+                                          "artifact_gaps": sum(1 for r in allrows if "artifact_gap" in r["gap_classes"]),
+                                          "metadata_gaps": sum(1 for r in allrows if "metadata_gap" in r["gap_classes"])},
         "facets": facets,
         "collections": {"records": records, "emails": emails,
                         "gaps": [r for r in allrows if is_gap(r)]},
@@ -165,7 +197,10 @@ def main():
     unknown = [r["id"] for r in allrows if r["held_class"] == "unknown"]
     report = {"source_total": total, "derived": len(allrows),
               "records": len(records), "emails": len(emails),
-              "gaps": view["counts"]["gaps"], "held_unknown": unknown,
+              "gaps": view["counts"]["gaps"],
+              "artifact_gaps": view["counts"]["artifact_gaps"],
+              "metadata_gaps": view["counts"]["metadata_gaps"],
+              "held_unknown": unknown,
               "missing_summary": sum(1 for r in allrows if not r["summary"]),
               "missing_holder": sum(1 for r in allrows if not r["holder"]),
               "missing_date_sort": sum(1 for r in allrows if not r["date_sort"])}
