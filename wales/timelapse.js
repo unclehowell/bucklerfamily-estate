@@ -1,4 +1,4 @@
-// Wales 3D world v0.16.1 — quiet classical score and waveform-driven speaking guide.
+// Wales 3D world v0.17.1 — quiet classical score and waveform-driven speaking guide.
 // The 3D world stays orbitable. The bottom banner shows only the selected event year and title; tapping it opens
 // the linked event record. Playback jumps directly between catalogued events rather than spending time in empty years.
 // Data: timeline.json, family-parcels.geojson and parcels59.json (59 historical plan references; 44 drawn outlines).
@@ -11,7 +11,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r => addEventListener('w3d:ready', () => r(window.__w3d), { once: true }));
 
 (async function () {
-  const [W, TL, GJ, HIST] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.8.0').then(r => r.json()), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
+  const [W, TL, GJ, HIST] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.9.0').then(r => r.json()), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
   const { THREE, scene, camera, controls, world, ovl } = W;
   const root = $('#w3d'); if (!root) return;
   const EV = TL.events, START = TL.start, END = TL.end;
@@ -413,18 +413,22 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     lastMouthBucket=bucket;lastMouthSpeaking=speaking;guideMouthOpen=bucket/12;
     guideMouthContext.clearRect(0,0,128,192);
     if(guideMouthOpen>0.04) {
-      // Mouth placement is aligned to the portrait's lips (128 × 192 source image).
-      const width=3.6+guideMouthOpen*1.2, height=0.7+guideMouthOpen*4.4;
+      // Mouth placement measured on the 128 × 192 portrait: nose tip ~(60,44),
+      // lips centred ~(60.5,50.5), chin ~(60,59). The previous centre (64,56)
+      // sat low on the chin and right of the lips; height is capped so a fully
+      // open mouth stays between nose and chin.
+      const mouthX=60.5, mouthY=50.5;
+      const width=4.6+guideMouthOpen*1.2, height=0.6+guideMouthOpen*2.6;
       guideMouthContext.save();
       guideMouthContext.shadowColor='rgba(12,8,8,0.55)';guideMouthContext.shadowBlur=1;
       guideMouthContext.fillStyle='rgba(28,18,17,0.96)';
-      guideMouthContext.beginPath();guideMouthContext.ellipse(64,56,width,height,0,0,Math.PI*2);guideMouthContext.fill();
+      guideMouthContext.beginPath();guideMouthContext.ellipse(mouthX,mouthY,width,height,0,0,Math.PI*2);guideMouthContext.fill();
       guideMouthContext.shadowBlur=0;
       guideMouthContext.strokeStyle='rgba(92,53,48,0.86)';guideMouthContext.lineWidth=0.9;
-      guideMouthContext.beginPath();guideMouthContext.ellipse(64,56,width,height,0,0,Math.PI*2);guideMouthContext.stroke();
+      guideMouthContext.beginPath();guideMouthContext.ellipse(mouthX,mouthY,width,height,0,0,Math.PI*2);guideMouthContext.stroke();
       if(guideMouthOpen>0.35) {
         guideMouthContext.fillStyle='rgba(221,196,180,0.62)';
-        guideMouthContext.fillRect(61,56+height*0.52,6,0.65);
+        guideMouthContext.fillRect(mouthX-3,mouthY+height*0.52,6,0.65);
       }
       guideMouthContext.restore();
     }

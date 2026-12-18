@@ -1,3 +1,24 @@
+## 0.17.1 — ghost guide mouth alignment (17 Dec 2026)
+
+- Animated mouth re-centred on the portrait's lips: measured nose ~(60,44),
+  lips ~(60.5,50.5), chin ~(60,59) in the 128 × 192 ghost-guide.webp; centre
+  moved (64,56) → (60.5,50.5), so it sits under the nose and above the chin
+  instead of low on the chin. Open-mouth height capped (max radius 5.1 → 3.2)
+  and width widened to match the lip span.
+
+## 0.17.0 — tour completeness: 14 missing stops (17 Dec 2026)
+
+- Timeline grows 40 → 54 stops (data/timeline.json v0.4.0). Added: 1907–08
+  air-rifle club/poaching, 1923–24 Peace Petition, 1933 Aerofilms aerial,
+  1965 school-site conveyance, 1974 Thomas survey, 1974 petition/HTV film,
+  1975 BP Pension Trust → BP Properties conveyance (deed not held, labelled),
+  1983 GGAT warehouse fire correction, 1987 CUCAP aerials, Mar 1988 leave
+  refused, Apr 1988 eviction attempt, Jul 1988 Cadw barn photo, Apr 1989
+  Strasbourg inadmissibility, Apr 1989 listing resurvey.
+- Every new stop is dated, graded solid/dashed per existing status rule, and
+  linked to its catalogue record (EV-/MR- IDs from the 16 Dec scene-evidence
+  map; none invented). Unheld/unviewed material is labelled as such.
+
 ## 0.16.1 — quiet classical score and speaking guide (5 Dec 2026)
 
 - Removes the broadband wind and river-noise loops completely.
