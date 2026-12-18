@@ -1,12 +1,18 @@
 {
  "name": "The Williams–Buckler family tree",
  "segment": "familytree",
- "version": "0.3.0",
- "synced_utc": "2026-10-27T19:17:50Z",
+ "version": "0.4.0",
+ "synced_utc": "2026-12-18T01:31:00Z",
  "source": "Cedwyn core catalogue (kind=person) + segment overlay",
  "api": "/api/catalogue?kind=person",
  "living_rule": "no death record and born within the last 110 years: relationship and birth year only; named only at the family’s explicit request",
  "versions": [
+  {
+   "v": "0.4.0",
+   "date": "18 December 2026",
+   "price": "Free",
+   "change": "Sion Buckler named in place of 'A grandson'; Estefani \"Lady\" Buckler-Louguet and Adhara Delyth Buckler added; Rhys Buckler, Janice Buckler, Nico Buckler and Solen Buckler added; Amy Buckler and Brenin Snapper added; Perdita Buckler's sons Nyle Buckler and Dayron Buckler added."
+  },
   {
    "v": "0.3.0",
    "date": "27 October 2026",
@@ -511,7 +517,7 @@
    "col": 2,
    "dates": "dates not given",
    "side": "wales",
-   "summary": "Son of Nancy and Fred and brother of Bucky; husband of Branwen and father of the grandson and his three siblings, in the family account (27 Oct 2026). Records for him are being matched.",
+   "summary": "Son of Nancy and Fred and brother of Bucky; husband of Branwen and father of Sion Buckler and his siblings, in the family account (27 Oct 2026). Records for him are being matched.",
    "parents": [
     {
      "id": "PE-0008",
@@ -546,7 +552,7 @@
    "col": 1,
    "living": true,
    "side": "wales",
-   "summary": "Wife of William (Billy) Buckler and mother of the grandson and his three siblings. Named here at the family’s request (27 Oct 2026).",
+   "summary": "Wife of William (Billy) Buckler and mother of Sion Buckler and his siblings. Named here at the family’s request (27 Oct 2026).",
    "parents": [],
    "spouse": {
     "id": "GAP-0004",
@@ -750,7 +756,7 @@
   },
   {
    "id": "LV-0004",
-   "name": "Rhys",
+   "name": "Rhys Buckler",
    "gen": 6,
    "order": 0,
    "col": 0,
@@ -758,7 +764,7 @@
    "born_year": 1983,
    "dates": "b. 1983",
    "side": "wales",
-   "summary": "Child of William (Billy) and Branwen Buckler, born in 1983; a sibling of the grandson. Named here at the family’s request (27 Oct 2026).",
+   "summary": "Child of William (Billy) and Branwen Buckler, born in 1983; brother of Sion Buckler, husband of Janice Buckler and father of Nico Buckler and Solen Buckler.",
    "parents": [
     {
      "id": "GAP-0004",
@@ -776,19 +782,48 @@
      "ref": null,
      "label": "Family account, 27 Oct 2026"
     }
-   ]
+   ],
+   "spouse": {
+    "id": "LV-0008",
+    "link": "family",
+    "basis": "Family account, 18 Dec 2026."
+   }
+  },
+  {
+   "id": "LV-0008",
+   "name": "Janice Buckler",
+   "gen": 6,
+   "order": 1,
+   "col": 1,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Wife of Rhys Buckler and mother of Nico Buckler and Solen Buckler.",
+   "parents": [],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 18 Dec 2026"
+    }
+   ],
+   "spouse": {
+    "id": "LV-0004",
+    "link": "family",
+    "basis": "Family account, 18 Dec 2026."
+   }
   },
   {
    "id": "LV-0001",
-   "name": "A grandson",
+   "name": "Sion Buckler",
    "gen": 6,
-   "order": 1,
+   "order": 2,
    "col": 2,
    "living": true,
    "born_year": 1984,
    "dates": "b. 1984",
    "side": "wales",
-   "summary": "Grandson of Nancy and Fred, son of William (Billy) and Branwen, born in 1984. Living, so not named here.",
+   "summary": "Son of William (Billy) and Branwen Buckler, born in 1984; husband of Estefani \"Lady\" Buckler-Louguet and father of Adhara Delyth Buckler. Named here at his own request (18 Dec 2026).",
    "parents": [
     {
      "id": "GAP-0004",
@@ -806,19 +841,48 @@
      "ref": null,
      "label": "Family account, 27 Oct 2026"
     }
-   ]
+   ],
+   "spouse": {
+    "id": "LV-0007",
+    "link": "family",
+    "basis": "Family account, 18 Dec 2026."
+   }
+  },
+  {
+   "id": "LV-0007",
+   "name": "Estefani \"Lady\" Buckler-Louguet",
+   "gen": 6,
+   "order": 3,
+   "col": 3,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Wife of Sion Buckler and mother of Adhara Delyth Buckler.",
+   "parents": [],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 18 Dec 2026"
+    }
+   ],
+   "spouse": {
+    "id": "LV-0001",
+    "link": "family",
+    "basis": "Family account, 18 Dec 2026."
+   }
   },
   {
    "id": "LV-0005",
    "name": "Mary",
    "gen": 6,
-   "order": 2,
-   "col": 1,
+   "order": 4,
+   "col": 4,
    "living": true,
    "born_year": 1985,
    "dates": "b. 1985",
    "side": "wales",
-   "summary": "Child of William (Billy) and Branwen Buckler, born in 1985; a sibling of the grandson. Named here at the family’s request (27 Oct 2026).",
+   "summary": "Child of William (Billy) and Branwen Buckler, born in 1985; a sibling of Sion Buckler. Named here at the family's request (27 Oct 2026).",
    "parents": [
     {
      "id": "GAP-0004",
@@ -835,20 +899,39 @@
     {
      "ref": null,
      "label": "Family account, 27 Oct 2026"
+    }
+   ]
+  },
+  {
+   "id": "LV-0009",
+   "name": "Amy Buckler",
+   "gen": 6,
+   "order": 5,
+   "col": 5,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Mother of Brenin Snapper. Named here at the family's request (18 Dec 2026).",
+   "parents": [],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 18 Dec 2026"
     }
    ]
   },
   {
    "id": "LV-0006",
-   "name": "Perdita",
+   "name": "Perdita Buckler",
    "gen": 6,
-   "order": 3,
-   "col": 3,
+   "order": 6,
+   "col": 6,
    "living": true,
    "born_year": 1989,
    "dates": "b. 1989",
    "side": "wales",
-   "summary": "Child of William (Billy) and Branwen Buckler, born in 1989; a sibling of the grandson. Named here at the family’s request (27 Oct 2026).",
+   "summary": "Child of William (Billy) and Branwen Buckler, born in 1989; a sibling of Sion Buckler and mother of Nyle Buckler and Dayron Buckler.",
    "parents": [
     {
      "id": "GAP-0004",
@@ -869,27 +952,167 @@
    ]
   },
   {
-   "id": "LV-0002",
-   "name": "His son",
+   "id": "LV-0010",
+   "name": "Nico Buckler",
    "gen": 7,
-   "order": 1,
-   "col": 2,
+   "order": 0,
+   "col": 0,
    "living": true,
-   "born_year": 2013,
-   "dates": "b. 2013",
+   "born_year": null,
+   "dates": "living",
    "side": "wales",
-   "summary": "Son of the grandson above, born in 2013. Living, so not named here.",
+   "summary": "Son of Rhys Buckler and Janice Buckler.",
    "parents": [
     {
-     "id": "LV-0001",
+     "id": "LV-0004",
      "link": "family",
-     "basis": "Family account, 27 Oct 2026."
+     "basis": "Family account, 18 Dec 2026."
+    },
+    {
+     "id": "LV-0008",
+     "link": "family",
+     "basis": "Family account, 18 Dec 2026."
     }
    ],
    "sources": [
     {
      "ref": null,
-     "label": "Family account, 27 Oct 2026"
+     "label": "Family account, 18 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "LV-0011",
+   "name": "Solen Buckler",
+   "gen": 7,
+   "order": 1,
+   "col": 1,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Daughter of Rhys Buckler and Janice Buckler.",
+   "parents": [
+    {
+     "id": "LV-0004",
+     "link": "family",
+     "basis": "Family account, 18 Dec 2026."
+    },
+    {
+     "id": "LV-0008",
+     "link": "family",
+     "basis": "Family account, 18 Dec 2026."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 18 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "LV-0002",
+   "name": "Adhara Delyth Buckler",
+   "gen": 7,
+   "order": 2,
+   "col": 2,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Child of Sion Buckler and Estefani \"Lady\" Buckler-Louguet. Named here at the family's request (18 Dec 2026).",
+   "parents": [
+    {
+     "id": "LV-0001",
+     "link": "family",
+     "basis": "Family account, 18 Dec 2026."
+    },
+    {
+     "id": "LV-0007",
+     "link": "family",
+     "basis": "Family account, 18 Dec 2026."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 18 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "LV-0012",
+   "name": "Brenin Snapper",
+   "gen": 7,
+   "order": 5,
+   "col": 5,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Son of Amy Buckler.",
+   "parents": [
+    {
+     "id": "LV-0009",
+     "link": "family",
+     "basis": "Family account, 18 Dec 2026."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 18 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "LV-0013",
+   "name": "Nyle Buckler",
+   "gen": 7,
+   "order": 6,
+   "col": 6,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Son of Perdita Buckler.",
+   "parents": [
+    {
+     "id": "LV-0006",
+     "link": "family",
+     "basis": "Family account, 18 Dec 2026."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 18 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "LV-0014",
+   "name": "Dayron Buckler",
+   "gen": 7,
+   "order": 7,
+   "col": 7,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Son of Perdita Buckler.",
+   "parents": [
+    {
+     "id": "LV-0006",
+     "link": "family",
+     "basis": "Family account, 18 Dec 2026."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 18 Dec 2026"
     }
    ]
   }
