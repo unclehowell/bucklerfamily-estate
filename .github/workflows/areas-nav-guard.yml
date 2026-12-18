@@ -1,0 +1,73 @@
+name: areas-nav-guard
+
+# 18 Dec 2026 (unclehowell/cedwyn#179): /areas.json and /webapps/index.json carry the same slot
+# list, and live they disagreed for weeks - a cached areas.json reading "of 59" in 58 nav rows
+# beside a 71-app manifest - because nothing checked the published pair. This workflow re-derives
+# the nav from the manifest on the published site branch and commits the corrected areas.json
+# when it disagrees, so the count a visitor sees is the manifest's count.
+#
+# It is a guard, not the source fix: tools/site.py still assembles the nav a second time, so each
+# new build can reintroduce the old nav and this workflow corrects it again within a minute. When
+# the build-side wiring lands (its own issue), this stays as the check that the pair agrees.
+on:
+  workflow_run:
+    workflows: ["build-cedwyn"]
+    types: [completed]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: "Report a mismatch and fail, without writing the fix"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: areas-nav-guard
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the generator (main)
+        uses: actions/checkout@v4
+        with:
+          path: src
+      - name: Check out the published site branch
+        uses: actions/checkout@v4
+        with:
+          ref: site
+          path: pub
+      - name: Project the nav from the manifest
+        id: nav
+        env:
+          CHECK: ${{ inputs.check_only == true && '--check' || '' }}
+        run: |
+          set -euo pipefail
+          if [ ! -f pub/areas.json ] || [ ! -f pub/webapps/index.json ]; then
+            echo "::warning::the site branch carries no areas.json or no webapps/index.json yet; nothing to reconcile"
+            exit 0
+          fi
+          python3 src/tools/areas_nav.py pub $CHECK | tee nav.log
+      - name: Commit the corrected areas.json
+        if: ${{ inputs.check_only != true }}
+        run: |
+          set -euo pipefail
+          cd pub
+          git config user.name "areas-nav-guard"
+          git config user.email "cedwyn-bot@users.noreply.github.com"
+          git add areas.json
+          if git diff --cached --quiet; then
+            echo "areas.json already agrees with webapps/index.json."
+            exit 0
+          fi
+          git commit -q -m "areas.json nav projected from webapps/index.json (unclehowell/cedwyn#179)"
+          git push origin HEAD:site
+      - name: Publish a summary
+        if: always()
+        run: cat nav.log >> "$GITHUB_STEP_SUMMARY" || true
