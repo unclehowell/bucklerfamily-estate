@@ -1,3 +1,13 @@
+## 19 December 2026 — Dartboard dated reconciled header v1.1.0
+
+Purpose: request one full production build so the active central site re-assembles the merged Dartboard source (dated reconciled header, gauge modal detail).
+
+- Source repository: unclehowell/cedwyn-dartboard
+- Source branch: main
+- Source commit: ab8e37388d428726ed67bc0818343fd36cae16bb
+
+Required acceptance: build-cedwyn succeeds; live /dartboard/ header shows v1.1.0 reconciled 19 Dec 2026 and gauges open detail modal.
+
 ## 19 December 2026 — csscpsg dashboard repair
 
 Purpose: request one full production build so the active central site re-assembles the merged Grammar House (CSSCPSG) source: src-link leak fixed, syntax/grammar error dashboard gauges S1-S6 with tap modals, chronology 188 items to 18 Dec 2026.
