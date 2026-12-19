@@ -1,3 +1,13 @@
+## 19 December 2026 — familytree silhouettes v0.6.0
+
+Purpose: request one full production build so the active central site re-assembles the merged familytree source (male/female silhouette heads, borderless text, faded child placeholders, co-parents, sisters named).
+
+- Source repository: unclehowell/cedwyn-familytree
+- Source branch: main
+- Source commit: 765a56a95081eac52b888151616c9fb82d706b9b
+
+Required acceptance: build-cedwyn succeeds; live /familytree/ shows silhouette heads above borderless names, faded placeholders; people.json version 0.6.0.
+
 ## 19 December 2026 — That Old Chestnut fixed comment area + twice-as-long cycle
 
 Purpose: request one full production build so the active central site re-assembles the merged That Old Chestnut source (fixed-height comment area at top, no floating labels on radar, active envelope enlarges/opens, each comment shows 8.4s).
