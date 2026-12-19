@@ -1,152 +1,82 @@
 {
  "schema": "cedwyn-core/0.1.0",
- "note": "Cedwyn estate parcels: one catalogue UID record per parcel in the working A/A1/A2/B/C model (data/parcel-stories.json, corrected 25 Nov 2026). Parcel A is the manor house parcel and centre. The c.1841 tithe 36 plots (EV-0215) and the provisional webapp slots are different mapping systems, not reconciled plot by plot; no tithe-plot records are invented here. links[] are the citations linked at the foot of each parcel record (core_links, rel=cites/part_of/contains/related_parcel).",
+ "note": "Cedwyn estate parcels: one catalogue UID record per parcel in the working A/A1/A2/B/C model (data/parcel-stories.json, corrected 25 Nov 2026). Parcel A is the manor house parcel and centre. The c.1841 tithe 36 plots (EV-0215) and the provisional webapp slots are different mapping systems, not reconciled plot by plot; no tithe-plot records are invented here. links[] are the citations linked at the foot of each parcel record (core_links, rel=cites/part_of/contains/related_parcel). Added 19 December 2026: CE-2026-0143 (London Gazette 18 Nov 1884 railway notice, no parcel crossed) linked to all five parcel records as related_parcel.",
  "updated": "2026-12-19",
  "records": [
   {
    "id": "PL-0001",
    "kind": "place",
    "title": "Parcel A — the manor house parcel (centre of the Cedwyn estate)",
-   "aliases": [
-    "parcel-a"
-   ],
+   "aliases": ["parcel-a"],
    "description": "Parcel A is the centre of the Cedwyn estate model: the manor house parcel, comprising A1 (the northern woodland, PL-0002) and A2 (the house, buildings and garden, PL-0003). The green south of the house is outside Parcel A and is modelled separately as Parcel C (PL-0005); the eastern fields are Parcel B (PL-0004). The family's corrected research position is that Frederick Buckler's agricultural tenancy related to Parcel B only, there was no tenancy of Parcel A, and Mary Williams's occupation and ownership claim to A2 were independent. This is a working analytical model, not a surveyed boundary or final legal determination: the original 1877 instrument (EV-0006), the 1928 evidence (EV-0016) and the title instruments remain the test. The c.1841 tithe holding (EV-0215) is a different mapping system and is not yet reconciled plot by plot to this model.",
-   "scope": {
-    "disposition": "in_scope"
-   },
+   "scope": {"disposition": "in_scope"},
    "page": "/parcels/",
    "public": true,
    "updated": "2026-12-19",
    "rev": 1,
    "parcel_model_id": "A",
    "parent_parcel": null,
-   "links": [
-    "PL-0002",
-    "PL-0003",
-    "PL-0004",
-    "PL-0005",
-    "EV-0215",
-    "EV-0006",
-    "EV-0016",
-    "EV-0063",
-    "EV-0066",
-    "EV-0080"
-   ]
+   "links": ["PL-0002", "PL-0003", "PL-0004", "PL-0005", "CE-2026-0143", "EV-0215", "EV-0006", "EV-0016", "EV-0063", "EV-0066", "EV-0080"]
   },
   {
    "id": "PL-0002",
    "kind": "place",
    "title": "Parcel A1 — the north wood",
-   "aliases": [
-    "parcel-a1"
-   ],
+   "aliases": ["parcel-a1"],
    "description": "A1 is the northern woodland within Parcel A (PL-0001). The family's corrected reconstruction is that this woodland was physically taken on 4 July 1955 (EV-0032, EV-0034), although the asserted legal scope of Order 14 was Parcel B only; the physical taking must not be confused with the land legally covered by the order. Later woodland title history runs through the 1961 deed (EV-0040) and title WA735527 (EV-0169), the transfer to Forest of Cardiff (EV-0136), and the part sale to Goldsworthy Homes (EV-0139, EV-0217). The original 1955 order, warrant, execution return and 1961 woodland deed remain to be compared.",
-   "scope": {
-    "disposition": "in_scope"
-   },
+   "scope": {"disposition": "in_scope"},
    "page": "/parcels/",
    "public": true,
    "updated": "2026-12-19",
    "rev": 1,
    "parcel_model_id": "A1",
    "parent_parcel": "PL-0001",
-   "links": [
-    "PL-0001",
-    "EV-0032",
-    "EV-0034",
-    "EV-0040",
-    "EV-0169",
-    "EV-0136",
-    "EV-0139",
-    "EV-0217"
-   ]
+   "links": ["PL-0001", "CE-2026-0143", "EV-0032", "EV-0034", "EV-0040", "EV-0169", "EV-0136", "EV-0139", "EV-0217"]
   },
   {
    "id": "PL-0003",
    "kind": "place",
    "title": "Parcel A2 — the house, buildings and garden",
-   "aliases": [
-    "parcel-a2"
-   ],
+   "aliases": ["parcel-a2"],
    "description": "A2 is the house part of Parcel A (PL-0001): the manor house (Tŷ Mawr / Great House), its buildings and garden. The family's position is that Mary Williams occupied and asserted ownership independently, there was no tenancy of Parcel A, and A2 was not physically taken in the 4 July 1955 taking. Its story runs through the 1877 agreement (EV-0006), the reported 1928 last house-parcel rent payment (EV-0016) and Alfred Thomas's death in 1927 (EV-0284), the 1962 possession order (EV-0041), the 1969 conveyance (EV-0043), first registration WA240304 in February 1983 while Mary was living in the house (EV-0063, EV-0066, EV-0147), the 1987 Court of Appeal judgment (EV-0080), amalgamation into WA231076 (EV-0078) and the sale for housing (EV-0276). The original instruments and registration files remain essential to confirming extent and legal effect.",
-   "scope": {
-    "disposition": "in_scope"
-   },
+   "scope": {"disposition": "in_scope"},
    "page": "/parcels/",
    "public": true,
    "updated": "2026-12-19",
    "rev": 1,
    "parcel_model_id": "A2",
    "parent_parcel": "PL-0001",
-   "links": [
-    "PL-0001",
-    "EV-0006",
-    "EV-0016",
-    "EV-0284",
-    "EV-0041",
-    "EV-0043",
-    "EV-0063",
-    "EV-0066",
-    "EV-0147",
-    "EV-0080",
-    "EV-0078",
-    "EV-0276"
-   ]
+   "links": ["PL-0001", "CE-2026-0143", "EV-0006", "EV-0016", "EV-0284", "EV-0041", "EV-0043", "EV-0063", "EV-0066", "EV-0147", "EV-0080", "EV-0078", "EV-0276"]
   },
   {
    "id": "PL-0004",
    "kind": "place",
    "title": "Parcel B — the eastern fields",
-   "aliases": [
-    "parcel-b"
-   ],
+   "aliases": ["parcel-b"],
    "description": "Parcel B is the eastern, right-hand agricultural fields, separate from the manor house parcel A (PL-0001). The 1916 Bute yearly agricultural tenancy (EV-0014), the May 1939 Western Ground Rents agreement and plan (EV-0023) and Frederick Buckler's 2 February 1949 agricultural tenancy (EV-0025) are associated with Parcel B only. The family's corrected reconstruction gives Order 14 (EV-0032, EV-0034) Parcel B as its asserted legal scope, distinct from the wider physical taking of 4 July 1955. Later history runs through title WA231076 (EV-0170), amalgamation with the house title in 1987 (EV-0078), the 1987 judgment (EV-0080) and the sale for housing (EV-0276). The 1939 agreement's signature, execution and consideration are disputed; neither forgery nor deliberate misrepresentation is established without the original.",
-   "scope": {
-    "disposition": "in_scope"
-   },
+   "scope": {"disposition": "in_scope"},
    "page": "/parcels/",
    "public": true,
    "updated": "2026-12-19",
    "rev": 1,
    "parcel_model_id": "B",
    "parent_parcel": null,
-   "links": [
-    "PL-0001",
-    "EV-0014",
-    "EV-0023",
-    "EV-0025",
-    "EV-0032",
-    "EV-0034",
-    "EV-0170",
-    "EV-0078",
-    "EV-0080",
-    "EV-0276"
-   ]
+   "links": ["PL-0001", "CE-2026-0143", "EV-0014", "EV-0023", "EV-0025", "EV-0032", "EV-0034", "EV-0170", "EV-0078", "EV-0080", "EV-0276"]
   },
   {
    "id": "PL-0005",
    "kind": "place",
    "title": "Parcel C — the green south of the house",
-   "aliases": [
-    "parcel-c"
-   ],
+   "aliases": ["parcel-c"],
    "description": "Parcel C is the green south of the house, separate from Parcel A (PL-0001) — called A3 in some older chains — and not included in the 1939 Parcel B agreement. It was registered as village green VG41 on 16 June 1970 (EV-0044, EV-0263); that label belongs to 1970 and is not used for earlier periods. The family's corrected reconstruction places C among the land physically taken on 4 July 1955 (EV-0032, EV-0034), although the asserted legal scope of Order 14 was Parcel B only. Whether the Williams family held title or a possessory interest in C remains open; the VG41 application, map, notice and objection file is needed.",
-   "scope": {
-    "disposition": "in_scope"
-   },
+   "scope": {"disposition": "in_scope"},
    "page": "/parcels/",
    "public": true,
    "updated": "2026-12-19",
    "rev": 1,
    "parcel_model_id": "C",
    "parent_parcel": null,
-   "links": [
-    "PL-0001",
-    "EV-0044",
-    "EV-0263",
-    "EV-0032",
-    "EV-0034"
-   ]
+   "links": ["PL-0001", "CE-2026-0143", "EV-0044", "EV-0263", "EV-0032", "EV-0034"]
   }
  ]
 }
