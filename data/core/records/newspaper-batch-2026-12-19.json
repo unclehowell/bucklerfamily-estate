@@ -1,0 +1,82 @@
+{
+ "schema": "cedwyn-core/0.1.0",
+ "kind": "catalogue-record-batch",
+ "generated": "2026-12-19",
+ "source": "British Newspaper Archive / Findmypast search-result screenshots supplied by Sion Buckler, 19 December 2026 (ten items screened; full pages not read, OCR provisional)",
+ "note": "Staging batch. Live catalogue publication of the new 1917 record and the EV-0285 addition still needs the Cloudflare/D1 lane; this file is the canonical staging record until then. Related issues: cedwyn-catalogue#76, cedwyn-catalogue#77, cedwyn-kissed-frogs#13, cedwyn-kissed-frogs#14.",
+ "records": [
+  {
+   "uid": "NEW-1917-angel-dog",
+   "proposed_kind": "evidence",
+   "title": "South Wales Daily News, 1 March 1917, p.6: Manasseh Angel of The Highlands, Llandough, summoned at Penarth for keeping a dangerous dog; John Williams of Great House Farm gave evidence the dog worried sheep in his sheepfold on 2 and 6 February 1917",
+   "date": "1917-03-01",
+   "status": "SOURCE PENDING (search-result snippet read 19 Dec 2026; full page not read)",
+   "holder": "British Newspaper Archive / Findmypast, South Wales Daily News 1 Mar 1917 p.6",
+   "description": "Snippet under heading LLANDOUGH: at Penarth, Manasseh Angel, The Highlands, Llandough, was summoned for keeping a dangerous dog. John Williams, Great House Farm, gave evidence that on 2 and 6 February the dog visited his sheepfold and worried [sheep; snippet ends]. Penarth court and John Williams identify Great House Farm / Ty Mawr, Llandough-juxta-Penarth. Outcome, penalty and compensation unknown.",
+   "interpretation": {
+    "signed_by": "Muse, 19 December 2026",
+    "confidence": "high on identification; snippet only",
+    "summary": "A sheep-worrying prosecution naming John Williams at Great House Farm in 1917. It evidences occupation and livestock farming; it does not prove tenure or title."
+   },
+   "related": [
+    "EV-0285"
+   ]
+  },
+  {
+   "uid": "EV-0285-addition-1925-blair",
+   "amends": "EV-0285",
+   "title": "Western Mail, 2 April 1925, p.10: James Blair, Cardiff City captain, at Penarth police court to answer John Williams of Great House Farm's claim",
+   "date": "1925-04-02",
+   "status": "SOURCE PENDING (snippet; full page not read)",
+   "description": "Follow-up to the 26 March 1925 EV-0285 item (damages for losses by dogs worrying sheep). Crowded Penarth police court; defendant James Blair, Cardiff City captain. Heading OCR unreliable. Outcome and any award unknown. EV-0285 title/date/holder to be extended to include 2 Apr 1925 p.10 when the D1 record is updated.",
+   "related": [
+    "EV-0285"
+   ]
+  },
+  {
+   "uid": "EV-0224-note-1895-poaching",
+   "amends": "EV-0224",
+   "title": "South Wales Echo, 21 January 1895, p.2: Poaching at Llandough - Robert Williams, son of Mr Williams, Llandough Farm",
+   "date": "1895-01-21",
+   "status": "Already discussed in EV-0224 as probable press confusion; inference, not proof",
+   "description": "Prosecution said Robert Williams was son of Mr Williams of Llandough Farm, one of the oldest tenants of the estate. Rees family held the separate Llandough Farm; directories place John Williams at Great House Farm 1868-1901, so probably the Great House Williams family. Do not rename the farm in any transcript.",
+   "related": [
+    "EV-0224",
+    "EV-0228"
+   ]
+  },
+  {
+   "uid": "UNCERTAIN-1907-farm-thefts",
+   "title": "Western Mail, 25 May 1907, p.6: farmers at Llandough troubled by tramps; lambs stolen or worried the previous year",
+   "date": "1907-05-25",
+   "status": "UNRESOLVED parish - do not assign to Great House Farm",
+   "description": "Snippet names no farm or farmer and does not state which Llandough. Full item and surrounding district-news context required before classification; if Penarth-side, catalogue; otherwise Kissed Frogs.",
+   "related": []
+  },
+  {
+   "uid": "KF-12-additions-jenkins",
+   "amends": "KF-12",
+   "title": "Western Mail farm-hand adverts: Jenkins, Great House Farm, Llandough, 3-4 November 1932 and 7 June 1939",
+   "date": "1932-11-03; 1932-11-04; 1939-06-07",
+   "status": "Screened out: very likely Cowbridge Great House Farm",
+   "description": "All-round/experienced farm hand wanted, live in, Jenkins, Great House Farm, Llandough. D. J. Jenkins was owner of Great House Farm, Llandough, Cowbridge in DSA/6/1158 sale particulars, 15 Nov 1938. Parish not named in adverts, so high-confidence not proof. Neighbouring Williams of Tirdonkin advert is separate. Do not add Jenkins to the Ty Mawr occupier sequence.",
+   "related": [
+    "KF-12",
+    "KF-25"
+   ]
+  },
+  {
+   "uid": "KF-13-additions-thomas-rees",
+   "amends": "KF-13",
+   "title": "Separate Llandough Farm adverts: Miss Rees, 11 October 1890; D. Thomas, 31 August 1937",
+   "date": "1890-10-11; 1937-08-31",
+   "status": "Screened out: separate Llandough Farm near Penarth",
+   "description": "Wilts and Gloucestershire Standard 11 Oct 1890 p.4: general servant wanted, about 20, wages 10 pounds, two in family, apply Miss Rees, Llandough Farm, Llandough, Cardiff. Western Mail 31 Aug 1937 p.2: farm hand, good milker, D. Thomas, Llandough Farm, near Penarth. The 1937 advert may connect with EV-0233 (1940 tenancy to David and Thomas Thomas); identity not assumed.",
+   "related": [
+    "KF-13",
+    "EV-0228",
+    "EV-0233"
+   ]
+  }
+ ]
+}
