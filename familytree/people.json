@@ -1,12 +1,18 @@
 {
  "name": "The Williams–Buckler family tree",
  "segment": "familytree",
- "version": "0.4.0",
- "synced_utc": "2026-12-18T01:31:00Z",
+ "version": "0.5.0",
+ "synced_utc": "2026-12-19T18:31:00Z",
  "source": "Cedwyn core catalogue (kind=person) + segment overlay",
  "api": "/api/catalogue?kind=person",
  "living_rule": "no death record and born within the last 110 years: relationship and birth year only; named only at the family’s explicit request",
  "versions": [
+  {
+   "v": "0.5.0",
+   "date": "19 December 2026",
+   "price": "Free",
+   "change": "Mary and Amy/Amelia merged as one person, Brenin Snapper’s mother; Becky Buckler added as William (Billy) Buckler’s child; Billy’s five sisters marked name/DOB GAP (not found in records checked); Branwen’s remarriage to Jeff Sloper and their child (name GAP) added."
+  },
   {
    "v": "0.4.0",
    "date": "18 December 2026",
@@ -36,7 +42,7 @@
   {
    "gen": 1,
    "order": 0,
-   "col": 0,
+   "col": 18,
    "born": null,
    "died": null,
    "dates": "dates not given",
@@ -86,7 +92,7 @@
     }
    ],
    "living": false,
-   "col": 1,
+   "col": 20,
    "id": "PE-0001",
    "name": "John Williams (the elder)"
   },
@@ -112,7 +118,7 @@
     }
    ],
    "living": false,
-   "col": 2,
+   "col": 22,
    "id": "PE-0002",
    "name": "Amy Williams"
   },
@@ -165,7 +171,7 @@
     }
    ],
    "living": false,
-   "col": 1,
+   "col": 20,
    "id": "PE-0003",
    "name": "John Williams of Great House"
   },
@@ -195,7 +201,7 @@
     }
    ],
    "living": false,
-   "col": 2,
+   "col": 22,
    "id": "PE-0004",
    "name": "Mary Williams"
   },
@@ -251,7 +257,7 @@
     "Death date: not yet found (1950s)"
    ],
    "living": false,
-   "col": 2,
+   "col": 20,
    "id": "PE-0006",
    "name": "John Williams"
   },
@@ -259,7 +265,7 @@
    "dates": "dates not yet found",
    "gen": 3,
    "order": 2,
-   "col": 3,
+   "col": 22,
    "side": "wales",
    "historical": true,
    "summary": "Nancy Williams’s mother and the wife of John Williams, in the family account. Her birth, marriage and death records are not yet found in the records used here.",
@@ -317,7 +323,7 @@
     "Marriage: not yet found"
    ],
    "living": false,
-   "col": 0,
+   "col": 16,
    "id": "PE-0005",
    "name": "Ellen Williams"
   },
@@ -352,7 +358,7 @@
     "Later life: not yet found"
    ],
    "living": false,
-   "col": 1,
+   "col": 24,
    "id": "PE-0007",
    "name": "David Williams"
   },
@@ -421,7 +427,7 @@
     }
    ],
    "living": false,
-   "col": 2,
+   "col": 20,
    "id": "PE-0008",
    "name": "Mary Doreen (Nancy) Williams"
   },
@@ -475,7 +481,7 @@
     "Age at death: 58 in the death index; the e-book gives 56"
    ],
    "living": false,
-   "col": 3,
+   "col": 22,
    "id": "PE-0009",
    "name": "Frederick (Fred) Buckler"
   },
@@ -514,7 +520,7 @@
    "name": "William (Billy) Buckler",
    "gen": 5,
    "order": 2,
-   "col": 2,
+   "col": 3,
    "dates": "dates not given",
    "side": "wales",
    "summary": "Son of Nancy and Fred and brother of Bucky; husband of Branwen and father of Sion Buckler and his siblings, in the family account (27 Oct 2026). Records for him are being matched.",
@@ -549,10 +555,10 @@
    "name": "Branwen Buckler",
    "gen": 5,
    "order": 2,
-   "col": 1,
+   "col": 2,
    "living": true,
    "side": "wales",
-   "summary": "Wife of William (Billy) Buckler and mother of Sion Buckler and his siblings. Named here at the family’s request (27 Oct 2026).",
+   "summary": "Mother of Sion Buckler and his siblings; formerly wife of William (Billy) Buckler, remarried to Jeff Sloper, with whom she has a child. Named here at the family’s request.",
    "parents": [],
    "spouse": {
     "id": "GAP-0004",
@@ -562,11 +568,23 @@
    "sources": [
     {
      "ref": null,
-     "label": "Family account, 27 Oct 2026"
+     "label": "Family account, 27 Oct 2026; remarriage to Jeff Sloper, family account 19 Dec 2026"
     }
    ],
    "born_year": null,
-   "dates": "living"
+   "dates": "living",
+   "spouses": [
+    {
+     "id": "GAP-0004",
+     "link": "family",
+     "basis": "Family account, 27 Oct 2026."
+    },
+    {
+     "id": "LV-0015",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: remarried to Jeff Sloper."
+    }
+   ]
   },
   {
    "gen": 5,
@@ -605,18 +623,18 @@
     "Death date: 29 April 1990 in the probate calendar (a probable match); another family record gives 29 May 1990"
    ],
    "living": false,
-   "col": 3,
+   "col": 9,
    "id": "PE-0010",
    "name": "Bucky Buckler"
   },
   {
    "id": "SIS-0001",
-   "name": "Sister",
+   "name": "Sister — name GAP",
    "gen": 5,
    "order": 11,
-   "dates": "dates held back",
+   "dates": "DOB GAP",
    "side": "wales",
-   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Not named here.",
+   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Name and date of birth not yet found in the records checked — GAP, not invented.",
    "parents": [
     {
      "id": "PE-0008",
@@ -636,16 +654,21 @@
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": null,
+   "gaps": [
+    "Name: not yet found (GAP)",
+    "Date of birth: not yet found (GAP)"
+   ],
+   "col": 15
   },
   {
    "id": "SIS-0002",
-   "name": "Sister",
+   "name": "Sister — name GAP",
    "gen": 5,
    "order": 12,
-   "dates": "dates held back",
+   "dates": "DOB GAP",
    "side": "wales",
-   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Not named here.",
+   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Name and date of birth not yet found in the records checked — GAP, not invented.",
    "parents": [
     {
      "id": "PE-0008",
@@ -665,16 +688,21 @@
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": null,
+   "gaps": [
+    "Name: not yet found (GAP)",
+    "Date of birth: not yet found (GAP)"
+   ],
+   "col": 21
   },
   {
    "id": "SIS-0003",
-   "name": "Sister",
+   "name": "Sister — name GAP",
    "gen": 5,
    "order": 13,
-   "dates": "dates held back",
+   "dates": "DOB GAP",
    "side": "wales",
-   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Not named here.",
+   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Name and date of birth not yet found in the records checked — GAP, not invented.",
    "parents": [
     {
      "id": "PE-0008",
@@ -694,16 +722,21 @@
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": null,
+   "gaps": [
+    "Name: not yet found (GAP)",
+    "Date of birth: not yet found (GAP)"
+   ],
+   "col": 27
   },
   {
    "id": "SIS-0004",
-   "name": "Sister",
+   "name": "Sister — name GAP",
    "gen": 5,
    "order": 14,
-   "dates": "dates held back",
+   "dates": "DOB GAP",
    "side": "wales",
-   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Not named here.",
+   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Name and date of birth not yet found in the records checked — GAP, not invented.",
    "parents": [
     {
      "id": "PE-0008",
@@ -723,16 +756,21 @@
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": null,
+   "gaps": [
+    "Name: not yet found (GAP)",
+    "Date of birth: not yet found (GAP)"
+   ],
+   "col": 33
   },
   {
    "id": "SIS-0005",
-   "name": "Sister",
+   "name": "Sister — name GAP",
    "gen": 5,
    "order": 15,
-   "dates": "dates held back",
+   "dates": "DOB GAP",
    "side": "wales",
-   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Not named here.",
+   "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Name and date of birth not yet found in the records checked — GAP, not invented.",
    "parents": [
     {
      "id": "PE-0008",
@@ -752,7 +790,12 @@
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": null,
+   "gaps": [
+    "Name: not yet found (GAP)",
+    "Date of birth: not yet found (GAP)"
+   ],
+   "col": 39
   },
   {
    "id": "LV-0004",
@@ -874,7 +917,7 @@
   },
   {
    "id": "LV-0005",
-   "name": "Mary",
+   "name": "Mary (Amy) Buckler",
    "gen": 6,
    "order": 4,
    "col": 4,
@@ -882,7 +925,7 @@
    "born_year": 1985,
    "dates": "b. 1985",
    "side": "wales",
-   "summary": "Child of William (Billy) and Branwen Buckler, born in 1985; a sibling of Sion Buckler. Named here at the family's request (27 Oct 2026).",
+   "summary": "Child of William (Billy) and Branwen Buckler, born in 1985; sibling of Sion Buckler and mother of Brenin Snapper. Previously shown twice, as Mary and as Amy/Amelia — one person.",
    "parents": [
     {
      "id": "GAP-0004",
@@ -898,26 +941,7 @@
    "sources": [
     {
      "ref": null,
-     "label": "Family account, 27 Oct 2026"
-    }
-   ]
-  },
-  {
-   "id": "LV-0009",
-   "name": "Amy Buckler",
-   "gen": 6,
-   "order": 5,
-   "col": 5,
-   "living": true,
-   "born_year": null,
-   "dates": "living",
-   "side": "wales",
-   "summary": "Mother of Brenin Snapper. Named here at the family's request (18 Dec 2026).",
-   "parents": [],
-   "sources": [
-    {
-     "ref": null,
-     "label": "Family account, 18 Dec 2026"
+     "label": "Family account, 27 Oct 2026; family correction, 19 Dec 2026: Mary and Amy/Amelia are the same person, Brenin’s mother"
     }
    ]
   },
@@ -1045,18 +1069,18 @@
    "id": "LV-0012",
    "name": "Brenin Snapper",
    "gen": 7,
-   "order": 5,
-   "col": 5,
+   "order": 4,
+   "col": 4,
    "living": true,
    "born_year": null,
    "dates": "living",
    "side": "wales",
-   "summary": "Son of Amy Buckler.",
+   "summary": "Son of Mary (Amy) Buckler.",
    "parents": [
     {
-     "id": "LV-0009",
+     "id": "LV-0005",
      "link": "family",
-     "basis": "Family account, 18 Dec 2026."
+     "basis": "Family correction, 19 Dec 2026."
     }
    ],
    "sources": [
@@ -1114,6 +1138,424 @@
      "ref": null,
      "label": "Family account, 18 Dec 2026"
     }
+   ]
+  },
+  {
+   "id": "LV-0015",
+   "name": "Jeff Sloper",
+   "gen": 5,
+   "order": 1,
+   "col": 1,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Husband of Branwen Buckler; father of their child.",
+   "parents": [],
+   "spouse": {
+    "id": "LV-0003",
+    "link": "family",
+    "basis": "Family account, 19 Dec 2026."
+   },
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "LV-0016",
+   "name": "Becky Buckler",
+   "gen": 6,
+   "order": 7,
+   "col": 7,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Child of William (Billy) Buckler, born outside his marriage; mother not named here.",
+   "parents": [
+    {
+     "id": "GAP-0004",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "LV-0017",
+   "name": "Child — name GAP",
+   "gen": 6,
+   "order": 8,
+   "col": 8,
+   "living": true,
+   "born_year": null,
+   "dates": "living",
+   "side": "wales",
+   "summary": "Child of Branwen Buckler and Jeff Sloper. Name not yet given in the records checked — GAP.",
+   "parents": [
+    {
+     "id": "LV-0003",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026."
+    },
+    {
+     "id": "LV-0015",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Name: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPC-PE-0010",
+   "name": "Children — names GAP",
+   "gen": 6,
+   "order": 9,
+   "col": 9,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Children of Bucky Buckler. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "PE-0010",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: all seven of Mary Williams’s children had children."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPG-PE-0010",
+   "name": "Grandchildren — names GAP",
+   "gen": 7,
+   "order": 9,
+   "col": 9,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Grandchildren of Bucky Buckler. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "GAPC-PE-0010",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: the children now have children of their own."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPC-SIS-0001",
+   "name": "Children — names GAP",
+   "gen": 6,
+   "order": 15,
+   "col": 15,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Children of this sister. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "SIS-0001",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: all seven of Mary Williams’s children had children."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPG-SIS-0001",
+   "name": "Grandchildren — names GAP",
+   "gen": 7,
+   "order": 15,
+   "col": 15,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Grandchildren of this sister. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "GAPC-SIS-0001",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: the children now have children of their own."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPC-SIS-0002",
+   "name": "Children — names GAP",
+   "gen": 6,
+   "order": 21,
+   "col": 21,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Children of this sister. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "SIS-0002",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: all seven of Mary Williams’s children had children."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPG-SIS-0002",
+   "name": "Grandchildren — names GAP",
+   "gen": 7,
+   "order": 21,
+   "col": 21,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Grandchildren of this sister. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "GAPC-SIS-0002",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: the children now have children of their own."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPC-SIS-0003",
+   "name": "Children — names GAP",
+   "gen": 6,
+   "order": 27,
+   "col": 27,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Children of this sister. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "SIS-0003",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: all seven of Mary Williams’s children had children."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPG-SIS-0003",
+   "name": "Grandchildren — names GAP",
+   "gen": 7,
+   "order": 27,
+   "col": 27,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Grandchildren of this sister. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "GAPC-SIS-0003",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: the children now have children of their own."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPC-SIS-0004",
+   "name": "Children — names GAP",
+   "gen": 6,
+   "order": 33,
+   "col": 33,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Children of this sister. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "SIS-0004",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: all seven of Mary Williams’s children had children."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPG-SIS-0004",
+   "name": "Grandchildren — names GAP",
+   "gen": 7,
+   "order": 33,
+   "col": 33,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Grandchildren of this sister. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "GAPC-SIS-0004",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: the children now have children of their own."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPC-SIS-0005",
+   "name": "Children — names GAP",
+   "gen": 6,
+   "order": 39,
+   "col": 39,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Children of this sister. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "SIS-0005",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: all seven of Mary Williams’s children had children."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
+   ]
+  },
+  {
+   "id": "GAPG-SIS-0005",
+   "name": "Grandchildren — names GAP",
+   "gen": 7,
+   "order": 39,
+   "col": 39,
+   "living": true,
+   "dates": "living",
+   "side": "wales",
+   "gap": true,
+   "summary": "Grandchildren of this sister. Names not yet given in the records checked — GAP, space reserved in the layout.",
+   "parents": [
+    {
+     "id": "GAPC-SIS-0005",
+     "link": "family",
+     "basis": "Family account, 19 Dec 2026: the children now have children of their own."
+    }
+   ],
+   "sources": [
+    {
+     "ref": null,
+     "label": "Family account, 19 Dec 2026"
+    }
+   ],
+   "gaps": [
+    "Names: not yet given (GAP)"
    ]
   }
  ]
