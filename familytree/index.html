@@ -8,10 +8,10 @@ html,body{margin:0;height:100%;overflow:hidden;font:16px/1.4 -apple-system,Segoe
 #stage:active{cursor:grabbing}
 #stage svg{position:absolute;left:0;top:0;transform-origin:0 0}
 #stage svg text{fill:currentColor;font-family:inherit}
-.nd rect{fill:#fffdf7;stroke:#6b5b3e;stroke-width:1.3}
-@media(prefers-color-scheme:dark){.nd rect{fill:#1b1e25;stroke:#c9b183}}
-.nd.gap rect{stroke:#8b8b95;stroke-dasharray:4 3;fill:transparent}.nd.gap text{fill:#8b8b95;font-style:italic}
-.nd.liv rect{stroke:#8a5a00;stroke-width:2}
+.nd rect{fill:none;stroke:none}
+
+.nd.gap{opacity:.45}.nd.ph{opacity:.28}.nd.gap text{fill:#8b8b95;font-style:italic}
+.nd .sil{fill:#8a7a5c;opacity:.9}
 .nd{cursor:pointer}.nd .nm{font-size:11px;font-weight:700}.nd .dt{font-size:10px;opacity:.85}
 .ln{fill:none;stroke:#6b5b3e;stroke-width:1.4}.ln.d{stroke-dasharray:5 4;opacity:.85}
 #zoom{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:20}
@@ -30,7 +30,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:16px/1.4 -apple-system,Segoe
 <div id="sheet" role="dialog" aria-modal="true" hidden><button class="x" id="sh-x" aria-label="Close">×</button><div id="sh-b"></div></div>
 <script>
 (function(){"use strict";
-var DATA=null,BY={},NS="http://www.w3.org/2000/svg",NW=150,NH=72,RH=168,TOP=10;
+var DATA=null,BY={},NS="http://www.w3.org/2000/svg",NW=150,NH=118,RH=210,TOP=10;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 function CX(c){return 40+NW/2+c*(NW+56);}
@@ -57,7 +57,13 @@ stage.addEventListener("click",function(e){if(moved>6){e.stopPropagation();e.pre
 function pos(p,g0){return{x:CX(p.col),y:TOP+(p.gen-g0)*RH};}
 function draw(){
  var ps=DATA.people.filter(function(p){return p.diagram!==false;});
- var g0=Math.min.apply(null,ps.map(function(p){return p.gen;})),g1=Math.max.apply(null,ps.map(function(p){return p.gen;}));
+ var hasChild={};ps.forEach(function(c){(c.parents||[]).forEach(function(x){hasChild[x.id]=1;});});
+ var extra=[];ps.slice().forEach(function(p){if(p.gen>=7||p.gap&&/Children|Grandchildren/.test(p.name))return;
+  if(!hasChild[p.id]&&p.gen>=5)extra.push({id:"PH-"+p.id,name:"Child — placeholder",dates:"",gen:p.gen+1,col:p.col,sex:"m",gap:true,ph:true,parents:[{id:p.id,link:"dashed"}],summary:"Faded placeholder: space for children."});
+  var kids=ps.filter(function(c){return(c.parents||[]).some(function(x){return x.id===p.id;});});
+  if(kids.length&&kids.every(function(c){return(c.parents||[]).length<2;})&&!(p.spouses||p.spouse))extra.push({id:"CP-"+p.id,name:"Co-parent — name GAP",dates:"",gen:p.gen,col:p.col+1,sex:p.sex==="f"?"m":"f",gap:true,ph:true,parents:[],summary:"Co-parent not yet named — GAP (takes two to tango)."});});
+ extra.forEach(function(e){if(!ps.some(function(p){return p.gen===e.gen&&p.col===e.col;}))ps.push(e);});
+var g0=Math.min.apply(null,ps.map(function(p){return p.gen;})),g1=Math.max.apply(null,ps.map(function(p){return p.gen;}));
  var used={};ps.forEach(function(p){if(p.col==null){var c=0;while(used[p.gen+":"+c])c++;p.col=c;}used[p.gen+":"+p.col]=1;});
  var maxc=Math.max.apply(null,ps.map(function(p){return p.col;}));
  TW=CX(maxc)+NW/2+160;TH=TOP+(g1-g0)*RH+NH+160;
@@ -77,9 +83,10 @@ function draw(){
    el("path",{d:"M"+o.x+" "+o.y+"V"+by,"class":"ln"+(allD?" d":"")},gl);
    el("path",{d:"M"+Math.min.apply(null,xs)+" "+by+"H"+Math.max.apply(null,xs),"class":"ln"+(allD?" d":"")},gl);
    G.k.forEach(function(e){var p=pos(e.c,g0);el("path",{d:"M"+p.x+" "+by+"V"+p.y,"class":"ln"+(e.d?" d":"")},gl);});});
- ps.forEach(function(p){var a=pos(p,g0),g=el("g",{"class":"nd"+(p.gap?" gap":"")+(p.living?" liv":""),tabindex:"0",role:"button","aria-label":p.name},gn);
-   el("rect",{x:a.x-NW/2,y:a.y,width:NW,height:NH,rx:8},g);
-   var lines=wrap(p.name,16),y0=a.y+NH/2-(lines.length*12+11)/2+11;
+ ps.forEach(function(p){var a=pos(p,g0),g=el("g",{"class":"nd"+(p.gap?" gap":"")+(p.ph?" ph":"")+(p.living?" liv":""),tabindex:"0",role:"button","aria-label":p.name},gn);
+   var sil=p.sex==="f"?"M0-34a13 13 0 1 1 .1 0M-16-6q16-12 32 0l6 26h-44z":"M0-34a13 13 0 1 1 .1 0M-18-4q18-10 36 0l4 24h-44z";
+   el("path",{d:sil,transform:"translate("+a.x+","+(a.y+42)+")","class":"sil"},g);
+   var lines=wrap(p.name,16),y0=a.y+72;
    lines.forEach(function(s,i){var tx=el("text",{x:a.x,y:y0+i*12,"text-anchor":"middle","class":"nm"},g);tx.textContent=s;});
    var dt=el("text",{x:a.x,y:y0+lines.length*12+1,"text-anchor":"middle","class":"dt"},g);dt.textContent=p.dates||"";
    g.addEventListener("click",function(){open(p.id);});

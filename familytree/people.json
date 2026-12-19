@@ -1,12 +1,18 @@
 {
  "name": "The Williams–Buckler family tree",
  "segment": "familytree",
- "version": "0.5.0",
+ "version": "0.6.0",
  "synced_utc": "2026-12-19T18:31:00Z",
  "source": "Cedwyn core catalogue (kind=person) + segment overlay",
  "api": "/api/catalogue?kind=person",
  "living_rule": "no death record and born within the last 110 years: relationship and birth year only; named only at the family’s explicit request",
  "versions": [
+  {
+   "v": "0.6.0",
+   "date": "19 December 2026",
+   "price": "Free",
+   "change": "Silhouette heads (male/female), borderless text, faded child placeholders for adults, named/GAP co-parents; Billy's sisters Mary b.1940, Janet Harris, Mary later Godfrey b.1954 and two GAP; Billy 1948-1990; Bucky Frederick J b.1937."
+  },
   {
    "v": "0.5.0",
    "date": "19 December 2026",
@@ -63,7 +69,8 @@
    "living": false,
    "historical": true,
    "id": "PE-0011",
-   "name": "Mr John Williams"
+   "name": "Mr John Williams",
+   "sex": "m"
   },
   {
    "gen": 1,
@@ -94,7 +101,8 @@
    "living": false,
    "col": 20,
    "id": "PE-0001",
-   "name": "John Williams (the elder)"
+   "name": "John Williams (the elder)",
+   "sex": "m"
   },
   {
    "gen": 1,
@@ -120,7 +128,8 @@
    "living": false,
    "col": 22,
    "id": "PE-0002",
-   "name": "Amy Williams"
+   "name": "Amy Williams",
+   "sex": "f"
   },
   {
    "gen": 2,
@@ -173,7 +182,8 @@
    "living": false,
    "col": 20,
    "id": "PE-0003",
-   "name": "John Williams of Great House"
+   "name": "John Williams of Great House",
+   "sex": "m"
   },
   {
    "gen": 2,
@@ -203,7 +213,8 @@
    "living": false,
    "col": 22,
    "id": "PE-0004",
-   "name": "Mary Williams"
+   "name": "Mary Williams",
+   "sex": "f"
   },
   {
    "gen": 3,
@@ -259,7 +270,8 @@
    "living": false,
    "col": 20,
    "id": "PE-0006",
-   "name": "John Williams"
+   "name": "John Williams",
+   "sex": "m"
   },
   {
    "dates": "dates not yet found",
@@ -285,7 +297,8 @@
     "Esther Williams’s birth, marriage and death records are not yet found."
    ],
    "id": "PE-0012",
-   "name": "Esther Williams"
+   "name": "Esther Williams",
+   "sex": "f"
   },
   {
    "gen": 3,
@@ -325,7 +338,8 @@
    "living": false,
    "col": 16,
    "id": "PE-0005",
-   "name": "Ellen Williams"
+   "name": "Ellen Williams",
+   "sex": "f"
   },
   {
    "gen": 3,
@@ -360,7 +374,8 @@
    "living": false,
    "col": 24,
    "id": "PE-0007",
-   "name": "David Williams"
+   "name": "David Williams",
+   "sex": "m"
   },
   {
    "id": "GAP-0002",
@@ -378,7 +393,8 @@
      "label": "Family account, 27 Oct 2026. Record not yet found."
     }
    ],
-   "diagram": false
+   "diagram": false,
+   "sex": "m"
   },
   {
    "gen": 4,
@@ -429,7 +445,8 @@
    "living": false,
    "col": 20,
    "id": "PE-0008",
-   "name": "Mary Doreen (Nancy) Williams"
+   "name": "Mary Doreen (Nancy) Williams",
+   "sex": "f"
   },
   {
    "gen": 4,
@@ -483,7 +500,8 @@
    "living": false,
    "col": 22,
    "id": "PE-0009",
-   "name": "Frederick (Fred) Buckler"
+   "name": "Frederick (Fred) Buckler",
+   "sex": "m"
   },
   {
    "id": "GAP-0003",
@@ -513,7 +531,8 @@
     }
    ],
    "living": true,
-   "born_year": null
+   "born_year": null,
+   "sex": "m"
   },
   {
    "id": "GAP-0004",
@@ -521,7 +540,7 @@
    "gen": 5,
    "order": 2,
    "col": 3,
-   "dates": "dates not given",
+   "dates": "1948 – 1990",
    "side": "wales",
    "summary": "Son of Nancy and Fred and brother of Bucky; husband of Branwen and father of Sion Buckler and his siblings, in the family account (27 Oct 2026). Records for him are being matched.",
    "parents": [
@@ -547,8 +566,11 @@
      "label": "Family account, 27 Oct 2026"
     }
    ],
-   "living": true,
-   "born_year": null
+   "living": false,
+   "born_year": null,
+   "sex": "m",
+   "born": "25 Aug 1948",
+   "died": "1990"
   },
   {
    "id": "LV-0003",
@@ -584,14 +606,15 @@
      "link": "family",
      "basis": "Family account, 19 Dec 2026: remarried to Jeff Sloper."
     }
-   ]
+   ],
+   "sex": "f"
   },
   {
    "gen": 5,
    "order": 3,
-   "born": "25 Aug 1948",
-   "died": "1990",
-   "dates": "1948 – 1990",
+   "born": "1937",
+   "died": null,
+   "dates": "b. 1937",
    "place": "Great House Farm, Llandough, until 1988",
    "side": "wales",
    "summary": "Son of Nancy and Fred, and brother of William (Billy), in the family account (27 Oct 2026). This tree earlier showed this son as William Beverley (Billy) Buckler. The 1987 judgment’s “Mr Buckler junior” (born 1948, defendant in BP Properties Ltd v Buckler) and the 1990 probate entry for a William Beverley Buckler are being matched between the two brothers.",
@@ -622,17 +645,18 @@
     "Which brother the 1987 judgment and the 1990 probate entry refer to: being matched (family account, 27 Oct 2026)",
     "Death date: 29 April 1990 in the probate calendar (a probable match); another family record gives 29 May 1990"
    ],
-   "living": false,
+   "living": true,
    "col": 9,
    "id": "PE-0010",
-   "name": "Bucky Buckler"
+   "name": "Bucky (Frederick J) Buckler",
+   "sex": "m"
   },
   {
    "id": "SIS-0001",
-   "name": "Sister — name GAP",
+   "name": "Mary Buckler",
    "gen": 5,
    "order": 11,
-   "dates": "DOB GAP",
+   "dates": "b. 1940",
    "side": "wales",
    "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Name and date of birth not yet found in the records checked — GAP, not invented.",
    "parents": [
@@ -656,17 +680,17 @@
    "living": true,
    "born_year": null,
    "gaps": [
-    "Name: not yet found (GAP)",
     "Date of birth: not yet found (GAP)"
    ],
-   "col": 15
+   "col": 15,
+   "sex": "f"
   },
   {
    "id": "SIS-0002",
-   "name": "Sister — name GAP",
+   "name": "Janet Harris",
    "gen": 5,
    "order": 12,
-   "dates": "DOB GAP",
+   "dates": "dates GAP",
    "side": "wales",
    "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Name and date of birth not yet found in the records checked — GAP, not invented.",
    "parents": [
@@ -690,17 +714,17 @@
    "living": true,
    "born_year": null,
    "gaps": [
-    "Name: not yet found (GAP)",
     "Date of birth: not yet found (GAP)"
    ],
-   "col": 21
+   "col": 21,
+   "sex": "f"
   },
   {
    "id": "SIS-0003",
-   "name": "Sister — name GAP",
+   "name": "Mary Buckler, later Godfrey",
    "gen": 5,
    "order": 13,
-   "dates": "DOB GAP",
+   "dates": "b. 1954",
    "side": "wales",
    "summary": "A daughter of Nancy and Fred, sister of William (Billy) and Bucky. Name and date of birth not yet found in the records checked — GAP, not invented.",
    "parents": [
@@ -724,10 +748,10 @@
    "living": true,
    "born_year": null,
    "gaps": [
-    "Name: not yet found (GAP)",
     "Date of birth: not yet found (GAP)"
    ],
-   "col": 27
+   "col": 27,
+   "sex": "f"
   },
   {
    "id": "SIS-0004",
@@ -761,7 +785,8 @@
     "Name: not yet found (GAP)",
     "Date of birth: not yet found (GAP)"
    ],
-   "col": 33
+   "col": 33,
+   "sex": "f"
   },
   {
    "id": "SIS-0005",
@@ -795,7 +820,8 @@
     "Name: not yet found (GAP)",
     "Date of birth: not yet found (GAP)"
    ],
-   "col": 39
+   "col": 39,
+   "sex": "f"
   },
   {
    "id": "LV-0004",
@@ -830,7 +856,8 @@
     "id": "LV-0008",
     "link": "family",
     "basis": "Family account, 18 Dec 2026."
-   }
+   },
+   "sex": "m"
   },
   {
    "id": "LV-0008",
@@ -854,7 +881,8 @@
     "id": "LV-0004",
     "link": "family",
     "basis": "Family account, 18 Dec 2026."
-   }
+   },
+   "sex": "f"
   },
   {
    "id": "LV-0001",
@@ -889,7 +917,8 @@
     "id": "LV-0007",
     "link": "family",
     "basis": "Family account, 18 Dec 2026."
-   }
+   },
+   "sex": "m"
   },
   {
    "id": "LV-0007",
@@ -913,7 +942,8 @@
     "id": "LV-0001",
     "link": "family",
     "basis": "Family account, 18 Dec 2026."
-   }
+   },
+   "sex": "f"
   },
   {
    "id": "LV-0005",
@@ -943,7 +973,8 @@
      "ref": null,
      "label": "Family account, 27 Oct 2026; family correction, 19 Dec 2026: Mary and Amy/Amelia are the same person, Brenin’s mother"
     }
-   ]
+   ],
+   "sex": "f"
   },
   {
    "id": "LV-0006",
@@ -973,7 +1004,8 @@
      "ref": null,
      "label": "Family account, 27 Oct 2026"
     }
-   ]
+   ],
+   "sex": "f"
   },
   {
    "id": "LV-0010",
@@ -1003,7 +1035,8 @@
      "ref": null,
      "label": "Family account, 18 Dec 2026"
     }
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "LV-0011",
@@ -1033,7 +1066,8 @@
      "ref": null,
      "label": "Family account, 18 Dec 2026"
     }
-   ]
+   ],
+   "sex": "f"
   },
   {
    "id": "LV-0002",
@@ -1063,7 +1097,8 @@
      "ref": null,
      "label": "Family account, 18 Dec 2026"
     }
-   ]
+   ],
+   "sex": "f"
   },
   {
    "id": "LV-0012",
@@ -1088,7 +1123,8 @@
      "ref": null,
      "label": "Family account, 18 Dec 2026"
     }
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "LV-0013",
@@ -1113,7 +1149,8 @@
      "ref": null,
      "label": "Family account, 18 Dec 2026"
     }
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "LV-0014",
@@ -1138,7 +1175,8 @@
      "ref": null,
      "label": "Family account, 18 Dec 2026"
     }
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "LV-0015",
@@ -1162,7 +1200,8 @@
      "ref": null,
      "label": "Family account, 19 Dec 2026"
     }
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "LV-0016",
@@ -1187,7 +1226,8 @@
      "ref": null,
      "label": "Family account, 19 Dec 2026"
     }
-   ]
+   ],
+   "sex": "f"
   },
   {
    "id": "LV-0017",
@@ -1220,7 +1260,8 @@
    ],
    "gaps": [
     "Name: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPC-PE-0010",
@@ -1248,7 +1289,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPG-PE-0010",
@@ -1276,7 +1318,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPC-SIS-0001",
@@ -1304,7 +1347,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPG-SIS-0001",
@@ -1332,7 +1376,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPC-SIS-0002",
@@ -1360,7 +1405,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPG-SIS-0002",
@@ -1388,7 +1434,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPC-SIS-0003",
@@ -1416,7 +1463,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPG-SIS-0003",
@@ -1444,7 +1492,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPC-SIS-0004",
@@ -1472,7 +1521,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPG-SIS-0004",
@@ -1500,7 +1550,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPC-SIS-0005",
@@ -1528,7 +1579,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   },
   {
    "id": "GAPG-SIS-0005",
@@ -1556,7 +1608,8 @@
    ],
    "gaps": [
     "Names: not yet given (GAP)"
-   ]
+   ],
+   "sex": "m"
   }
  ]
 }
