@@ -1,3 +1,15 @@
+## 19 December 2026 — That Old Chestnut radar-only redesign + dating batch
+
+Purpose: request one full production build so the active central site re-assembles the merged That Old Chestnut source (radar-only front-end per owner spec; dated entries TOC-L01-L17).
+
+- Source repository: unclehowell/cedwyn-that-old-chestnut
+- Source branch: main
+- Source commit: 62067b75702ddc1b5f30d23c260988b2acefae1b
+
+Required acceptance: build-cedwyn succeeds; live /that-old-chestnut/ shows comment above radar only (no text wall), auto-cycling labels latest to oldest, dated entries render.
+
+No private correspondence, contact details or case-document contents included.
+
 ## 5 December 2026 — republish E-book Shelf and unblock full build
 
 Purpose: rebuild the production site from the current dedicated app sources after the latest ebook commits were ahead of the published assembly. The prior build stopped at the forensic catalogue guard before publishing.
