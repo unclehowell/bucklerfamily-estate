@@ -8,6 +8,18 @@ Purpose: request one full production build so the active central site re-assembl
 
 Required acceptance: build-cedwyn succeeds; live /dartboard/ header shows v1.1.0 reconciled 19 Dec 2026 and gauges open detail modal.
 
+## 19 December 2026 — csscpsg dashboard repair
+
+Purpose: request one full production build so the active central site re-assembles the merged Grammar House (CSSCPSG) source: src-link leak fixed, syntax/grammar error dashboard gauges S1-S6 with tap modals, chronology 188 items to 18 Dec 2026.
+
+- Source repository: unclehowell/cedwyn-csscpsg
+- Source branch: main
+- Source commit: 690637c1bcb2bc41db15f152fa06a59495e0e487
+- Previous deployed source stamp in the site assemble report: ae6d838a1b411a813bbb65c04348737790353c81
+- Required acceptance: build succeeds; assemble report pins 690637c; live /csscpsg/ shows dashboard gauges, no src> text.
+
+No private correspondence, HubSpot text, contact details or case material included.
+
 ## 19 December 2026 — familytree silhouettes v0.6.0
 
 Purpose: request one full production build so the active central site re-assembles the merged familytree source (male/female silhouette heads, borderless text, faded child placeholders, co-parents, sisters named).
