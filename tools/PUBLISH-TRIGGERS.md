@@ -1,3 +1,15 @@
+## 19 December 2026 — csscpsg chronology header 188 items
+
+Purpose: request one full production build so the active central site re-assembles the merged csscpsg source (chronology header regenerated: 188 items, 1824 to 18 Dec 2026).
+
+- Source repository: unclehowell/cedwyn-csscpsg
+- Source branch: main
+- Source commit: ae6d838a1b411a813bbb65c04348737790353c81
+
+Required acceptance: build-cedwyn succeeds; live /csscpsg/ header reads 188 items :: 1824 .. 18 Dec 2026.
+
+No private correspondence, contact details or case-document contents included.
+
 ## 19 December 2026 — That Old Chestnut radar-only redesign + dating batch
 
 Purpose: request one full production build so the active central site re-assembles the merged That Old Chestnut source (radar-only front-end per owner spec; dated entries TOC-L01-L17).
