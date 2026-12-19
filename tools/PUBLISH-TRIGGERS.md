@@ -134,3 +134,5 @@ Acceptance checks remain: the production workflow succeeds, the assembly report 
 | Mr Wolf 4.1.4 | `unclehowell/cedwyn-mr-wolf` | `mr-wolf` | Build from the dedicated production branch; serve the same-origin tree and gauge JSON assets; exclude the legacy Cedwyn section branch |
 
 Acceptance: production build succeeds; `_assemble_report.json` records `repo_branch: mr-wolf` and a source commit; `/mr-wolf/` reports v4.1.4; Tree and Gauge both load their JSON assets.
+
+- 2026-12-19 familytree v0.7.0: common chrome, silhouettes, no GAP labels, living initial+birth year. Acceptance: live /familytree/ header/footer/menu visible, silhouette heads, no GAP text, living initial+year.
