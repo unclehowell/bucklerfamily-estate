@@ -1,3 +1,13 @@
+## 19 December 2026 — That Old Chestnut fixed comment area + twice-as-long cycle
+
+Purpose: request one full production build so the active central site re-assembles the merged That Old Chestnut source (fixed-height comment area at top, no floating labels on radar, active envelope enlarges/opens, each comment shows 8.4s).
+
+- Source repository: unclehowell/cedwyn-that-old-chestnut
+- Source branch: main
+- Source commit: 2fc47433cdbc4864f3cb764016b4b96e09059008
+
+Required acceptance: build-cedwyn succeeds; live /that-old-chestnut/ shows fixed comment area above radar, no floating label, each comment 8.4 seconds.
+
 ## 19 December 2026 — That Old Chestnut radar-only redesign + dating batch
 
 Purpose: request one full production build so the active central site re-assembles the merged That Old Chestnut source (radar-only front-end per owner spec; dated entries TOC-L01-L17).
