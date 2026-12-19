@@ -1,3 +1,7 @@
+## 19 December 2026 — csscpsg dashboard re-trigger
+
+Previous build failed at forensic catalogue guard; re-request full build to re-assemble cedwyn-csscpsg 690637c dashboard gauges S1-S6, no src>. Acceptance: live /csscpsg/ gauges.
+
 ## 19 December 2026 — Dartboard dated reconciled header v1.1.0
 
 Purpose: request one full production build so the active central site re-assembles the merged Dartboard source (dated reconciled header, gauge modal detail).
