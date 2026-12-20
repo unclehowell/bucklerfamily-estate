@@ -132,9 +132,45 @@ def render(db):
     c = db['counts']
     stats = (f'<p class="th-stats"><b>{c["theories"]}</b> working theories · <b>{c["open"]}</b> open · <b>{c["tested"]}</b> tested'
              f' · synced {fd(db["synced_at"])}</p>')
+
+    # v0.3.0 dashboard: gauges + per-theory bars, derived from the same entries as the cards.
+    tf = sum(len(e['evidence_for']) for e in db['theories'])
+    ta = sum(len(e['against']) for e in db['theories'])
+    mx = max([len(e['evidence_for']) + len(e['against']) for e in db['theories']] + [1])
+    def pc(n, d_): return round(100 * n / d_) if d_ else 0
+    def gauge(kind, n, lab, p, sub):
+        return (f'<button type="button" class="th-gauge" data-th-gauge="{kind}" aria-haspopup="dialog">'
+                f'<span class="th-ring" style="--p:{p}"><span class="th-ring-n">{n}</span></span>'
+                f'<span class="th-gauge-lab">{lab}</span><span class="th-gauge-sub">{sub}</span></button>')
+    gauges = ''.join([
+        gauge('all', c['theories'], 'Theories', 100, 'hypotheses'),
+        gauge('open', c['open'], 'Open', pc(c['open'], c['theories']), f"of {c['theories']}"),
+        gauge('tested', c['tested'], 'Tested', pc(c['tested'], c['theories']), f"of {c['theories']}"),
+        gauge('records', c['evidence_ids'], 'Records cited', pc(c['in_central'], c['evidence_ids']),
+              f"{c['in_central']} in central catalogue"),
+        gauge('against', ta, 'Points against', 100, 'shown in full')])
+    bars = []
+    for e in db['theories']:
+        f_, a_ = len(e['evidence_for']), len(e['against'])
+        bars.append(
+            f'<button type="button" class="th-bar" data-th-open="th-{e_(e["id"].lower())}" aria-haspopup="dialog" '
+            f'aria-label="{e_(e["id"] + ": " + e["title"])}">'
+            f'<span class="th-bar-id">{e_(e["id"])}</span>'
+            f'<span class="th-bar-track"><span class="th-seg-for" style="width:{pc(f_, mx)}%"></span>'
+            f'<span class="th-seg-against" style="width:{pc(a_, mx)}%"></span></span>'
+            f'<span class="th-bar-n">{f_} for \u00b7 {a_} against</span>'
+            f'<span class="th-bar-st th-st-{e_(e["status"])}">{e_(e["status"].title())}</span></button>')
+    dash = ('<section class="th-dash" aria-label="Theories dashboard">'
+            '<p class="th-dash-note">Hypotheses, not findings. Tap a gauge or bar.</p>'
+            f'<div class="th-gauges">{gauges}</div>'
+            '<p class="th-legend"><span class="th-key th-key-for"></span>Records it rests on'
+            '<span class="th-key th-key-against"></span>What cuts against it</p>'
+            f'<div class="th-bars">{"".join(bars)}</div></section>')
     p = os.path.join(HERE, 'index.html'); h = open(p, encoding='utf-8').read()
     h = re.sub(r'<!--THEORIES:STATS-->.*?<!--/THEORIES:STATS-->', lambda m: '<!--THEORIES:STATS-->' + stats + '<!--/THEORIES:STATS-->', h, flags=re.S)
     h = re.sub(r'<!--THEORIES:ENTRIES-->.*?<!--/THEORIES:ENTRIES-->', lambda m: '<!--THEORIES:ENTRIES-->' + ''.join(cards) + '<!--/THEORIES:ENTRIES-->', h, flags=re.S)
+    h = re.sub(r'<!--THEORIES:DASH-->.*?<!--/THEORIES:DASH-->',
+               lambda m: '<!--THEORIES:DASH-->' + dash + '<!--/THEORIES:DASH-->', h, flags=re.S)
     open(p, 'w', encoding='utf-8').write(h)
 
 if __name__ == '__main__':

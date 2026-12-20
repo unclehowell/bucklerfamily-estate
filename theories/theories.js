@@ -39,3 +39,76 @@ if(mc&&typeof mc.registerTool==="function"){try{
   execute:function(a){return load().then(function(j){var e=j.theories.filter(function(x){return x.id===(a&&a.id);});return {content:[{type:"text",text:JSON.stringify(e[0]||null)}]};});}});
 }catch(e){}}
 })();
+
+/* v0.3.0 dashboard: gauges/bars derived from the cards in the page; tap opens the full existing text in a modal. */
+(function(){
+var d=document,dlg=d.getElementById("th-detail");if(!dlg||!dlg.showModal)return;
+var body=d.getElementById("th-detail-body"),title=d.getElementById("th-detail-title"),opener=null;
+var cards=[].slice.call(d.querySelectorAll(".th-list .th-card"));
+function counts(card){return{f:card.querySelectorAll(".th-for .th-ev").length,
+ a:card.querySelectorAll(".th-against li:not(.th-none)").length,
+ t:card.querySelectorAll(".th-test .th-ev").length};}
+/* Re-derive the visible gauges/bars from the cards so they stay truthful after a data sync. */
+var tot={f:0,a:0,t:0},open=0,tested=0,max=1;
+cards.forEach(function(c){var n=counts(c);tot.f+=n.f;tot.a+=n.a;tot.t+=n.t;max=Math.max(max,n.f+n.a);
+ if(c.getAttribute("data-status")==="tested")tested++;else open++;});
+function setGauge(kind,n,p){var g=d.querySelector('[data-th-gauge="'+kind+'"]');if(!g)return;
+ var num=g.querySelector(".th-ring-n");if(num)num.textContent=n;
+ var ring=g.querySelector(".th-ring");if(ring)ring.style.setProperty("--p",p);}
+setGauge("all",cards.length,100);
+setGauge("open",open,cards.length?Math.round(100*open/cards.length):0);
+setGauge("tested",tested,cards.length?Math.round(100*tested/cards.length):0);
+/* records ring % (share in the central catalogue) stays as server-rendered; only its number is re-derived */
+(function(){var g=d.querySelector('[data-th-gauge="records"] .th-ring-n');if(g)g.textContent=tot.f+tot.t;})();
+setGauge("against",tot.a,100);
+cards.forEach(function(c){var bar=d.querySelector('[data-th-open="'+c.id+'"]');if(!bar)return;var n=counts(c);
+ var f=bar.querySelector(".th-seg-for"),a=bar.querySelector(".th-seg-against"),lab=bar.querySelector(".th-bar-n");
+ if(f)f.style.width=Math.round(100*n.f/max)+"%";if(a)a.style.width=Math.round(100*n.a/max)+"%";
+ if(lab)lab.textContent=n.f+" for · "+n.a+" against";});
+function show(head,node){title.textContent=head;body.innerHTML="";body.appendChild(node);
+ if(!dlg.open)dlg.showModal();body.scrollTop=0;}
+function hyp(){var p=d.createElement("p");p.className="th-hyp";
+ p.textContent="Hypothesis — not a finding. Shown with what cuts against it and what would test it.";return p;}
+function openTheory(id,src){var card=d.getElementById(id);if(!card)return;opener=src||opener;
+ var wrap=d.createElement("div");wrap.appendChild(hyp());
+ var clone=card.cloneNode(true);clone.removeAttribute("id");clone.hidden=false;wrap.appendChild(clone);
+ var idEl=card.querySelector(".th-id");
+ show((idEl?idEl.textContent+" · ":"")+"Hypothesis, not a finding",wrap);
+ try{history.replaceState(null,"","#"+id);}catch(e){}}
+function pickList(list){var wrap=d.createElement("div");wrap.appendChild(hyp());
+ list.forEach(function(c){var b=d.createElement("button");b.type="button";b.className="th-pick";
+  var id=c.querySelector(".th-id"),h=c.querySelector("h3"),st=c.querySelector(".th-st");
+  b.innerHTML="<b></b> · <span></span><br><small></small>";
+  b.querySelector("b").textContent=id?id.textContent:"";
+  b.querySelector("span").textContent=h?h.textContent:"";
+  b.querySelector("small").textContent=st?st.textContent:"";
+  b.addEventListener("click",function(){openTheory(c.id,b);});wrap.appendChild(b);});
+ return wrap;}
+function openGauge(kind,src){opener=src||opener;
+ if(kind==="open"||kind==="tested"){
+  show(kind==="open"?"Open hypotheses":"Tested hypotheses",
+   pickList(cards.filter(function(c){return c.getAttribute("data-status")===kind;})));return;}
+ if(kind==="records"||kind==="against"){var wrap=d.createElement("div");wrap.appendChild(hyp());
+  var p=d.createElement("p");
+  p.textContent=kind==="records"
+   ?(tot.f+tot.t)+" record IDs are cited: "+tot.f+" records the theories rest on and "+tot.t+
+    " records named as tests. Tap a theory bar to see each one."
+   :tot.a+" points are recorded against the theories. Tap a theory bar to read them in full.";
+  wrap.appendChild(p);wrap.appendChild(pickList(cards));
+  show(kind==="records"?"Records cited":"Points against",wrap);return;}
+ var wrap2=d.createElement("div");
+ [".th-lede",".th-scope",".th-how"].forEach(function(sel){var el=d.querySelector(sel);
+  if(el)wrap2.appendChild(el.cloneNode(true));});
+ wrap2.appendChild(pickList(cards));
+ show(cards.length+" hypotheses, not findings",wrap2);}
+d.addEventListener("click",function(ev){
+ var bar=ev.target.closest("[data-th-open]");if(bar){openTheory(bar.getAttribute("data-th-open"),bar);return;}
+ var g=ev.target.closest("[data-th-gauge]");if(g){openGauge(g.getAttribute("data-th-gauge"),g);return;}
+ if(ev.target.closest("[data-th-detail-close]"))dlg.close();
+ if(ev.target===dlg)dlg.close();});
+dlg.addEventListener("close",function(){try{history.replaceState(null,""," ");}catch(e){}
+ if(opener&&opener.focus)opener.focus();});
+function fromHash(){var id=(location.hash||"").slice(1);
+ if(id&&d.getElementById(id)&&d.getElementById(id).classList.contains("th-card"))openTheory(id,null);}
+window.addEventListener("hashchange",fromHash);fromHash();
+})();

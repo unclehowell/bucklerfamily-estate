@@ -4,6 +4,8 @@ The family's open working theories about Great House Farm / Tŷ Mawr, Llandough.
 and shows the records it rests on, what cuts against it, and the record that would test it. Served at `/theories/`
 (dedicated repository; registered in cedwyn `themes.json` with no N-of-59 slot, cedwyn#594; all 59 slots are taken).
 
+Landing (v0.3.0, owner dashboard rule): gauges and per-theory bars derived from the theories (counts, open/tested, records cited, points against); tapping a gauge or bar opens a modal with the full existing text. The cards, lede, scope and how-this-page-is-kept text stay in `index.html` behind the modals; `theories.js` re-derives the gauge/bar numbers from the cards on load.
+
 ## Data
 - `tools/theories.src.json`: the theories in neutral wording (title, summary, status, date added, evidence IDs for, what cuts
   against, what would test it, internal links).
