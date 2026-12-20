@@ -1,1 +1,43 @@
-{"note":"Option 3 pilot landings (20 Dec 2026). Count read from a JSON file already in dist; absent = strip says so, never invented. No slot total while 59/71 unresolved.","pages":{"/ebooks/":{"count_file":"ebooks/publications.json","count_key":"hasPart.length","label":"Ebooks","unit":"publications"},"/forensic/":{"label":"Forensic","unit":"records"},"/nomenclature/":{"label":"Nomenclature","unit":"records"},"/preservation/":{"count_file":"preservation/_db/view.json","count_key":"count","label":"Preservation","unit":"custodians tracked"},"/qa/":{"count_file":"qa/questions.json","count_key":"count","label":"Q&A","unit":"questions"},"/theories/":{"label":"Theories","unit":"records"}}}
+{
+  "note": "Option 3 pilot landings (20 Dec 2026). Count read from a JSON file already in dist; absent = strip says so, never invented. No slot total while 59/71 unresolved.",
+  "pages": {
+    "/ebooks/": {
+      "count_file": "ebooks/publications.json",
+      "count_key": "hasPart.length",
+      "label": "Ebooks",
+      "unit": "publications"
+    },
+    "/forensic/": {
+      "label": "Forensic",
+      "unit": "records"
+    },
+    "/nomenclature/": {
+      "label": "Nomenclature",
+      "unit": "records"
+    },
+    "/preservation/": {
+      "count_file": "preservation/_db/view.json",
+      "count_key": "count",
+      "label": "Preservation",
+      "unit": "custodians tracked"
+    },
+    "/qa/": {
+      "count_file": "qa/questions.json",
+      "count_key": "count",
+      "label": "Q&A",
+      "unit": "questions"
+    },
+    "/theories/": {
+      "label": "Theories",
+      "unit": "records"
+    },
+    "/familytree/": {
+      "label": "Family Tree",
+      "unit": "people"
+    },
+    "/wales-3d/": {
+      "label": "Wales 3D",
+      "unit": "stops"
+    }
+  }
+}
