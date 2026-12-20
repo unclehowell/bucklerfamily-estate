@@ -1,12 +1,18 @@
 {
  "name": "The Williams–Buckler family tree",
  "segment": "familytree",
- "version": "0.7.0",
- "synced_utc": "2026-12-19T18:31:00Z",
+ "version": "0.8.0",
+ "synced_utc": "2026-12-20T05:50:00Z",
  "source": "Cedwyn core catalogue (kind=person) + segment overlay",
  "api": "/api/catalogue?kind=person",
  "living_rule": "no death record and born within the last 110 years: relationship and birth year only; named only at the family’s explicit request",
  "versions": [
+  {
+   "v": "0.8.0",
+   "date": "20 December 2026",
+   "price": "Free",
+   "change": "Emilia Williams added: married 23 December 1853 at Ystradyfodwg to Jenkin Rees of Llandough (died 9 March 1865), second daughter of the late Mr John Williams, farmer, of Llandough; her possible father, John Williams of Llandough (1853 administration, widow Mary), flagged as probable only and not identified with the Great House man; the Cardiff Times death notice of 25 July 1908 added to John Williams of Great House, confirming 17 July 1908, farmer, in his 81st year."
+  },
   {
    "v": "0.6.0",
    "date": "19 December 2026",
@@ -135,7 +141,7 @@
    "dates": "c.1828 – 1908",
    "place": "Born at Leckwith; farmer at Great House, Llandough",
    "side": "wales",
-   "summary": "Farmer at Great House. The 1881 census gives his age as 53 and his birthplace as Leckwith; the trade directories place him at Great House from 1868 to 1901. A 1904 report records that he succeeded his father in the tenancy in 1855. He died on 17 July 1908 and left a will, proved at Llandaff to his widow Mary.",
+   "summary": "Farmer at Great House. The 1881 census gives his age as 53 and his birthplace as Leckwith; the trade directories place him at Great House from 1868 to 1901. A 1904 report records that he succeeded his father in the tenancy in 1855. The Cardiff Times death notice of 25 July 1908 gives his death on 17 July 1908, at Great House, Llandough, farmer, in his 81st year. He left a will, proved at Llandaff to his widow Mary.",
    "parents": [
     {
      "id": "PE-0001",
@@ -173,6 +179,10 @@
     {
      "ref": null,
      "label": "Probate calendar 1908, p.241: John Williams of Great House Farm, died 17 July 1908, probate Llandaff 22 August 1908 to Mary Williams, widow"
+    },
+    {
+     "ref": "CE-2026-0151",
+     "label": "Cardiff Times, 25 July 1908, p.6, Deaths: “WILLIAMS — On July 17th, at Great House, Llandough, John Williams, farmer, in his 81st year” (Welsh Newspapers Online OCR; page image not opened)"
     }
    ],
    "living": false,
@@ -1527,6 +1537,133 @@
     }
    ],
    "sex": "m"
+  },
+  {
+   "gen": 1,
+   "order": 3,
+   "col": 12,
+   "born": null,
+   "died": "25 Apr 1853",
+   "dates": "d. 1853",
+   "place": "Llandough-juxta-Penarth",
+   "side": "wales",
+   "summary": "Farmer of Llandough-juxta-Penarth, named in the 1853 probate record LL/1853/98. He died intestate on 25 April 1853; administration was granted on 13 October 1853 to his widow Mary, the estate sworn under £800 (inventory 18 August 1853, £741 10s.). He is a possible but unproved father of Emilia Williams, whose marriage notice of 31 December 1853 calls her the second daughter of “the late Mr. John Williams, farmer, of Llandough, near Cardiff”: the probate record names no children, and the Great House man’s widow was Amy, a different name. Not identified with John Williams (the elder) of Great House farm.",
+   "parents": [],
+   "sources": [
+    {
+     "ref": "CE-2026-0109",
+     "label": "NLW LL/1853/98: administration granted 13 October 1853 to Mary Williams, widow and relict of John Williams, farmer, of Llandough-juxta-Penarth, died intestate 25 April 1853; inventory 18 August 1853, £741 10s."
+    },
+    {
+     "ref": "CE-2026-0108",
+     "label": "NLW Llandaff probate records (series LL): LL/1853/98, John Williams, farmer, of Llandough-juxta-Penarth, proved 1853"
+    }
+   ],
+   "living": false,
+   "historical": true,
+   "id": "PE-0013",
+   "name": "John Williams of Llandough (possible father)",
+   "sex": "m",
+   "spouse": {
+    "id": "PE-0016",
+    "link": "solid",
+    "basis": "LL/1853/98: administration granted 13 October 1853 to Mary Williams, his widow and relict (CE-2026-0109)."
+   }
+  },
+  {
+   "gen": 2,
+   "order": 3,
+   "col": 12,
+   "born": null,
+   "died": null,
+   "dates": "m. 1853",
+   "place": "Llandough, near Cardiff",
+   "side": "wales",
+   "summary": "Married Jenkin Rees of Llandough on 23 December 1853 at Ystradyfodwg Parish Church, by the Rev. D. Williams, curate. The Cardiff and Merthyr Guardian calls her “Emilia, second daughter of the late Mr. John Williams, farmer, of Llandough, near Cardiff” — a daughter not previously recorded, with her father already dead by December 1853. “Second daughter” implies at least one other daughter. The notice names no farm, lease or acreage, and no record read makes her a daughter of the Great House Farm John Williams or ties her to the farm. Her possible father is John Williams of Llandough-juxta-Penarth, whose administration of 13 October 1853 went to his widow Mary: probable only, not proved.",
+   "parents": [
+    {
+     "id": "PE-0013",
+     "link": "dashed",
+     "basis": "Probable only: LL/1853/98 names John Williams, farmer, of Llandough-juxta-Penarth, with widow Mary (CE-2026-0109), and the marriage notice of 31 December 1853 calls Emilia second daughter of “the late Mr. John Williams, farmer, of Llandough, near Cardiff” (CE-2026-0151). The probate record names no children; the Great House widow was Amy."
+    }
+   ],
+   "spouse": {
+    "id": "PE-0015",
+    "link": "solid",
+    "basis": "Marriage notice, Cardiff and Merthyr Guardian, 31 December 1853, p.3: married 23 December 1853 at Ystradyfodwg Parish Church (CE-2026-0151)."
+   },
+   "sources": [
+    {
+     "ref": "CE-2026-0151",
+     "label": "Cardiff and Merthyr Guardian, 31 December 1853, p.3, Marriages: “Dec. 23, at the Parish Church, Ystradyfodwg, by the Rev. D. Williams, Curate, Mr. Jenkin Rees, of Llandough, to Emilia, second daughter of the late Mr. John Williams, farmer, of Llandough, near Cardiff” (OCR; page image not opened)"
+    },
+    {
+     "ref": "CE-2026-0109",
+     "label": "NLW LL/1853/98: administration of John Williams, farmer, of Llandough-juxta-Penarth, to his widow Mary, 13 October 1853 — possible father, not proved"
+    }
+   ],
+   "living": false,
+   "id": "PE-0014",
+   "name": "Emilia Williams",
+   "sex": "f"
+  },
+  {
+   "gen": 2,
+   "order": 4,
+   "col": 13,
+   "born": null,
+   "died": "9 Mar 1865",
+   "dates": "d. 1865",
+   "place": "Llandough",
+   "side": "wales",
+   "summary": "Of Llandough, second son of Mr Thomas Rees of Llandough; he married Emilia Williams, daughter of the late Mr John Williams of Llandough, on 23 December 1853 at Ystradyfodwg. He died at Llandough on 9 March 1865, “in the prime of life” (Cardiff Times, 17 March 1865). The notice names no farm. Thomas Rees of Llandough is recorded as tenant of the separate Llandough Farm from Bute until 1886, but nothing read ties this Jenkin Rees or that farm to Great House Farm.",
+   "parents": [],
+   "spouse": {
+    "id": "PE-0014",
+    "link": "solid",
+    "basis": "Marriage notice, Cardiff and Merthyr Guardian, 31 December 1853, p.3 (CE-2026-0151)."
+   },
+   "sources": [
+    {
+     "ref": "CE-2026-0151",
+     "label": "Cardiff Times, 17 March 1865, p.5, Deaths: “On the 9th instant, at Llandough, near Cardiff, in the prime of life, Mr. Jenkin Rees, second son of Mr. Thomas Rees, Llandough” (OCR; page image not opened)"
+    },
+    {
+     "ref": "CE-2026-0151",
+     "label": "Cardiff and Merthyr Guardian, 31 December 1853, p.3: marriage of Jenkin Rees of Llandough to Emilia Williams, 23 December 1853"
+    }
+   ],
+   "living": false,
+   "id": "PE-0015",
+   "name": "Jenkin Rees",
+   "sex": "m"
+  },
+  {
+   "gen": 1,
+   "order": 4,
+   "col": 13,
+   "born": null,
+   "died": null,
+   "dates": "",
+   "place": "Llandough",
+   "side": "wales",
+   "summary": "Widow of John Williams of Llandough-juxta-Penarth; on 13 October 1853 administration of his estate was granted to her on her oath, as his widow and relict. Her name is Mary; the Great House household’s widow of 1864 was Amy, a different name.",
+   "spouse": {
+    "id": "PE-0013",
+    "link": "solid",
+    "basis": "LL/1853/98: administration granted to Mary Williams, his widow and relict (CE-2026-0109)."
+   },
+   "parents": [],
+   "sources": [
+    {
+     "ref": "CE-2026-0109",
+     "label": "NLW LL/1853/98: administration granted 13 October 1853 to Mary Williams, widow and relict of John Williams, farmer, of Llandough-juxta-Penarth"
+    }
+   ],
+   "living": false,
+   "id": "PE-0016",
+   "name": "Mary Williams (widow of 1853)",
+   "sex": "f"
   }
  ]
 }
