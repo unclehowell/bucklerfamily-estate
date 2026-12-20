@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buckler Family Estate: emergency front door</title>
+<meta name="description" content="A small static page that stays up if the main bucklerfamily.estate site is unavailable. It links to the public repositories and records.">
+<style>
+:root{--bg:#fbf8f1;--fg:#1c1a17;--mut:#5a554c;--link:#0b5394;--line:#ddd5c4}
+@media (prefers-color-scheme:dark){:root{--bg:#161512;--fg:#efe9dc;--mut:#b2aa99;--link:#7fb5ea;--line:#3a362e}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:1.25rem 16px 3rem}
+h1{font-size:1.5rem;line-height:1.25;margin:.5rem 0}
+h2{font-size:1.1rem;margin:1.6rem 0 .4rem}
+p,li{color:var(--fg)}
+.note{color:var(--mut);font-size:.95rem}
+ul{padding-left:1.2rem}
+a{color:var(--link)}
+hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Buckler Family Estate: emergency front door</h1>
+<p>This page is hosted separately from the main site. If <a href="https://bucklerfamily.estate/">bucklerfamily.estate</a> is not loading, the research, catalogue and records are still public in the repositories below.</p>
+<p class="note">The main site's free hosting plan has a daily request allowance that resets at 00:00 UTC. A temporary error just before midnight UTC is usually that limit, not a loss of data. This page does not check the main site, so it adds no load to it.</p>
+
+<h2>Where the work lives</h2>
+<ul>
+<li><a href="https://github.com/unclehowell/bucklerfamily-estate">Central repository</a>: build, catalogue data, site tooling.</li>
+<li><a href="https://github.com/unclehowell/bucklerfamily-estate/issues">Issues</a>: the public work ledger.</li>
+<li><a href="https://github.com/unclehowell/bucklerfamily-estate/blob/main/docs/ops/resilience-architecture.md">Resilience plan</a> and <a href="https://github.com/unclehowell/bucklerfamily-estate/blob/main/docs/ops/release-and-rollback.md">release runbook</a>.</li>
+<li><a href="https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/site/llms.txt">llms.txt</a>: a machine-readable guide to the site, read from GitHub.</li>
+</ul>
+
+<h2>Individual apps (source repositories)</h2>
+<ul>
+<li><a href="https://github.com/unclehowell/cedwyn-catalogue">Catalogue browser</a></li>
+<li><a href="https://github.com/unclehowell/cedwyn-wiki">Legal wiki and evidence</a></li>
+<li><a href="https://github.com/unclehowell/cedwyn-research">Research library</a></li>
+<li><a href="https://github.com/unclehowell/cedwyn-docs">Evidence catalogue</a></li>
+<li><a href="https://github.com/unclehowell/cedwyn-preservation">Records preservation notices</a></li>
+<li><a href="https://github.com/unclehowell/cedwyn-strata">Strata</a></li>
+<li><a href="https://github.com/unclehowell/cedwyn-familytree">Family tree</a></li>
+<li><a href="https://github.com/unclehowell/cedwyn-dartboard">Dartboard</a></li>
+<li><a href="https://github.com/unclehowell/cedwyn-wales-3d">Wales 3D world</a></li>
+</ul>
+
+<hr>
+<p class="note">Proof of concept for issue #446. This page holds no private material, no scripts and no third-party requests.</p>
+</main>
+</body>
+</html>
