@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cedwyn.bucklerfamily.estate/_cedwyn/core/core-record.schema.json",
   "title": "Cedwyn core record",
-  "version": "0.5.0",
-  "description": "One record in the BucklerFamily.estate central catalogue. Public text: neutral third person; provenance names the source document only. Version 0.5.0 adds the forensic_assessment record kind and FA identifier series.",
+  "version": "0.6.0",
+  "description": "One record in the BucklerFamily.estate central catalogue. Public text: neutral third person; provenance names the source document only. Version 0.5.0 adds the forensic_assessment record kind and FA identifier series. Version 0.6.0 adds preservation traffic light.",
   "type": "object",
   "required": [
     "id",
@@ -550,6 +550,50 @@
       "items": {
         "$ref": "#/definitions/source_assessment"
       }
+    },
+    "preservation": {
+      "type": "object",
+      "description": "Records-preservation traffic light: earliest request date and reply none/amber/red/green with scope. Green only where holder agreed to preserve that scope; amber ambiguous/general/partial; red expressly refused; none no reply or not asked (request_status distinguishes).",
+      "properties": {
+        "custodian": {
+          "type": "string"
+        },
+        "request_status": {
+          "enum": [
+            "not_asked",
+            "asked"
+          ]
+        },
+        "request_earliest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "reply_status": {
+          "enum": [
+            "none",
+            "amber",
+            "red",
+            "green"
+          ]
+        },
+        "reply_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,
