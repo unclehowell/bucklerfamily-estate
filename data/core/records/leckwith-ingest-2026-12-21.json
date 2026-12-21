@@ -1,0 +1,1141 @@
+{
+ "schema": "leckwith-catalogue-ingest/1.0",
+ "generated": "2026-12-21",
+ "purpose": "Push-ready catalogue ingest for the 12 catalogue-classified Leckwith items. No push performed.",
+ "source_manifest": "~/workspace/leckwith-catalogue-ingest/manifest-all.json (25 entries: 12 catalogue, 6 kissed-frogs-cowbridge, 7 kissed-frogs-other)",
+ "source_truth_inspected": {
+  "core_records_dir": "~/workspace/housekeeping/bucklerfamily-estate/data/core/records/ - contains foi-chestnuts, screening, negative-finds, places, recreation-scenes, kissed-frogs-ll-probate and two CE-2026 staging batches; it does NOT contain the main EV/MED catalogue records, and data/core/files/ does not yet exist there.",
+  "core_schema": "~/workspace/housekeeping/bucklerfamily-estate/data/core/schema/core-record.schema.json v0.5.0: required id/kind/title/public; id pattern allows EV- but NOT MED-; 'media' object is described only for generated recreations (photo/hologram/alt/label); no images/files field for document photographs.",
+  "catalogue_mirror": "~/workspace/catalogue-mirror-search/mirror.json + catalogue-raw.json, built 2026-12-21T02:56Z from https://bucklerfamily.estate/api/catalogue: 2,286 catalogue records. Record shape used here: id,kind,alias,title,date_display,date_sort,status,holder,body,summary,page,data{...},updated,rev. No existing record carries an image/file field in data (checked all data keys); data.images below is therefore a NEW proposed field the writer must support/render.",
+  "recent_ev_example": "EV-2508 to EV-2513 (2026-12-20): kind evidence/catalogue_candidate/missing_record, data{type,description,provenance{reference},scope{disposition},cluster}."
+ },
+ "id_allocation": {
+  "ev_max_existing": "EV-2513",
+  "med_max_existing": "MED-0232",
+  "allocated_new": [
+   "EV-2514",
+   "EV-2515",
+   "EV-2516",
+   "EV-2517"
+  ],
+  "med_allocated": [],
+  "rationale": "All four new items are primary documents/research records held as photographs, like EV-0211/EV-0212/EV-0214; MED is the media/Canfod catalogue-only register (MED-0213/MED-0217) plus one image record (MED-0232). Allocating EV-2514..2517 sequentially after EV-2513 avoids splitting the batch across series. Re-check max ID against live catalogue immediately before push - another agent may have allocated EV-2514+ since the 2026-12-21 mirror."
+ },
+ "public_safe": {
+  "excluded_photography_form": true,
+  "excluded_kissed_frogs": 13,
+  "held_images": [
+   "data/core/files/leckwith-visit1/p011.jpg",
+   "data/core/files/leckwith-visit1/p012.jpg",
+   "data/core/files/leckwith-visit1/p013.jpg"
+  ],
+  "held_reason": "MED-0213 calendar back-cover/membership pages (visit1 p011-p013) show printed personal/home addresses; held for redaction/crop, listed in held_images and CSV action=hold_redact, excluded from public batches.",
+  "transcription_note": "No personal addresses, and no living/recent names from the 1987 council minutes, are transcribed in summaries."
+ },
+ "new_records": [
+  {
+   "id": "EV-2514",
+   "kind": "evidence",
+   "alias": null,
+   "title": "OS map extract: Ty mawr, parcels 36-38 and 41, Siding and Llwyn-yr-eos, Llandough-juxta-Penarth (Leckwith first visit)",
+   "date_display": "date not visible in photographs",
+   "date_sort": null,
+   "status": "HELD (photographs); archive reference not recorded",
+   "holder": "Glamorgan Archives, Leckwith (first-visit photographs); archive reference not recorded in manifest",
+   "body": "Ordnance Survey map extract and repeated three-up line tracings/overlays photographed at Glamorgan Archives, Leckwith (visit 1, pages 001-003). Labels include 'Ty mawr', parcels 36 (1.334), 38 (1.608) and 41 (2.590), Siding and Llwyn-yr-eos, Llandough-juxta-Penarth. The top half of page 003 is the coloured OS extract itself; the bottom half of the same page belongs to EV-2515. No date is visible in the photographs.",
+   "summary": "OS extract/tracings: Ty mawr, parcels 36/37/38/41, Siding, Llwyn-yr-eos. Undated in photographs; no archive reference recorded.",
+   "page": null,
+   "data": {
+    "type": "map/plan",
+    "label": "PRIMARY DOCUMENT HELD (photographs)",
+    "description": "OS map extract and tracings, Ty mawr parcels 36-38 and 41, Siding and Llwyn-yr-eos, Llandough-juxta-Penarth.",
+    "provenance": {
+     "holder": "Glamorgan Archives, Leckwith",
+     "reference": null,
+     "obtained": "Photographed at Leckwith, visit 1, pages 001-003"
+    },
+    "scope": {
+     "disposition": "in_scope"
+    },
+    "related": [
+     "MED-0217",
+     "MED-0207",
+     "EV-2516"
+    ],
+    "interpretation": "Parcel acreages as read from the extract (36: 1.334; 38: 1.608; 41: 2.590) are transcription only; no parcel identity with any tithe/OS parcel is asserted until the extract is dated and overlaid. Settling record: the archive reference and OS edition/date for the extract.",
+    "images": [
+     {
+      "path": "data/core/files/leckwith-visit1/p001.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p001.png",
+      "visit": 1,
+      "page": 1,
+      "public": true
+     },
+     {
+      "path": "data/core/files/leckwith-visit1/p002.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p002.png",
+      "visit": 1,
+      "page": 2,
+      "public": true
+     },
+     {
+      "path": "data/core/files/leckwith-visit1/p003.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p003.png",
+      "visit": 1,
+      "page": 3,
+      "public": true
+     }
+    ]
+   },
+   "updated": "2026-12-21T00:00:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-2515",
+   "kind": "evidence",
+   "alias": null,
+   "title": "Nancy Buckler painting and note on Ann Rosser's cottage, the mill stream and well path, Llandough (D/D Xif 64/30-31)",
+   "date_display": "undated; note refers to old church school bombed 1941",
+   "date_sort": null,
+   "status": "HELD (photographs)",
+   "holder": "Glamorgan Archives D/D Xif 64/30-31 (reference as read in manifest; verify Xif/DXJF spelling at ingest)",
+   "body": "Painting and note by Mrs Nancy Buckler of Great House Farm, daughter of John Williams of Great House Farm, addressed to Miss Corbett, photographed at Glamorgan Archives, Leckwith (visit 1, pages 003-005; page 003 shared with EV-2514). Painting labelled 'MRS NOLAN'S COTTAGE', 'THE OLD MILL STEAM' [sic], 'ANN ROSSERS', police house/old post office. Verso (D/D Xif 64/30) explains position relative to the old church school bombed in 1941; note (D/D Xif 64/31) concerns the mill-stream boundary, well path/steps and cowshed doors, signed Nancy. Painting undated in the photographs.",
+   "summary": "Nancy Buckler painting/note: Ann Rosser's/Mrs Nolan's cottage, old mill stream, well path. D/D Xif 64/30-31.",
+   "page": null,
+   "data": {
+    "type": "painting and manuscript note",
+    "label": "PRIMARY DOCUMENT HELD (photographs)",
+    "description": "Painting and explanatory note on Ann Rosser's cottage, the mill stream boundary and well path, Llandough.",
+    "provenance": {
+     "holder": "Glamorgan Archives",
+     "reference": "D/D Xif 64/30-31 (as read; verify)",
+     "obtained": "Photographed at Leckwith, visit 1, pages 003-005"
+    },
+    "scope": {
+     "disposition": "in_scope"
+    },
+    "related": [
+     "MED-0214"
+    ],
+    "interpretation": "Family testimony/artwork, not a surveyed plan: positions and boundary recollection are Nancy Buckler's account as written. Distinct from MED-0214 (Corbett parish notes, c.1960), a related Corbett-papers item. Settling record: archive catalogue entry confirming reference spelling and any dating.",
+    "images": [
+     {
+      "path": "data/core/files/leckwith-visit1/p003.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p003.png",
+      "visit": 1,
+      "page": 3,
+      "public": true
+     },
+     {
+      "path": "data/core/files/leckwith-visit1/p004.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p004.png",
+      "visit": 1,
+      "page": 4,
+      "public": true
+     },
+     {
+      "path": "data/core/files/leckwith-visit1/p005.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p005.png",
+      "visit": 1,
+      "page": 5,
+      "public": true
+     }
+    ]
+   },
+   "updated": "2026-12-21T00:00:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-2516",
+   "kind": "evidence",
+   "alias": null,
+   "title": "Coloured copy map and parcel schedule of Llandough village, Great House Farm and Cogan Pill, about 1820-1830 (D/D Xif 61/13/1)",
+   "date_display": "about 1820-1830 (verso inscription)",
+   "date_sort": "1820-00-00",
+   "status": "HELD (photographs); label-vs-contents check owed against MED-0207/MED-0217",
+   "holder": "Glamorgan Archives D/D Xif 61/13/1 (reference as read in manifest; verify Xif/DXJF spelling at ingest)",
+   "body": "Coloured copy map and parcel schedule photographed at Glamorgan Archives, Leckwith (visit 1, pages 014-015). Map: numbered parcels to 126, village/Great House Farm in red/pink, blue/pink/green blocks, Lord Plymouth land, part of a farm towards Sully, River Ely. Schedule page shows parcels about 76-126 and verso inscription 'Llandough & Cogan Pill about 1820-1830'; a pencil note reads possibly 'copy of Tithe map, 1812?' (uncertain reading).",
+   "summary": "Coloured copy map/schedule, Llandough village, Great House Farm, Cogan Pill, c.1820-1830. D/D Xif 61/13/1.",
+   "page": null,
+   "data": {
+    "type": "map/plan",
+    "label": "PRIMARY DOCUMENT HELD (photographs)",
+    "description": "Coloured copy map and parcel schedule of Llandough village, Great House Farm and Cogan Pill, about 1820-1830.",
+    "provenance": {
+     "holder": "Glamorgan Archives",
+     "reference": "D/D Xif 61/13/1 (as read; verify)",
+     "obtained": "Photographed at Leckwith, visit 1, pages 014-015"
+    },
+    "scope": {
+     "disposition": "in_scope",
+     "distinct_from": [
+      "MED-0207",
+      "MED-0217"
+     ]
+    },
+    "related": [
+     "MED-0207",
+     "MED-0217",
+     "EV-2514"
+    ],
+    "interpretation": "Not matched on present evidence to MED-0207 (c.1800 plan of Ty Mawr farm, DXJF/61/12) or MED-0217 (1842 tithe plan, P35/9); the adjacent reference numbers (61/12 vs 61/13/1) make a label-vs-contents physical check necessary before any identification. The '1812?' pencil reading is uncertain and is not asserted as a date.",
+    "images": [
+     {
+      "path": "data/core/files/leckwith-visit1/p014.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p014.png",
+      "visit": 1,
+      "page": 14,
+      "public": true
+     },
+     {
+      "path": "data/core/files/leckwith-visit1/p015.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p015.png",
+      "visit": 1,
+      "page": 15,
+      "public": true
+     }
+    ]
+   },
+   "updated": "2026-12-21T00:00:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-2517",
+   "kind": "catalogue_candidate",
+   "alias": null,
+   "title": "Leckwith second-visit research request list, with staff annotations",
+   "date_display": "undated; Leckwith second visit",
+   "date_sort": null,
+   "status": "HELD (photographs); research-administration record, not evidence of title",
+   "holder": "Family research papers (photographed Leckwith visit 2, pages 001-003 and 214)",
+   "body": "Typed research request list to Glamorgan Archives for Great House Farm / Ty Mawr, Llandough-juxta-Penarth (visit 2, pages 001-003), with a result note that most material produced was the Cowbridge Great House Farm, not Llandough-juxta-Penarth, and page 214 showing the printed request with handwritten staff annotations (including NLW D219/D153 circled, DCVG/PL 'no relevant records held', DRA references queried, and directions to search the RDC/catalogue and Vale planning portal). Requested references included DB/E/1-2, D160/1-4, NLW D219, D153/4-8, DSA/6/701, DSA/6/1158, GD/LA/15/255, DXJF/64, DCOWHS/2 and DBDT July 1877.",
+   "summary": "Second-visit request list + staff annotations; most material produced was Cowbridge name-trap. Targets incl. DB/E/1-2, D219, D153/4-8, DBDT July 1877.",
+   "page": null,
+   "data": {
+    "type": "catalogue_candidate",
+    "label": "RESEARCH RECORD HELD (photographs)",
+    "description": "Research request list and staff annotations from the Leckwith second visit; records what was asked for and what was produced.",
+    "provenance": {
+     "holder": "Family research papers",
+     "reference": null,
+     "obtained": "Photographed at Leckwith, visit 2, pages 001-003, 214"
+    },
+    "scope": {
+     "disposition": "catalogue_only",
+     "distinct_from": [
+      "KF-25",
+      "KF-26"
+     ]
+    },
+    "related": [
+     "EV-2512",
+     "EV-0211",
+     "EV-2513"
+    ],
+    "interpretation": "Provenance/search record only: it evidences the request and staff response, not the contents of the requested documents. DSA/6/701 and DSA/6/1158 lines are the Cowbridge Great House sales (KF-26/KF-25), not Llandough-juxta-Penarth. The private photography application form from the same visit is excluded from this ingest and must not be published unredacted.",
+    "images": [
+     {
+      "path": "data/core/files/leckwith-visit2/p001.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p001.png",
+      "visit": 2,
+      "page": 1,
+      "public": true
+     },
+     {
+      "path": "data/core/files/leckwith-visit2/p002.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p002.png",
+      "visit": 2,
+      "page": 2,
+      "public": true
+     },
+     {
+      "path": "data/core/files/leckwith-visit2/p003.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p003.png",
+      "visit": 2,
+      "page": 3,
+      "public": true
+     },
+     {
+      "path": "data/core/files/leckwith-visit2/p214.jpg",
+      "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p214.png",
+      "visit": 2,
+      "page": 214,
+      "public": true
+     }
+    ]
+   },
+   "updated": "2026-12-21T00:00:00Z",
+   "rev": 1
+  }
+ ],
+ "attach_updates": [
+  {
+   "id": "MED-0213",
+   "operation": "attach_images_and_append_summary",
+   "manifest_visit": 1,
+   "manifest_pages": "006-013",
+   "manifest_title": "'LLAN' 1990 calendar, Llandocha Local History Society (Cymdeithas Hanes Lleol Llandocha)",
+   "current": {
+    "title": "Glamorgan Archives (Canfod catalogue), 1990: Llandough-juxta-Penarth: Llandocha Local History Society calendar, 1990",
+    "date_display": "1990",
+    "status": "catalogue-only",
+    "holder": "Glamorgan Archives (Canfod catalogue)",
+    "summary": "Local history society calendar of 1990 with historic views of Llandough: Lewis Road, Baptist church, school group 1896, Llandough farm, general village view.",
+    "rev": 2
+   },
+   "set": {
+    "status": "catalogue-only; photographs held (5 public, 3 held for redaction)"
+   },
+   "append_summary": "Photographs now held (Leckwith visit 1, pages 006-013): cover St Dochdwy's Church c.1868; May Llandough village; June Llandough School infants class 1896 (photographed twice); November Ty Mawr Farm, captioned next to St Dochdwy's Church, stood almost 400 years, demolished under floodlights in the early hours of 4 Dec 1988. Back-cover/membership pages 011-013 held for redaction (printed personal addresses) and not for public push.",
+   "append_data_images": [
+    {
+     "path": "data/core/files/leckwith-visit1/p006.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p006.png",
+     "visit": 1,
+     "page": 6,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p007.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p007.png",
+     "visit": 1,
+     "page": 7,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p008.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p008.png",
+     "visit": 1,
+     "page": 8,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p009.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p009.png",
+     "visit": 1,
+     "page": 9,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p010.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p010.png",
+     "visit": 1,
+     "page": 10,
+     "public": true
+    }
+   ],
+   "held_images": [
+    {
+     "path": "data/core/files/leckwith-visit1/p011.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p011.png",
+     "visit": 1,
+     "page": 11,
+     "public": false,
+     "hold_reason": "Printed personal/home addresses on calendar back cover/membership form; redact or crop before any public push."
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p012.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p012.png",
+     "visit": 1,
+     "page": 12,
+     "public": false,
+     "hold_reason": "Printed personal/home addresses on calendar back cover/membership form; redact or crop before any public push."
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p013.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p013.png",
+     "visit": 1,
+     "page": 13,
+     "public": false,
+     "hold_reason": "Printed personal/home addresses on calendar back cover/membership form; redact or crop before any public push."
+    }
+   ],
+   "note": "Existing summary lists other views not photographed here; same 1990 calendar (DX647).",
+   "merge_instruction": "Apply by ID; EV-0212 and EV-0211 each have two attach entries (merge images/summary, apply EV-0212 title/date extension once). Do not overwrite existing fields other than 'set'. Increment rev and set updated at push."
+  },
+  {
+   "id": "EV-0212",
+   "operation": "attach_images_and_append_summary",
+   "manifest_visit": 1,
+   "manifest_pages": "016-051",
+   "manifest_title": "The Rate Book (Shaw and Sons): parish of Llandough poor rates, John Williams farm under Lord Bute",
+   "current": {
+    "title": "Llandough poor-rate books, 1872–1876: John Williams, farm under Lord Bute (PROVISIONAL)",
+    "date_display": "1872–1876",
+    "status": "HELD",
+    "holder": "Glamorgan Archives (Leckwith photos 2026); reference pending",
+    "summary": null,
+    "rev": 1
+   },
+   "set": {},
+   "append_summary": "Photographs held (Leckwith visit 1, pages 016-051, Shaw and Sons rate book): front matter incl. Poor Law Board General Order 14 Jan 1867; rates photographed Apr and Nov 1872, Aug and Oct 1873, Apr and Oct 1874, Apr 1875 and Apr 1876 (headings as read); occupier John Williams, owner Lord Bute, farm/land; overseers incl. John Williams; also Globe land, lime kiln and quarry, reservoir, toll house, public house.",
+   "append_data_images": [
+    {
+     "path": "data/core/files/leckwith-visit1/p016.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p016.png",
+     "visit": 1,
+     "page": 16,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p017.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p017.png",
+     "visit": 1,
+     "page": 17,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p018.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p018.png",
+     "visit": 1,
+     "page": 18,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p019.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p019.png",
+     "visit": 1,
+     "page": 19,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p020.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p020.png",
+     "visit": 1,
+     "page": 20,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p021.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p021.png",
+     "visit": 1,
+     "page": 21,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p022.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p022.png",
+     "visit": 1,
+     "page": 22,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p023.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p023.png",
+     "visit": 1,
+     "page": 23,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p024.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p024.png",
+     "visit": 1,
+     "page": 24,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p025.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p025.png",
+     "visit": 1,
+     "page": 25,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p026.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p026.png",
+     "visit": 1,
+     "page": 26,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p027.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p027.png",
+     "visit": 1,
+     "page": 27,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p028.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p028.png",
+     "visit": 1,
+     "page": 28,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p029.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p029.png",
+     "visit": 1,
+     "page": 29,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p030.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p030.png",
+     "visit": 1,
+     "page": 30,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p031.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p031.png",
+     "visit": 1,
+     "page": 31,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p032.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p032.png",
+     "visit": 1,
+     "page": 32,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p033.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p033.png",
+     "visit": 1,
+     "page": 33,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p034.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p034.png",
+     "visit": 1,
+     "page": 34,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p035.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p035.png",
+     "visit": 1,
+     "page": 35,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p036.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p036.png",
+     "visit": 1,
+     "page": 36,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p037.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p037.png",
+     "visit": 1,
+     "page": 37,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p038.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p038.png",
+     "visit": 1,
+     "page": 38,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p039.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p039.png",
+     "visit": 1,
+     "page": 39,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p040.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p040.png",
+     "visit": 1,
+     "page": 40,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p041.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p041.png",
+     "visit": 1,
+     "page": 41,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p042.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p042.png",
+     "visit": 1,
+     "page": 42,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p043.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p043.png",
+     "visit": 1,
+     "page": 43,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p044.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p044.png",
+     "visit": 1,
+     "page": 44,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p045.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p045.png",
+     "visit": 1,
+     "page": 45,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p046.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p046.png",
+     "visit": 1,
+     "page": 46,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p047.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p047.png",
+     "visit": 1,
+     "page": 47,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p048.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p048.png",
+     "visit": 1,
+     "page": 48,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p049.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p049.png",
+     "visit": 1,
+     "page": 49,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p050.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p050.png",
+     "visit": 1,
+     "page": 50,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p051.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p051.png",
+     "visit": 1,
+     "page": 51,
+     "public": true
+    }
+   ],
+   "held_images": [],
+   "note": "First volume only in this entry; second volume (Oct 1876-Apr 1877) is the separate EV-0212 attach entry below and extends the date range.",
+   "merge_instruction": "Apply by ID; EV-0212 and EV-0211 each have two attach entries (merge images/summary, apply EV-0212 title/date extension once). Do not overwrite existing fields other than 'set'. Increment rev and set updated at push."
+  },
+  {
+   "id": "MED-0217",
+   "operation": "attach_images_and_append_summary",
+   "manifest_visit": 1,
+   "manifest_pages": "052-053",
+   "manifest_title": "Plan of Llandough, Cogan and Leckwith (tithe plan), with detail of Llandough village and church",
+   "current": {
+    "title": "Glamorgan Archives (Canfod catalogue), 1842: Llandough, Cogan and Leckwith tithe plan, 1842",
+    "date_display": "1842",
+    "status": "catalogue-only",
+    "holder": "Glamorgan Archives (Canfod catalogue)",
+    "summary": "Parish copy of the tithe plan for Llandough, Cogan and Leckwith, 1842.",
+    "rev": 2
+   },
+   "set": {
+    "status": "catalogue-only; photographs held"
+   },
+   "append_summary": "Photographs now held (Leckwith visit 1, pages 052-053): whole plan with village detail, and closer detail of church/village parcels about 181-274 (188-274 on page 053).",
+   "append_data_images": [
+    {
+     "path": "data/core/files/leckwith-visit1/p052.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p052.png",
+     "visit": 1,
+     "page": 52,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p053.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p053.png",
+     "visit": 1,
+     "page": 53,
+     "public": true
+    }
+   ],
+   "held_images": [],
+   "note": "Related MED-0218 (1841 tithe apportionment) and EV-0653 (TNA tithe file) are separate records, not this plan.",
+   "merge_instruction": "Apply by ID; EV-0212 and EV-0211 each have two attach entries (merge images/summary, apply EV-0212 title/date extension once). Do not overwrite existing fields other than 'set'. Increment rev and set updated at push."
+  },
+  {
+   "id": "EV-0212",
+   "operation": "attach_images_and_append_summary",
+   "manifest_visit": 1,
+   "manifest_pages": "060-070",
+   "manifest_title": "Rate Book (Knight and Co.): parish of Llandough poor rates, Oct 1876-Apr 1877, John Williams farm under Lord Bute",
+   "current": {
+    "title": "Llandough poor-rate books, 1872–1876: John Williams, farm under Lord Bute (PROVISIONAL)",
+    "date_display": "1872–1876",
+    "status": "HELD",
+    "holder": "Glamorgan Archives (Leckwith photos 2026); reference pending",
+    "summary": null,
+    "rev": 1
+   },
+   "set": {
+    "title": "Llandough poor-rate books, 1872–April 1877: John Williams, farm under Lord Bute (PROVISIONAL)",
+    "date_display": "1872–April 1877"
+   },
+   "append_summary": "Second volume/continuation photographed (Leckwith visit 1, pages 060-070, Knight and Co.): assessment Oct 1876 and rate Apr 1877 (headings as read); occupier John Williams, owner Lord Bute; John Williams churchwarden/overseer. Pages 060 (Parish of Rayes, May 1871) and 066 (Parish of Box, Aug 1871) are printed specimen exemplar pages in the front matter, not Llandough entries.",
+   "append_data_images": [
+    {
+     "path": "data/core/files/leckwith-visit1/p060.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p060.png",
+     "visit": 1,
+     "page": 60,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p061.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p061.png",
+     "visit": 1,
+     "page": 61,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p062.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p062.png",
+     "visit": 1,
+     "page": 62,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p063.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p063.png",
+     "visit": 1,
+     "page": 63,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p064.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p064.png",
+     "visit": 1,
+     "page": 64,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p065.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p065.png",
+     "visit": 1,
+     "page": 65,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p066.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p066.png",
+     "visit": 1,
+     "page": 66,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p067.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p067.png",
+     "visit": 1,
+     "page": 67,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p068.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p068.png",
+     "visit": 1,
+     "page": 68,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p069.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p069.png",
+     "visit": 1,
+     "page": 69,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit1/p070.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p070.png",
+     "visit": 1,
+     "page": 70,
+     "public": true
+    }
+   ],
+   "held_images": [],
+   "note": "EXTENDS range beyond stated 1872-1876: April 1877 rate is the new end date. date_sort unchanged (1872-04-09). Archive reference still pending.",
+   "merge_instruction": "Apply by ID; EV-0212 and EV-0211 each have two attach entries (merge images/summary, apply EV-0212 title/date extension once). Do not overwrite existing fields other than 'set'. Increment rev and set updated at push."
+  },
+  {
+   "id": "EV-0211",
+   "operation": "attach_images_and_append_summary",
+   "manifest_visit": 2,
+   "manifest_pages": [
+    137,
+    139,
+    141
+   ],
+   "manifest_title": "Stewart survey plan and reference table: Cedfin or Ty Mawr Farm, Llandough (DB/E/1 plan 19)",
+   "current": {
+    "title": "DB/E/1 plan 19 — Cedfin or Ty Mawr Farm, Stewart survey and reference table (1824)",
+    "date_display": "1824",
+    "status": "PARTLY HELD",
+    "holder": "Glamorgan Archives DB/E/1",
+    "summary": null,
+    "rev": 1
+   },
+   "set": {},
+   "append_summary": "Screen photographs held (Leckwith visit 2, pages 137, 139, 141): coloured plan 19 (River Ely, Village of Llandough, Llandough Farm, numbered fields) and reference table headed 'Cedfin or Ty Mawr Farm / John Andrews Tent' with late Thomas Williams and other tenants.",
+   "append_data_images": [
+    {
+     "path": "data/core/files/leckwith-visit2/p137.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p137.png",
+     "visit": 2,
+     "page": 137,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p139.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p139.png",
+     "visit": 2,
+     "page": 139,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p141.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p141.png",
+     "visit": 2,
+     "page": 141,
+     "public": true
+    }
+   ],
+   "held_images": [],
+   "note": "Plan + tenant/reference table images. Volume cover/title/index photographs are the separate EV-0211 visit-3 attach entry.",
+   "merge_instruction": "Apply by ID; EV-0212 and EV-0211 each have two attach entries (merge images/summary, apply EV-0212 title/date extension once). Do not overwrite existing fields other than 'set'. Increment rev and set updated at push."
+  },
+  {
+   "id": "EV-0214",
+   "operation": "attach_images_and_append_summary",
+   "manifest_visit": 2,
+   "manifest_pages": [
+    191,
+    193,
+    195,
+    197,
+    199,
+    201,
+    203,
+    205,
+    207,
+    209,
+    211
+   ],
+   "manifest_title": "Llandough Community Council minutes and accounts, 1987 (incl. Great House Farm right of way)",
+   "current": {
+    "title": "Llandough Community Council minutes, 1987: Great House Farm right of way, VG41, BP’s agents",
+    "date_display": "1987",
+    "status": "HELD",
+    "holder": "Glamorgan Archives (Leckwith photos 2026); reference pending",
+    "summary": null,
+    "rev": 1
+   },
+   "set": {},
+   "append_summary": "Photographs held (Leckwith visit 2, pages 191-211, odd pages): minutes incl. 17 Dec 1987 at Llandough and Leckwith War Memorial Institute; minute 13 'Right of way from Great House Farm to the Swiss Cottages' and minute 14 Corbett Road allotments/stable block (Cooke and Arkwright letter), photographed twice (pages 203/211); accounts page signed 10 Sep 1987.",
+   "append_data_images": [
+    {
+     "path": "data/core/files/leckwith-visit2/p191.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p191.png",
+     "visit": 2,
+     "page": 191,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p193.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p193.png",
+     "visit": 2,
+     "page": 193,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p195.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p195.png",
+     "visit": 2,
+     "page": 195,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p197.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p197.png",
+     "visit": 2,
+     "page": 197,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p199.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p199.png",
+     "visit": 2,
+     "page": 199,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p201.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p201.png",
+     "visit": 2,
+     "page": 201,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p203.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p203.png",
+     "visit": 2,
+     "page": 203,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p205.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p205.png",
+     "visit": 2,
+     "page": 205,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p207.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p207.png",
+     "visit": 2,
+     "page": 207,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p209.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p209.png",
+     "visit": 2,
+     "page": 209,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit2/p211.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit2/p211.png",
+     "visit": 2,
+     "page": 211,
+     "public": true
+    }
+   ],
+   "held_images": [],
+   "note": "Living/recent names in minutes are not transcribed in this summary. Archive reference still pending.",
+   "merge_instruction": "Apply by ID; EV-0212 and EV-0211 each have two attach entries (merge images/summary, apply EV-0212 title/date extension once). Do not overwrite existing fields other than 'set'. Increment rev and set updated at push."
+  },
+  {
+   "id": "EV-2512",
+   "operation": "attach_images_and_append_summary",
+   "manifest_visit": 3,
+   "manifest_pages": [
+    1,
+    7
+   ],
+   "manifest_title": "Leckwith 3rd visit wish-list (research targets list, items 1-11 plus three unnumbered lines)",
+   "current": {
+    "title": "July 1877 counterpart lease wish-list lead, Leckwith archive third visit PDF item 1",
+    "date_display": "wish-list 2026, item July 1877",
+    "status": "catalogued",
+    "holder": null,
+    "summary": "Wish-list not visit report/deed photo. Item1 DBDT July 1877 counterpart lease John Williams, distinct DBDT/1/3 identification unconfirmed, EV-0213 Nov Roath, Mary agreement. PDF workspace/user/files/Leckwith_3rd_visit_5_zk9u.pdf",
+    "rev": 1
+   },
+   "set": {
+    "title": "Leckwith third-visit wish-list, items 1-11: July 1877 counterpart lease lead (item 1) and further research targets"
+   },
+   "append_summary": "Full wish-list now photographed (Leckwith visit 3, pages 001 and 007 lower half): items 1-11 plus three unnumbered lines - (1) DBDT July 1877 counterpart lease to John Williams; (2) D153/4-8 1876 severance; (3) documents/plans/schedule; (4) Bute Estate maps/plans; (5) Bute rent books/rentals; (6) Williams family deeds/agreements; (7) D/DSA 6/1158 Great House Farm 15 Nov 1938; (8) GD/LA/15/255 1938 sale material; (9) DB/E/1-2 Stewart survey; (10) Bute conveyances/deeds/abstracts; (11) D219 manorial leases/agreements; unnumbered DSA/6/701 9 Oct 1924, Kemeys & Kemeys Tynte deeds DKT/7-17, Museum Wales photostat MS 3360/3. Page 007 is composite: upper half is DB/E/1 index leaf 3 (EV-0211), lower half is this list.",
+   "append_data_images": [
+    {
+     "path": "data/core/files/leckwith-visit3/p001.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit3/p001.png",
+     "visit": 3,
+     "page": 1,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit3/p007.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit3/p007.png",
+     "visit": 3,
+     "page": 7,
+     "public": true
+    }
+   ],
+   "held_images": [],
+   "note": "WARNING: items 7 and the unnumbered DSA/6/701 line are Cowbridge Great House sales (KF-25/KF-26), not Llandough-juxta-Penarth; text lines only, no document images. Still a wish-list, NOT a visit report and contains NO 1877 deed photograph. D219 target relates to EV-2513.",
+   "merge_instruction": "Apply by ID; EV-0212 and EV-0211 each have two attach entries (merge images/summary, apply EV-0212 title/date extension once). Do not overwrite existing fields other than 'set'. Increment rev and set updated at push."
+  },
+  {
+   "id": "EV-0211",
+   "operation": "attach_images_and_append_summary",
+   "manifest_visit": 3,
+   "manifest_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "manifest_title": "DB/E/1 — David Stewart, A Survey of the Estates belonging to John Crichton Stuart, Marquess of Bute and Earl of Dumfries, in the County of Glamorgan, 1824: cover, title page, reference mark and index leaves (plans 1-29)",
+   "current": {
+    "title": "DB/E/1 plan 19 — Cedfin or Ty Mawr Farm, Stewart survey and reference table (1824)",
+    "date_display": "1824",
+    "status": "PARTLY HELD",
+    "holder": "Glamorgan Archives DB/E/1",
+    "summary": null,
+    "rev": 1
+   },
+   "set": {},
+   "append_summary": "Volume photographs held (Leckwith visit 3, pages 002-007): leather cover 'MARQUESS OF BUTE'S ESTATES / GLAMORGAN / Mr DAVID STEWART / REPORT / 1824 / PLANS &c'; title page (John Crichton Stuart, Marquess of Bute and Earl of Dumfries, County of Glamorgan, 1824); blank leaf pencilled 'DB/E/1'; index leaves plans 1-29, including 'Landough and Cogan': 19. Cedfin or Ty Mawr Farm, parish Landough [sic]; 20. Landough Farm/Cogan Pill Farm; 21. Corners Well Farm. Plan 19 itself and its tenant table are NOT in the visit-3 PDF (see visit-2 attach).",
+   "append_data_images": [
+    {
+     "path": "data/core/files/leckwith-visit3/p002.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit3/p002.png",
+     "visit": 3,
+     "page": 2,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit3/p003.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit3/p003.png",
+     "visit": 3,
+     "page": 3,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit3/p004.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit3/p004.png",
+     "visit": 3,
+     "page": 4,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit3/p005.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit3/p005.png",
+     "visit": 3,
+     "page": 5,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit3/p006.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit3/p006.png",
+     "visit": 3,
+     "page": 6,
+     "public": true
+    },
+    {
+     "path": "data/core/files/leckwith-visit3/p007.jpg",
+     "source_png": "~/workspace/leckwith-catalogue-ingest/visit3/p007.png",
+     "visit": 3,
+     "page": 7,
+     "public": true
+    }
+   ],
+   "held_images": [],
+   "note": "Index reading is 'Cedfin' (not Gedrick/Gedrych). Cross-link MED-0209 (Canfod description). No duplicate standalone volume record.",
+   "merge_instruction": "Apply by ID; EV-0212 and EV-0211 each have two attach entries (merge images/summary, apply EV-0212 title/date extension once). Do not overwrite existing fields other than 'set'. Increment rev and set updated at push."
+  }
+ ],
+ "image_plan": {
+  "settings": "JPEG quality 82, progressive, optimize, native width retained (994px visit1/3, 911px visit2; no upscaling, no downscale - rate-book/map legibility). Strip EXIF/metadata on conversion.",
+  "cap_bytes_per_batch": 1400000,
+  "cap_note": "1.4MB working cap, safely under 1.5MB per push batch, using exact in-memory JPEG sizes at the stated settings (re-verify after conversion; if a file differs, re-batch before push).",
+  "unique_images": 89,
+  "public_images": 86,
+  "held_images": 3,
+  "source_png_bytes_total": 64993034,
+  "estimated_jpeg_bytes_public_total": 10737069,
+  "batches": [
+   {
+    "batch": "B01",
+    "images": 13,
+    "estimated_jpeg_bytes": 1386555
+   },
+   {
+    "batch": "B02",
+    "images": 11,
+    "estimated_jpeg_bytes": 1324011
+   },
+   {
+    "batch": "B03",
+    "images": 12,
+    "estimated_jpeg_bytes": 1285184
+   },
+   {
+    "batch": "B04",
+    "images": 12,
+    "estimated_jpeg_bytes": 1297959
+   },
+   {
+    "batch": "B05",
+    "images": 9,
+    "estimated_jpeg_bytes": 1237489
+   },
+   {
+    "batch": "B06",
+    "images": 9,
+    "estimated_jpeg_bytes": 1260886
+   },
+   {
+    "batch": "B07",
+    "images": 7,
+    "estimated_jpeg_bytes": 1324179
+   },
+   {
+    "batch": "B08",
+    "images": 11,
+    "estimated_jpeg_bytes": 1378343
+   },
+   {
+    "batch": "B09",
+    "images": 2,
+    "estimated_jpeg_bytes": 242463
+   }
+  ],
+  "held": [
+   {
+    "repo_path": "data/core/files/leckwith-visit1/p011.jpg",
+    "record_ids": "MED-0213",
+    "reason": "HOLD: printed personal/home addresses; redact/crop before public push"
+   },
+   {
+    "repo_path": "data/core/files/leckwith-visit1/p012.jpg",
+    "record_ids": "MED-0213",
+    "reason": "HOLD: printed personal/home addresses; redact/crop before public push"
+   },
+   {
+    "repo_path": "data/core/files/leckwith-visit1/p013.jpg",
+    "record_ids": "MED-0213",
+    "reason": "HOLD: printed personal/home addresses; redact/crop before public push"
+   }
+  ],
+  "shared_pages": [
+   {
+    "source_png": "~/workspace/leckwith-catalogue-ingest/visit1/p003.png",
+    "repo_path": "data/core/files/leckwith-visit1/p003.jpg",
+    "record_ids": "EV-2514;EV-2515"
+   },
+   {
+    "source_png": "~/workspace/leckwith-catalogue-ingest/visit3/p007.png",
+    "repo_path": "data/core/files/leckwith-visit3/p007.jpg",
+    "record_ids": "EV-2512;EV-0211"
+   }
+  ],
+  "excluded": "Kissed Frogs items (13 manifest entries) and the Glamorgan Archives private photography application form (visit 2) are excluded from this catalogue ingest; the form must not be published unredacted.",
+  "conversion_example_pillow": "Image.open(src).convert('RGB').save(dst,'JPEG',quality=82,optimize=True,progressive=True)  # native width; verify dst size, sha256, and that batch total < 1,500,000 bytes before each push"
+ },
+ "image_copy_list": "image-copy-list.csv (same directory): one row per unique source PNG -> repo JPG path, with batch, sizes and sha256.",
+ "gaps": [
+  "data.images is not an existing field in either the core schema or the live catalogue API shape; writer/renderer support (or mapping to media/photo) must be confirmed before push, otherwise images will be stored but not displayed.",
+  "data/core/files/ does not exist in the inspected bucklerfamily-estate checkout; the leckwith-visitN directories must be created at push. Confirm this repo (vs cedwyn-catalogue / D1 lane) is the intended image store - recent staging batches note live publication still needs the Cloudflare/D1 lane.",
+  "MED- ids fail the core-record schema id pattern; if records are pushed via core schema rather than the catalogue API, MED-0213/MED-0217 attach updates need a schema exception/amendment.",
+  "Archive references unconfirmed: EV-2514 (OS extract, none recorded), EV-0212 and EV-0214 (reference pending), EV-2515/EV-2516 reference spelling D/D Xif vs DXJF (cf. MED-0207 DXJF/61/12, MED-0214 DXJF/64/41).",
+  "EV-2516 label-vs-contents check against MED-0207 (DXJF/61/12) and MED-0217 (1842 tithe) still owed; 'copy of Tithe map, 1812?' pencil reading uncertain.",
+  "EV-2514 OS extract undated in photographs; edition/date and parcel overlay not yet established.",
+  "Calendar pages 011-013 held: redaction/crop decision needed; June calendar page duplicated (p008/p009) and council minute duplicated (p203/p211) - both copies retained in copy list, dedupe at push if desired.",
+  "Shared pages: visit1/p003 (EV-2514 top / EV-2515 bottom) and visit3/p007 (EV-2512 lower / EV-0211 upper) are single image files referenced by two records; consider cropped derivatives for clean display.",
+  "ID allocation is provisional against the 2026-12-21 mirror; re-verify EV max live before push."
+ ]
+}
