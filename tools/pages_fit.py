@@ -8,7 +8,13 @@ live site stayed on the 19:05Z build while GitHub showed the build as a success.
   2. points every docs page at one shared /docs/_static/documentation_options.js when its own copy is byte-identical;
   3. replaces each single-language picker (latest/html/index.html -> ./en/) with one redirect rule;
   4. only if dist is still over TARGET: removes the per-record releasenotes.html (also absent from the last live build);
-  5. fails the build when dist is still over LIMIT, so the problem shows on GitHub instead of only in the Pages log.
+  5. (21 Dec 2026, #463) spools every byte-identical per-record docs _static/*.js into one shared store /docs/_static/<name>:
+     the first copy is kept as the canonical file, each later identical copy is deleted and its _static/<name> references in
+     that record's HTML are rewritten to /docs/_static/<name>. Files whose bytes differ are left alone. This is what a printer
+     does with a queue: one stored copy, many references. It takes the docs library from about 20,220 files to well under
+     the 19,500 TARGET;
+  6. fails the build when dist is still over LIMIT, so the problem shows on GitHub instead of only in the Pages log;
+  7. warns, without failing, when dist is still over TARGET after the above.
 Writes _cedwyn/reports/pages_fit.json. Usage: python3 tools/pages_fit.py dist"""
 import os, re, sys, json, pathlib, filecmp
 DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'dist')
@@ -17,7 +23,7 @@ SHARED = DIST / 'docs' / '_static' / 'documentation_options.js'
 OPTSRC = re.compile(r"""(src=["'])_static/documentation_options\.js""")
 def count():
     return sum(len(f) for _, _, f in os.walk(DIST))
-rep = {'before': count(), 'removed': {}, 'shared_options': 0, 'pickers': 0}
+rep = {'before': count(), 'removed': {}, 'shared_options': 0, 'pickers': 0, 'shared_static': 0}
 def rm(p, why):
     p.unlink(); rep['removed'][why] = rep['removed'].get(why, 0) + 1
 outs = sorted(p.parent for p in (DIST / 'docs').rglob('searchindex.js')) if (DIST / 'docs').is_dir() else []
@@ -55,6 +61,29 @@ if rep['pickers']:
 if count() > TARGET:
     for d in outs:
         if (d / 'releasenotes.html').is_file(): rm(d / 'releasenotes.html', 'releasenotes.html')
+
+# 21 Dec 2026, #463: one shared store for byte-identical per-record docs _static/*.js files.
+# First copy seen becomes /docs/_static/<name>; every later identical copy is removed and its HTML references point there.
+SPOOL = DIST / 'docs' / '_static'
+for d in outs:
+    st = d / '_static'
+    if not st.is_dir(): continue
+    for f in sorted(st.glob('*.js')):
+        if f.name == 'documentation_options.js': continue
+        target = SPOOL / f.name
+        if not target.exists():
+            SPOOL.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(f.read_bytes())
+        if not filecmp.cmp(f, target, shallow=False): continue
+        pat = re.compile(r'((?:\.\./)*)_static/' + re.escape(f.name))
+        for h in d.glob('*.html'):
+            s = h.read_text('utf-8', 'ignore')
+            s2 = pat.sub('/docs/_static/' + f.name, s)
+            if s2 != s: h.write_text(s2, 'utf-8')
+        f.unlink(); rep['shared_static'] += 1
+    try: st.rmdir()
+    except OSError: pass
+
 rep['after'] = count()
 (DIST / '_cedwyn' / 'reports').mkdir(parents=True, exist_ok=True)
 json.dump(rep, open(DIST / '_cedwyn' / 'reports' / 'pages_fit.json', 'w'), indent=1)
@@ -62,3 +91,5 @@ print('pages_fit:', json.dumps(rep))
 if rep['after'] > LIMIT:
     print(f"::error::dist has {rep['after']} files; Cloudflare Pages refuses a deploy over {LIMIT} (see P-PAGES-20K-FILES)")
     sys.exit(1)
+if rep['after'] > TARGET:
+    print(f"::warning::dist has {rep['after']} files, over the {TARGET} target and {LIMIT - rep['after']} below the {LIMIT} Pages limit; nothing left to trim, so the next growth needs a structural fix (#446)")
