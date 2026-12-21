@@ -19,12 +19,13 @@ Writes _cedwyn/reports/pages_fit.json. Usage: python3 tools/pages_fit.py dist"""
 import os, re, sys, json, pathlib, filecmp, shutil
 DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'dist')
 LIMIT, TARGET = 20000, 19500
+SPOOL_TARGET = 19900  # #478: spool only to stay under LIMIT; spooling to TARGET dropped ~500 live Docs pages
 SPOOL = DIST.parent / '_pages_spool'
 SHARED = DIST / 'docs' / '_static' / 'documentation_options.js'
 OPTSRC = re.compile(r"""(src=["'])_static/documentation_options\.js""")
 def count():
     return sum(len(f) for _, _, f in os.walk(DIST))
-rep = {'before': count(), 'removed': {}, 'shared_options': 0, 'pickers': 0, 'shared_static': 0, 'spooled_files': 0}
+rep = {'before': count(), 'removed': {}, 'shared_options': 0, 'pickers': 0, 'shared_static': 0, 'spooled_files': 0, 'spooled_by_ext': {}}
 def rm(p, why):
     p.unlink(); rep['removed'][why] = rep['removed'].get(why, 0) + 1
 outs = sorted(p.parent for p in (DIST / 'docs').rglob('searchindex.js')) if (DIST / 'docs').is_dir() else []
@@ -84,22 +85,28 @@ for d in outs:
     try: st.rmdir()
     except OSError: pass
 
-# 21 Dec 2026, #463: spool the least recently changed docs files off the deploy until dist is at or under TARGET.
+# 21 Dec 2026, #478 (supersedes #463 spool): fix forward, no rollback. Spool only enough to stay
+# under LIMIT (SPOOL_TARGET), media/filetype first (video/pdf/images/audio/fonts -> split repos),
+# NEVER spool .html/.json content pages. If still over LIMIT, build fails rather than dropping pages.
+MEDIA = {'.mp4','.webm','.mov','.mp3','.wav','.ogg','.pdf','.jpg','.jpeg','.png','.webp','.gif','.svg','.avif','.woff','.woff2','.ttf','.otf'}
 n = count()
-if n > TARGET and (DIST / 'docs').is_dir():
+if n > SPOOL_TARGET:
     cand = []
-    for root, _, files in os.walk(DIST / 'docs'):
+    for root, _, files in os.walk(DIST):
         for name in files:
             p = pathlib.Path(root) / name
-            try: cand.append((p.stat().st_mtime, str(p), p))
+            if p.suffix.lower() in ('.html', '.json'): continue
+            pri = 0 if p.suffix.lower() in MEDIA else 1
+            try: cand.append((pri, p.stat().st_mtime, str(p), p))
             except OSError: pass
     cand.sort()
-    for _, _, p in cand:
-        if n <= TARGET: break
+    for _, _, _, p in cand:
+        if n <= SPOOL_TARGET: break
         dest = SPOOL / p.relative_to(DIST)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(p), str(dest))
         n -= 1; rep['spooled_files'] += 1
+        e = p.suffix.lower() or '(none)'; rep['spooled_by_ext'][e] = rep['spooled_by_ext'].get(e, 0) + 1
 
 rep['after'] = count()
 (DIST / '_cedwyn' / 'reports').mkdir(parents=True, exist_ok=True)
