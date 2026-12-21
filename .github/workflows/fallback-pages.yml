@@ -1,0 +1,45 @@
+name: fallback-pages
+
+# Publishes the small static emergency front door in fallback/ to GitHub Pages.
+# Independent of Cloudflare: no Cloudflare token, no Worker, no production request.
+# One-time prerequisite: repository Settings -> Pages -> Source = GitHub Actions.
+# Issue #446. Does not touch the site branch, DNS or the main build.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "fallback/**"
+      - ".github/workflows/fallback-pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: fallback-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy fallback to GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out fallback only
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: fallback
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload fallback artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: fallback
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
