@@ -673,3 +673,9 @@ _redirect_file.write_text('\n'.join(_redirect_static + _redirect_dynamic) + '\n'
 print('redirect quota:', len(_redirect_dynamic), '/100 dynamic;', len(_redirect_static), '/2000 static')
 assert len(_redirect_dynamic) <= 100, 'Cloudflare Pages dynamic redirect quota exceeded after all route additions'
 assert len(_redirect_static) <= 2000, 'Cloudflare Pages static redirect quota exceeded after all route additions'
+# Owner 21 Dec 2026: true coming-soon slots show 3s countdown + reverse loading bar, then Records.
+try:
+    import coming_soon as _cs_redirect
+    _cs_redirect.redirect_placeholders(DIST)
+except Exception as _e:
+    print('coming-soon redirect failed:', _e)
