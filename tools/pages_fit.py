@@ -9,6 +9,8 @@ live site stayed on the 19:05Z build while GitHub showed the build as a success.
   3. replaces each single-language picker (latest/html/index.html -> ./en/) with one redirect rule;
   4. only if dist is still over TARGET: removes the per-record releasenotes.html (also absent from the last live build);
   5. fails the build when dist is still over LIMIT, so the problem shows on GitHub instead of only in the Pages log.
+  6. (20 Dec 2026, #446) warns, without failing, when dist is still over TARGET after step 4, because the last build
+     had 19,729 files (271 below LIMIT) and trimming has no more to remove.
 Writes _cedwyn/reports/pages_fit.json. Usage: python3 tools/pages_fit.py dist"""
 import os, re, sys, json, pathlib, filecmp
 DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'dist')
@@ -62,3 +64,5 @@ print('pages_fit:', json.dumps(rep))
 if rep['after'] > LIMIT:
     print(f"::error::dist has {rep['after']} files; Cloudflare Pages refuses a deploy over {LIMIT} (see P-PAGES-20K-FILES)")
     sys.exit(1)
+if rep['after'] > TARGET:
+    print(f"::warning::dist has {rep['after']} files, over the {TARGET} target and {LIMIT - rep['after']} below the {LIMIT} Pages limit; nothing left to trim, so the next growth needs a structural fix (#446)")
