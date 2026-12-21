@@ -1,6 +1,6 @@
 {
   "schema": "cedwyn-core/0.1.0",
-  "note": "Cedwyn estate parcels: one catalogue UID record per parcel in the working A/A1/A2/B/C model (data/parcel-stories.json, corrected 25 Nov 2026). Parcel A is the manor house parcel and centre. The c.1841 tithe 36 plots (EV-0215) and the provisional webapp slots are different mapping systems, not reconciled plot by plot; no tithe-plot records are invented here. links[] are the citations linked at the foot of each parcel record (core_links, rel=cites/part_of/contains/related_parcel). Added 19 December 2026: CE-2026-0143 (London Gazette 18 Nov 1884 railway notice, no parcel crossed) linked to all five parcel records as related_parcel. Added 21 December 2026: PL-0002 carries a provisional cross-reference to the north-western mapped feature numbered 16 on a user-supplied Leckwith map, proposed by the user as a candidate for historic Coed Sion Hywel / Coed John-Hywel using the River Ely as the geographic reference. This map number is not an 1841 tithe plot number or a webapp slot; the identification and relationship to A1 remain unverified.",
+  "note": "Cedwyn estate parcels: one catalogue UID record per parcel in the working A/A1/A2/B/C model (data/parcel-stories.json, corrected 25 Nov 2026). Parcel A is the manor house parcel and centre. The c.1841 tithe 36 plots (EV-0215) and the provisional webapp slots are different mapping systems, not reconciled plot by plot; no tithe-plot records are invented here. links[] are the citations linked at the foot of each parcel record (core_links, rel=cites/part_of/contains/related_parcel). Added 19 December 2026: CE-2026-0143 (London Gazette 18 Nov 1884 railway notice, no parcel crossed) linked to all five parcel records as related_parcel. Added 21 December 2026: PL-0002 carries a provisional cross-reference to the north-western mapped feature numbered 16 on a user-supplied Leckwith map, proposed by the user as a candidate for historic Coed Sion Hywel / Coed John-Hywel using the River Ely as the geographic reference. This map number is not an 1841 tithe plot number or a webapp slot; the identification and relationship to A1 remain unverified. Added 21 December 2026: PL-0006 separately records the western Coed Sion Hywel woodland beyond map parcel 16. The user asserts this western woodland is part of the family's land/claim too, despite extending beyond the 1924 Cedwyn Estate map depiction. This is recorded as an asserted family position, not proven title; it must not be excluded solely by the 1924 map boundary or merged into parcel 16 pending mapping and title research.",
   "updated": "2026-12-21",
   "records": [
     {
@@ -41,14 +41,14 @@
       "aliases": [
         "parcel-a1"
       ],
-      "description": "A1 is the northern woodland within Parcel A (PL-0001). The family's corrected reconstruction is that this woodland was physically taken on 4 July 1955 (EV-0032, EV-0034), although the asserted legal scope of Order 14 was Parcel B only; the physical taking must not be confused with the land legally covered by the order. Later woodland title history runs through the 1961 deed (EV-0040) and title WA735527 (EV-0169), the transfer to Forest of Cardiff (EV-0136), and the part sale to Goldsworthy Homes (EV-0139, EV-0217). The original 1955 order, warrant, execution return and 1961 woodland deed remain to be compared. A separate user-supplied Leckwith map (received 21 December 2026; base-map provenance not established) shows a north-western feature numbered 16. The user's provisional identification, using the River Ely as the eastern geographic reference, is that this feature may be historic Coed Sion Hywel / Coed John-Hywel. This is a candidate name-to-map match only: the map's number 16 is not established as an 1841 tithe plot number, a webapp slot, or the same boundary as Parcel A1. Do not merge the candidate with A1 or title WA735527 until the map is georeferenced and compared with the historic place-name grid reference ST 16006 73647 and source title plans.",
+      "description": "A1 is the northern woodland within Parcel A (PL-0001). The family's corrected reconstruction is that this woodland was physically taken on 4 July 1955 (EV-0032, EV-0034), although the asserted legal scope of Order 14 was Parcel B only; the physical taking must not be confused with the land legally covered by the order. Later woodland title history runs through the 1961 deed (EV-0040) and title WA735527 (EV-0169), the transfer to Forest of Cardiff (EV-0136), and the part sale to Goldsworthy Homes (EV-0139, EV-0217). The original 1955 order, warrant, execution return and 1961 woodland deed remain to be compared. A separate user-supplied Leckwith map (received 21 December 2026; base-map provenance not established) shows a north-western feature numbered 16. The user's provisional identification, using the River Ely as the eastern geographic reference, is that this feature may be historic Coed Sion Hywel / Coed John-Hywel. This is a candidate name-to-map match only: the map's number 16 is not established as an 1841 tithe plot number, a webapp slot, or the same boundary as Parcel A1. Do not merge the candidate with A1 or title WA735527 until the map is georeferenced and compared with the historic place-name grid reference ST 16006 73647 and source title plans. The user also expressly asserts that the Coed Sion Hywel woodland immediately west of mapped parcel 16 is part of the family's land/claim as well. This western area is to be recorded separately from the parcel-16 candidate and is understood by the user to extend beyond the boundary shown on the 1924 Cedwyn Estate map. Record this as the family's asserted historical/ownership position, not as a proven registered-title conclusion. The 1924 map's omission or boundary does not, by itself, determine ownership; investigate earlier/later conveyances, manorial and estate records, boundary evidence and title plans. The precise western extent and its relationship to the historic place-name reference ST 16006 73647 remain to be mapped.",
       "scope": {
         "disposition": "in_scope"
       },
       "page": "/parcels/",
       "public": true,
       "updated": "2026-12-21",
-      "rev": 2,
+      "rev": 3,
       "parcel_model_id": "A1",
       "parent_parcel": "PL-0001",
       "links": [
@@ -151,6 +151,30 @@
         "EV-0263",
         "EV-0032",
         "EV-0034"
+      ]
+    },
+    {
+      "id": "PL-0006",
+      "kind": "place",
+      "title": "Coed Sion Hywel — western woodland beyond mapped parcel 16",
+      "aliases": [
+        "coed-sion-hywel-west",
+        "coed-john-hywel-west",
+        "western-coed-sion-hywel"
+      ],
+      "description": "Separate provisional record for the Coed Sion Hywel woodland immediately west of the area identified by the user as map parcel 16 on the supplied Leckwith map. The user expressly asserts that this western woodland is part of the family's land/claim too, notwithstanding that it extends beyond the boundary depicted on the 1924 Cedwyn Estate map. This is the family's asserted historical/ownership position and a research proposition, not a proven registered-title conclusion. Do not omit it merely because it falls outside the 1924 map depiction, and do not silently merge it into parcel 16 or PL-0002. Establish its precise extent by georeferencing the historic Coed-Sion-Hywel / Coed John-Hywel place-name evidence (including ST 16006 73647), historic OS mapping, estate/manorial records, conveyances, title plans and boundary evidence. Keep distinct from the separately named woodland near Dyffryn / St Nicholas.",
+      "scope": {
+        "disposition": "in_scope"
+      },
+      "page": "/parcels/",
+      "public": true,
+      "updated": "2026-12-21",
+      "rev": 1,
+      "parcel_model_id": "COED-SION-HYWEL-WEST",
+      "parent_parcel": null,
+      "links": [
+        "PL-0002",
+        "EV-0215"
       ]
     }
   ]
