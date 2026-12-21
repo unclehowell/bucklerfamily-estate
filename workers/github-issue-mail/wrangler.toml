@@ -1,0 +1,14 @@
+name = "github-issue-mail"
+main = "worker.js"
+compatibility_date = "2026-12-21"
+workers_dev = false
+
+routes = [
+  { pattern = "bucklerfamily.estate/api/github-issue-mail", zone_name = "bucklerfamily.estate" }
+]
+
+# Secrets are set in Cloudflare, never in this file:
+#   GH_WEBHOOK_SECRET  - shared secret also entered on each GitHub repo webhook
+#   RESEND_API_KEY     - Resend API key for the verified bucklerfamily.estate domain
+# Sender research@bucklerfamily.estate must be allowed on the verified Resend domain
+# (DKIM + SPF records published in Cloudflare DNS).
