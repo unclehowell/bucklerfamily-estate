@@ -3,7 +3,7 @@
 <head><script src="/_cedwyn/runtime.js?v=18" data-theme="patagonia"></script><link rel="alternate" type="application/rss+xml" title="Cedwyn blog (RSS)" href="/blog/rss.xml"><link rel="alternate" type="application/atom+xml" title="Cedwyn blog (Atom)" href="/blog/atom.xml"><link rel="alternate" type="application/feed+json" title="Cedwyn blog (JSON Feed)" href="/blog/feed.json">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Great House Farm II · Puerto Madryn, Patagonia · Cedwyn Estate</title>
+<title>Cedwyn Park in Argentina · Puerto Madryn, Patagonia · Cedwyn Estate</title>
 <meta name="description" content="The planned Great House Farm II museum and landscape in Patagonia: the Tŷ Mawr story, concept masterplan, visitor experience, land reconnaissance and philanthropic funding.">
 <link rel="canonical" href="https://cedwyn.bucklerfamily.estate/patagonia/">
 
@@ -108,6 +108,68 @@ body img:not([data-no-pencil]){filter:url(#patagonia-pencil) sepia(.10) contrast
 <span class="soon">Digital project live · physical site at feasibility stage</span>
 <div class="btns"><a class="btn solid" href="#enquire">Register interest</a></div>
 <div class="status-grid" aria-label="Project status"><div class="status-item"><b>Digital experience</b><span>Website and planning in development</span></div><div class="status-item"><b>Land</b><span>South of Puerto Madryn is a search area, not a selected site</span></div><div class="status-item"><b>Design</b><span>Concept stage; no approved plans</span></div><div class="status-item"><b>Opening</b><span>No date set</span></div></div></div></header>
+<section class="s" id="cedwyn-park"><div class="wrap" style="max-width:1100px">
+<p class="eyebrow"><a class="cw-n" href="/nomenclature/c/great-house-farm/" data-n="tymawr" data-tip="Cedwyn — The name this site uses for the wider historic estate around Tŷ Mawr; the record spellings are Cedfin (1824) and Cydfin." aria-haspopup="dialog">Cedwyn</a> Park · Argentina</p>
+<h2 id="cp-title">Cedwyn Park in Argentina</h2>
+<p id="cp-lede">The whole <a class="cw-n" href="/nomenclature/c/great-house-farm/" data-n="tymawr" data-tip="Cedwyn — The name this site uses for the wider historic estate around Tŷ Mawr; the record spellings are Cedfin (1824) and Cydfin." aria-haspopup="dialog">Cedwyn</a> estate and <a class="cw-n" href="/nomenclature/c/great-house-farm/" data-n="tymawr" data-tip="Tŷ Mawr — Welsh for “Great House”: the name Cedwyn uses for the former manorial house at Llandough." aria-haspopup="dialog">Tŷ Mawr</a> farm in former glory — 129 acres of woodland and green grass, flat, no contour lines — placed south of Puerto Madryn.</p>
+<div style="display:flex;gap:8px;margin:14px 0" role="group" aria-label="Language">
+<button class="btn" data-cplang="en">English</button><button class="btn" data-cplang="cy">Cymraeg</button><button class="btn" data-cplang="es">Español</button></div>
+<div id="cp-gauges" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0"></div>
+<canvas id="cp-map" width="1040" height="640" style="width:100%;height:auto;background:#79a85b;border:1px solid #ffffff33" aria-label="Cedwyn Park 3D map: 129 acre estate, woodland, fields, farmhouse, ideal spot and chosen site"></canvas>
+<p class="muted" id="cp-note" style="margin-top:12px"></p>
+<dialog id="cp-modal" style="max-width:520px;background:#111;color:#fff;border:1px solid #f2c94c;padding:24px"><h3 id="cp-mt"></h3><p id="cp-md"></p><button class="btn" onclick="document.getElementById('cp-modal').close">Close</button></dialog>
+</div></section>
+<script>
+(function(){
+var T={
+en:{title:"Cedwyn Park in Argentina",lede:"The whole Cedwyn estate and Tŷ Mawr farm in former glory — 129 acres of woodland and green grass, flat, no contour lines — placed south of Puerto Madryn.",
+note:"Ideal spot marked ★: same distance from Puerto Madryn (3.49 km) and the coast (2.34 km) as Tŷ Mawr from Cardiff and the Welsh coast — but 70 existing buildings stand inside the estate footprint there. So the park moves 400 m inland (west) and 600 m south to clear land: 0 buildings inside, nearest building 92 m clear, 3.90 km from the city centre and about 2.80 km from the coast. Chosen centre −42.799765, −65.020787. Building check from Microsoft/OSM footprints held in the Argentina 3D data; land title, zoning and services still to confirm locally. Tehuelche/Mapuche ground: the park tells that story too.",
+g:[["129","acres","The entire Cedwyn estate and farm, former glory, one footprint 850 × 615 m."],
+["3.49 km","ideal to city","Tŷ Mawr to Cardiff centre is 3.49 km; the ideal spot is the same from Puerto Madryn centre."],
+["2.34 km","ideal to coast","Tŷ Mawr to the Welsh coast is 2.34 km; the ideal spot is the same from the Chubut coast."],
+["70 → 0","buildings in footprint","70 existing buildings inside the footprint at the ideal spot; none at the chosen site inland and south."],
+["3.90 km","chosen to city","Chosen centre −42.799765, −65.020787, about 2.80 km from the coast."]]},
+cy:{title:"Parc Cedwyn yn Ariannin",lede:"Ystâd Cedwyn gyfan a fferm Tŷ Mawr yn ei gogoniant — 129 erw o goetir a glaswellt gwyrdd, yn wastad, heb linellau cyfuchlin — i'r de o Puerto Madryn.",
+note:"Man delfrydol ★: yr un pellter o Puerto Madryn (3.49 km) a'r arfordir (2.34 km) â Tŷ Mawr o Gaerdydd a'r arfordir — ond mae 70 adeilad yno. Symudir 400 m i'r gorllewin a 600 m i'r de i dir clir: 0 adeilad, 3.90 km o ganol y ddinas, tua 2.80 km o'r arfordir. Canol −42.799765, −65.020787.",
+g:[["129","erw","Ystâd a fferm Cedwyn gyfan, 850 × 615 m."],["3.49 km","delfrydol i'r ddinas","Yr un pellter â Tŷ Mawr i Gaerdydd."],["2.34 km","delfrydol i'r arfordir","Yr un pellter â Tŷ Mawr i'r arfordir."],["70 → 0","adeiladau","70 yn y man delfrydol; dim yn y safle a ddewiswyd."],["3.90 km","dewiswyd i'r ddinas","Tua 2.80 km o'r arfordir."]]},
+es:{title:"Cedwyn Park en Argentina",lede:"Toda la finca Cedwyn y la granja Tŷ Mawr en su antiguo esplendor — 129 acres de bosque y pasto verde, llano, sin curvas de nivel — al sur de Puerto Madryn.",
+note:"Punto ideal ★: misma distancia de Puerto Madryn (3,49 km) y de la costa (2,34 km) que Tŷ Mawr de Cardiff y la costa galesa — pero hay 70 edificios allí. El parque se mueve 400 m al oeste y 600 m al sur a tierra libre: 0 edificios, 3,90 km del centro y unos 2,80 km de la costa. Centro −42.799765, −65.020787.",
+g:[["129","acres","Toda la finca y granja Cedwyn, 850 × 615 m."],["3,49 km","ideal a la ciudad","Igual que Tŷ Mawr a Cardiff."],["2,34 km","ideal a la costa","Igual que Tŷ Mawr a la costa."],["70 → 0","edificios","70 en el punto ideal; ninguno en el sitio elegido."],["3,90 km","elegido a la ciudad","Unos 2,80 km de la costa."]]}
+};
+function setLang(l){var t=T[l]||T.en;document.getElementById('cp-title').textContent=t.title;document.getElementById('cp-lede').textContent=t.lede;document.getElementById('cp-note').textContent=t.note;
+var g=document.getElementById('cp-gauges');g.innerHTML='';
+t.g.forEach(function(x){var b=document.createElement('button');b.className='btn';b.style.cssText='flex-direction:column;gap:4px;padding:16px 8px;height:auto;text-transform:none;letter-spacing:0';
+b.innerHTML='<span style="font-size:26px;color:#f2c94c">'+x[0]+'</span><span>'+x[1]+'</span>';
+b.onclick=function(){document.getElementById('cp-mt').textContent=x[0]+' '+x[1];document.getElementById('cp-md').textContent=x[2];document.getElementById('cp-modal').showModal();};g.appendChild(b);});}
+document.querySelectorAll('[data-cplang]').forEach(function(b){b.onclick=function(){setLang(b.dataset.cplang);};});
+setLang((navigator.language||'en').slice(0,2)==='es'?'es':'en');
+var c=document.getElementById('cp-map'),x=c.getContext('2d');
+function iso(u,v){return [520+(u-v)*0.62,120+(u+v)*0.31];}
+function poly(pts,fill){x.beginPath();pts.forEach(function(p,i){var q=iso(p[0],p[1]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);});x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle='#ffffff55';x.stroke();}
+x.fillStyle='#8fbf6a';x.fillRect(0,0,1040,640);
+poly([[-425,-308],[425,-308],[425,308],[-425,308]],'#6fa84f');
+var cols=['#7cb45a','#93c46d','#5f9c46','#a4cc7d','#74ae52','#86ba63'];
+for(var i=0;i<6;i++){var u0=-425+i*142;poly([[u0,-308],[u0+142,-308],[u0+142,308],[u0,308]],cols[i]);}
+function tree(u,v,s){var q=iso(u,v);x.fillStyle='#5a4632';x.fillRect(q[0]-2,q[1]-8*s,4,10*s);x.fillStyle='#2e6b34';x.beginPath();x.arc(q[0],q[1]-16*s,13*s,0,7);x.fill();x.fillStyle='#3d8544';x.beginPath();x.arc(q[0]-7*s,q[1]-10*s,9*s,0,7);x.fill();}
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+for(var i=0;i<260;i++){var u=-420+rnd()*840,v=-300+rnd()*600;if(Math.abs(u)<150&&Math.abs(v)<110)continue;if(i%3)continue;tree(u,v,.7+rnd()*.7);}
+for(var i=0;i<90;i++){tree(-420+rnd()*840,-300+rnd()*70,.8+rnd()*.6);tree(-420+rnd()*840,230+rnd()*70,.8+rnd()*.6);}
+function building(u,v,w,d,h,roof){var a=iso(u-w/2,v-d/2),b=iso(u+w/2,v-d/2),cc=iso(u+w/2,v+d/2),dd=iso(u-w/2,v+d/2);
+x.fillStyle='#e8e0cc';x.beginPath();x.moveTo(dd[0],dd[1]);x.lineTo(cc[0],cc[1]);x.lineTo(cc[0],cc[1]-h);x.lineTo(dd[0],dd[1]-h);x.closePath();x.fill();
+x.fillStyle='#cfc4a8';x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(cc[0],cc[1]);x.lineTo(cc[0],cc[1]-h);x.lineTo(b[0],b[1]-h);x.closePath();x.fill();
+x.fillStyle=roof;x.beginPath();x.moveTo(a[0],a[1]-h);x.lineTo(b[0],b[1]-h);x.lineTo(cc[0],cc[1]-h);x.lineTo(dd[0],dd[1]-h);x.closePath();x.fill();}
+building(0,0,120,55,46,'#6b4a35');building(-130,60,90,40,30,'#7a5a40');building(130,70,100,42,32,'#7a5a40');building(60,-90,70,36,26,'#6b4a35');
+x.fillStyle='#fff';x.font='600 22px Barlow,Arial';x.textAlign='center';x.fillText('Tŷ Mawr · Cedwyn Park',520,300);
+x.font='16px Barlow,Arial';x.fillText('129 acres · woodland & green grass · flat',520,326);
+x.fillStyle='rgba(10,30,45,.82)';x.fillRect(742,18,280,210);x.strokeStyle='#f2c94c';x.strokeRect(742,18,280,210);
+x.fillStyle='#7ec8e3';x.fillRect(952,18,70,210);x.fillStyle='#fff';x.font='13px Arial';x.fillText('coast',987,40);
+function dot(px,py,col,label){x.fillStyle=col;x.beginPath();x.arc(px,py,6,0,7);x.fill();x.fillStyle='#fff';x.textAlign='left';x.fillText(label,px+10,py+4);}
+dot(880,62,'#fff','Puerto Madryn');dot(905,132,'#f2c94c','★ ideal (70 buildings)');dot(872,168,'#7CFC00','Cedwyn Park (0)');
+x.strokeStyle='#f2c94c';x.setLineDash([5,4]);x.beginPath();x.moveTo(905,132);x.lineTo(872,168);x.stroke();x.setLineDash([]);
+x.fillStyle='#fff';x.fillText('400 m inland · 600 m south',762,214);
+x.textAlign='left';x.font='15px Arial';x.fillText('N ↑',24,36);
+})();
+</script>
 <section class="s" id="visitor-experience"><div class="wrap">
 <p class="eyebrow">Visitor experience</p>
 <h2>The house is the beginning, not the whole visit</h2>
