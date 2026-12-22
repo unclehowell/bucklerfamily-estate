@@ -157,6 +157,7 @@ Recovery: the two-tour splash was restored to `site/index.html`, with the exact 
 
 Preventive controls now in the source:
 - `build-cedwyn` snapshots the `site` branch head before generation. If a scoped publisher advances `site` while the full build is running, the full publisher refuses to replace it.
+- A separate cancellation workflow compares source ancestry and cancels older queued/running full builds when a newer site-source revision arrives. The full build itself also cancels superseded runs, so an obsolete build cannot sit in front of the current one.
 - Immediately before publishing, the full build checks that its source SHA is still the current `main` tip and that the `site` branch still equals the recorded starting SHA.
 - The generated splash is mandatory: render failure fails the build rather than preserving an older homepage.
 - `tools/check_splash.py` is run late in the generator, after root-file assembly. It requires both exact card labels, both 3D routes, the burger/drawer controls and exactly the 71 IDs in the canonical theme registry.
