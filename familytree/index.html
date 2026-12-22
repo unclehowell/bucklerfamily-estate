@@ -115,6 +115,7 @@ function lk(x){return x.link&&x.link!=="solid"?' <span class="lk">'+(x.link==="f
 function open(id){var p=BY[id];if(!p)return;var h="<h3>"+esc(p.name)+"</h3><p><strong>"+esc(p.dates||"")+"</strong></p>";
  if(p.place)h+="<p class=\"pl\">"+esc(p.place)+"</p>";
  if(p.summary)h+="<p>"+esc(p.summary)+"</p>";
+ if(id==="LV-0004")h+='<p class="pl"><strong>Next in the family’s stated succession order.</strong> William (Billy) Buckler’s eldest son. This is a record of the family’s stated order, not a legal determination of title or land ownership.</p>';
  var par=(p.parents||[]).filter(function(x){return BY[x.id];});
  if(par.length)h+="<h4>Parents</h4><ul>"+par.map(function(x){return"<li>"+who(x.id)+lk(x)+basis(x)+"</li>";}).join("")+"</ul>";
  var sps=(p.spouses||(p.spouse?[p.spouse]:[])).filter(function(x){return BY[x.id];});if(sps.length)h+="<h4>Married</h4><ul>"+sps.map(function(x){return"<li>"+who(x.id)+lk(x)+basis(x)+"</li>";}).join("")+"</ul>";
