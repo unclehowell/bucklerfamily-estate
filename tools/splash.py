@@ -36,7 +36,7 @@ body[data-cedwyn-page="landing"] #cedwyn-guestbook{display:none!important}
 @media(max-width:540px){body[data-cedwyn-page="landing"] .hv-tiles{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.sp-drawer[open]{animation:none}}
 """
-JS = ("<script>(function(){var d=document.getElementById('sp-menu'),o=document.querySelector('.sp-burger');"
+JS = ("<script id="approved-minimal-splash-js">(function(){var d=document.getElementById('sp-menu'),o=document.querySelector('.sp-burger');"
       "o.addEventListener('click',function(){d.showModal()});d.querySelector('.sp-close').addEventListener('click',function(){d.close()});"
       "d.addEventListener('click',function(e){if(e.target===d)d.close()})})();</script>")
 
@@ -70,5 +70,11 @@ def run(dist):
     page = pathlib.Path(dist) / 'index.html'
     text, n = re.subn(r'<main class="wrap hv".*?</main>', lambda m: main, page.read_text(encoding='utf-8'), count=1, flags=re.S)
     assert n == 1, 'splash: landing <main> not found'
-    page.write_text(text.replace('</head>', f'<style>{CSS}</style></head>', 1), encoding='utf-8')
+    # The focused publisher runs against the existing site branch. Remove its previous
+    # CSS/JS before inserting canonical copies so repeated runs remain idempotent.
+    text = re.sub(r'<style\b[^>]*>.*?\.sp-burger.*?</style>', '', text, flags=re.S)
+    text = re.sub(r'<script\b[^>]*>.*?getElementById\([\'"]sp-menu[\'"]\).*?</script>', '', text, flags=re.S)
+    text = text.replace('</head>', f'<style id="approved-minimal-splash">{CSS}</style></head>', 1)
+    text = text.replace('</body>', JS + '</body>', 1)
+    page.write_text(text, encoding='utf-8')
     print('splash ok')
