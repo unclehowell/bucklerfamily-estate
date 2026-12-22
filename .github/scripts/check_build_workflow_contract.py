@@ -34,11 +34,15 @@ need(has(r"^concurrency:\s*\n\s+group: build-cedwyn-story-image-refresh\s*\n\s+c
      "production build serialization must remain enabled")
 need(has(r"^  publish:\s*$", BUILD), "production publisher job is missing")
 publisher = BUILD[BUILD.index("  publish:"):]
-need("needs: build_site" in publisher, "publisher must depend on the generated-site job")
+need("needs: [build_site, snapshot_site]" in publisher, "publisher must depend on the generated-site job and its starting site-branch snapshot")
 need(has(r"^\s+permissions:\s*\n\s+contents:\s*write", publisher), "only the publisher job may receive contents: write")
 need("actions/download-artifact@" in publisher, "publisher must download the generated artifact")
 need("name: cedwyn-site-dist" in publisher, "publisher and generator artifact names must match")
 need("git push origin site" in publisher, "publisher must publish the generated site branch")
+need("snapshot_site:" in BUILD and "site_sha:" in BUILD, "full build must snapshot the production branch before generation")
+need("EXPECTED_SITE_SHA" in publisher and "CURRENT_SITE_SHA" in publisher, "full publisher must reject a site branch changed during generation")
+need("REMOTE_MAIN" in publisher and "GITHUB_SHA" in publisher, "full publisher must reject a stale main-source artifact")
+need("python3 tools/check_splash.py dist" in CORE, "generated site must pass the protected splash and 71-webapp guard")
 need("git push origin main" in publisher, "publisher must write the build reports")
 need("inputs.dry_run != true" in publisher, "dry_run must suppress production publishing")
 
