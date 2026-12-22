@@ -12,6 +12,7 @@ on:
       - ".github/workflows/build.yml"
       - ".github/workflows/site-build-core.yml"
       - ".github/scripts/check_build_workflow_contract.py"
+      - ".github/workflows/cancel-superseded-builds.yml"
       - "docs/ops/**"
   repository_dispatch:
     types: [split-repo-deploy]
@@ -32,11 +33,12 @@ jobs:
             const { owner, repo } = context.repo;
             const current = context.sha;
             for (const status of ["queued", "in_progress"]) {
-              const { data } = await github.rest.actions.listWorkflowRuns({
-                owner, repo, workflow_id: "build.yml", status, per_page: 100
+              const { data } = await github.rest.actions.listWorkflowRunsForRepo({
+                owner, repo, status, per_page: 100
               });
-              for (const run of data.workflow_runs) {
+              for (const run of data.workflow_runs.filter(item => item.name === "build-cedwyn")) {
                 if (run.head_sha === current) continue;
+                core.info(`Checking full build ${run.id} from ${run.head_sha.slice(0, 7)} against ${current.slice(0, 7)}.`);
                 try {
                   const comparison = await github.request(
                     "GET /repos/{owner}/{repo}/compare/{basehead}",
