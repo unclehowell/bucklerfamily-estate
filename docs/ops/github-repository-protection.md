@@ -43,7 +43,7 @@ GitHub's **Settings → General → Pull Requests → Automatically delete head 
 
 - Keep `main` as source and `site` as generated Cloudflare Pages output.
 - The full publisher snapshots the starting `site` SHA and refuses to publish if `site` advanced during generation or if the build's `main` SHA is no longer current.
-- Scoped splash, Story and Family Tree publishers have separate concurrency groups; full builds use the site-head snapshot as a compare-and-swap guard so a scoped publication cannot be silently replaced by a build that started earlier.
+- Scoped splash, Story and Family Tree publishers have separate concurrency groups; the database rechunker is another fast-forward-only writer of `site`. Full builds use the site-head snapshot as a compare-and-swap guard so a scoped publication cannot be silently replaced by a build that started earlier.
 - The full build fails if the approved two-tour splash or any of the 71 webapp menu entries is missing.
 - Do not edit the generated `site` branch by hand.
 - The full site generator runs read-only; only the separate post-success publisher has `contents: write`.
