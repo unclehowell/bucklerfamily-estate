@@ -66,14 +66,14 @@ def run(dist):
             + '</nav></div><button type="button" class="sp-burger" aria-label="All webapps" aria-haspopup="dialog" aria-controls="sp-menu">'
             '<span></span><span></span><span></span></button><dialog class="sp-drawer" id="sp-menu" aria-label="All webapps">'
             '<div class="sp-head"><button type="button" class="sp-close" aria-label="Close">×</button></div>'
-            f'<nav>{menu(cfg, H)}</nav></dialog></main>{JS}')
+            f'<nav>{menu(cfg, H)}</nav></dialog></main>')
     page = pathlib.Path(dist) / 'index.html'
     text, n = re.subn(r'<main class="wrap hv".*?</main>', lambda m: main, page.read_text(encoding='utf-8'), count=1, flags=re.S)
     assert n == 1, 'splash: landing <main> not found'
     # The focused publisher runs against the existing site branch. Remove its previous
     # CSS/JS before inserting canonical copies so repeated runs remain idempotent.
     text = re.sub(r'<style\b[^>]*>.*?\.sp-burger.*?</style>', '', text, flags=re.S)
-    text = re.sub(r'<script\b[^>]*>.*?getElementById\([\'"]sp-menu[\'"]\).*?</script>', '', text, flags=re.S)
+    text = re.sub(r'<script\b[^>]*>\s*\(function\(\)\{var d=document\.getElementById\([\'"]sp-menu[\'"]\).*?</script>', '', text, flags=re.S)
     text = text.replace('</head>', f'<style id="approved-minimal-splash">{CSS}</style></head>', 1)
     text = text.replace('</body>', JS + '</body>', 1)
     page.write_text(text, encoding='utf-8')
