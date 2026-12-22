@@ -1,0 +1,50 @@
+name: publish-splash
+# Publish the apex splash page (tools/splash.py) onto the published index.html without waiting for the full estate rebuild.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/splash.py'
+      - '.github/workflows/publish-splash.yml'
+permissions:
+  contents: write
+concurrency:
+  group: publish-splash
+  cancel-in-progress: false
+jobs:
+  splash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Publish only index.html
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          U="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --filter=blob:none --no-checkout -b site "${U}" pub
+          cd pub
+          git sparse-checkout set --no-cone /index.html
+          git checkout -q site
+          git config user.name "cedwyn-bot"
+          git config user.email "cedwyn-bot@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin site
+            git reset -q --hard origin/site
+            python3 -c "import sys; sys.path.insert(0, '../tools'); import splash; splash.run('.')"
+            grep -q sp-burger index.html
+            git add index.html
+            git commit -q -m "Publish minimal splash page — Claude agent"
+            if git push "${U}" HEAD:site; then
+              echo "Splash published on attempt ${attempt}."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Could not publish after five attempts."
+          exit 1
