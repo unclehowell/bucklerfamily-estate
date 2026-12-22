@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: bucklerfamily-site-publish
+  group: publish-splash
   cancel-in-progress: false
 jobs:
   splash:
