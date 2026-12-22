@@ -5,11 +5,11 @@
 **Repository:** `unclehowell/bucklerfamily-estate`  
 **Default branch:** `main`  
 **Production output branch:** `site`  
-**Last repository-settings check:** 29 November 2026
+**Last repository-settings check:** 22 December 2026
 
 ## Observed state
 
-The GitHub repository REST metadata confirms `main` is the default branch and `delete_branch_on_merge` is false. The connected integration can read repository metadata and operate normal branches and pull requests, but does not expose a branch-protection or repository-settings write operation. The protection state itself must be checked in GitHub Settings by an owner with Administration permission.
+The GitHub repository metadata confirms `main` is the default branch. On 22 December 2026, branch metadata reported `protected: false` for both `main` and `site`, and the repository rulesets endpoint returned an empty list. The connected integration cannot write branch-protection/ruleset settings (and the protection detail endpoint returns 403), so it cannot enable the owner-level GitHub ruleset itself. Workflow-level stale-build and publication guards have now been added, but they do not prevent a person or another credential from directly force-pushing a branch. An owner with Administration permission must still apply the rules below in GitHub Settings.
 
 ## Protect `main`
 
@@ -42,6 +42,9 @@ GitHub's **Settings → General → Pull Requests → Automatically delete head 
 ## Keep production publication isolated
 
 - Keep `main` as source and `site` as generated Cloudflare Pages output.
+- The full publisher snapshots the starting `site` SHA and refuses to publish if `site` advanced during generation or if the build's `main` SHA is no longer current.
+- Scoped splash, Story and Family Tree publishers have separate concurrency groups; full builds use the site-head snapshot as a compare-and-swap guard so a scoped publication cannot be silently replaced by a build that started earlier.
+- The full build fails if the approved two-tour splash or any of the 71 webapp menu entries is missing.
 - Do not edit the generated `site` branch by hand.
 - The full site generator runs read-only; only the separate post-success publisher has `contents: write`.
 - Do not give the PR generator Cloudflare secrets or publish permissions.
@@ -57,4 +60,4 @@ An owner with repository Administration access should record:
 - the documentation-only and content/data PRs used to test the required checks;
 - date and responsible owner.
 
-Do not close the repository-hardening task until the active settings have been verified in GitHub itself.
+Do not close the repository-hardening task until the active settings have been verified in GitHub itself. The workflow guards are an interim application-level safeguard, not a replacement for a GitHub ruleset.
