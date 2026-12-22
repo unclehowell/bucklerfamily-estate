@@ -21,6 +21,7 @@ on:
       - "sections.lock"
       - ".github/workflows/build.yml"
       - ".github/workflows/site-build-core.yml"
+      - ".github/workflows/cancel-superseded-builds.yml"
       - ".github/scripts/check_build_workflow_contract.py"
       - "docs/ops/**"
 
