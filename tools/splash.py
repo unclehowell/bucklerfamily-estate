@@ -36,7 +36,7 @@ body[data-cedwyn-page="landing"] #cedwyn-guestbook{display:none!important}
 @media(max-width:540px){body[data-cedwyn-page="landing"] .hv-tiles{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.sp-drawer[open]{animation:none}}
 """
-JS = ("<script id="approved-minimal-splash-js">(function(){var d=document.getElementById('sp-menu'),o=document.querySelector('.sp-burger');"
+JS = ("<script id='approved-minimal-splash-js'>(function(){var d=document.getElementById('sp-menu'),o=document.querySelector('.sp-burger');"
       "o.addEventListener('click',function(){d.showModal()});d.querySelector('.sp-close').addEventListener('click',function(){d.close()});"
       "d.addEventListener('click',function(e){if(e.target===d)d.close()})})();</script>")
 
