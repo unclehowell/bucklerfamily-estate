@@ -1,0 +1,81 @@
+name: publish-familytree
+# Publish the Family Tree from its dedicated repository without waiting for the full estate rebuild.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'split-repos.json'
+      - 'tools/assemble.py'
+      - 'tools/rewrite.py'
+      - '.github/workflows/publish-familytree.yml'
+permissions:
+  contents: write
+concurrency:
+  group: publish-familytree
+  cancel-in-progress: false
+jobs:
+  familytree:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Verify the dedicated Family Tree source
+        run: |
+          python3 - <<'PY'
+          import json
+          apps = json.load(open("split-repos.json", encoding="utf-8"))["apps"]
+          rows = [a for a in apps if (a.get("page") or "").strip("/") == "familytree"]
+          assert len(rows) == 1, "Family Tree split-source entry missing or duplicated"
+          assert rows[0].get("repo") == "unclehowell/cedwyn-familytree", rows[0]
+          assert rows[0].get("deploy") == "repo", rows[0]
+          print("Family Tree source verified: unclehowell/cedwyn-familytree")
+          PY
+      - name: Build only the Family Tree theme
+        env:
+          SECTIONS: familytree
+        run: python3 tools/assemble.py dist
+      - name: Rewrite and validate the Family Tree output
+        run: |
+          python3 tools/rewrite.py dist
+          python3 tools/selfcontain.py dist --fix
+          python3 tools/selfcontain.py dist
+          test -s dist/familytree/index.html
+      - name: Publish the Family Tree folder without touching other themes
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          U="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 -b site "${U}" pub
+          cd pub
+          git config user.name "cedwyn-bot"
+          git config user.email "cedwyn-bot@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin site
+            git reset --hard origin/site
+            rsync -a --delete ../dist/familytree/ familytree/
+            for d in _blob _ext; do
+              if [ -d "../dist/${d}" ]; then
+                mkdir -p "${d}"
+                rsync -a "../dist/${d}/" "${d}/"
+              fi
+            done
+            git add familytree _blob _ext
+            if git diff --cached --quiet; then
+              echo "Family Tree output is already current on site."
+              exit 0
+            fi
+            git commit -m "Publish corrected Family Tree — Sion's Tab agent"
+            if git push "${U}" HEAD:site; then
+              echo "Family Tree published on attempt ${attempt}."
+              exit 0
+            fi
+            echo "site advanced during publish attempt ${attempt}; refreshing and retrying."
+            sleep 2
+          done
+          echo "Could not publish after five refresh-and-push attempts."
+          exit 1
