@@ -39,6 +39,10 @@ jobs:
             python3 -c "import sys; sys.path.insert(0, '../tools'); import splash; splash.run('.')"
             grep -q sp-burger index.html
             git add index.html
+            if git diff --cached --quiet; then
+              echo "Approved splash is already current on site."
+              exit 0
+            fi
             git commit -q -m "Publish minimal splash page — Claude agent"
             if git push "${U}" HEAD:site; then
               echo "Splash published on attempt ${attempt}."
