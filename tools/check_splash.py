@@ -12,11 +12,11 @@ page = dist / "index.html"
 if not page.is_file():
     raise SystemExit("splash guard: dist/index.html is missing")
 source = page.read_text(encoding="utf-8")
-dialog = re.search(r'<dialog\\b[^>]*id="sp-menu"[^>]*>(.*?)</dialog>', source, re.S)
+dialog = re.search(r'<dialog\b[^>]*id="sp-menu"[^>]*>(.*?)</dialog>', source, re.S)
 if not dialog:
     raise SystemExit("splash guard: the top-right webapp drawer is missing")
 body = dialog.group(1)
-links = re.findall(r'<a\\b[^>]*href="(/(?:online/)?)?([^"/]+)/"[^>]*>', body)
+links = re.findall(r'<a\b[^>]*href="(/(?:online/)?)?([^"/]+)/"[^>]*>', body)
 ids = {item[1] for item in links}
 cfg = json.loads((root / "themes.json").read_text(encoding="utf-8"))
 expected = {item["id"] for item in cfg["themes"]} | {"arcade", "hubspot", "garden"}
