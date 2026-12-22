@@ -2,16 +2,16 @@
   "audit": "Cedwyn internal HTML/CSS links and fragments",
   "pages_scanned": 14763,
   "references_checked": {
-    "resource": 367421,
-    "nav": 712954
+    "resource": 367405,
+    "nav": 712955
   },
-  "database_backed_paths": 7767,
-  "unique_missing_destinations": 15285,
-  "missing_references": 87612,
-  "missing_navigation_references": 60989,
-  "missing_resource_references": 26623,
+  "database_backed_paths": 7506,
+  "unique_missing_destinations": 15256,
+  "missing_references": 87591,
+  "missing_navigation_references": 60936,
+  "missing_resource_references": 26655,
   "unique_broken_fragments": 2547,
-  "broken_fragment_references": 5571,
+  "broken_fragment_references": 5573,
   "form_or_endpoint_actions_not_checked": {
     "form[action]": 6747
   },
@@ -19,7 +19,7 @@
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14731,
+      "references": 14732,
       "examples": [
         {
           "from": "/",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14727,
+      "references": 14728,
       "examples": [
         {
           "from": "/",
@@ -802,7 +802,7 @@
     {
       "kind": "nav",
       "path": "/research/>*.html",
-      "references": 35,
+      "references": 36,
       "examples": [
         {
           "from": "/research/evidence/ev-0050-1974-bp-licence-letters/",
@@ -850,6 +850,33 @@
           "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index2.html",
           "attribute": "img[src]",
           "url": "./assets/img/user1-128x128.jpg"
+        }
+      ]
+    },
+    {
+      "kind": "resource",
+      "path": "/wayback/video/2026-10-22_ty-mawr-great-house-story-on-the-map.webm",
+      "references": 28,
+      "examples": [
+        {
+          "from": "/research/index.html@page_id=947.html",
+          "attribute": "video[src]",
+          "url": "/wayback/video/2026-10-22_ty-mawr-great-house-story-on-the-map.webm"
+        },
+        {
+          "from": "/research/index.html@page_id=1031.html",
+          "attribute": "video[src]",
+          "url": "/wayback/video/2026-10-22_ty-mawr-great-house-story-on-the-map.webm"
+        },
+        {
+          "from": "/research/index.html@page_id=778.html",
+          "attribute": "video[src]",
+          "url": "/wayback/video/2026-10-22_ty-mawr-great-house-story-on-the-map.webm"
+        },
+        {
+          "from": "/research/index.html@page_id=6335.html",
+          "attribute": "video[src]",
+          "url": "/wayback/video/2026-10-22_ty-mawr-great-house-story-on-the-map.webm"
         }
       ]
     },
@@ -3226,33 +3253,6 @@
           "from": "/forensic/national-library-of-wales/",
           "attribute": "a[href]",
           "url": "/forensic/wiki/evidence-library/ghf-e090-n03-open-day-to-save-ancient-welsh-house-1974/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
-      "references": 6,
-      "examples": [
-        {
-          "from": "/story/story/",
-          "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
-        },
-        {
-          "from": "/story/story/",
-          "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
-        },
-        {
-          "from": "/story/story/",
-          "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
-        },
-        {
-          "from": "/story/story/",
-          "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         }
       ]
     },
