@@ -72,7 +72,7 @@ def run(dist):
     assert n == 1, 'splash: landing <main> not found'
     # The focused publisher runs against the existing site branch. Remove its previous
     # CSS/JS before inserting canonical copies so repeated runs remain idempotent.
-    text = re.sub(r'<style\b[^>]*>.*?\.sp-burger.*?</style>', '', text, flags=re.S)
+    text = re.sub(r'<style\b[^>]*>(?:(?!</style>).)*?\.sp-burger(?:(?!</style>).)*?</style>', '', text, flags=re.S)
     text = re.sub(r'<script\b[^>]*>\s*\(function\(\)\{var d=document\.getElementById\([\'"]sp-menu[\'"]\).*?</script>', '', text, flags=re.S)
     text = text.replace('</head>', f'<style id="approved-minimal-splash">{CSS}</style></head>', 1)
     text = text.replace('</body>', JS + '</body>', 1)
