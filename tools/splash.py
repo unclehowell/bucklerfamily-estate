@@ -61,7 +61,7 @@ def run(dist):
     H = json.loads((ROOT / 'data' / 'halves.json').read_text(encoding='utf-8'))
     img = lambda name: f'{H["img"]}{name}.webp?v={H.get("img_v", "1")}'
     main = ('<main class="wrap hv" data-no-translate><div class="hv-land"><nav class="hv-tiles" aria-label="Choose a place">'
-            + tile('/wales-3d/', img('tile-wales'), 'Great House & Cedwyn Estate Erasure')
+            + tile('/wales-3d/', img('tile-wales'), 'Great House & Cedwyn Estate Erazure')
             + tile('/argentina-3d/', img('tile-patagonia'), 'Great House & Cedwyn Rebirth; Museum & Park')
             + '</nav></div><button type="button" class="sp-burger" aria-label="All webapps" aria-haspopup="dialog" aria-controls="sp-menu">'
             '<span></span><span></span><span></span></button><dialog class="sp-drawer" id="sp-menu" aria-label="All webapps">'
