@@ -26,19 +26,33 @@ permissions:
   contents: read
 
 concurrency:
-  group: bucklerfamily-site-publish
+  group: build-cedwyn-story-image-refresh
   cancel-in-progress: false
 
 jobs:
+  snapshot_site:
+    name: Snapshot production branch before building
+    runs-on: ubuntu-latest
+    outputs:
+      site_sha: ${{ steps.refs.outputs.site_sha }}
+    steps:
+      - name: Record the current production site commit
+        id: refs
+        run: |
+          set -euo pipefail
+          SHA="$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/site | awk '{print $1}')"
+          echo "site_sha=$SHA" >> "$GITHUB_OUTPUT"
+
   build_site:
     name: Full generated site (read-only)
+    needs: snapshot_site
     uses: ./.github/workflows/site-build-core.yml
     permissions:
       contents: read
 
   publish:
     name: Publish generated site and reports
-    needs: build_site
+    needs: [build_site, snapshot_site]
     if: ${{ needs.build_site.result == 'success' && inputs.dry_run != true }}
     runs-on: ubuntu-latest
     permissions:
@@ -63,6 +77,12 @@ jobs:
             echo "::warning::Skipping stale full-site artifact: built from $GITHUB_SHA but main is now $REMOTE_MAIN."
             exit 0
           fi
+          EXPECTED_SITE_SHA="${{ needs.snapshot_site.outputs.site_sha }}"
+          CURRENT_SITE_SHA="$(git ls-remote "$U" refs/heads/site | awk '{print $1}')"
+          if [[ "$CURRENT_SITE_SHA" != "$EXPECTED_SITE_SHA" ]]; then
+            echo "::warning::Skipping full build: production site changed during this build (started at ${EXPECTED_SITE_SHA:-empty}, now ${CURRENT_SITE_SHA:-empty}). A scoped publisher has newer output."
+            exit 0
+          fi
           if git ls-remote --exit-code --heads "$U" site >/dev/null; then
             git clone -q --depth 1 -b site "$U" pub
           else
@@ -84,6 +104,11 @@ jobs:
           REMOTE_MAIN="$(git ls-remote "$U" refs/heads/main | awk '{print $1}')"
           if [[ "$REMOTE_MAIN" != "$GITHUB_SHA" ]]; then
             echo "::warning::Main advanced during publication; refusing stale site push."
+            exit 0
+          fi
+          CURRENT_SITE_SHA="$(git ls-remote "$U" refs/heads/site | awk '{print $1}')"
+          if [[ "$CURRENT_SITE_SHA" != "$EXPECTED_SITE_SHA" ]]; then
+            echo "::warning::Production site advanced during publication; refusing to replace newer output."
             exit 0
           fi
           git push origin site
