@@ -26,7 +26,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: build-cedwyn-story-image-refresh
+  group: bucklerfamily-site-publish
   cancel-in-progress: false
 
 jobs:
@@ -56,6 +56,13 @@ jobs:
         run: |
           set -euo pipefail
           U="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # A full-site artifact is publishable only while its source commit is still main's tip.
+          # Otherwise it can overwrite newer splash/theme-only publications with stale output.
+          REMOTE_MAIN="$(git ls-remote "$U" refs/heads/main | awk '{print $1}')"
+          if [[ "$REMOTE_MAIN" != "$GITHUB_SHA" ]]; then
+            echo "::warning::Skipping stale full-site artifact: built from $GITHUB_SHA but main is now $REMOTE_MAIN."
+            exit 0
+          fi
           if git ls-remote --exit-code --heads "$U" site >/dev/null; then
             git clone -q --depth 1 -b site "$U" pub
           else
@@ -73,6 +80,12 @@ jobs:
             exit 0
           fi
           git commit -q -m "Build from main ${GITHUB_SHA::7} — Tab agent"
+          # Recheck immediately before the write; a newer main commit invalidates this artifact.
+          REMOTE_MAIN="$(git ls-remote "$U" refs/heads/main | awk '{print $1}')"
+          if [[ "$REMOTE_MAIN" != "$GITHUB_SHA" ]]; then
+            echo "::warning::Main advanced during publication; refusing stale site push."
+            exit 0
+          fi
           git push origin site
       - name: Reports to main
         if: ${{ always() && inputs.dry_run != true }}
