@@ -30,8 +30,8 @@ need("path: dist/" in CORE, "generator must upload dist/")
 # Production is a separate, serialized, write-capable publisher that runs only
 # after the read-only generator has completed successfully.
 need("uses: ./.github/workflows/site-build-core.yml" in BUILD, "production workflow must call the shared generator")
-need(has(r"^concurrency:\s*\n\s+group: build-cedwyn-story-image-refresh\s*\n\s+cancel-in-progress: false", BUILD),
-     "production build serialization must remain enabled")
+need(has(r"^concurrency:\s*\n\s+group: build-cedwyn-story-image-refresh\s*\n\s+cancel-in-progress: true", BUILD),
+     "newer full builds must cancel superseded source revisions")
 need(has(r"^  publish:\s*$", BUILD), "production publisher job is missing")
 publisher = BUILD[BUILD.index("  publish:"):]
 need("needs: [build_site, snapshot_site]" in publisher, "publisher must depend on the generated-site job and its starting site-branch snapshot")
