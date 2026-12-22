@@ -28,6 +28,8 @@ checks = {
     "burger control": 'class="sp-burger"' in source,
     "right-side drawer": 'class="sp-drawer"' in source,
     "close control": 'class="sp-close"' in source,
+    "single canonical splash stylesheet": source.count('id="approved-minimal-splash"') == 1,
+    "single canonical splash script": source.count("id='approved-minimal-splash-js'") == 1,
 }
 failed = [name for name, ok in checks.items() if not ok]
 if ids != expected or len(links) != 71:
