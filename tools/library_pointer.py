@@ -7,10 +7,10 @@ import io, os, pathlib, shutil, subprocess, sys, tarfile
 BRANCH = 'library'
 def run(dist):
     d = pathlib.Path(dist); out = d / 'library'
-    try:   # the minimal apex splash (tools/splash.py); if it fails the previous landing page stays and the build goes on
-        import splash; splash.run(d)
-    except Exception as e:
-        print('splash failed:', str(e)[:200])
+    # The approved apex splash is a required production artifact. A failed render must fail the build,
+    # never silently preserve or republish an older landing page.
+    import splash
+    splash.run(d)
     repo = os.environ.get('GITHUB_REPOSITORY', 'unclehowell/bucklerfamily-estate'); mirror = os.environ.get('MIRROR', 'mirror.git')
     try:
         if not pathlib.Path(mirror).exists(): subprocess.run(['git', 'init', '-q', '--bare', mirror], check=True)
