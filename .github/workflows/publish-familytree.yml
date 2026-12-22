@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: publish-familytree
+  group: publish-familytree-fast
   cancel-in-progress: false
 jobs:
   familytree:
@@ -50,8 +50,9 @@ jobs:
         run: |
           set -euo pipefail
           U="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git clone -q --depth 1 -b site "${U}" pub
+          git clone -q --depth 1 --filter=blob:none --sparse -b site "${U}" pub
           cd pub
+          git sparse-checkout set familytree _blob _ext
           git config user.name "cedwyn-bot"
           git config user.email "cedwyn-bot@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
