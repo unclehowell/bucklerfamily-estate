@@ -118,6 +118,12 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # A stale build must not write stale generated reports back to main either.
+          REMOTE_MAIN="$(git ls-remote "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | awk '{print $1}')"
+          if [[ "$REMOTE_MAIN" != "$GITHUB_SHA" ]]; then
+            echo "::warning::Skipping stale reports from $GITHUB_SHA; main is now $REMOTE_MAIN."
+            exit 0
+          fi
           git clone -q --depth 1 -b main "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" rep
           mkdir -p rep/reports
           cp dist/_cedwyn/reports/*.json rep/reports/ 2>/dev/null || true
@@ -135,4 +141,9 @@ jobs:
           fi
           git commit -q -m "Build reports — Tab agent"
           git pull --rebase origin main
+          REMOTE_MAIN="$(git ls-remote "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | awk '{print $1}')"
+          if [[ "$REMOTE_MAIN" != "$GITHUB_SHA" ]]; then
+            echo "::warning::Main advanced while reports were prepared; refusing stale report push."
+            exit 0
+          fi
           git push origin main
