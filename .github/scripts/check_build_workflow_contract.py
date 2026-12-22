@@ -45,6 +45,8 @@ need("REMOTE_MAIN" in publisher and "GITHUB_SHA" in publisher, "full publisher m
 need("python3 tools/check_splash.py dist" in CORE, "generated site must pass the protected splash and 71-webapp guard")
 need("git push origin main" in publisher, "publisher must write the build reports")
 need("inputs.dry_run != true" in publisher, "dry_run must suppress production publishing")
+reports = publisher[publisher.index("      - name: Reports to main"):]
+need("REMOTE_MAIN" in reports and "GITHUB_SHA" in reports, "reports publisher must reject stale build artifacts too")
 
 # PR caller must invoke only the read-only core and must not receive write scope.
 need("uses: ./.github/workflows/site-build-core.yml" in PR, "PR caller must invoke the read-only core")
