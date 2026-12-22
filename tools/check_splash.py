@@ -32,6 +32,8 @@ checks = {
     "single canonical splash script": source.count("id='approved-minimal-splash-js'") == 1,
 }
 failed = [name for name, ok in checks.items() if not ok]
+if len(source) < 90000:
+    failed.append(f"homepage shell unexpectedly short: {len(source)} characters (minimum 90000)")
 if ids != expected or len(links) != 71:
     failed.append(f"menu coverage: found {len(links)} links/{len(ids)} IDs; expected {len(expected)}")
 if failed:
