@@ -25,7 +25,7 @@
       if (svg && svg.getAttribute('data-ft-ver') === '2') { clearInterval(iv); return; }
       clearInterval(iv);
       window.__ftV2 = 1;
-      var src = 'https://raw.githubusercontent.com/unclehowell/cedwyn-familytree/main/public/index.html?cb=' + Date.now();
+      var src = 'https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Fraw.githubusercontent.com%2Funclehowell%2Fcedwyn-familytree%2Fmain%2Fpublic%2Findex.html%3Fcb%3D' + Date.now();
       fetch(src, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
         html = html.replace('#stage{position:fixed;left:0;right:0;top:64px;bottom:52px', '#stage{position:fixed;left:0;right:0;top:0;bottom:0');
         html = html.split('"people.json"').join('"people-v2.json"').split('/familytree/people.json').join('/familytree/people-v2.json');
