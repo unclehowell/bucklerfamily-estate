@@ -1,4 +1,4 @@
-// Great House II · Patagonia — 3D world (separate from the Wales world). v0.6.0 (site position and frontage aligned to the Welsh setting)
+// Great House II · Patagonia — 3D world (separate from the Wales world). v0.6.1 (farm centred in its field; v0.6.0 site position and frontage aligned to the Welsh setting)
 // Tŷ Mawr reconstructed from the 1974 measured survey and the family-album photographs shown on the Patagonia pages.
 // Every dimension marked GUESS in SOURCES (see sources.json) is a best guess, not evidence. — Cedwyn editors
 import * as THREE from "three";
@@ -248,7 +248,8 @@ function archAt(m, w, h) { // dark round-arched opening with a lime reveal
 
 M.lawn = new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 1 }); lawnTex.repeat.set(1, 1); UV_SCALE.lawn = 1.5;
 M.gravel = new THREE.MeshStandardMaterial({ map: gravelTex, roughness: 1 }); UV_SCALE.gravel = 2.0;
-const SITE = { x: -5687.5, z: -3441.4, rotation: 147.3 * Math.PI / 180 };
+// centre of its field (owner 23 Dec 2026: was on boundary merged with neighbouring building; now 227 m clear)
+const SITE = { x: -5467.5, z: -3362.4, rotation: 147.3 * Math.PI / 180 };
 let siteX = 0, siteY = 0, siteZ = 0;
 const farmGroup = new THREE.Group(); farmGroup.rotation.y = SITE.rotation; scene.add(farmGroup);
 farm();

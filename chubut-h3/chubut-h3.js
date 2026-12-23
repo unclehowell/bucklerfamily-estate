@@ -47,11 +47,11 @@ function draw(side){var o=M[side];if(!o)return 0;o.hex.clearLayers();if(!RES||!w
  var cs=cellsFor(o.S,RES);cs.forEach(function(c){L.polygon(h3.cellToBoundary(c),{renderer:o.r,color:HEX,weight:RES>=13?.4:.8,fillColor:HEX,fillOpacity:.45,interactive:false}).addTo(o.hex);});
  return cs.length;}
 function redraw(){var a=draw("chubut"),b=draw("wales"),st=d.getElementById("h3stat");
- if(st)st.textContent=RES?("res "+RES+": "+fmt(a)+" cells here · "+fmt(b)+" at Llandough"):"";}
+ if(st)st.textContent=RES?("res "+RES+": "+fmt(a)+" cells"):"";}
 function show(side,p,ll){var pn=d.getElementById("panel");if(!pn)return;var c=window.h3&&RES?h3.latLngToCell(ll.lat,ll.lng,RES):"";
  pn.innerHTML="<h3>Plan parcel "+p.no+"</h3><dl><dt>Shown at</dt><dd>"+(side==="chubut"?"Chubut coast (transposed)":"Llandough (Tithe H3 map)")+"</dd>"+(c?"<dt>H3 res "+RES+"</dt><dd><code>"+c+"</code></dd>":"")+"</dl>";}
 function start(){if(!window.L||!window.h3){return setTimeout(start,60);}
- fetch("data/outline.json?v=0.1.0").then(function(r){return r.json();}).then(function(j){DATA=j;mk("map","chubut");mk("mapw","wales");redraw();});
+ fetch("data/outline.json?v=0.1.0").then(function(r){return r.json();}).then(function(j){DATA=j;mk("map","chubut");redraw();});
  var sel=d.getElementById("l-res");if(sel)sel.addEventListener("change",function(){RES=+sel.value;redraw();});
  var ob=d.getElementById("l-out");if(ob)ob.addEventListener("change",function(){["chubut","wales"].forEach(function(s){var o=M[s];if(!o)return;if(ob.checked)o.m.addLayer(o.out);else o.m.removeLayer(o.out);});});}
 start();
