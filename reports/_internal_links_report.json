@@ -2,16 +2,16 @@
   "audit": "Cedwyn internal HTML/CSS links and fragments",
   "pages_scanned": 14763,
   "references_checked": {
-    "resource": 367405,
-    "nav": 712955
+    "resource": 367404,
+    "nav": 712952
   },
-  "database_backed_paths": 7506,
-  "unique_missing_destinations": 15256,
-  "missing_references": 87591,
-  "missing_navigation_references": 60936,
-  "missing_resource_references": 26655,
+  "database_backed_paths": 7767,
+  "unique_missing_destinations": 15281,
+  "missing_references": 87607,
+  "missing_navigation_references": 60984,
+  "missing_resource_references": 26623,
   "unique_broken_fragments": 2547,
-  "broken_fragment_references": 5573,
+  "broken_fragment_references": 5571,
   "form_or_endpoint_actions_not_checked": {
     "form[action]": 6747
   },
@@ -19,7 +19,7 @@
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14732,
+      "references": 14731,
       "examples": [
         {
           "from": "/",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14728,
+      "references": 14727,
       "examples": [
         {
           "from": "/",
@@ -802,7 +802,7 @@
     {
       "kind": "nav",
       "path": "/research/>*.html",
-      "references": 36,
+      "references": 35,
       "examples": [
         {
           "from": "/research/evidence/ev-0050-1974-bp-licence-letters/",
@@ -850,33 +850,6 @@
           "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index2.html",
           "attribute": "img[src]",
           "url": "./assets/img/user1-128x128.jpg"
-        }
-      ]
-    },
-    {
-      "kind": "resource",
-      "path": "/wayback/video/2026-10-22_ty-mawr-great-house-story-on-the-map.webm",
-      "references": 28,
-      "examples": [
-        {
-          "from": "/research/index.html@page_id=947.html",
-          "attribute": "video[src]",
-          "url": "/wayback/video/2026-10-22_ty-mawr-great-house-story-on-the-map.webm"
-        },
-        {
-          "from": "/research/index.html@page_id=1031.html",
-          "attribute": "video[src]",
-          "url": "/wayback/video/2026-10-22_ty-mawr-great-house-story-on-the-map.webm"
-        },
-        {
-          "from": "/research/index.html@page_id=778.html",
-          "attribute": "video[src]",
-          "url": "/wayback/video/2026-10-22_ty-mawr-great-house-story-on-the-map.webm"
-        },
-        {
-          "from": "/research/index.html@page_id=6335.html",
-          "attribute": "video[src]",
-          "url": "/wayback/video/2026-10-22_ty-mawr-great-house-story-on-the-map.webm"
         }
       ]
     },
@@ -3258,6 +3231,33 @@
     },
     {
       "kind": "nav",
+      "path": "/story/wiki/",
+      "references": 6,
+      "examples": [
+        {
+          "from": "/story/story/",
+          "attribute": "a[href]",
+          "url": "/story/wiki/"
+        },
+        {
+          "from": "/story/story/",
+          "attribute": "a[href]",
+          "url": "/story/wiki/"
+        },
+        {
+          "from": "/story/story/",
+          "attribute": "a[href]",
+          "url": "/story/wiki/"
+        },
+        {
+          "from": "/story/story/",
+          "attribute": "a[href]",
+          "url": "/story/wiki/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
       "path": "/research/email/reference/1a0cf0a5c1c2a0a0/",
       "references": 6,
       "examples": [
@@ -3442,6 +3442,33 @@
           "from": "/kissed-frogs/kf-15-fluoride-government-overreach-lead-per-a-family/",
           "attribute": "a[href]",
           "url": "/kissed-frogs/values/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/dartboard/",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/dartboard/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/"
+        },
+        {
+          "from": "/dartboard/plaque.html",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/"
+        },
+        {
+          "from": "/estate/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/"
+        },
+        {
+          "from": "/story/story/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/"
         }
       ]
     },
@@ -4036,33 +4063,6 @@
           "from": "/forensic/npcc/",
           "attribute": "a[href]",
           "url": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/forensic/wiki/evidence-library/ghf-e131-31-december-1969-wgr-bp-pension-trust-conveyance/",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/forensic/warwick-modern-records-centre/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e131-31-december-1969-wgr-bp-pension-trust-conveyance/"
-        },
-        {
-          "from": "/forensic/bp-archive/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e131-31-december-1969-wgr-bp-pension-trust-conveyance/"
-        },
-        {
-          "from": "/forensic/western-ground-rents/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e131-31-december-1969-wgr-bp-pension-trust-conveyance/"
-        },
-        {
-          "from": "/forensic/linklaters/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e131-31-december-1969-wgr-bp-pension-trust-conveyance/"
         }
       ]
     }
