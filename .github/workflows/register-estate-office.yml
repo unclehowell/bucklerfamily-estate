@@ -1,0 +1,53 @@
+name: register-estate-office
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1 }
+      - name: Register Estate Office in themes.json and split-repos.json, raise splash guard to 72, then remove this workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('themes.json'); t = json.loads(p.read_text(encoding='utf-8'))
+          assert all(x['id'] != 'estate-office' for x in t['themes'])
+          t['themes'].append({
+              "id": "estate-office",
+              "title": "Estate Office",
+              "cy": "Y Swyddfa Ystâd",
+              "es": "La Oficina de la Finca",
+              "live": "https://bucklerfamily.estate/estate-office/",
+              "hosts": [],
+              "paths": [],
+              "desc": "Business centre for the Great House and Cedwyn Estate programme: the PRINCE2 business case, a live revenue forecast for Wales tours, Argentina tours, e-books and merchandise, and the Cedwyn Park master plan. Cash budget £0; planning estimates only.",
+              "dir": "public",
+              "group": "interactive",
+          })
+          p.write_text(json.dumps(t, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+          p = pathlib.Path('split-repos.json'); s = json.loads(p.read_text(encoding='utf-8'))
+          assert all(a.get('page') != '/estate-office/' for a in s['apps'])
+          s['apps'].append({
+              "app": "Estate Office",
+              "repo": "unclehowell/cedwyn-estate-office",
+              "page": "/estate-office/",
+              "mode": "split-repo",
+              "deploy": "repo",
+              "source_version": "0.3.0",
+          })
+          p.write_text(json.dumps(s, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+          p = pathlib.Path('tools/check_splash.py'); c = p.read_text(encoding='utf-8')
+          assert 'len(links) != 71' in c
+          p.write_text(c.replace('len(links) != 71', 'len(links) != 72'), encoding='utf-8')
+          PY
+          git config user.name "cedwyn-bot"
+          git config user.email "cedwyn-bot@users.noreply.github.com"
+          git rm -q .github/workflows/register-estate-office.yml
+          git add themes.json split-repos.json tools/check_splash.py
+          git commit -q -m "Register Estate Office webapp (theme estate-office, split repo unclehowell/cedwyn-estate-office, deploy repo) at /estate-office/; splash guard 71 -> 72 webapps — Buffy agent"
+          git push origin HEAD:main
