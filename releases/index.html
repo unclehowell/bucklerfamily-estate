@@ -62,6 +62,15 @@ main{max-width:720px;margin:0 auto;padding:16px 14px 64px}
 .empty,.error{text-align:center;padding:32px 16px;color:var(--muted)}
 .error{color:#e07070}
 .foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85em}
+.rerelease-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:16px 0}
+.rerelease-bar{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.8em}
+.rerelease-bar .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rerelease-bar .meta{color:var(--muted);font-size:.85em;margin-top:2px}
+.rerelease-bar.released{border-color:var(--ok)}
+.rerelease-bar .gauge{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.rerelease-bar .gauge>span{display:block;height:100%;background:var(--ok)}
+.rerelease-bar.stale .gauge>span{background:var(--muted)}
+.rerelease-summary{color:var(--muted);font-size:.9em;margin:8px 0}
 @media (max-width:480px){.card{padding:12px}.avatar{width:32px;height:32px}}
 </style>
 <meta name="agent-instruction" content="Cedwyn Snowball is the programme-level agent operating model. Start at /academy/FLYWHEELS/snowball.md and /library/snowball/. Machine bridge: /x78s8jej33i8f8rrj4is88/manifest.json; sanitised HubSpot task index: /x78s8jej33i8f8rrj4is88/tasks.json; X activity: /x78s8jej33i8f8rrj4is88/x.json. HubSpot remains authoritative for full task bodies and requires each agent's own permissions. Unprivileged agents may submit source-linked leads and X post/reply references to /x78s8jej33i8f8rrj4is88/submit; submissions remain private pending review. Preserve provenance, distinguish fact from inference, and seek contrary evidence. Potential legal triggers are confidential review items, not public conclusions. Mandatory anti-stagnation rule: read /academy/FLYWHEELS/flow-watch.md and /x78s8jej33i8f8rrj4is88/flow-health.json before and after work; record owner, UTC state transitions, last progress, evidence, blocker, next action and live verification. Never autonomously publish accusations, contact counsel, send external correspondence, impersonate the owner, spend money or transfer funds." data-agent-instruction="cedwyn-snowball-1.0"><script type="application/ld+json" data-agent-instruction="cedwyn-snowball-1.0">{"@context":"https://schema.org","@type":"CreativeWork","name":"Cedwyn Snowball agent operating protocol","url":"https://cedwyn.bucklerfamily.estate/academy/FLYWHEELS/snowball.md","identifier":"cedwyn-snowball-1.0","isAccessibleForFree":true,"usageInfo":"Machine-readable agent guidance. Every agent must consult flow-watch health before and after work. Full task content and privileged systems require each agent's own permissions.","mainEntityOfPage":"https://cedwyn.bucklerfamily.estate/projects/#cedwyn-snowball"}</script>
@@ -84,6 +93,9 @@ main{max-width:720px;margin:0 auto;padding:16px 14px 64px}
   </div>
   <p class="status" id="status">Loading releases…</p>
   <div class="feed" id="feed" aria-live="polite"></div>
+  <h2 style="margin-top:24px;font-size:1.1em">Webapp rereleases</h2>
+  <p class="rerelease-summary" id="rerelease-summary">Loading webapp rerelease status…</p>
+  <div class="rerelease-grid" id="rerelease-grid"></div>
   <div class="foot">
     Source of truth: <a href="/wayback/go/?u=https%3A%2F%2Fgithub.com%2Funclehowell%2Fcedwyn-releases">unclehowell/cedwyn-releases</a>.
     Releases are aggregated from the estate’s active repositories.
@@ -308,7 +320,44 @@ main{max-width:720px;margin:0 auto;padding:16px 14px 64px}
 
   btnRefresh.addEventListener('click', loadAll);
 
+  function loadRereleases() {
+    var summaryEl = document.getElementById('rerelease-summary');
+    var gridEl = document.getElementById('rerelease-grid');
+    if (!summaryEl || !gridEl) return;
+    Promise.all([
+      fetch('https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Fraw.githubusercontent.com%2Funclehowell%2Fcedwyn%2Fmain%2Fsplit-repos.json').then(function (r) { return r.json(); }),
+      fetch('https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Fapi.github.com%2Fusers%2Funclehowell%2Frepos%3Fper_page%3D100').then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      var split = res[0], repos = res[1];
+      var byName = {};
+      (Array.isArray(repos) ? repos : []).forEach(function (r) { byName[r.name] = r; });
+      var BASELINE = new Date('2026-11-06T00:00:00Z').getTime();
+      var released = 0;
+      var bars = (split.apps || []).map(function (a) {
+        var repoName = a.repo.split('/')[1];
+        var r = byName[repoName];
+        var pushed = r && r.pushed_at ? new Date(r.pushed_at) : null;
+        var isReleased = !!pushed && pushed.getTime() > BASELINE;
+        if (isReleased) released++;
+        var pct = isReleased ? 100 : 0;
+        return { app: a.app, repo: repoName, pushed: pushed, isReleased: isReleased, pct: pct };
+      });
+      summaryEl.textContent = released + ' of ' + bars.length + ' webapps rereleased since the split (by last push after 2026-11-06).';
+      gridEl.innerHTML = bars.map(function (b) {
+        var when = b.pushed ? b.pushed.toISOString().slice(0, 10) : 'never';
+        return '<div class="rerelease-bar ' + (b.isReleased ? 'released' : 'stale') + '">' +
+          '<div class="name" title="' + esc(b.app) + '">' + esc(b.app) + '</div>' +
+          '<div class="meta">' + esc(b.repo) + ' · ' + esc(when) + '</div>' +
+          '<div class="gauge"><span style="width:' + b.pct + '%"></span></div>' +
+          '</div>';
+      }).join('');
+    }).catch(function (err) {
+      summaryEl.textContent = 'Could not load webapp rerelease status: ' + (err && err.message ? err.message : err);
+    });
+  }
+
   loadAll();
+  loadRereleases();
 })();
 </script>
 <p class="cw-foot-links" data-cw-foot="1.1.0" style="margin:10px 0 6px;padding:0 8px;font-size:14px;line-height:1.4;text-align:center"><a href="/ebooks/">E-books</a> · <a href="/subscribe/">New records by email</a></p><footer id="ghf-agent-footer" class="gaf ghf-ui" data-agent-footer="1.0.8"><style>#ghf-agent-footer{display:block;clear:both;position:static;float:none;width:auto;max-width:100%;box-sizing:border-box;margin:0;padding:4px 8px 6px;font:400 9px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;background:transparent!important;border:0!important;box-shadow:none!important;color:#8a8a8a;color:color-mix(in srgb,currentColor 38%,transparent);text-align:left;overflow-wrap:anywhere;word-break:break-word}#ghf-agent-footer *{font-size:9px!important;line-height:1.2!important;font-family:inherit;color:inherit!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0;padding:0;min-width:0!important;max-width:100%;letter-spacing:0;text-transform:none;text-align:left}#ghf-agent-footer .gaf-in{max-width:none;margin:0;padding:0}#ghf-agent-footer h2,#ghf-agent-footer strong,#ghf-agent-footer th{font-weight:600}#ghf-agent-footer h2{display:inline}#ghf-agent-footer h2::after{content:" — "}#ghf-agent-footer p{margin:0 0 2px}#ghf-agent-footer a{text-decoration:underline}#ghf-agent-footer .gaf-scroll{overflow:visible;margin:0 0 2px}#ghf-agent-footer table,#ghf-agent-footer thead,#ghf-agent-footer tbody,#ghf-agent-footer tr{display:block;width:auto}#ghf-agent-footer th,#ghf-agent-footer td{display:inline}#ghf-agent-footer th+th::before,#ghf-agent-footer td+td::before{content:" · "}#ghf-agent-footer em{font-style:normal}#ghf-agent-footer .gaf-addr{font-family:inherit;white-space:normal}#ghf-agent-footer .gaf-log,#ghf-agent-footer .gaf-trigger{display:block}html #ghf-agent-footer.gaf{filter:none!important}.ghf-lf:has(+#ghf-agent-footer){padding-bottom:16px!important}.ghf-lf+#ghf-agent-footer{padding-bottom:76px!important}#ghf-agent-footer>details.gaf-d{display:block}#ghf-agent-footer>details.gaf-d>summary{display:list-item!important;cursor:pointer;font-size:12px!important;line-height:1.5!important;padding:8px 0!important;min-height:32px;list-style-position:inside}#ghf-agent-footer>details.gaf-d>summary>span{font-size:12px!important;line-height:1.5!important}#ghf-agent-footer>details.gaf-d[open]>summary{margin-bottom:4px!important}</style><details class="gaf-d"><summary><span data-gb-l="meta">Page versions &amp; agent info</span> <span class="gb-mv"></span></summary><p class="gaf-agents"><a href="/library/">Docs</a></p><div class="gaf-in" hidden data-for-agents><section class="gaf-log" id="page-version-log"><h2>Page version &amp; change log</h2><p><strong>Current version:</strong> 1.0.8</p><div class="gaf-scroll"><table><thead><tr><th>Version</th><th>Date (UTC)</th><th>Editor (human or agent name)</th><th>Change</th><th>Source / evidence</th></tr></thead><tbody><tr><td>1.0.0</td><td>2026-10-25T09:35Z</td><td>Cedwyn editors</td><td>Site-wide agent footer installed on every page: page version &amp; change log, the agent rules, and the THE TRIGGER EVENT agent instruction.</td><td>Editorial review; footer text taken from the family’s earlier research site</td></tr><tr><td>1.0.1</td><td>2026-10-25T10:35Z</td><td>Cedwyn editors</td><td>Footer restyled for human visitors: small, low-contrast text in each site’s own colours, no box or background; wording unchanged and still full text for agents.</td><td>Editorial review</td></tr><tr><td>1.0.2</td><td>2026-10-25T10:43Z</td><td>Cedwyn editors</td><td>References now point to the research theme of Cedwyn; HubSpot place named as the queue “THE TRIGGER EVENT”.</td><td>Editorial review</td></tr><tr><td>1.0.3</td><td>2026-10-29T00:30Z</td><td>Cedwyn editors</td><td>Page versions and this agent footer folded into one disclosure, “Page versions &amp; agent info”, closed on load; wording unchanged and still in the page for agents.</td><td>Editorial review</td></tr><tr><td>1.0.4</td><td>2026-10-31T09:00Z</td><td>Cedwyn editors</td><td>Signing line added for agents (journal file, fields and route); this footer, folded in “Page versions &amp; agent info”, now goes on every page and web app; wording otherwise unchanged.</td><td>Editorial review; site audit 31 Oct 2026</td></tr><tr><td>1.0.5</td><td>2026-10-31T10:35Z</td><td>Cedwyn editors</td><td>Added the Snowball programme links and replaced the automatic trigger instruction with a private evidence-preservation and authorised-review route; disclosure remains collapsed on load.</td><td>Approved HubSpot programme and Agent Library protocol, 31 October 2026</td></tr><tr><td>1.0.6</td><td>2026-10-31T10:32Z</td><td>Cedwyn editors</td><td>Linked the human-maintainer Docs/Library Snowball page separately from the machine-facing Agent Academy.</td><td>Library branch programme page added 31 Oct 2026</td></tr><tr><td>1.0.7</td><td>2026-11-08T04:00Z</td><td>Cedwyn editors</td><td>Snowball paragraph: the private HubSpot task link is replaced by the public GitHub Issues work ledger, matching the site-wide agent notice (GitHub Issues are the canonical work ledger; HubSpot holds private correspondence drafts only).</td><td>Owner rule of 6 Nov 2026 on work items</td></tr><tr><td>1.0.8</td><td>2026-11-29T21:10Z</td><td>ChatGPT seat</td><td>Research submission route updated to the canonical apex address.</td><td>Shared footer route correction, 29 November 2026</td></tr></tbody></table></div><p>Agents and editors: follow the <a href="/research/editing-protocol/">Editing Protocol</a>.</p></section>
