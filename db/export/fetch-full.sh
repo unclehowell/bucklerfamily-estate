@@ -7,5 +7,5 @@ N=3556
 i=0
 : > cedwyn.sqlite3
 while [ "$i" -lt "$N" ]; do curl -sfL "$B/db/cedwyn.sqlite3.$(printf %03d "$i")" >> cedwyn.sqlite3; i=$((i+1)); done
-echo "expected sha256 b1a812171be82f9cb53bb83851faca0b61f18497821f34336778977390c61b1d"
+echo "expected sha256 5e0ba8ac9a61cc16410a9cd19256229a763ffebac9f16236d7707cea117f1eab"
 (sha256sum cedwyn.sqlite3 2>/dev/null || shasum -a 256 cedwyn.sqlite3)
