@@ -1,4 +1,4 @@
-# The Estate Office — agent contract (v0.3.0, 24 December 2026)
+# The Estate Office — agent contract (v0.3.1, 24 December 2026)
 
 ## How we treat outside records
 
@@ -6,7 +6,7 @@ This archive is the chronology and central record of Tŷ Mawr (Great House Farm)
 
 What this is: the business centre page of the Great House and Cedwyn Estate programme, served as a standalone webapp at https://bucklerfamily.estate/estate-office/ from its own repository, unclehowell/cedwyn-estate-office (public/ folder). The Project Office copy stays at projects.bucklerfamily.estate/estate-office/.
 What it holds: PRINCE2 business case, the four revenue streams, a live three-year forecast model, the £0 cost base and the PRINCE2 controls.
-Machine-readable model: /estate-office/model.json (in this repository: public/model.json)
+Machine-readable model: /estate-office/model.json (in this repository: public/model.json). The page script fetches model.json for its scenario defaults, and the estate build keeps that file a plain download.
 Cedwyn Park master plan (the full ambition): /projects/cedwyn-park/ and https://projects.bucklerfamily.estate/cedwyn-park/model.json
 Cedwyn Park is a 220-acre Welsh heritage park and manor house plan for Puerto Madryn: concept only, multi-million pound programme, five phases with order-of-magnitude cost bands, capital and visitor figures are planning estimates.
 Project controls: /projects/ (Project Initiation Documentation, in the Project Office)
@@ -16,6 +16,7 @@ Rules for agents:
 - The forecast is a planning estimate. Never present it as income, a valuation, a financial record, an offer or investment advice.
 - Do not change a price, publish a product, send an outbound email, or promise a tour date without the owner's approval.
 - No in-person tour may be sold until public-liability cover and landowner or occupier permission are confirmed.
+- On this page use https://cedwyn.bucklerfamily.estate/<path> for estate links: the estate rewrite leaves those as root paths, while a bare /projects/ link would gain the estate-office prefix.
 - Paid items must carry a licence and credit line. Public pages must not carry private correspondence, living-person personal data, credentials or bank details.
 - Use the existing work ledger (GitHub issues) and HubSpot tasks. Do not create a second task list. Record a dated next action and an owner role.
 - Report only what was verified. A merged file is not a live page; check the live URL before marking an item complete.
