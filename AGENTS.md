@@ -2,6 +2,10 @@
 
 This file is a standing instruction for every human or automated agent working in this repository or on bucklerfamily.estate.
 
+## 0. Load the owner's standing corrections first
+
+Before drafting email, changing or releasing a webapp, or researching, read https://raw.githubusercontent.com/unclehowell/cedwyn-spill/main/lessons/graph.json (or call MCP `spill_lessons` once deployed). Meet every rule whose `surfaces` include `all` or your kind of work. Before finishing, check each `done_when` and report any you could not meet. The approval gates below still apply.
+
 ## 1. No actionable recommendation may be left in chat only
 
 Before presenting an actionable recommendation, proposed investigation, defect, improvement, follow-up, or valuable research lead:
