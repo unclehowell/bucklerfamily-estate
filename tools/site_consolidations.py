@@ -116,6 +116,35 @@ def resolve_flower_artwork(dist):
             artwork[field] = target
     manifest.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
+
+def move_chess_to_arcade(dist):
+    """Owner 25 Dec 2026: Chessboard + Sudoku live under the Arcade toggle;
+    their old slot (10 of 71, /chess/) becomes an empty Coming soon slot with
+    a 3-second inverse loading bar redirecting to slot 11 of 71 (/csscpsg/,
+    Grammar House). Chess assets/data stay under /chess/ for the Arcade copy."""
+    chess = dist / "chess" / "index.html"
+    if not chess.is_file():
+        raise FileNotFoundError("Chessboard page missing at dist/chess/index.html; cannot move it under Arcade")
+    arcade_chess = dist / "arcade" / "chess" / "index.html"
+    arcade_chess.parent.mkdir(parents=True, exist_ok=True)
+    arcade_chess.write_text(chess.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
+    body = (
+        '<nav class="nav">' + a("/arcade/", "Arcade") + a("/csscpsg/", "Next webapp: Grammar House") + '</nav>'
+        '<h1>Coming soon</h1>'
+        '<p class="lede">Webapp 10 of 71. This slot is empty for now. '
+        'The Chessboard and Sudoku have moved under the <a href="/arcade/">Arcade</a> toggle.</p>'
+        '<div data-coming-soon-redirect role="status" aria-live="polite">'
+        '<p>Redirecting to <a href="/csscpsg/">Grammar House, webapp 11 of 71</a> '
+        'in <strong data-cs-count>3</strong> seconds\u2026</p>'
+        '<div aria-hidden="true" style="height:8px;background:#ddd6c8;border-radius:99px;overflow:hidden">'
+        '<div data-cs-bar style="height:100%;width:100%;background:#7a5c2e;transition:width 3s linear"></div></div></div>'
+        '<script>(function(){var n=3,c=document.querySelector("[data-cs-count]"),b=document.querySelector("[data-cs-bar]");'
+        'requestAnimationFrame(function(){if(b)b.style.width="0%"});'
+        'var t=setInterval(function(){n--;if(c)c.textContent=Math.max(n,0);'
+        'if(n<=0){clearInterval(t);location.replace("/csscpsg/")}},1000)})();</script>'
+    )
+    chess.write_text(shell("Coming soon", "Webapp 10 of 71: coming soon. Chessboard and Sudoku are under the Arcade toggle.", body), encoding="utf-8")
+
 def run(dist):
     dist = pathlib.Path(dist)
     resolve_flower_artwork(dist)
@@ -129,8 +158,10 @@ def run(dist):
     arcade.write_text(render_tabs(
         "Arcade",
         "",
-        [("NFT flower gallery", "/nft-art/"), ("Cyber games", "/cyberspace/")]
+        [("NFT flower gallery", "/nft-art/"), ("Cyber games", "/cyberspace/"), ("Chessboard", "/arcade/chess/"), ("Sudoku", "/arcade/chess/?mode=sudoku")]
     ).replace('<html lang="en">', '<html lang="en" data-ghf-native="auto">').replace('</style>', 'html[data-ghf-mode="night"]{--wiki-bg:#000;--wiki-paper:#000;--wiki-text:#fff;--wiki-muted:#bdbdbd;--wiki-border:#666;--wiki-soft-border:#555;--wiki-link:#9cc8ff}</style>').replace('<div data-tabs>', '<p class="arcade-garden-link">' + a('/garden/', 'Open the Flower Garden') + '</p><div data-tabs>').replace('<iframe class="frame"', '<div class="arcade-loading" role="status">Loading the experience…</div><iframe class="frame"').replace('</body>', '''<script>(function(){var f=document.querySelector('iframe'),s=document.querySelector('.arcade-loading'),timer;function loading(){s.hidden=false;s.textContent='Loading the experience…';f.setAttribute('aria-busy','true');clearTimeout(timer);timer=setTimeout(function(){s.innerHTML='Still loading. <a target="_blank" rel="noopener">Open this experience directly</a>';s.querySelector('a').href=f.src;},15000);}f.addEventListener('load',function(){clearTimeout(timer);s.hidden=true;f.setAttribute('aria-busy','false');});new MutationObserver(function(ms){if(ms.some(function(m){return m.attributeName==='src'}))loading();}).observe(f,{attributes:true,attributeFilter:['src']});loading();})();</script></body>'''), encoding="utf-8")
+
+    move_chess_to_arcade(dist)
 
     reference = dist / "wiki" / "reference" / "index.html"
     reference.parent.mkdir(parents=True, exist_ok=True)

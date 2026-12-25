@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "note": "Reserved blank 'Coming soon' webapps for the slots of the 59 that have no real webapp yet (owner, 7 Nov 2026). Each slot NN has its own repository unclehowell/coming-soon-NN; tools/coming_soon.py copies its index.html to /coming-soon-NN/ at build and tools/site.py adds it to the /areas.json nav at slot NN, so the counter always reads 'NN of 59'. RULE: when a real webapp replaces slot NN it gets its own proper repository and declares \"slot\": NN on its themes.json entry (the placeholder then steps aside on its own); in the same change remove the slot's line here and delete the coming-soon-NN repository.",
   "of": 59,
   "slots": [],
@@ -14,5 +14,17 @@
     "countdown": true,
     "reverse_loading_bar": true,
     "note": "True coming-soon only; broken webapps are fixed not redirected; withdrawn /oldbill/ excluded."
-  }
+  },
+  "slot_redirects": [
+    {
+      "route": "chess",
+      "slot": 10,
+      "of": 71,
+      "to": "/csscpsg/",
+      "next_slot": 11,
+      "after_seconds": 3,
+      "reverse_loading_bar": true,
+      "note": "Owner 25 Dec 2026: Chessboard and Sudoku moved under the Arcade toggle (/arcade/chess/, ?mode=sudoku); old slot 10 of 71 is an empty Coming soon slot redirecting to slot 11 of 71, Grammar House. Not the Records redirect."
+    }
+  ]
 }

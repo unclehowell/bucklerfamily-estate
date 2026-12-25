@@ -5,6 +5,7 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 import site_consolidations
 R=pathlib.Path(__file__).resolve().parent.parent
 with tempfile.TemporaryDirectory() as td:
+ chess=pathlib.Path(td)/'chess';chess.mkdir();(chess/'index.html').write_text('<html><body>Chessboard Sudoku</body></html>')
  site_consolidations.run(td)
  s=(pathlib.Path(td)/'arcade/index.html').read_text()
  assert 'data-ghf-native="auto"' in s and '--wiki-bg:#000' in s
@@ -13,7 +14,10 @@ with tempfile.TemporaryDirectory() as td:
  assert '3D estate' not in s and '/terrain/' not in s
  assert '/garden/' in s and '/nft-art/' in s and '/cyberspace/' in s
  assert 'arcade-loading' in s and 'MutationObserver' in s
- assert s.count('data-src=')==2
+ assert s.count('data-src=')==4
+ assert '/arcade/chess/' in s and '/arcade/chess/?mode=sudoku' in s
+ moved=(pathlib.Path(td)/'arcade/chess/index.html').read_text();assert 'Chessboard Sudoku' in moved
+ slot=(pathlib.Path(td)/'chess/index.html').read_text();assert 'Coming soon' in slot and 'Webapp 10 of 71' in slot and 'data-cs-bar' in slot and 'location.replace("/csscpsg/")' in slot and '11 of 71' in slot
 manifest=json.loads((R/'web/_cedwyn/flower-gallery/artworks.json').read_text())
 assert len(manifest['artworks'])==134
 for a in manifest['artworks']:
