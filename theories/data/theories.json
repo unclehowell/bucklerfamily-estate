@@ -1,6 +1,6 @@
 {
  "schema": "theories/1",
- "synced_at": "2026-12-24T19:20:00Z",
+ "synced_at": "2026-12-25T03:50:00Z",
  "sources": [
   {
    "ref": "main",
@@ -14,11 +14,12 @@
    ]
   }
  ],
- "framing": "Each entry is the family's open working theory, not checked, shown with what cuts against it.",
+ "framing": "Each entry is the family's working theory, not checked, shown with what cuts against it.",
  "counts": {
   "theories": 8,
-  "open": 7,
-  "tested": 1,
+  "open": 5,
+  "tested": 0,
+  "archived": 3,
   "evidence_ids": 26,
   "in_central": 5
  },
@@ -75,7 +76,7 @@
    "title": "The Williams family held Tŷ Mawr as freeholders, and the holding was reduced parcel by parcel",
    "added": "2026-11-12",
    "status": "open",
-   "status_label": "Open · not checked",
+   "status_label": "Open · central working theory, not checked",
    "summary": "The family's central working theory. The Williams family may have held Tŷ Mawr and land around it as a family of standing in the parish, owning as well as occupying it, rather than as tenants of the lord of the manor. On this reading the holding was reduced parcel by parcel over generations, and later records came to describe the family's occupation as a tenancy, then as permissive, then as adverse.",
    "evidence_for": [
     {
@@ -120,8 +121,8 @@
    "id": "TH-06",
    "title": "Bounced-notice theory",
    "added": "2026-11-03",
-   "status": "tested",
-   "status_label": "Tested · the records so far do not match it",
+   "status": "archived",
+   "status_label": "Archived · withdrawn — the bounce records do not match it",
    "summary": "Some recipients of the family's record-preservation notices might be able to read emails that show as bounced on the sender's side, so that a bounce would leave room to write later that no notice arrived, and to date any disposal of records before the first notice they accept.",
    "evidence_for": [],
    "against": [
@@ -138,14 +139,16 @@
      "That Old Chestnut",
      "https://cedwyn.bucklerfamily.estate/that-old-chestnut/"
     ]
-   ]
+   ],
+   "archived": "2026-12-25",
+   "reason": "The bounce records defeat it: all four bounces were refused by the recipient's own mail server at the address check before the message text was sent, so the text never reached them; each recipient had a working address that accepted the notices; and the 28 September 2026 notice did not bounce for any of them."
   },
   {
    "id": "TH-04",
    "title": "First “not held” replies can understate what a body holds",
    "added": "2026-11-03",
    "status": "open",
-   "status_label": "Open · two cases so far",
+   "status_label": "Open · weak — two cases, both self-corrected",
    "summary": "Two bodies first replied that they held nothing in scope, then produced a record after a challenge or a fresh look.",
    "evidence_for": [
     {
@@ -193,7 +196,7 @@
    "title": "A 1928 end to rent would have barred any action to recover the house about 1940",
    "added": "2026-11-02",
    "status": "open",
-   "status_label": "Open · not checked",
+   "status_label": "Open · not checked — 1987 arrears after 1928 cut against it",
    "summary": "The family's c.1974 statement records that the last rent was paid in 1928. If the house parcel stopped being let then, any right to recover it accrued in 1928 and was barred about twelve years later, before the 1949 re-grant and the 1955 date the 1987 court used.",
    "evidence_for": [
     {
@@ -276,8 +279,8 @@
    "id": "TH-02",
    "title": "The 1974 letters did the work of an enforcement that was running out of time",
    "added": "2026-10-26",
-   "status": "open",
-   "status_label": "Open · not checked",
+   "status": "archived",
+   "status_label": "Archived · withdrawn — the 12-year clock did not bar execution",
    "summary": "Leave to enforce the 1962 possession order was given in September 1974, about 12 weeks before the order's 12-year anniversary. The warrant was withdrawn on 31 Oct 1974 for lack of notice, and the licence letters are dated the same day. The Court of Appeal later held that those letters turned the occupation into a licence.",
    "evidence_for": [
     {
@@ -296,7 +299,7 @@
     }
    ],
    "against": [
-    "The House of Lords held in 1999 (Lowsley v Forbes) that the 12-year limit on actions on a judgment does not stop execution itself, so the clock may not have bound anyone in law."
+    "The House of Lords held in Lowsley v Forbes [1999] 1 AC 329 that the statutory limit on actions upon a judgment does not bar execution of the judgment itself; enforcement was not time-barred, so the premise that the 1974 enforcement was running out of time fails."
    ],
    "test": "The 1974 leave application and its sworn statement (MR-0012). The county court replied that it holds nothing because of age (MR-0014).",
    "test_ids": [
@@ -320,14 +323,16 @@
      "Evidence catalogue",
      "/catalogue/"
     ]
-   ]
+   ],
+   "archived": "2026-12-25",
+   "reason": "Lowsley v Forbes [1999] 1 AC 329 (House of Lords) holds that the statutory limit on actions upon a judgment does not bar execution of the judgment itself. Enforcement of the 1962 possession order was not running out of time, so the inference that the 1974 letters did the work of an expiring enforcement fails."
   },
   {
    "id": "TH-01",
    "title": "Twelve-year gaps between a refused arrangement and a registration",
    "added": "2026-10-26",
-   "status": "open",
-   "status_label": "Open · partly matches the records",
+   "status": "archived",
+   "status_label": "Archived · withdrawn — no regular 12-year rhythm in the records",
    "summary": "On three lines of the land’s history (woodland, green, house), a permissive arrangement the family refused was followed by a deed or registration in another name roughly 12 years later: 1949 to 1961, 1958/9 to 1970, 1974 to 1983. Twelve years is the limitation period for recovering land.",
    "evidence_for": [
     {
@@ -421,7 +426,9 @@
      "Evidence catalogue",
      "/catalogue/"
     ]
-   ]
+   ],
+   "archived": "2026-12-25",
+   "reason": "The records defeat the pattern: across all landholder moves from 1928 to 1988 there is no regular 12-year rhythm; the 1970 green registration rests on 20 years' use as of right, not 12 years' possession; and the three lines were picked after the pattern was noticed."
   }
  ]
 }

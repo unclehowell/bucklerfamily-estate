@@ -92,17 +92,21 @@ def main(argv):
             sources.append({'ref': ref, 'files': sorted(files)})
     out = []
     for t in src['theories']:
-        out.append({'id': t['id'], 'title': t['title'], 'added': t['added'], 'status': t['status'],
-                    'status_label': t['status_label'], 'summary': t['summary'],
-                    'evidence_for': [resolve(a, b, pool) for a, b in t.get('for', [])],
-                    'against': t.get('against', []),
-                    'test': t.get('test', ''), 'test_ids': [resolve(x, '', pool) for x in t.get('tests_ids', [])],
-                    'see': t.get('see', [])})
+        e = {'id': t['id'], 'title': t['title'], 'added': t['added'], 'status': t['status'],
+             'status_label': t['status_label'], 'summary': t['summary'],
+             'evidence_for': [resolve(a, b, pool) for a, b in t.get('for', [])],
+             'against': t.get('against', []),
+             'test': t.get('test', ''), 'test_ids': [resolve(x, '', pool) for x in t.get('tests_ids', [])],
+             'see': t.get('see', [])}
+        if t.get('archived'): e['archived'] = t['archived']
+        if t.get('reason'): e['reason'] = t['reason']
+        out.append(e)
     out.sort(key=lambda e: (e['added'], e['id']), reverse=True)
     db = {'schema': 'theories/1', 'synced_at': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'sources': sources,
-          'framing': "Each entry is the family's open working theory, not checked, shown with what cuts against it.",
+          'framing': "Each entry is the family's working theory, not checked, shown with what cuts against it.",
           'counts': {'theories': len(out), 'open': sum(e['status'] == 'open' for e in out),
                      'tested': sum(e['status'] == 'tested' for e in out),
+                     'archived': sum(e['status'] == 'archived' for e in out),
                      'evidence_ids': sum(len(e['evidence_for']) + len(e['test_ids']) for e in out),
                      'in_central': sum(r['in_central'] for e in out for r in e['evidence_for'] + e['test_ids'])},
           'theories': out}
@@ -129,18 +133,22 @@ def render(db):
         ag = ''.join(f'<li>{e_(x)}</li>' for x in e['against']) or '<li class="th-none">Nothing recorded yet.</li>'
         tid = (' ' + ' '.join(chip(r) for r in e['test_ids'])) if e['test_ids'] else ''
         see = ' · '.join(f'<a href="{e_(u)}">{e_(t)}</a>' for t, u in e['see'])
+        arch = (f' <span>archived <time datetime="{e_(e["archived"])}">{fd(e["archived"])}</time></span>'
+                if e.get('archived') else '')
+        reason = (f'<p class="th-reason"><b>Why it is archived:</b> {e_(e["reason"])}</p>'
+                  if e.get('reason') else '')
         cards.append(
-            f'<article class="th-card" id="th-{e_("id").lower()}" data-status="{e_(e["status"])}">'
+            f'<article class="th-card" id="th-{e["id"].lower()}" data-status="{e_(e["status"])}">'
             f'<p class="th-meta"><span class="th-id">{e_(e["id"])}</span> <span class="th-st th-st-{e_(e["status"])}">{e_(e["status_label"])}</span>'
-            f' <span>added <time datetime="{e_(e["added"])}">{fd(e["added"])}</time></span></p>'
-            f'<h3>{e_(e["title"])}</h3><p class="th-sum">{e_(e["summary"])}</p>'
+            f' <span>added <time datetime="{e_(e["added"])}">{fd(e["added"])}</time></span>{arch}</p>'
+            f'<h3>{e_(e["title"])}</h3><p class="th-sum">{e_(e["summary"])}</p>{reason}'
             f'<div class="th-pair"><div class="th-for"><p class="th-lab">Records it rests on</p><ul>{fr}</ul></div>'
             f'<div class="th-against"><p class="th-lab">What cuts against it</p><ul>{ag}</ul></div></div>'
             f'<p class="th-test"><b>What would test it:</b> {e_(e["test"])}{tid}</p>'
             + (f'<p class="th-see">{see}</p>' if see else '') + '</article>')
     c = db['counts']
-    stats = (f'<p class="th-stats"><b>{c["theories"]}</b> working theories · <b>{c["open"]}</b> open · <b>{c["tested"]}</b> tested'
-             f' · synced {fd(db["synced_at"])}</p>')
+    stats = (f'<p class="th-stats"><b>{c["theories"]}</b> theories · <b>{c["open"]}</b> open · <b>{c["tested"]}</b> tested'
+             f' · <b>{c["archived"]}</b> archived · synced {fd(db["synced_at"])}</p>')
     tf = sum(len(e['evidence_for']) for e in db['theories'])
     ta = sum(len(e['against']) for e in db['theories'])
     mx = max([len(e['evidence_for']) + len(e['against']) for e in db['theories']] + [1])
@@ -153,6 +161,7 @@ def render(db):
         gauge('all', c['theories'], 'Theories', 100, 'hypotheses'),
         gauge('open', c['open'], 'Open', pc(c['open'], c['theories']), f"of {c['theories']}"),
         gauge('tested', c['tested'], 'Tested', pc(c['tested'], c['theories']), f"of {c['theories']}"),
+        gauge('archived', c['archived'], 'Archived', pc(c['archived'], c['theories']), f"of {c['theories']}"),
         gauge('records', c['evidence_ids'], 'Records cited', pc(c['in_central'], c['evidence_ids']), f"{c['in_central']} in central catalogue"),
         gauge('against', ta, 'Points against', 100, 'shown in full')])
     bars = []
