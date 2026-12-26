@@ -1,3 +1,15 @@
+## 0.40.0 (2026-12-26)
+- Owner correction: schematic redraw planes removed. The green contoured terrain is the base level; each of the nine layers is the owner's actual uploaded map photograph (1824 Stewart, c.1841 tithe, 1890 glebe, OS 25-inch, OS 1:25,000, 1939 pink, red-outline, WA231076, LiDAR), cropped of phone/browser chrome, draped over the terrain heightfield and aligned on St Dochdwy's church, with every parcel picked out in a different fluorescent colour (fill + outline traced from the visible boundaries, estimate).
+- Zooming out explodes the stack (spacing grows with camera distance) so all nine real maps are visible at once; zoomed in, selecting a layer drops it onto the terrain stack and pushes every layer above it ~1,400 m up, practically out of sight looking up, with smooth height animation.
+- Selector is now a map icon at top-left opening a dropdown (All layers exploded / Terrain only / each map, follow-tour-year toggle); the old checkbox panel and 'Map layers' pill are gone. Settings gear stays top-right for tracks/settings. Year flash offset clear of the map icon.
+- Alignment remains photograph estimate by church anchor + scale, not georeferenced; do not measure. Tour, subtitles, track colours, continuous playback, NPC rings and computed UK H3 preserved.
+
+## 0.39.1 (2026-12-26)
+- Top Playback/Interactive toggle fades after 3s untouched, reappears on touch/move/key. Year flashes top-left when narration begins, fades after 4s. Year description reveals word-by-word bottom-middle as narrated (timing-estimate sync, current word highlighted). Sandwich/H3/close/gear/year-one-line/no-modal/continuous preserved.
+
+## 0.39.0 (2026-12-26)
+- Two owner maps added to sandwich in chronological order: c.1841 tithe copy D/D Xif 61/13/1 (Village of Landough, Great House Farm, blue/pink/red/green, parcels to 126; pencil '1812?' unproved as tithe maps post-1836) between 1824 Stewart and 1890 glebe; and 2020-22 Welsh Government LiDAR DataMapWales DTM/DSM (OGL, terrain already LiDAR-based) as top layer. White polygon labelled missing/unrendered LiDAR segments with base map showing, not a structure; giant structures suspected/unproved, settling labelled DTM + HER search. Close/gear fix preserved.
+
 ## 0.38.1 (2026-12-26)
 - Map layers panel now closes: large 52px ✕ tap target, Esc key, and tap/click outside the panel (backdrop) all close it; a 48px 'Map layers' pill reopens it. Settings gear hidden during the loading screen, shown only after the world is ready. Sandwich layers, computed H3, year + one line, track colours and continuous playback preserved.
 
