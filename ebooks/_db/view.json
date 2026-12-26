@@ -119,6 +119,17 @@
    "free": "v0.0.1",
    "page": "/ebooks/enwau/",
    "supplement": "/ebooks/supplement/cedwyn-supplement-2026-12-19.pdf"
+  },
+  {
+   "id": "grievances-2025-26",
+   "title": "The Good, the Bad and the Ugly: Researching Great House Farm 2025/26",
+   "edition": "v0.1.0",
+   "semver": "0.1.0",
+   "price": "£0.00",
+   "pages": 12,
+   "date": "2026-12-26",
+   "free": "v0.1.0",
+   "page": "/ebooks/grievances-2025-26/"
   }
  ],
  "bundles": [
@@ -275,6 +286,20 @@
    "kind": "Supplement · free PDF",
    "label": "Tŷ Mawr · supplement",
    "page": "/ebooks/tymawr-heritage/"
+  },
+  {
+   "book": "The Good, the Bad and the Ugly: Researching Great House Farm",
+   "date": "2026-12-26",
+   "kind": "First edition · free",
+   "label": "The Good, the Bad and the Ugly: Researching Great House Farm · v0.1.0 · free",
+   "page": "/ebooks/grievances-2025-26/"
+  },
+  {
+   "book": "The Good, the Bad and the Ugly: Researching Great House Farm",
+   "date": "2026-12-26",
+   "kind": "Revision",
+   "label": "The Good, the Bad and the Ugly: Researching Great House Farm · 0.1.0",
+   "page": "/ebooks/grievances-2025-26/"
   }
  ],
  "meta": {
@@ -283,11 +308,11 @@
   "source": "data/ebooks.json (the shop catalogue)",
   "rule": "tools/ebook_editions.py view()",
   "counts": {
-   "books": 10,
+   "books": 11,
    "bundles": 1,
-   "releases": 20
+   "releases": 22
   },
   "price_rule": "v0.0.1 £0.00; each later whole release costs STEP_GBP (£4.99) more than the one before: v0.0.2 £4.99, v0.0.3 £9.98, v0.0.4 £14.97 …; bundle = the newest editions of its books added together",
-  "generated": "2026-12-26T20:44:27Z"
+  "generated": "2026-12-26T21:56:37Z"
  }
 }
