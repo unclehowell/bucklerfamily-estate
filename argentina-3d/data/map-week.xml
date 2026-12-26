@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cedwyn flywheel schema: century / decade / year / ISO-week. Empty weeks are omitted.
+     A numbered week does not invent a date; the source record establishes the date.
+     Construction stages 0-8 are a museum reconstruction sequence, not a claim that the Welsh house was built in those weeks. -->
+<map-week schema="cedwyn-flywheel/1" site="argentina-3d" version="0.7.0">
+  <century id="c19" start="1801" end="1900">
+    <decade id="1850" start="1850" end="1859">
+      <year id="1858">
+        <no-exact-week>
+          <event id="finds-1858" stage="7" date="c. 1858" records="EV-0018 EV-0140">
+            <title>Spearhead, spur and about six skeletons reported at Llandough Church Farm</title>
+          </event>
+        </no-exact-week>
+      </year>
+    </decade>
+    <decade id="1890" start="1890" end="1899">
+      <year id="1897">
+        <week iso="1897-W20" start="1897-05-17" end="1897-05-23">
+          <event id="marconi-may-1897" stage="7" date="May 1897" records="EV-0248 EV-0449">
+            <title>Marconi stay at Great House Farm, May 1897</title>
+          </event>
+        </week>
+      </year>
+    </decade>
+  </century>
+  <century id="c20" start="1901" end="2000">
+    <decade id="1970" start="1970" end="1979">
+      <year id="1974">
+        <week iso="1974-W17" start="1974-04-22" end="1974-04-28">
+          <event id="survey-1974" stage="2" date="26 April 1974" records="EV-0630 EV-0631">
+            <title>H. J. Thomas survey visit and measured plan of Great House Farm</title>
+          </event>
+        </week>
+      </year>
+    </decade>
+    <decade id="1980" start="1980" end="1989">
+      <year id="1988">
+        <no-exact-week>
+          <event id="wales-loss-1988" stage="8" date="1988" records="EV-0631">
+            <title>Welsh farmhouse later demolished; Argentina reconstruction framed as heritage preservation</title>
+          </event>
+        </no-exact-week>
+      </year>
+    </decade>
+  </century>
+  <century id="c21" start="2001" end="2100">
+    <decade id="2020" start="2020" end="2029">
+      <year id="2026">
+        <no-exact-week>
+          <event id="driscoll-reported" stage="7" date="year not located" records="EV-2505">
+            <title>Jim Driscoll first fight reported in a barn at Great House Farm</title>
+          </event>
+          <event id="soldier-armour" stage="7" date="not held" records="EV-0295">
+            <title>Soldier, horse, visor and lance discovery enquiry; record not held</title>
+          </event>
+        </no-exact-week>
+        <week iso="2026-W52" start="2026-12-21" end="2026-12-27">
+          <event id="tour-candidate" stage="8" date="26 December 2026" records="">
+            <title>Argentina construction-through-time tour candidate for review</title>
+          </event>
+        </week>
+      </year>
+    </decade>
+  </century>
+</map-week>

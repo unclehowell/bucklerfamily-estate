@@ -151,7 +151,7 @@ function pick(name, basis, x, y, z, w, h, d, ry = 0) { const b = new THREE.Mesh(
 // House footprint from the 1974 measured survey (ground plan, scale bar 5 m): main range 15.2 x 6.0 m, long axis east-west,
 // north wing 8.6 x 6.5 m behind the west/centre, later additions on the east gable. Local +z = the survey's south front.
 // ---------- Tŷ Mawr group, rebuilt v0.2.0 from three reference photographs (aerial from the south-east, the house front, the stables seen from the yard) ----------
-// layout in metres, x east, z south, front of the house to the south as in the photographs; geometry also in tymawr-geometry.json
+// layout in metres, x east, z south, front of the house to the south as in the photographs; geometry also in data/tymawr-geometry.json
 const pantTex = canvasTex(256, (g, s) => { const cols = 8, rows = 7, cw = s / cols, rh = s / rows; g.fillStyle = "#8e4630"; g.fillRect(0, 0, s, s);
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const x = c * cw, y = r * rh, h = 14 + rnd() * 10, l = 30 + rnd() * 9;
     const gr = g.createLinearGradient(x, 0, x + cw, 0); gr.addColorStop(0, `hsl(${h},55%,${l - 13}%)`); gr.addColorStop(0.35, `hsl(${h},52%,${l + 6}%)`); gr.addColorStop(0.62, `hsl(${h},55%,${l - 3}%)`); gr.addColorStop(0.8, `hsl(${h},58%,${l - 16}%)`); gr.addColorStop(1, `hsl(${h},55%,${l - 8}%)`);
@@ -263,7 +263,14 @@ picks.forEach(p => farmGroup.add(p));
   new GLTFLoader().load(new URL('models/tymawr.glb?v=0.2.3', import.meta.url).href, gl => {
     gl.scene.traverse(o => { if (o.isMesh) { o.castShadow = !LOW; o.receiveShadow = true; } });
     drawn.forEach(o => { o.visible = false; }); farmGroup.add(gl.scene); window.__a3dmodel = 'glb';
+    window.__a3dglb = gl.scene;
+    if (window.__argTour && window.__argTour.state.stage < 8) gl.scene.visible = false;
+    if (window.__arg3d) window.__arg3d.glb = gl.scene;
   }, undefined, () => { window.__a3dmodel = 'drawn'; }); }
+try {
+  const geom = await (await fetch(new URL("data/tymawr-geometry.json?v=0.7.0", import.meta.url).href)).json();
+  window.__a3dgeom = geom;
+} catch (e) { console.warn("tymawr-geometry.json", e); }
 
 // ---------- v0.5.0 landscape: the real ground, sea and buildings round the replica site ----------
 // Terrain: Terrain Tiles (AWS Open Data; SRTM and other public sources). Coastline and roads: © OpenStreetMap contributors (ODbL).
@@ -413,6 +420,7 @@ function frame() { const dt = Math.min(clock.getDelta(), 0.1); windU.value += dt
   frames++; acc += dt; if (acc > 1) { fps = frames / acc; frames = 0; acc = 0; perf.fps = Math.round(fps); perf.calls = renderer.info.render.calls; perf.tris = renderer.info.render.triangles; if (Q.has("debug")) $("st").textContent = `${perf.fps} fps · ${perf.calls} draws · ${(perf.tris / 1000).toFixed(0)}k tris`; } }
 resize(); applySun(); $("st").textContent = "";
 renderer.setAnimationLoop(frame);
-window.__arg3d = { perf, renderer, scene, camera };
+window.__arg3d = { perf, renderer, scene, camera, controls, farmGroup, siteX, siteY, siteZ, rotation: SITE.rotation, glb: window.__a3dglb || null };
+dispatchEvent(new Event("arg3d-ready"));
 // the shared world interface (same shape as the Wales world will use)
 window.cedwynWorld = new ThreeBackend({ renderer, scene, camera, state, applySun, go, frame });

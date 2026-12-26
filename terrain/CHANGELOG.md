@@ -1,3 +1,20 @@
+## 0.37.1 (2026-12-26)
+- 1793 stop updated to completed research: "1793 — Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for £19,000: lordship and chief rents pass, Great House freehold not named." Classification lordship primary, other/multiple secondary (advowsons, chief rents, Kibbor/White Friars); no ownership dot, because the tracks model has no GAP badge and a dot would imply a proved Great House freehold transfer (unnamed messuages remain a GAP in the stop text); no tenant/occupancy change. Updated timeline, revival, Welsh/Spanish locales, subtitles, reading list, weekly-content slot and hash-named weekly pack + index.
+
+## 0.37.0 (2026-12-26)
+- Subtitles colour-coded by track (ownership/freehold, lordship, tenant/virtual freeholder, occupancy, other/multiple): primary colour on border and year, dots for every track a stop touches, key in Settings. All 237 stops classified in `data/tracks.json` and in each stop's `tracks`/`primaryTrack` fields; held 244-stop bundle (#57) not published, stop count unchanged.
+- 1793 corrected to the provisional lordship wording: "Bute buys Cogan/Cardiff estates; Llandough lordship link to be proved" — no farmhouse/fields conveyance claimed.
+- Continuous playback: scrub, Prev/Next, skip and event-stepping while playing keep playing and narrating from the new stop; toggling Interactive or Street View no longer pauses narration or progression; autoplay at 1667 with first-tap audio unlock, and a speech watchdog so a blocked utterance cannot loop the same year.
+- All large people removed (standard-bearers, guide figure, idle pottering) and UK/Welsh flags removed. Cast NPCs are human-scale, appear only while the narrator talks about their stop with an animated pulsing ground circle, and disappear after the stop. Year + one line only: substory and people caption lines removed.
+- Levels, single gear selector, genuine UK H3 cells and Street View preserved (#64 not duplicated).
+
+## 0.36.0 (2026-12-26)
+- Farmhouse and Tŷ Mawr GLB appear only from the 1667 stop through the 6 Dec 1988 demolition stop; hidden on 1535–c.1650 and after demolition. Pre-housing eras stay free of modern housing.
+- Guided Playback, Interactive and Street View are mutually exclusive: Interactive and Street View pause narration and the timeline. Narration ducks the background score via the existing `__w3dDuckMusic` hook; mute/stop clears both tracks.
+- Single-active historical map dropdown restored in Settings (the v0.35.1 Era-row removal had hidden the npc.js radios). Tour auto-selects the applicable map until the visitor chooses one. Adds Church of England slots EV-0316 (awaiting archival scan) and ECE/6/3/372 plan 27651 (awaiting geometry) without inventing parcels.
+- One Google Maps-style Settings panel: trees, roads, terrain, labels, sound, period overlay, go-to, plus a Time-machine 3D world layer switcher (present-day satellite style). Footer version is 0.36.0.
+- UK overview draws genuine Uber H3 cells at resolution 4. house-model.js matches issue #42 church-side placement and gravel-yard fade. Trees keep instancing with a slightly richer crown. Map-week flywheel loader sits beside the weekly-content pilot.
+
 ## 0.35.1 (2026-12-25)
 - Fix audio autoplay regression: narration plays on page load (playing state set before speaking, cancel/speak deferred, voiceschanged + timed retries, first tap/key/click anywhere unlocks and speaks current stop if browser blocked pre-gesture speech).
 - One level/map selector only: duplicate Era/map select removed from Settings; selector is a gear icon opening levels 1-12 + UK H3 map + Llandough detail.
