@@ -30,6 +30,10 @@ checks = {
     "close control": 'class="sp-close"' in source,
     "single canonical splash stylesheet": source.count('id="approved-minimal-splash"') == 1,
     "single canonical splash script": source.count("id='approved-minimal-splash-js'") == 1,
+    "Wales picture-in-picture": 'class="sp-wales-pip"' in source,
+    "Wales PiP autoplay muted": "autoplay muted playsinline" in source,
+    "Wales PiP clip MED-0233": "attachment-1-7a10ba.mp4" in source,
+    "Wales PiP clip MED-0234": "attachment-1-19e97a.mp4" in source,
 }
 failed = [name for name, ok in checks.items() if not ok]
 if len(source) < 90000:
