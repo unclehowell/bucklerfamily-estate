@@ -83,7 +83,7 @@ def render_tabs(title, intro, tabs, carousel=False):
 </script>'''
     if carousel:
         style = ('<style>.game-carousel{display:flex;align-items:stretch;gap:.5rem;margin:.8rem 0}'
-                 '.game-carousel .track{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .1rem .6rem;flex:1;scrollbar-width:thin}'
+                 '.game-carousel .track{display:flex;flex-direction:row;flex-wrap:nowrap;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .1rem .6rem;flex:1;scrollbar-width:thin}'
                  '.game-carousel button[data-src]{scroll-snap-align:start;flex:0 0 min(46vw,190px);min-height:76px;border:3px solid #000;border-radius:14px;background:#ffdd46;color:#111;font-weight:800;font-size:1rem;box-shadow:0 5px 0 #000;touch-action:manipulation}'
                  '.game-carousel button[data-src][aria-pressed="true"]{background:#75f94c;outline:3px solid #53b5f9}'
                  '.game-carousel .arrow{flex:0 0 48px;border:3px solid #000;border-radius:14px;background:#53b5f9;color:#000;font-size:1.6rem;font-weight:900;box-shadow:0 5px 0 #000}'
@@ -333,7 +333,7 @@ def run(dist):
     arcade.write_text(render_tabs(
         "Arcade",
         "",
-        [("Whack-a-House", "/arcade/games/?game=whack"), ("House Runner", "/arcade/games/?game=runner"), ("House Match", "/arcade/games/?game=match"), ("Parcel Breakout", "/arcade/games/?game=breakout"), ("Chessboard", "/arcade/chess/"), ("Sudoku", "/arcade/chess/?mode=sudoku"), ("NFT flower gallery", "/nft-art/"), ("Cyber games", "/cyberspace/")], carousel=True
+        [("Whack-a-House", "/arcade/games/?game=whack"), ("House Runner", "/arcade/games/?game=runner"), ("House Match", "/arcade/games/?game=match"), ("Parcel Breakout", "/arcade/games/?game=breakout"), ("Chessboard", "/arcade/chess/"), ("Sudoku", "/arcade/chess/?mode=sudoku"), ("NFT flower gallery", "/nft-art/"), ("Cyber games", "/cyberspace/"), ("Daily Personality Quiz", "/cyberspace/?game=daily-quiz")], carousel=True
     ).replace('<html lang="en">', '<html lang="en" data-ghf-native="auto">').replace('</style>', 'html[data-ghf-mode="night"]{--wiki-bg:#000;--wiki-paper:#000;--wiki-text:#fff;--wiki-muted:#bdbdbd;--wiki-border:#666;--wiki-soft-border:#555;--wiki-link:#9cc8ff}</style>').replace('<div data-tabs>', '<p class="arcade-garden-link">' + a('/garden/', 'Open the Flower Garden') + '</p><div data-tabs>').replace('<iframe class="frame"', '<div class="arcade-loading" role="status">Loading the experience…</div><iframe class="frame"').replace('</body>', '''<script>(function(){var f=document.querySelector('iframe'),s=document.querySelector('.arcade-loading'),timer;function loading(){s.hidden=false;s.textContent='Loading the experience…';f.setAttribute('aria-busy','true');clearTimeout(timer);timer=setTimeout(function(){s.innerHTML='Still loading. <a target="_blank" rel="noopener">Open this experience directly</a>';s.querySelector('a').href=f.src;},15000);}f.addEventListener('load',function(){clearTimeout(timer);s.hidden=true;f.setAttribute('aria-busy','false');});new MutationObserver(function(ms){if(ms.some(function(m){return m.attributeName==='src'}))loading();}).observe(f,{attributes:true,attributeFilter:['src']});loading();})();</script></body>'''), encoding="utf-8")
 
     write_arcade_games(dist)
