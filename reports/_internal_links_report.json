@@ -1,25 +1,25 @@
 {
   "audit": "Cedwyn internal HTML/CSS links and fragments",
-  "pages_scanned": 14777,
+  "pages_scanned": 14798,
   "references_checked": {
-    "resource": 367611,
-    "nav": 713724
+    "resource": 368196,
+    "nav": 744090
   },
-  "database_backed_paths": 8439,
-  "unique_missing_destinations": 15310,
-  "missing_references": 87731,
-  "missing_navigation_references": 61081,
-  "missing_resource_references": 26650,
+  "database_backed_paths": 8443,
+  "unique_missing_destinations": 15331,
+  "missing_references": 87857,
+  "missing_navigation_references": 61165,
+  "missing_resource_references": 26692,
   "unique_broken_fragments": 2547,
   "broken_fragment_references": 5571,
   "form_or_endpoint_actions_not_checked": {
-    "form[action]": 6747
+    "form[action]": 6761
   },
   "top_missing_destinations": [
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14744,
+      "references": 14764,
       "examples": [
         {
           "from": "/",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14740,
+      "references": 14760,
       "examples": [
         {
           "from": "/",
@@ -73,7 +73,7 @@
     {
       "kind": "resource",
       "path": "/blog/rss.xml",
-      "references": 11999,
+      "references": 12020,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -100,7 +100,7 @@
     {
       "kind": "resource",
       "path": "/blog/atom.xml",
-      "references": 11999,
+      "references": 12020,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -127,7 +127,7 @@
     {
       "kind": "nav",
       "path": "/subscribe/",
-      "references": 11292,
+      "references": 11312,
       "examples": [
         {
           "from": "/",
@@ -1039,33 +1039,6 @@
           "from": "/projects/wayback-websites-archive/",
           "attribute": "a[href]",
           "url": "/projects/workstreams/evidence-recovery/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/coins/terms/",
-      "references": 20,
-      "examples": [
-        {
-          "from": "/ebooks/dartboard/",
-          "attribute": "a[href]",
-          "url": "/dartboard/coins/terms/"
-        },
-        {
-          "from": "/ebooks/tymawr-heritage/",
-          "attribute": "a[href]",
-          "url": "/dartboard/coins/terms/"
-        },
-        {
-          "from": "/ebooks/all-four/",
-          "attribute": "a[href]",
-          "url": "/dartboard/coins/terms/"
-        },
-        {
-          "from": "/ebooks/cedwyn/",
-          "attribute": "a[href]",
-          "url": "/dartboard/coins/terms/"
         }
       ]
     },
@@ -2011,6 +1984,33 @@
           "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_layout/fixed-footer.html",
           "attribute": "a[href]",
           "url": "../docs/license.html"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/coins/terms/",
+      "references": 19,
+      "examples": [
+        {
+          "from": "/ebooks/dartboard/",
+          "attribute": "a[href]",
+          "url": "/dartboard/coins/terms/"
+        },
+        {
+          "from": "/ebooks/tymawr-heritage/",
+          "attribute": "a[href]",
+          "url": "/dartboard/coins/terms/"
+        },
+        {
+          "from": "/ebooks/cedwyn/",
+          "attribute": "a[href]",
+          "url": "/dartboard/coins/terms/"
+        },
+        {
+          "from": "/ebooks/recorded-incidents/",
+          "attribute": "a[href]",
+          "url": "/dartboard/coins/terms/"
         }
       ]
     },
@@ -3231,28 +3231,28 @@
     },
     {
       "kind": "nav",
-      "path": "/story/wiki/",
+      "path": "/story/story/wiki/",
       "references": 6,
       "examples": [
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/wiki/"
+          "url": "/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/wiki/"
+          "url": "/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/wiki/"
+          "url": "/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/wiki/"
+          "url": "/story/story/wiki/"
         }
       ]
     },
@@ -3469,33 +3469,6 @@
           "from": "/preservation/",
           "attribute": "link[href]",
           "url": "https://cedwyn.bucklerfamily.estate/dartboard/preservation/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/dartboard/",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/dartboard/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/"
-        },
-        {
-          "from": "/dartboard/plaque.html",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/"
-        },
-        {
-          "from": "/estate/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/"
-        },
-        {
-          "from": "/story/story/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/dartboard/"
         }
       ]
     },
@@ -4063,6 +4036,33 @@
           "from": "/forensic/bp-properties-bp-pension-trust/",
           "attribute": "a[href]",
           "url": "/forensic/wiki/evidence-library/ghf-e141-31-july-1987-court-of-appeal-judgment-bp-properties-v-buckler/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/forensic/court-of-appeal/",
+          "attribute": "a[href]",
+          "url": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/"
+        },
+        {
+          "from": "/forensic/home-office/",
+          "attribute": "a[href]",
+          "url": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/"
+        },
+        {
+          "from": "/forensic/south-wales-police/",
+          "attribute": "a[href]",
+          "url": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/"
+        },
+        {
+          "from": "/forensic/npcc/",
+          "attribute": "a[href]",
+          "url": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/"
         }
       ]
     }
