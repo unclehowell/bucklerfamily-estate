@@ -1,0 +1,58 @@
+/* Argentina 3D v0.8.0 — Wales UX: year top-left big fading after 10 s, one-line
+   subtitles at standard size (no initial year), map-skewer rail on the left,
+   street joystick bottom-middle, nothing bottom-right. */
+#arg-year{position:absolute;left:14px;top:40px;z-index:7;margin:0;color:#fff;
+ font:800 clamp(44px,9vw,84px)/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.65);opacity:0;pointer-events:none;
+ transition:opacity 1.2s ease}
+#arg-year.show{opacity:1}
+#arg-subtitle{position:absolute;left:50%;transform:translateX(-50%);z-index:7;
+ bottom:max(58px,calc(env(safe-area-inset-bottom) + 50px));box-sizing:border-box;
+ width:max-content;max-width:min(680px,calc(100% - 24px));margin:0;padding:6px 12px;
+ background:rgba(11,17,24,.88);border-left:6px solid #7fb069;border-radius:5px;color:#fff;
+ text-align:center;font:600 clamp(14px,1.8vw,19px)/1.32 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ pointer-events:none}
+#arg-subtitle[hidden]{display:none!important}
+body.arg-street #arg-subtitle{bottom:max(196px,calc(env(safe-area-inset-bottom) + 188px))}
+/* transport bottom-left, never bottom-right */
+#arg-transport{position:absolute;left:8px;z-index:7;display:flex;gap:6px;align-items:center;
+ bottom:max(8px,env(safe-area-inset-bottom))}
+#arg-transport .tb[aria-pressed=true]{background:#d5e9f3;color:#14212e;font-weight:700}
+#arg-stop-label{font-size:12.5px;color:#eef2f5;background:rgba(20,26,32,.62);
+ border-radius:999px;padding:4px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* modes move to bottom-left above transport; panel presentation retired for subtitles */
+.tour-modes{top:auto!important;bottom:max(48px,calc(env(safe-area-inset-bottom) + 42px));left:8px}
+.tour-panel{display:none!important}
+.tour-joy{display:none!important} /* replaced by the bottom-middle joystick */
+.a3d-bar{justify-content:flex-start!important} /* views + sun bottom-left; no bottom-right controls */
+.tour-flywheel{right:8px;top:52px} /* top-right only, hidden until toggled */
+/* map-skewer rail, left side, oldest first (Wales left rail 1–N) */
+#arg-rail{position:absolute;left:8px;top:150px;z-index:7;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+#arg-rail .rail-btn{font:inherit;font-size:12.5px;color:#eef2f5;background:rgba(20,26,32,.68);
+ border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 10px;cursor:pointer;
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:left}
+#arg-rail .rail-btn[aria-pressed=true]{background:#d5e9f3;color:#14212e;font-weight:700}
+#arg-rail .rail-btn .op{opacity:.75;font-weight:400}
+#arg-opacity{position:absolute;left:8px;top:150px;z-index:8;display:flex;gap:6px;align-items:center;
+ margin-top:calc(var(--rail-h,190px) + 6px);background:rgba(20,26,32,.78);border-radius:999px;
+ padding:4px 10px;font-size:12.5px;color:#eef2f5}
+#arg-opacity[hidden]{display:none!important}
+#arg-opacity input[type=range]{width:110px;accent-color:#7fb069}
+/* street joystick bottom-middle */
+#arg-joy{position:absolute;left:50%;transform:translateX(-50%);z-index:8;
+ bottom:max(14px,calc(env(safe-area-inset-bottom) + 10px));display:flex;flex-direction:column;
+ align-items:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+#arg-joy[hidden]{display:none!important}
+#arg-joy small{color:#fff;font-size:11px;text-shadow:0 1px 4px #000;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px}
+.arg-joy-base{width:124px;height:124px;border-radius:50%;position:relative;touch-action:none;
+ background:radial-gradient(rgba(255,255,255,.22),rgba(20,26,34,.72));border:2px solid rgba(255,255,255,.75)}
+.arg-joy-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;
+ border-radius:50%;background:#f2f2f2;box-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none}
+@media(max-width:560px){
+ #arg-year{top:36px}
+ #arg-rail{top:118px}
+ #arg-opacity{top:118px}
+ #arg-stop-label{display:none}
+ .tour-modes{max-width:calc(100% - 16px)}
+}
+@media(prefers-reduced-motion:reduce){#arg-year{transition:none}}

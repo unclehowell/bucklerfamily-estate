@@ -1,3 +1,14 @@
+## 0.47.0 — 27 December 2026
+- Playback pinch-zoom locked: a pinch (or ctrl-wheel) in playback no longer zooms the page or camera; it opens a modal — “It looks like you want to interact. Switch modes?” Yes switches to Interactive, No stays in playback.
+- On load every map layer is hidden (opacity 0) and both skewer poles are hidden, except the latest/most recent map (2020–22 LiDAR) at opacity 1. Choosing a preset brings the poles back. Playback shows only the narrated era layer, no ghost stack.
+- Sandwich expansion is minimal by default (4 m between levels, lowest map 2 m above the green ground) so the map sits as close to the green terrain as possible; Explode slider still opens it up.
+
+## 0.46.0 — 27 December 2026
+- Map presets replace solo: left rail 1–9 oldest first, tap preset N shows that map and every higher-numbered (newer) map at opacity 1 with lower numbers at opacity 0, aerial from the top of the house skewer looking straight down, house as universal centre. Long-press still gives that map's opacity slider to fade river/church/farmhouse against the level below.
+- Clean terrain base under the stack with no map data on it at all — no parcel silhouettes or outlines, plain green / black / white / invisible only; every map remains aligned/scaled/oriented on the house skewer plus the Ely U-bend skewer (church where the river is off-frame). Church/river may have moved historically — labelled in the panel and preset subtitle; alignment remains a photograph estimate, not georeferenced.
+- One standard big year size top-left in playback, interactive and map-preset modes, fading after 10 seconds, with the description as a subtitle. Subtitles and playback narration strip initial year numbers; clock year overlays on the maps are one standard size.
+- Interactive street view: no bottom-right controls; joystick bottom-middle only.
+
 ## 0.45.0 — 27 December 2026
 - Two-skewer map alignment: every level's scale and rotation are now solved from house pin -> house anchor plus a second pin (Ely U-bend apex where the river is in frame, church where it is not), so fading between levels keeps house, church, barn/courtyard west of the house and the Ely bend registered instead of drifting. Several house pins that sat on the church or midway were corrected. Crisp vector silhouettes (house, church cross, barn/courtyard, Ely ring) and cylinder parcel edges stay sharp over the enlarged photographs; texture anisotropy is maxed. Still a photograph estimate, not georeferenced — church/river genuinely moved historically.
 - Year overlays at clock positions round the house skewer (oldest 12 o'clock, next 1, ...), big in aerial view, never overlapping. Left rail toggles 1-N oldest first: tap solos that map in aerial view (others opacity 0), long-press/right-click reveals its opacity slider to fade the map below in.
