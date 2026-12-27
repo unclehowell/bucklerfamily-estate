@@ -1,4 +1,4 @@
-// Great House II · Patagonia — 3D world (separate from the Wales world). v0.6.1 (farm centred in its field; v0.6.0 site position and frontage aligned to the Welsh setting)
+// Great House II · Patagonia — 3D world (separate from the Wales world). v0.9.0 (north stable block across the courtyard from the south block; green pasture in wales-ux.js)
 // Tŷ Mawr reconstructed from the 1974 measured survey and the family-album photographs shown on the Patagonia pages.
 // Every dimension marked GUESS in SOURCES (see sources.json) is a best guess, not evidence. — Cedwyn editors
 import * as THREE from "three";
@@ -251,10 +251,71 @@ M.gravel = new THREE.MeshStandardMaterial({ map: gravelTex, roughness: 1 }); UV_
 // centre of its field (owner 23 Dec 2026: was on boundary merged with neighbouring building; now 227 m clear)
 const SITE = { x: -5467.5, z: -3362.4, rotation: 147.3 * Math.PI / 180 };
 let siteX = 0, siteY = 0, siteZ = 0;
+
+// North stable block (owner, 27 Dec 2026, from the Tŷ Mawr courtyard painting):
+// the courtyard between barn and house has a stable block on its north side as
+// well as the south block. Built as its own group so it stands with the GLB
+// model (which hides the drawn farm) and with the drawn fallback alike.
+// Local frame: x east, z south; the block sits across the courtyard from the
+// south stable range (x -20.5, z 16.5) at z 36.8, doors facing the courtyard.
+// In the Argentina siting the farm group is turned 147.3°, so this far side of
+// the courtyard is the geographical north side.
+function northStableBlock() {
+  const g = new THREE.Group(); g.name = "north-stable-block";
+  const cx = -20.5, cz = 36.8, len = 14.0, dep = 5.6, eave = 2.9, pitch = 36;
+  const rise = dep / 2 * Math.tan(pitch * Math.PI / 180), ridgeY = eave + rise;
+  const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => {
+    const m = new THREE.Mesh(geo, M[mat]); m.position.set(x, y, z);
+    m.rotation.set(rx, ry, rz); m.castShadow = mat !== "glass"; m.receiveShadow = true; g.add(m); return m;
+  };
+  // lime-washed walls with gables, as the south block in the painting
+  const sh = new THREE.Shape();
+  sh.moveTo(-dep / 2, 0); sh.lineTo(dep / 2, 0); sh.lineTo(dep / 2, eave);
+  sh.lineTo(0, ridgeY); sh.lineTo(-dep / 2, eave); sh.closePath();
+  const walls = new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: false });
+  walls.translate(0, 0, -len / 2); walls.rotateY(Math.PI / 2);
+  const wallsNI = walls.index ? walls.toNonIndexed() : walls;
+  if (UV_SCALE.lime) boxUV(wallsNI, UV_SCALE.lime);
+  add(wallsNI, "lime", cx, 0, cz);
+  // slate roof slabs and ridge
+  const slope = Math.hypot(dep / 2, rise) + 0.3, a = Math.atan2(rise, dep / 2), c = slope / 2;
+  for (const s of [1, -1]) {
+    const roofGeo = new THREE.BoxGeometry(len + 0.3, 0.11, slope);
+    if (UV_SCALE.slate) boxUV(roofGeo, UV_SCALE.slate);
+    add(roofGeo, "slate", cx, ridgeY - c * Math.sin(a) + 0.07, cz + s * c * Math.cos(a), -s * a);
+  }
+  add(new THREE.CylinderGeometry(0.13, 0.13, len + 0.3, 8), "ridge", cx, ridgeY + 0.08, cz, 0, 0, Math.PI / 2);
+  // five green stable doors and arched windows facing the courtyard (north face, -z)
+  const face = cz - dep / 2;
+  for (let i = 0; i < 5; i++) {
+    const x = cx - 5.6 + i * 2.8;
+    add(new THREE.BoxGeometry(1.05, 2.05, 0.07), "green", x, 1.025, face - 0.035);
+    add(new THREE.BoxGeometry(1.05, 0.05, 0.09), "frame", x, 1.12, face - 0.07);
+    add(new THREE.BoxGeometry(1.19, 0.1, 0.1), "frame", x, 2.1, face - 0.05);
+    if (i < 4) {
+      const wx = x + 1.4;
+      add(new THREE.BoxGeometry(0.62, 0.72, 0.06), "glass", wx, 1.82, face - 0.03);
+      add(new THREE.CircleGeometry(0.31, 16, 0, Math.PI), "glass", wx, 2.18, face - 0.065, 0, Math.PI);
+      add(new THREE.BoxGeometry(0.78, 0.07, 0.12), "sill", wx, 1.42, face - 0.06);
+    }
+  }
+  // gravel courtyard carried from the house/barn yard to the north block, so
+  // the court is enclosed between barn, house and the two stable blocks
+  const court = new THREE.PlaneGeometry(26, 21.5); court.rotateX(-Math.PI / 2);
+  { const uv = court.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 13, uv.getY(i) * 10.75); }
+  const courtMesh = new THREE.Mesh(court, M.gravel);
+  courtMesh.position.set(-21, 0.055, 23.4); courtMesh.receiveShadow = true; g.add(courtMesh);
+  for (const wx of [-34.2, -7.8]) // low stone walls down the court sides
+    add(new THREE.BoxGeometry(0.55, 1.15, 21.5), "stone", wx, 0.575, 23.4);
+  pick("North stable block", "Owner, 27 Dec 2026, from the Tŷ Mawr courtyard painting: a stable block on the north side of the courtyard between barn and house, as well as the south block. Lime-washed, slate roof, green doors facing the court, mirroring the south block; length and door count follow it and are a best guess.",
+    cx, 2, cz, 14.5, 4.5, 6);
+  return g;
+}
 const farmGroup = new THREE.Group(); farmGroup.rotation.y = SITE.rotation; scene.add(farmGroup);
 farm();
 // v0.2.0: laid out as the photographs show it, front to the south, outbuildings to the west, church to the north-east
 for (const [k, list] of Object.entries(buckets)) { const mesh = new THREE.Mesh(merge(list), M[k]); mesh.castShadow = !["lawn", "gravel", "glass"].includes(k); mesh.receiveShadow = true; farmGroup.add(mesh); }
+farmGroup.add(northStableBlock());
 picks.forEach(p => farmGroup.add(p));
 { const sk = new THREE.Mesh(merge(skirts.map(g => g.index ? g.toNonIndexed() : g)), new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); sk.renderOrder = 1; farmGroup.add(sk); }
 // v0.3.0 (8 Nov 2026, cedwyn#528): Tŷ Mawr (Great House) from the latest model (section/revival-ar models/tymawr.glb v0.2.3,
@@ -268,7 +329,7 @@ picks.forEach(p => farmGroup.add(p));
     if (window.__arg3d) window.__arg3d.glb = gl.scene;
   }, undefined, () => { window.__a3dmodel = 'drawn'; }); }
 try {
-  const geom = await (await fetch(new URL("data/tymawr-geometry.json?v=0.7.0", import.meta.url).href)).json();
+  const geom = await (await fetch(new URL("data/tymawr-geometry.json?v=0.9.0", import.meta.url).href)).json();
   window.__a3dgeom = geom;
 } catch (e) { console.warn("tymawr-geometry.json", e); }
 
@@ -358,7 +419,7 @@ const windU = { value: 0 };
 function tussockGeo() { const P = [], C = [], blades = 22;
   for (let b = 0; b < blades; b++) { const a = rnd() * 6.283, lean = 0.12 + rnd() * 0.4, h = 0.38 + rnd() * 0.42, w = 0.02 + rnd() * 0.014, bx = Math.cos(a) * 0.06 * rnd(), bz = Math.sin(a) * 0.06 * rnd();
     const tx = bx + Math.cos(a) * lean * h, tz = bz + Math.sin(a) * lean * h, px = -Math.sin(a) * w, pz = Math.cos(a) * w;
-    P.push(bx - px, 0, bz - pz, bx + px, 0, bz + pz, tx, h, tz); const l = 0.55 + rnd() * 0.25; C.push(0.30 * l, 0.28 * l, 0.15 * l, 0.30 * l, 0.28 * l, 0.15 * l, 0.70 * l + 0.06, 0.60 * l + 0.05, 0.34 * l); }
+    P.push(bx - px, 0, bz - pz, bx + px, 0, bz + pz, tx, h, tz); const l = 0.55 + rnd() * 0.25; C.push(0.16 * l, 0.30 * l, 0.10 * l, 0.16 * l, 0.30 * l, 0.10 * l, 0.34 * l + 0.04, 0.58 * l + 0.05, 0.20 * l); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(C, 3)); g.computeVertexNormals();
   const n = g.attributes.normal; for (let i = 0; i < n.count; i++) { const x = n.getX(i) * 0.3, z = n.getZ(i) * 0.3, l = Math.hypot(x, 1, z); n.setXYZ(i, x / l, 1 / l, z / l); } return g; }
 function windMat(base) { base.onBeforeCompile = sh => { sh.uniforms.uT = windU; sh.vertexShader = "uniform float uT;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n#ifdef USE_INSTANCING\nvec4 ip = instanceMatrix[3];\n#else\nvec4 ip = vec4(0.);\n#endif\nfloat ph = uT*1.6 + ip.x*0.21 + ip.z*0.17; transformed.x += (sin(ph)*0.06 + sin(ph*2.3)*0.02) * position.y * 2.0; transformed.z += cos(ph*0.8)*0.035*position.y*2.0;"); }; return base; }
@@ -375,9 +436,9 @@ function windMat(base) { base.onBeforeCompile = sh => { sh.uniforms.uT = windU; 
   tm.receiveShadow = true; scene.add(tm);
   // low cushion shrubs (jarilla / quilembai type) — sparse
   const sg = new THREE.IcosahedronGeometry(0.55, 2); { const P = sg.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i); const f = 1 + (rnd() - 0.5) * 0.35; P.setXYZ(i, P.getX(i) * f, Math.max(y, -0.15) * 0.62 * f, P.getZ(i) * f); } sg.computeVertexNormals(); }
-  const ns = LOW ? 220 : 520; const sm = new THREE.InstancedMesh(sg, new THREE.MeshStandardMaterial({ color: 0x5f6a4c, roughness: 1, flatShading: true }), ns); k = 0;
+  const ns = LOW ? 220 : 520; const sm = new THREE.InstancedMesh(sg, new THREE.MeshStandardMaterial({ color: 0x4f6a2e, roughness: 1, flatShading: true }), ns); k = 0;
   while (k < ns) { const r = 30 + Math.sqrt(rnd()) * (R + 200), a = rnd() * 6.283, x = Math.cos(a) * r, z = Math.sin(a) * r; if (x > -40 && x < 40 && z > -48 && z < 46) continue;
-    const sc = 0.6 + rnd() * 1.4; s.set(sc * (1 + rnd() * 0.6), sc, sc); p.set(x, hAt(x, z), z); q.identity(); m.compose(p, q, s); sm.setMatrixAt(k, m); sm.setColorAt(k++, new THREE.Color().setHSL(0.2 + rnd() * 0.06, 0.18 + rnd() * 0.12, 0.27 + rnd() * 0.1)); }
+    const sc = 0.6 + rnd() * 1.4; s.set(sc * (1 + rnd() * 0.6), sc, sc); p.set(x, hAt(x, z), z); q.identity(); m.compose(p, q, s); sm.setMatrixAt(k, m); sm.setColorAt(k++, new THREE.Color().setHSL(0.26 + rnd() * 0.06, 0.38 + rnd() * 0.18, 0.24 + rnd() * 0.1)); }
   sm.castShadow = !LOW; sm.receiveShadow = true; scene.add(sm);
 }
 
@@ -420,7 +481,7 @@ function frame() { const dt = Math.min(clock.getDelta(), 0.1); windU.value += dt
   frames++; acc += dt; if (acc > 1) { fps = frames / acc; frames = 0; acc = 0; perf.fps = Math.round(fps); perf.calls = renderer.info.render.calls; perf.tris = renderer.info.render.triangles; if (Q.has("debug")) $("st").textContent = `${perf.fps} fps · ${perf.calls} draws · ${(perf.tris / 1000).toFixed(0)}k tris`; } }
 resize(); applySun(); $("st").textContent = "";
 renderer.setAnimationLoop(frame);
-window.__arg3d = { perf, renderer, scene, camera, controls, farmGroup, siteX, siteY, siteZ, rotation: SITE.rotation, glb: window.__a3dglb || null };
+window.__arg3d = { perf, renderer, scene, camera, controls, farmGroup, siteX, siteY, siteZ, rotation: SITE.rotation, hAt, glb: window.__a3dglb || null };
 dispatchEvent(new Event("arg3d-ready"));
 // the shared world interface (same shape as the Wales world will use)
 window.cedwynWorld = new ThreeBackend({ renderer, scene, camera, state, applySun, go, frame });

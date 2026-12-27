@@ -1,4 +1,7 @@
-// Argentina 3D v0.8.0 — Wales UX + 2027–2037 Cedwyn Park mock walkthrough.
+// Argentina 3D v0.9.0 — Wales UX + 2027–2037 Cedwyn Park mock walkthrough.
+// v0.9.0: the reconstruction sits on 220 acres of green pasture fields
+// (radius 532.3 m), green around and under the farm from the first stop;
+// trees, pond and paths still grow in over the ten years.
 // Same presentation as Wales 3D: map levels on a house skewer (preset: every
 // layer opacity 1, aerial on top, aerial camera; rail tap N peels maps
 // below N to opacity 0 and sets N and higher to opacity 1 — not a solo),
@@ -15,17 +18,17 @@ import * as THREE from "three";
 
 const $ = id => document.getElementById(id);
 const STOPS = [
-  { year: 2027, stage: 0, green: 0.00, line: "Bare steppe near Puerto Madryn — the Cedwyn Park site is surveyed and pegged." },
+  { year: 2027, stage: 0, green: 0.00, line: "220 acres of green pasture fields are laid out round the Cedwyn Park site near Puerto Madryn." },
   { year: 2028, stage: 1, green: 0.04, line: "Groundworks and services cross the desert; the Great House footprint is set out." },
   { year: 2029, stage: 2, green: 0.08, line: "Foundations rise for Great House, the museum at the heart of the park." },
   { year: 2030, stage: 3, green: 0.14, line: "Lime-washed walls climb, stone bay first, as in the album photographs." },
   { year: 2031, stage: 4, green: 0.22, line: "Slate roofs and three chimneys close the house against the Patagonian wind." },
-  { year: 2032, stage: 5, green: 0.32, line: "Pantile range, stables and barn complete the farmstead yard." },
+  { year: 2032, stage: 5, green: 0.32, line: "Pantile range, barn and the north and south stable blocks complete the courtyard." },
   { year: 2033, stage: 6, green: 0.45, line: "Gardens, paths and the first shelter belts break the desert ground." },
   { year: 2034, stage: 7, green: 0.58, line: "Museum galleries open inside Great House; the exhibits tell the Cedwyn story." },
   { year: 2035, stage: 8, green: 0.72, line: "Irrigation greens the park core; young trees take hold round the farm." },
   { year: 2036, stage: 8, green: 0.87, line: "Woodland, meadow and pond spread — desert turning to estate parkland." },
-  { year: 2037, stage: 8, green: 1.00, line: "Cedwyn Park complete: Great House museum in a green estate on the steppe." }
+  { year: 2037, stage: 8, green: 1.00, line: "Cedwyn Park complete: Great House museum in 220 acres of green pasture fields." }
 ];
 
 // Map layers, bottom of the skewer first; aerial is always the top level.
@@ -208,18 +211,65 @@ function buildRail() {
 }
 
 // ---- greening: desert to estate park over the ten years ----
+// 220 acres of pasture: area = pi r^2, so r = sqrt(220 * 4046.856 / pi) = 532.3 m.
+const PASTURE_ACRES = 220;
+const PASTURE_R = Math.sqrt(PASTURE_ACRES * 4046.8564224 / Math.PI);
+function pastureTexture() {
+  const tex = canvasTexture((g, s) => {
+    g.fillStyle = "#4e7d36"; g.fillRect(0, 0, s, s);
+    // pasture fields: irregular divisions in varied greens, hedgerow lines
+    let seed = 220532; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const greens = ["#568a3c", "#4a7a34", "#619647", "#527f39", "#6da050", "#477233", "#5c9042"];
+    const cols = [0, 0.16, 0.34, 0.5, 0.67, 0.84, 1];
+    for (let i = 0; i < cols.length - 1; i++) {
+      let y = 0;
+      while (y < 1) {
+        const h = 0.13 + rnd() * 0.16;
+        g.fillStyle = greens[(rnd() * greens.length) | 0];
+        g.fillRect(cols[i] * s, y * s, (cols[i + 1] - cols[i]) * s, h * s);
+        y += h;
+      }
+    }
+    // grazing speckle and mowing stripes
+    for (let i = 0; i < 9000; i++) {
+      g.fillStyle = `hsla(${88 + rnd() * 26},${34 + rnd() * 24}%,${24 + rnd() * 22}%,${0.25 + rnd() * 0.4})`;
+      g.fillRect(rnd() * s, rnd() * s, 1.6, 2.6);
+    }
+    g.strokeStyle = "rgba(38,66,28,.9)"; g.lineWidth = 5;
+    for (const cx of cols) { g.beginPath(); g.moveTo(cx * s, 0); g.lineTo(cx * s, s); g.stroke(); }
+    let seed2 = 9917; const rnd2 = () => (seed2 = (seed2 * 1664525 + 1013904223) >>> 0) / 4294967296;
+    for (let i = 0; i < cols.length - 1; i++) {
+      let y = 0;
+      while (y < 1) { const h = 0.13 + rnd2() * 0.16; y += h;
+        g.beginPath(); g.moveTo(cols[i] * s, y * s); g.lineTo(cols[i + 1] * s, y * s); g.stroke(); }
+    }
+    // dark hedgerow ring on the 220-acre boundary
+    g.strokeStyle = "#2e5524"; g.lineWidth = 14;
+    g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 8, 0, 7); g.stroke();
+  });
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+  return tex;
+}
 function buildPark() {
-  park = new THREE.Group(); park.name = "cedwyn-park-greening";
+  park = new THREE.Group(); park.name = "cedwyn-park-pasture";
   park.position.set(world.siteX, world.siteY, world.siteZ);
-  const discMat = new THREE.MeshStandardMaterial({ color: 0x4a7a3a, roughness: 1,
-    transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 });
-  const discGeo = new THREE.CircleGeometry(520, 72); discGeo.rotateX(-Math.PI / 2);
-  const disc = new THREE.Mesh(discGeo, discMat); disc.position.y = 0.35; disc.renderOrder = 2;
+  // Green pasture around and under the farm, opaque and full-size from the
+  // first stop. Draped over the real terrain; flattened under the farmstead
+  // so the gravel courtyard and buildings sit on top of it.
+  const discMat = new THREE.MeshStandardMaterial({ map: pastureTexture(), roughness: 1,
+    polygonOffset: true, polygonOffsetFactor: -1 });
+  const discGeo = new THREE.RingGeometry(0.01, PASTURE_R, 160, 28); discGeo.rotateX(-Math.PI / 2);
+  { const pos = discGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i), r = Math.hypot(x, z);
+      const ground = world.hAt ? world.hAt(world.siteX + x, world.siteZ + z) - world.siteY + 0.22 : 0.02;
+      const t = Math.max(0, Math.min(1, (r - 55) / 40));
+      pos.setY(i, 0.015 + (ground - 0.015) * (t * t * (3 - 2 * t)));
+    }
+    discGeo.computeVertexNormals(); }
+  const disc = new THREE.Mesh(discGeo, discMat); disc.renderOrder = 2;
   disc.receiveShadow = true; park.add(disc);
-  const coreMat = discMat.clone(); coreMat.color = new THREE.Color(0x3c6b31);
-  const coreGeo = new THREE.CircleGeometry(210, 56); coreGeo.rotateX(-Math.PI / 2);
-  const core = new THREE.Mesh(coreGeo, coreMat); core.position.y = 0.5; core.renderOrder = 3;
-  park.add(core);
+  const coreMat = discMat, core = disc;
   const pondMat = new THREE.MeshStandardMaterial({ color: 0x2e6b8a, roughness: 0.25,
     transparent: true, opacity: 0 });
   const pondGeo = new THREE.CircleGeometry(58, 40); pondGeo.rotateX(-Math.PI / 2);
@@ -237,9 +287,9 @@ function buildPark() {
   const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
   const N = 420, trees = [];
   for (let i = 0; i < N; i++) {
-    const r = 55 + Math.pow(rnd(), 0.7) * 450, a = rnd() * Math.PI * 2;
+    const r = 55 + Math.pow(rnd(), 0.7) * (PASTURE_R - 70), a = rnd() * Math.PI * 2;
     trees.push({ x: Math.cos(a) * r, z: Math.sin(a) * r, s: 0.7 + rnd() * 0.9,
-      th: 0.18 + (r / 520) * 0.72 + rnd() * 0.08, hue: rnd() });
+      th: 0.18 + (r / PASTURE_R) * 0.72 + rnd() * 0.08, hue: rnd() });
   }
   const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.3, 2.6, 6),
     new THREE.MeshStandardMaterial({ color: 0x5a4c3e, roughness: 1 }), N);
@@ -257,13 +307,10 @@ const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vect
 function applyGreen(g) {
   if (!park) return;
   const u = park.userData;
-  const discR = 0.06 + g * 0.94;
-  u.disc.scale.set(discR, 1, discR);
-  u.discMat.opacity = Math.min(0.5, g * 0.75);
-  u.core.scale.setScalar(0.15 + g * 0.85);
-  u.coreMat.opacity = Math.min(0.55, Math.max(0, g - 0.1) * 0.9);
+  // pasture is green and full-size at every stop; only planting grows in
+  u.disc.scale.set(1, 1, 1);
   u.pondMat.opacity = Math.max(0, Math.min(0.92, (g - 0.55) * 2.4));
-  u.pathMat.opacity = Math.max(0, Math.min(0.9, (g - 0.25) * 1.8));
+  u.pathMat.opacity = Math.max(0.35, Math.min(0.9, (g - 0.25) * 1.8));
   u.trees.forEach((t, i) => {
     const k = Math.max(0, Math.min(1, (g - t.th) / 0.16)) * t.s;
     _q.identity();
@@ -381,6 +428,7 @@ async function boot() {
   window.__argSkewer = { layers, MAP_LAYERS, solveAlignment, applyPreset, peelFromLayer,
     addLayerNote: "Supply {src, house:[u,v], pin:{at:[u,v], world:[x,z]}} in MAP_LAYERS; two-skewer solve registers it on the house anchor." };
   window.__argWalk = { STOPS, showStop, startPlay, stopPlay, get stop() { return stop; } };
+  window.__argPasture = { acres: PASTURE_ACRES, radiusM: PASTURE_R, areaAcres: Math.PI * PASTURE_R * PASTURE_R / 4046.8564224 };
   // Wales begins on load: preset sandwich first, then the walkthrough plays.
   setTimeout(() => { if (!playing && stop < 0) startPlay(); }, 3000);
 }

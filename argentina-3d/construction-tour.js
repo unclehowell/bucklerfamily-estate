@@ -1,4 +1,4 @@
-// Argentina construction-through-time tour v0.7.0
+// Argentina construction-through-time tour v0.9.0
 // Reverse of the Wales deconstruction: the estate is rebuilt stage by stage as heritage preservation.
 // Modes are mutually exclusive: guided playback, interactive orbit/walk, street view.
 import * as THREE from "three";
@@ -134,6 +134,8 @@ function buildStages() {
   // 5 outbuildings
   addRange(groups[5], g.pantile_range, lime, pantile, true);
   addRange(groups[5], g.stable_range, lime, slate, true);
+  if (g.north_stable_range) addRange(groups[5], g.north_stable_range, lime, slate, true); // north block across the courtyard
+  groups[5].add(box(26, 0.06, 21.5, path, -21, 0.05, 23.4)); // gravel courtyard between barn, house and both stable blocks
   addRange(groups[5], g.west_barn, stone, slate, true);
   groups[5].add(box(37, 1.2, 0.5, stone, 7.5, 0.6, 13.5));
   groups[5].add(box(3.4, 1.2, 0.12, mat(0x8c8c86), 10.25, 0.7, 13.5));
