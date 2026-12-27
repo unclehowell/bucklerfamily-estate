@@ -308,32 +308,17 @@ setScore(0);({whack,runner,match,breakout}[game]||whack)();
 
 
 def move_chess_to_arcade(dist):
-    """Owner 25 Dec 2026: Chessboard + Sudoku live under the Arcade toggle;
-    their old slot (10 of 71, /chess/) becomes an empty Coming soon slot with
-    a 3-second inverse loading bar redirecting to slot 11 of 71 (/csscpsg/,
-    Grammar House). Chess assets/data stay under /chess/ for the Arcade copy."""
+    """Chessboard/Sudoku under Arcade; slot 10 /chess/ is Holding to Personal Account."""
     chess = dist / "chess" / "index.html"
     if not chess.is_file():
         raise FileNotFoundError("Chessboard page missing at dist/chess/index.html; cannot move it under Arcade")
     arcade_chess = dist / "arcade" / "chess" / "index.html"
     arcade_chess.parent.mkdir(parents=True, exist_ok=True)
     arcade_chess.write_text(chess.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
-    body = (
-        '<nav class="nav">' + a("/arcade/", "Arcade") + a("/csscpsg/", "Next webapp: Grammar House") + '</nav>'
-        '<h1>Coming soon</h1>'
-        '<p class="lede">Webapp 10 of 71. This slot is empty for now. '
-        'The Chessboard and Sudoku have moved under the <a href="/arcade/">Arcade</a> toggle.</p>'
-        '<div data-coming-soon-redirect role="status" aria-live="polite">'
-        '<p>Redirecting to <a href="/csscpsg/">Grammar House, webapp 11 of 71</a> '
-        'in <strong data-cs-count>3</strong> seconds\u2026</p>'
-        '<div aria-hidden="true" style="height:8px;background:#ddd6c8;border-radius:99px;overflow:hidden">'
-        '<div data-cs-bar style="height:100%;width:100%;background:#7a5c2e;transition:width 3s linear"></div></div></div>'
-        '<script>(function(){var n=3,c=document.querySelector("[data-cs-count]"),b=document.querySelector("[data-cs-bar]");'
-        'requestAnimationFrame(function(){if(b)b.style.width="0%"});'
-        'var t=setInterval(function(){n--;if(c)c.textContent=Math.max(n,0);'
-        'if(n<=0){clearInterval(t);location.replace("/csscpsg/")}},1000)})();</script>'
-    )
-    chess.write_text(shell("Coming soon", "Webapp 10 of 71: coming soon. Chessboard and Sudoku are under the Arcade toggle.", body), encoding="utf-8")
+    holding = dist / "chess" / "holding-to-personal-account" / "index.html"
+    if not holding.is_file():
+        raise FileNotFoundError("Holding to Personal Account shell missing; cannot install slot 10")
+    chess.write_text(holding.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
 
 def run(dist):
     dist = pathlib.Path(dist)
