@@ -28,3 +28,9 @@
 /* the header's third row shows nothing but the shared Garden banner on this webapp */
 .ghf-v2-up:not(.cw-gdn-on){display:none!important}
 .ghf-v2-name small[data-cfw-slot] a:hover{text-decoration:underline!important}
+
+.cfw-range{display:flex;gap:8px;align-items:end;flex-wrap:wrap;background:#fff;border:1px solid #e1e5ea;border-radius:10px;padding:10px;margin:8px 0}
+.cfw-range label{display:flex;flex-direction:column;gap:3px;font-size:.75rem;font-weight:600}
+.cfw-range select,.cfw-range input,.cfw-range button{font:inherit;font-size:.9rem;padding:6px 8px;border:1px solid #b9c4cf;border-radius:6px;background:#fff;color:#1d2733}
+.cfw-range button{cursor:pointer;background:#1f3b57;color:#fff;border-color:#1f3b57;font-weight:650}
+.cfw-range-note{font-size:.78rem;opacity:.8;padding-bottom:7px}

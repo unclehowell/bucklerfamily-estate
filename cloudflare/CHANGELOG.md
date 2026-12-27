@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0 (27 Dec 2026)
+Date picker at the top: Weekly (last 7 days), Monthly (last 30 days), Yearly (last 365 days) and Custom start/end.
+Range charts and allowance meters use /cloudflare/api/range (1-366 days, cached 15 min); ranges over 62 days bucket
+per month. The note under the picker states how many days Cloudflare analytics returned data for. Hourly, hosts,
+top pages, status codes and countries stay latest 48 h / 24 h / yesterday and are labelled as such.
+
 ## v1.0.3 (2 Nov 2026)
 Backend only: the shared Worker hands the Analytics webapp (45 of 59) its own database, so it can keep per-day traffic-class
 totals for its class colours. This page and its data are unchanged.

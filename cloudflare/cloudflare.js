@@ -111,9 +111,78 @@ function draw(s,hist){
  hbars("g-status",(s.zone.yesterday_status||[]).map(function(x){return{l:String(x[0]),a:x[1]};}),{lw:60});
  hbars("g-ctry",(s.zone.yesterday_countries||[]).map(function(x){return{l:x[0],a:x[1]};}),{lw:60});
 }
+
+var SNAP=null,HIST=null;
+function bucket(dates,vals,limDay){
+ if(dates.length<=62)return{vals:vals,labs:dates,lims:dates.map(function(){return limDay;}),per:"per day",short:function(x){return x.slice(5);}};
+ var m={},order=[];
+ dates.forEach(function(d,i){var k=d.slice(0,7);if(!m[k]){m[k]={v:0,n:0};order.push(k);}m[k].v+=vals[i]||0;m[k].n++;});
+ return{vals:order.map(function(k){return m[k].v;}),labs:order,lims:limDay?order.map(function(k){return limDay*m[k].n;}):null,per:"per month",short:function(x){return x;}};
+}
+function setH(id,t){var e=$(id);if(e)e.textContent=t;}
+function drawRange(r){
+ if(!SNAP||!r||r.error)return;
+ var L=r.allowances||SNAP.allowances,n=r.days,lab=r.start+" to "+r.end;
+ setH("h-allow","Free allowance used · "+lab+" ("+n+" days; allowance × "+n+")");
+ meters("g-allow",[{l:"D1 written · range",v:r.d1.totals.rowsWritten,max:L.d1_rows_written_day*n},
+  {l:"D1 read · range",v:r.d1.totals.rowsRead,max:L.d1_rows_read_day*n},
+  {l:"Workers · range",v:r.workers.totals.requests,max:L.workers_requests_day*n},
+  {l:"KV writes · range",v:(r.kv&&r.kv.write)||0,max:L.kv_writes_day*n},
+  {l:"KV reads · range",v:(r.kv&&r.kv.read)||0,max:L.kv_reads_day*n},
+  {l:"D1 storage (now)",v:SNAP.d1.storage_total_bytes,max:L.d1_storage_total}]);
+ var b=bucket(r.dates,r.d1.written_by_day,L.d1_rows_written_day);
+ setH("h-d1day","D1 rows written · "+b.per+" · "+lab);
+ vbars("g-d1day",b.vals,b.labs,{lims:b.lims,short:b.short});
+ setH("h-d1db","D1 rows written · by database · "+lab);
+ hbars("g-d1db",r.d1.databases.filter(function(x){return x.rowsWritten;}).slice(0,14).map(function(x){return{l:x.name,a:x.rowsWritten};}),{});
+ setH("h-d1read","D1 rows read · by database · "+lab);
+ hbars("g-d1read",r.d1.databases.slice().sort(function(a,c){return c.rowsRead-a.rowsRead;}).filter(function(x){return x.rowsRead;}).slice(0,14).map(function(x){return{l:x.name,a:x.rowsRead};}),{});
+ b=bucket(r.dates,r.workers.requests_by_day,L.workers_requests_day);
+ setH("h-wday","Workers requests · "+b.per+" · "+lab);
+ vbars("g-wday",b.vals,b.labs,{lims:b.lims,short:b.short});
+ setH("h-wreq","Workers requests · by script · "+lab);
+ hbars("g-wreq",r.workers.scripts.slice(0,14).map(function(x){return{l:x.name,a:x.requests};}),{});
+ setH("h-werr","Workers errors · by script · "+lab);
+ hbars("g-werr",r.workers.scripts.slice().sort(function(a,c){return c.errors-a.errors;}).filter(function(x){return x.errors;}).slice(0,12).map(function(x){return{l:x.name,a:x.errors};}),{});
+ setH("h-wcpu","Workers CPU p99 (ms) · by script · "+lab);
+ hbars("g-wcpu",r.workers.scripts.slice().sort(function(a,c){return c.cpu_p99_ms-a.cpu_p99_ms;}).slice(0,12).map(function(x){return{l:x.name,a:Math.round(x.cpu_p99_ms*10)/10};}),{});
+ setH("h-kv","KV operations · "+lab);
+ hbars("g-kv",[["read","kv_reads_day"],["write","kv_writes_day"],["delete","kv_deletes_day"],["list","kv_lists_day"]].map(function(q){return{l:q[0]+" (of "+k(L[q[1]]*n)+")",a:(r.kv&&r.kv[q[0]])||0};}),{});
+ var zd=r.zone.days,by={};zd.forEach(function(x){by[x.date]=x;});
+ [["h-zreq","g-zreq","Site requests","requests",1],["h-zuniq","g-zuniq","Unique visitors","uniques",1],["h-zbytes","g-zbytes","Bandwidth (MB)","bytes",1e6]].forEach(function(q){
+  var vals=r.dates.map(function(d){return by[d]?by[d][q[3]]/q[4]:0;}),bb=bucket(r.dates,vals,0);
+  setH(q[0],q[2]+" · "+bb.per+" · "+lab);vbars(q[1],bb.vals,bb.labs,{short:bb.short});});
+ var note=$("cf-range-note");
+ if(note)note.textContent=lab+" · "+n+" days · Cloudflare returned data for "+r.returned_days+" days"+(r.first_returned?" ("+r.first_returned+" to "+r.last_returned+")":"")+" · hourly/hosts/pages/status/countries stay latest";
+}
+function ymdLocal(d){return d.toISOString().slice(0,10);}
+function presetDates(name){
+ var end=new Date(),days=name==="yearly"?365:name==="monthly"?30:7;
+ return{start:ymdLocal(new Date(end-(days-1)*864e5)),end:ymdLocal(end)};
+}
+function applyRange(name,start,end,push){
+ var pr=$("cf-preset"),st=$("cf-start"),en=$("cf-end"),note=$("cf-range-note");
+ if(name!=="custom"){var d=presetDates(name);start=d.start;end=d.end;}
+ if(pr)pr.value=name;if(st)st.value=start;if(en)en.value=end;
+ if(note)note.textContent="loading "+start+" to "+end+"…";
+ if(push!==false&&history.replaceState)history.replaceState(null,"","?range="+name+"&start="+start+"&end="+end);
+ return get("/range?start="+encodeURIComponent(start)+"&end="+encodeURIComponent(end)).then(function(r){
+  if(r.error)throw new Error(r.error);drawRange(r);return r;}).catch(function(e){if(note)note.textContent="range unavailable: "+e.message;});
+}
+function initRange(){
+ if(initRange.done)return;initRange.done=true;
+ var form=$("cf-range");if(!form)return;
+ var q=new URLSearchParams(location.search),name=q.get("range")||"weekly";
+ if(["weekly","monthly","yearly","custom"].indexOf(name)<0)name="weekly";
+ var start=q.get("start"),end=q.get("end");
+ if(name==="custom"&&start&&end)applyRange(name,start,end,false);else applyRange(name,null,null,false);
+ $("cf-preset").addEventListener("change",function(){var v=this.value;if(v!=="custom")applyRange(v);else{var d=presetDates("weekly");$("cf-start").value=d.start;$("cf-end").value=d.end;$("cf-range-note").textContent="choose dates, then Apply";}});
+ form.addEventListener("submit",function(e){e.preventDefault();var v=$("cf-preset").value;
+  if(v==="custom")applyRange("custom",$("cf-start").value,$("cf-end").value);else applyRange(v);});
+}
 function gb(r){var tb=$("gb-rows");if(!tb||!r||!r.rows)return;var gn=$("gb-n");if(gn)gn.textContent="("+r.rows.length+")";tb.innerHTML=r.rows.slice(0,20).map(function(x){return"<tr><td>"+esc(x.version)+"</td><td>"+esc((x.at||"").slice(0,10))+"</td><td>"+esc(x.change)+"</td><td>"+esc(x.who)+"</td></tr>";}).join("");}
 function get(p){return fetch(BASE+p,{cache:"no-store"}).then(function(r){return r.json();});}
-function load(){Promise.all([get("/snapshot"),get("/history?hours=24").catch(function(){return null;})]).then(function(a){if(a[0]&&a[0].d1)draw(a[0],a[1]);}).catch(function(e){$("cf-upd").textContent="unavailable";});
+function load(){Promise.all([get("/snapshot"),get("/history?hours=24").catch(function(){return null;})]).then(function(a){if(a[0]&&a[0].d1){SNAP=a[0];HIST=a[1];draw(a[0],a[1]);initRange();}}).catch(function(e){$("cf-upd").textContent="unavailable";});
  get("/guestbook").then(gb).catch(function(){});}
 load();setInterval(load,5*60*1000);
 
