@@ -1,25 +1,25 @@
 {
   "audit": "Cedwyn internal HTML/CSS links and fragments",
-  "pages_scanned": 14799,
+  "pages_scanned": 14801,
   "references_checked": {
-    "resource": 368221,
-    "nav": 744134
+    "resource": 368240,
+    "nav": 744174
   },
   "database_backed_paths": 8443,
-  "unique_missing_destinations": 15332,
-  "missing_references": 87868,
-  "missing_navigation_references": 61172,
-  "missing_resource_references": 26696,
+  "unique_missing_destinations": 15319,
+  "missing_references": 87885,
+  "missing_navigation_references": 61185,
+  "missing_resource_references": 26700,
   "unique_broken_fragments": 2547,
   "broken_fragment_references": 5571,
   "form_or_endpoint_actions_not_checked": {
-    "form[action]": 6761
+    "form[action]": 6767
   },
   "top_missing_destinations": [
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14765,
+      "references": 14767,
       "examples": [
         {
           "from": "/",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14761,
+      "references": 14763,
       "examples": [
         {
           "from": "/",
@@ -73,7 +73,7 @@
     {
       "kind": "resource",
       "path": "/blog/rss.xml",
-      "references": 12022,
+      "references": 12024,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -100,7 +100,7 @@
     {
       "kind": "resource",
       "path": "/blog/atom.xml",
-      "references": 12022,
+      "references": 12024,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -127,7 +127,7 @@
     {
       "kind": "nav",
       "path": "/subscribe/",
-      "references": 11312,
+      "references": 11314,
       "examples": [
         {
           "from": "/",
@@ -235,7 +235,7 @@
     {
       "kind": "nav",
       "path": "/catalogue/",
-      "references": 250,
+      "references": 256,
       "examples": [
         {
           "from": "/404.html",
@@ -802,7 +802,7 @@
     {
       "kind": "nav",
       "path": "/research/>*.html",
-      "references": 35,
+      "references": 34,
       "examples": [
         {
           "from": "/research/evidence/ev-0050-1974-bp-licence-letters/",
@@ -2394,6 +2394,33 @@
     },
     {
       "kind": "nav",
+      "path": "/dartboard/that-old-chestnut/",
+      "references": 9,
+      "examples": [
+        {
+          "from": "/erp/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/erp/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/that-old-chestnut/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
       "path": "/research/scrutiny-and-accountability/government-public-authority-involvement/dcms-forensic-institutional-review/",
       "references": 9,
       "examples": [
@@ -2713,6 +2740,33 @@
           "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index3.html",
           "attribute": "img[src]",
           "url": "./assets/img/default-150x150.png"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/peekaboo/",
+      "references": 7,
+      "examples": [
+        {
+          "from": "/peekaboo/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
         }
       ]
     },
@@ -3042,6 +3096,33 @@
     },
     {
       "kind": "nav",
+      "path": "/dartboard/wales-3d/",
+      "references": 6,
+      "examples": [
+        {
+          "from": "/csscpsg/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/terrain/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/maps/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/projects/estate-office/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
       "path": "/peekaboo/watchtower/",
       "references": 6,
       "examples": [
@@ -3231,28 +3312,28 @@
     },
     {
       "kind": "nav",
-      "path": "/story/story/story/story/story/wiki/",
+      "path": "/story/story/story/story/story/story/wiki/",
       "references": 6,
       "examples": [
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/wiki/"
         }
       ]
     },
@@ -3982,87 +4063,6 @@
           "from": "/forensic/llandough-community-council/",
           "attribute": "a[href]",
           "url": "/forensic/wiki/evidence-library/ghf-e115-1877-bute-thomas-agreement/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/forensic/forensic/glamorgan-archives/",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/forensic/bute-estate/",
-          "attribute": "a[href]",
-          "url": "/forensic/forensic/glamorgan-archives/"
-        },
-        {
-          "from": "/forensic/mountjoy-ltd/",
-          "attribute": "a[href]",
-          "url": "/forensic/forensic/glamorgan-archives/"
-        },
-        {
-          "from": "/forensic/vale-of-glamorgan-council/",
-          "attribute": "a[href]",
-          "url": "/forensic/forensic/glamorgan-archives/"
-        },
-        {
-          "from": "/forensic/cardiff-city-council/",
-          "attribute": "a[href]",
-          "url": "/forensic/forensic/glamorgan-archives/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/forensic/wiki/evidence-library/ghf-e141-31-july-1987-court-of-appeal-judgment-bp-properties-v-buckler/",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/forensic/court-of-appeal/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e141-31-july-1987-court-of-appeal-judgment-bp-properties-v-buckler/"
-        },
-        {
-          "from": "/forensic/court-of-appeal/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e141-31-july-1987-court-of-appeal-judgment-bp-properties-v-buckler/"
-        },
-        {
-          "from": "/forensic/npcc/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e141-31-july-1987-court-of-appeal-judgment-bp-properties-v-buckler/"
-        },
-        {
-          "from": "/forensic/bp-properties-bp-pension-trust/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e141-31-july-1987-court-of-appeal-judgment-bp-properties-v-buckler/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/forensic/court-of-appeal/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/"
-        },
-        {
-          "from": "/forensic/home-office/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/"
-        },
-        {
-          "from": "/forensic/south-wales-police/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/"
-        },
-        {
-          "from": "/forensic/npcc/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e090-n07-chainsaw-farmer-vows-to-fight-on/"
         }
       ]
     }
