@@ -296,12 +296,22 @@ def patch_page(p, main_html):
                and ('type="search"' in s or "type='search'" in s))
     if 'Questions &amp; answers' not in s and 'id="qx"' not in s and not current:
         return False
-    # Match the page's main element regardless of attribute order/class. The
-    # current source page is <main class="wrap">, while archived copies vary.
-    m = re.search(r'<main\b[^>]*>.*?</main>', s, flags=re.S)
+    # Replace the WHOLE main region: first <main> to LAST </main>. Pages
+    # published by the 6e7d901 dashboard build already carry two mains
+    # (qa-dash, then qx inside the dialog); stopping at the first </main>
+    # left the old question list behind the new one, every ID served twice,
+    # and the completeness guard failed the build (#728, #736). render_main
+    # now emits exactly one main, so this also keeps re-patching idempotent.
+    m = re.search(r'<main\b[^>]*>.*</main>', s, flags=re.S)
     if not m:
         return False
     s2 = s[:m.start()] + main_html + s[m.end():]
+    # Legacy two-main pages leave a stray </dialog> after the replaced region.
+    while s2.count('</dialog>') > s2.count('<dialog'):
+        i = s2.rfind('</dialog>')
+        s2 = s2[:i] + s2[i + len('</dialog>'):]
+    if s2.count('<main') != 1:
+        return False
     s2 = re.sub(r'<script>(?:(?!</script>).)*fetch\(\'/kb\.json\'.*?</script>', '', s2, count=1, flags=re.S)  # the old loader
     s2 = re.sub(r'<script[^>]*src="[^"]*/qa/ledger\.js"[^>]*></script>', '', s2)
     s2 = re.sub(r'<style id="qa-questions-css">.*?</style>', '', s2, flags=re.S)
