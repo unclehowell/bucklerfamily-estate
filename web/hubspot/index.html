@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17251f">
 <title>HubSpot · Task Control | Cedwyn</title>
-<meta name="description" content="Read-only task-status dashboard for Cedwyn. Full HubSpot native census and latest published task-index mirror.">
-<link rel="canonical" href="https://cedwyn.bucklerfamily.estate/hubspot/">
+<meta name="description" content="Read-only task-status dashboard for Cedwyn. Full HubSpot task census of 27 December 2026 and the latest published task-index mirror, each dated.">
+<link rel="canonical" href="https://bucklerfamily.estate/hubspot/">
+<meta property="og:url" content="https://bucklerfamily.estate/hubspot/">
 <meta property="og:title" content="HubSpot · Task Control | Cedwyn">
-<meta property="og:description" content="A clear view of native task statuses and the latest published Cedwyn task index.">
+<meta property="og:description" content="A clear view of HubSpot task statuses and the latest published Cedwyn task index.">
 <style>
 :root{color-scheme:light dark;--bg:#f5f7f5;--panel:#fff;--ink:#18231d;--muted:#637168;--line:#d9e1db;--accent:#235a43;--accent2:#8ab49b;--soft:#edf4ef;--warn:#805b18;--warnbg:#fff7e6;--shadow:0 12px 35px rgba(20,40,28,.07)}
 *{box-sizing:border-box}
@@ -89,7 +90,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
   <header class="hero">
     <div class="eyebrow">Task register · read-only dashboard</div>
     <h1>HubSpot task status</h1>
-    <p class="lede">A single view of the native task statuses, with a separate refresh of the latest published Cedwyn task index. Counts are shown as counts—not as a claim that a draft, review or handoff is complete.</p>
+    <p class="lede">A single view of every HubSpot task by status, with a separate refresh of the latest published Cedwyn task index. Counts are shown as counts—not as a claim that a draft, review or handoff is complete.</p>
     <div class="parcel"><span class="dot"></span><strong>Site-area slot 37</strong><span>·</span><span>Historic tithe plot not assigned</span></div>
   </header>
 
@@ -102,29 +103,35 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
   <section aria-labelledby="portal-heading">
     <div class="sectionhead">
       <div>
-        <h2 id="portal-heading">Full HubSpot portal · native TASK census</h2>
-        <p class="sectionintro">Complete paginated native-object search. Last full census: 1 November 2026.</p>
+        <h2 id="portal-heading">Whole HubSpot portal · task census</h2>
+        <p class="sectionintro">Every task in the HubSpot portal, counted by status. Last full census: <time datetime="2026-12-27" id="census-date">27 December 2026</time> <span id="census-age"></span></p>
       </div>
-      <span class="stamp">3,049 records · 16 search pages</span>
+      <span class="stamp">5,004 records · counted 27 Dec 2026, about 20:48 UTC</span>
     </div>
     <div class="grid">
-      <div class="metric"><div class="label">All task records</div><div class="value">3,049</div><div class="foot">All native task statuses</div></div>
-      <div class="metric"><div class="label">Open tasks</div><div class="value">918</div><div class="foot">807 not started · 63 in progress · 48 waiting</div></div>
-      <div class="metric"><div class="label">Completed</div><div class="value">2,131</div><div class="foot">Native status COMPLETED</div></div>
+      <div class="metric"><div class="label">All task records</div><div class="value">5,004</div><div class="foot">Every status, whole portal</div></div>
+      <div class="metric"><div class="label">Open tasks</div><div class="value">480</div><div class="foot">227 not started · 176 in progress · 77 waiting</div></div>
+      <div class="metric"><div class="label">Completed</div><div class="value">4,524</div><div class="foot">90.4% of all task records</div></div>
     </div>
+    <div class="grid" aria-label="Open-task pressure and draft-gate markers">
+      <div class="metric"><div class="label">Open and overdue</div><div class="value">364</div><div class="foot">75.8% of the 480 open tasks are past their due date</div></div>
+      <div class="metric"><div class="label">Open drafts marked DO NOT SEND</div><div class="value">166</div><div class="foot">89 not started · 65 in progress · 12 waiting</div></div>
+      <div class="metric"><div class="label">Open drafts marked HIVE REVIEW</div><div class="value">79</div><div class="foot">10 not started · 63 in progress · 6 waiting</div></div>
+    </div>
+    <p class="muted" style="margin:-4px 0 12px">The two draft counts are markers in open task titles on census day. A draft can carry both markers, so they do not add up to a single gate total, and neither marker says how many of the ten improvement passes a draft has had — that progress is not a HubSpot field.</p>
     <div class="panel">
-      <table aria-label="Full HubSpot portal native task status counts">
-        <thead><tr><th>Native status</th><th class="num">Records</th><th class="num">Share</th><th aria-label="Relative share"></th></tr></thead>
+      <table aria-label="Full HubSpot portal task status counts, 27 December 2026">
+        <thead><tr><th>Status</th><th class="num">Records</th><th class="num">Share</th><th aria-label="Relative share"></th></tr></thead>
         <tbody>
-          <tr><td class="status">NOT_STARTED</td><td class="num">807</td><td class="num">26.5%</td><td><div class="share"><span style="width:26.5%"></span></div></td></tr>
-          <tr><td class="status">IN_PROGRESS</td><td class="num">63</td><td class="num">2.1%</td><td><div class="share"><span style="width:2.1%"></span></div></td></tr>
-          <tr><td class="status">WAITING</td><td class="num">48</td><td class="num">1.6%</td><td><div class="share"><span style="width:1.6%"></span></div></td></tr>
-          <tr><td class="status">COMPLETED</td><td class="num">2,131</td><td class="num">69.9%</td><td><div class="share"><span style="width:69.9%"></span></div></td></tr>
-          <tr class="total"><td>Total</td><td class="num">3,049</td><td class="num">100%</td><td></td></tr>
+          <tr><td class="status">Not started</td><td class="num">227</td><td class="num">4.5%</td><td><div class="share" aria-hidden="true"><span style="width:4.5%"></span></div></td></tr>
+          <tr><td class="status">In progress</td><td class="num">176</td><td class="num">3.5%</td><td><div class="share" aria-hidden="true"><span style="width:3.5%"></span></div></td></tr>
+          <tr><td class="status">Waiting</td><td class="num">77</td><td class="num">1.5%</td><td><div class="share" aria-hidden="true"><span style="width:1.5%"></span></div></td></tr>
+          <tr><td class="status">Completed</td><td class="num">4,524</td><td class="num">90.4%</td><td><div class="share" aria-hidden="true"><span style="width:90.4%"></span></div></td></tr>
+          <tr class="total"><td>Total</td><td class="num">5,004</td><td class="num">100%</td><td></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="muted" style="margin-top:9px">Source: authenticated HubSpot native TASK search, paginated to the reported total of 3,049. This is a dated snapshot, not a live API result; its counts are not silently replaced by the smaller Cedwyn-only mirror below.</p>
+    <p class="muted" style="margin-top:9px">Source: read-only HubSpot task counts taken 27 December 2026 (status, overdue flag, and the DO NOT SEND / HIVE REVIEW title markers). This is a dated snapshot, not a live result; its counts are not silently replaced by the smaller Cedwyn-only mirror below. The census before this one was 1 November 2026: 3,049 records, 918 open.</p>
   </section>
 
   <section aria-labelledby="mirror-heading">
@@ -148,12 +155,13 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
         <div class="mini"><div class="label">Mirror generated</div><div class="value" id="m-generated" style="font-size:1rem">—</div></div>
         <div class="mini"><div class="label">Coverage</div><div class="value" id="m-coverage" style="font-size:1rem">Project</div></div>
       </div>
+      <p class="muted" id="mirror-stale" hidden></p>
       <p class="muted" id="mirror-detail">The task mirror is being read. Only aggregate counts are displayed; individual task titles, IDs and contact details are not rendered.</p>
     </div>
   </section>
 
   <div class="notice">
-    <p><strong>Important source distinction.</strong> The existing Cloudflare Agent Bridge has no HubSpot API credential. It fetches the latest published, sanitised Cedwyn task-index file (with a short edge cache), not the live HubSpot CRM directly. The panel above therefore refreshes the latest published project mirror on page load; the full-portal figures remain the dated native search snapshot until a dedicated HubSpot private-app credential is authorised for a server-side Worker.</p>
+    <p><strong>Important source distinction.</strong> The existing Cloudflare Agent Bridge has no HubSpot API credential. It fetches the latest published, sanitised Cedwyn task-index file (with a short edge cache), not the live HubSpot CRM directly. The panel above therefore refreshes the latest published project mirror on page load; the full-portal figures remain the dated census snapshot until a dedicated HubSpot private-app credential is authorised for a server-side Worker.</p>
   </div>
 
   <div class="footnotes">
@@ -165,6 +173,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
     <a href="/projects/#cedwyn-snowball">Cedwyn Snowball</a> ·
     <a href="/hive/">Hive</a> ·
     <a href="/x78s8jej33i8f8rrj4is88/manifest.json">Agent Bridge manifest</a> ·
+    <a href="https://unclehowell.github.io/cedwyn-hubspot/">Fallback mirror</a>
   </footer>
 </main>
 <script>
@@ -241,9 +250,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
       el("m-completed").textContent=fmt(counts.COMPLETED);
       el("m-other").textContent=fmt(counts.OTHER);
       el("m-generated").textContent=pageDate(generated);
+      var mdays=generated?Math.floor((Date.now()-new Date(generated).getTime())/86400000):null;
+      var stale=el("mirror-stale");
+      if(mdays!==null&&mdays>7){stale.hidden=false;stale.className="muted error";stale.textContent="This mirror was generated "+mdays+" days ago, so its counts are stale. The dated census above is the fuller picture until the mirror is republished.";}
+      else{stale.hidden=true;stale.textContent="";}
       el("m-coverage").textContent="Cedwyn mirror";
       el("mirror-time").textContent="Loaded "+pageDate(new Date().toISOString());
       el("mirror-detail").textContent=fmt(total)+" unique mirrored task records read across the published pages"+(version?" · index "+version:"")+". These are project-index counts, not full portal totals.";
+      try{localStorage.setItem("hubspot-mirror-cache",JSON.stringify({saved:new Date().toISOString(),generated:generated,version:version,total:total,counts:counts}));}catch(e){}
       setProgress(100,"Task index loaded and counted. Refresh again at any time.");
       btn.disabled=false;
     }
@@ -273,8 +287,26 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
       });
     }
     nextPage().catch(function(err){
+      var cached=null;
+      try{cached=JSON.parse(localStorage.getItem("hubspot-mirror-cache")||"null");}catch(e){}
+      if(cached&&cached.counts){
+        el("m-total").textContent=fmt(cached.total);
+        el("m-notstarted").textContent=fmt(cached.counts.NOT_STARTED);
+        el("m-inprogress").textContent=fmt(cached.counts.IN_PROGRESS);
+        el("m-waiting").textContent=fmt(cached.counts.WAITING);
+        el("m-completed").textContent=fmt(cached.counts.COMPLETED);
+        el("m-other").textContent=fmt(cached.counts.OTHER);
+        el("m-generated").textContent=pageDate(cached.generated);
+        el("m-coverage").textContent="Cedwyn mirror (saved copy)";
+        el("mirror-time").textContent="Saved copy from "+pageDate(cached.saved);
+        el("mirror-detail").textContent="The mirror could not be refreshed just now, so these are the last counts saved on this device. The dated census above remains the fuller picture.";
+        el("loadnote").textContent="Showing the last saved mirror counts from this device.";
+        el("loadpct").textContent="—";el("loadbar").style.width="0%";
+        el("progress").setAttribute("aria-valuenow","0");
+        btn.disabled=false;return;
+      }
       el("mirror-time").textContent="Refresh unavailable";
-      el("mirror-detail").textContent=String(err.message||err)+" The full-portal native snapshot remains visible above.";
+      el("mirror-detail").textContent=String(err.message||err)+" The full-portal census snapshot remains visible above.";
       el("loadnote").textContent="The live project mirror could not be refreshed. The full-portal snapshot remains visible above.";
       el("loadpct").textContent="—";
       el("loadbar").style.width="0%";
@@ -283,6 +315,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:v
       btn.disabled=false;
     });
   };
+  var ageDays=function(v){var d=new Date(v);if(Number.isNaN(d.getTime()))return null;return Math.floor((Date.now()-d.getTime())/86400000);};
+  (function(){
+    var days=ageDays("2026-12-27T20:48:00Z");
+    if(days===null)return;
+    var txt=days<=0?"(today)":days===1?"(1 day old)":"("+days+" days old)";
+    if(days>14)txt+=" — stale: a fresh census is owed, treat these counts as history, not the present position.";
+    el("census-age").textContent=txt;
+  })();
   el("refresh").addEventListener("click",run);
   run();
 })();

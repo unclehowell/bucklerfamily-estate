@@ -1,0 +1,54 @@
+{
+ "webapp": "HubSpot Task Control",
+ "route": "/hubspot/",
+ "repo": "unclehowell/cedwyn-hubspot",
+ "fallback_mirror": "https://unclehowell.github.io/cedwyn-hubspot/",
+ "mirror_status_2026_12_27": "404 - not yet published; publish in the single approval bundle",
+ "central_database": "Catalogue records are the centre. This webapp cites one catalogue record (EV-0215, for the unassigned historic plot note) and owns one aggregate task-census record.",
+ "slice_rule": "Only the catalogue records this page cites, stored whole with ID and fingerprint, plus this webapp's own dated aggregate census. No HubSpot task titles, IDs, bodies or contact details — correspondence and CRM detail stay private.",
+ "sync": "Symlink-type, one way centre to slice: tools/sync_central.py rewrites web/hubspot/data/central.json from the centre; slice.json is regenerated from it and from the dated census, never hand-edited. A fingerprint mismatch flags the slice stale and the flywheel re-syncs. Corrections go to the centre first.",
+ "client_cache": "Last good mirror counts are saved on the visitor's device with their date and shown, labelled as a saved copy, if the mirror cannot be refreshed.",
+ "raid_rebuild": "Each sliced catalogue record is stored whole (all held fields, source, fingerprint), so the union of all webapp slices rebuilds the central catalogue if the centre is lost; overlap is deduplicated by catalogue ID + fingerprint.",
+ "built": "2026-12-27",
+ "central_synced_utc": "2026-11-08T04:31:01Z",
+ "counts": {
+  "catalogue_records": 1,
+  "own_records": 1
+ },
+ "records": {
+  "EV-0215": {
+   "id": "EV-0215",
+   "kind": "evidence",
+   "title": "Tithe apportionment, Landough, Cogan and Leckwith — John Williams’s holding",
+   "date_display": "c.1841",
+   "date_sort": "1841",
+   "status": "HELD (public online copy)",
+   "page": "/research/evidence/ev-0215-tithe-apportionment-john-williams-c1841/",
+   "note": "Title as held in web/hubspot/data/central.json, synced 2026-11-08T04:31:01Z; 'Landough' appears to be a spelling error for Llandough — correct at the centre, then re-sync; never hand-edit the slice.",
+   "sha256": "fbcfd50aae43784e40f40351ad8a675a6391a6781673c3210a7cee2043a22660"
+  }
+ },
+ "own_records": {
+  "HUBSPOT-CENSUS-2026-12-27": {
+   "id": "HUBSPOT-CENSUS-2026-12-27",
+   "kind": "task-census",
+   "counted_utc": "2026-12-27T20:48:00Z",
+   "total": 5004,
+   "open": 480,
+   "not_started": 227,
+   "in_progress": 176,
+   "waiting": 77,
+   "completed": 4524,
+   "open_overdue": 364,
+   "open_title_marker_do_not_send": 166,
+   "open_title_marker_hive_review": 79,
+   "previous_census": {
+    "date": "2026-11-01",
+    "total": 3049,
+    "open": 918
+   },
+   "privacy": "Aggregate counts only. No task titles, IDs, bodies or contact details are stored in this slice.",
+   "sha256": "189814301dc323c19ff96085a1d37b4eead72d3c48a92b06640c7e28e710d15d"
+  }
+ }
+}
