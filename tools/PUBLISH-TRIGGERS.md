@@ -1,3 +1,14 @@
+## 28 December 2026 — Estate hub dashboard + Primary Records coming-soon (turbo bundle)
+
+Purpose: request one full production build so the active central site re-assembles the Estate hub dashboard and the Primary Records coming-soon page from their dedicated repositories. /records/ must show the 3-second countdown landing on the catalogue search field page; /estate/ must show the Cedwyn Estate hub dashboard, not a redirect stub.
+
+- Estate hub: unclehowell/cedwyn-estate main 296ddfa2eba27c19ab27036f9bda377fd59c6010
+- Primary Records: unclehowell/cedwyn-records main (coming-soon, countdown to /catalogue/)
+
+Required acceptance: build succeeds; live /estate/ title "Cedwyn Estate · Great House Farm, Llandough" with gauges/modals; live /records/ counts down and lands on https://bucklerfamily.estate/catalogue/ search field. Mirror https://unclehowell.github.io/cedwyn-estate/ already verified serving the hub 28 Dec 23:43 GMT.
+
+No private correspondence, HubSpot text, contact details or case material included.
+
 ## 19 December 2026 — csscpsg dashboard re-trigger
 
 Previous build failed at forensic catalogue guard; re-request full build to re-assemble cedwyn-csscpsg 690637c dashboard gauges S1-S6, no src>. Acceptance: live /csscpsg/ gauges.
