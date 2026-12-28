@@ -258,10 +258,15 @@ def render_dashboard(qs, cnt, n_ans, n_nh):
     body_rows = sorted(cnt.items(), key=lambda kv: -kv[1])[:12]
     bb = ''.join('<button type="button" class="qa-bar" data-tag="%s" data-title="#%s"><label>#%s</label><span class="qa-track"><span class="qa-fill" style="width:%d%%"></span></span><output>%d</output></button>'
                  % (E(t), E(t), E(t), round(v * 100 / max([c for _, c in body_rows] or [1])), v) for t, v in body_rows)
-    return ('<main class="wrap" id="qa-dash"><p class="qa-asof">%d questions \u00b7 %d institutions \u00b7 tap a gauge or bar</p>'
+    # A section, not a second <main>: render_main wraps dashboard + dialog in
+    # ONE <main id="qx">. Two sibling/nested mains broke re-patching - the
+    # patch regex stops at the first </main>, so a second patch left the old
+    # dialog list behind and every question ID was served twice, which the
+    # Q&A completeness guard (check_qa_built.py) rightly failed (#728).
+    return ('<section id="qa-dash"><p class="qa-asof">%d questions \u00b7 %d institutions \u00b7 tap a gauge or bar</p>'
             '<section class="qa-gauges" aria-label="Overview gauges">%s</section>'
             '<section class="qa-charts"><div class="qa-chart"><h2>Question status</h2>%s</div>'
-            '<div class="qa-chart"><h2>Questions by institution</h2>%s</div></section></main>') % (total, len(cnt), g, sb, bb)
+            '<div class="qa-chart"><h2>Questions by institution</h2>%s</div></section></section>') % (total, len(cnt), g, sb, bb)
 
 def render_main(qs):
     cnt = {}
@@ -276,10 +281,11 @@ def render_main(qs):
            '<button type="button" data-fs="ans" aria-pressed="false">Answered %d</button><button type="button" data-fs="nh" aria-pressed="false">Not held %d</button>'
            '<button type="button" data-fs="open" aria-pressed="false">No answer yet %d</button></div>') % (len(qs), n_ans, n_nh, len(qs) - n_ans - n_nh)
     dash = render_dashboard(qs, cnt, n_ans, n_nh)
-    return (dash + '<dialog id="qa-modal" aria-label="Questions"><div class="qa-mhead"><h2 id="qa-mtitle">Questions</h2><button type="button" id="qa-close" aria-label="Close">\u00d7</button></div>'
-            '<main class="wrap" id="qx">\n<details class="qx-f"><summary>Filter by institution (%d)</summary><div class="qx-legend">' % len(cnt) + leg + '</div></details>' + stb +
+    return ('<main class="wrap" id="qx">' + dash +
+            '<dialog id="qa-modal" aria-label="Questions"><div class="qa-mhead"><h2 id="qa-mtitle">Questions</h2><button type="button" id="qa-close" aria-label="Close">\u00d7</button></div>'
+            '<div class="wrap">\n<details class="qx-f"><summary>Filter by institution (%d)</summary><div class="qx-legend">' % len(cnt) + leg + '</div></details>' + stb +
             '<p class="qx-count" id="qx-count" aria-live="polite">%d questions</p>\n<div id="qx-list">\n' % len(qs) +
-            '\n'.join(card(x) for x in qs) + '\n</div>\n</main></dialog>')
+            '\n'.join(card(x) for x in qs) + '\n</div>\n</div></dialog></main>')
 
 def patch_page(p, main_html):
     s = p.read_text(errors='ignore')
