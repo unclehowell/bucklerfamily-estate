@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.3.1 (28 Dec 2026)
+Shared header, footer and theme now load on the fallback mirror too: the
+common chrome scripts are addressed at the main site instead of relative to
+the mirror, where they did not exist.
+
+## v1.3.0 (27 Dec 2026)
+Headline tiles first: human visits, all visits, page views, the not-human share
+and the date the figures run to, each opening a plain-English explanation.
+Headline totals are reconciled against the snapshot's own 7-day tables before
+they are shown; when they disagree (18 Dec 2026: totals 0, tables 660 visits)
+the page says so plainly and uses the tables. The stale hard-coded "45 of 59"
+slot is gone; the shared registry owns numbering. Per-day graph date labels no
+longer collide at the right-hand end. The last good figures are kept on the
+visitor's device and shown while fresh figures load, or if the site cannot be
+reached. Canonical address is the apex; a GitHub Pages fallback mirror serves
+the same page when bucklerfamily.estate is down. Federated catalogue slice
+(`slice.json`) and weekly flywheel (`FLYWHEEL.md`) added.
+
 ## v1.2.0 (5 Nov 2026)
 Per-day graphs end at yesterday (UTC). Today's partial day is left out of every per-day series (visits, page views, unique visitors, edge page views, requests) and of the 7-day totals, so no graph ends on an empty bar. Each per-day heading names its last day (for example "to 4 Nov"). The snapshot carries days_end. Rolling 24 h and 48 h graphs are unchanged.
 

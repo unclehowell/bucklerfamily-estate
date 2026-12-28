@@ -17,7 +17,44 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const [W, {timeline:TL, revival:SCRIPT, cy:CY, es:ES, recordings:RECORDINGS}, TRACKDATA, GJ, HIST] = await Promise.all([ready(), getTourData(), fetch(DATA + 'tracks.json?v=0.37.1').then(r => r.ok ? r.json() : null).catch(() => null), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
   const { THREE, scene, camera, controls, world, ovl } = W;
   const root = $('#w3d'); if (!root) return;
-  const EV = TL.events, START = TL.start, END = TL.end;
+  let EV = TL.events, START = TL.start, END = TL.end;
+  // v0.51.0 (owner 28 Dec): every chronology event held, GAP stops included,
+  // merged in date order with track colours; nothing invented.
+  const EXTRA_STOPS = [
+    {"id": "x1667gap", "t": 1667.5, "date": "1667 (GAP)", "title": "GAP: no 1667 instrument is held; the start of Williams occupation rests on later accounts.", "category": "chronology", "tracks": ["occupancy", "tenant"], "primaryTrack": "occupancy"},
+    {"id": "x1812", "t": 1812, "date": "1812", "title": "An 1812 sale offers 43 lots totalling 2,017 acres; the vendor is unnamed in the record held.", "category": "chronology", "tracks": ["ownership", "lordship"], "primaryTrack": "ownership"},
+    {"id": "x1851", "t": 1851, "date": "1851", "title": "Daniel Thomas begins the Llandough lime works.", "category": "chronology", "tracks": ["tenant", "occupancy"], "primaryTrack": "tenant"},
+    {"id": "x1877gap", "t": 1877.2, "date": "1877 (GAP)", "title": "GAP: no holder has produced a c.1877 instrument, clause or rent line for the manor parcel.", "category": "chronology", "tracks": ["tenant", "ownership", "occupancy"], "primaryTrack": "tenant"},
+    {"id": "x1877dbdt16", "t": 1877.7, "date": "Sep 1877", "title": "The catalogue lists a second John Williams lease, September 1877, reference DBDT/1/6; contents unread.", "category": "chronology", "tracks": ["tenant", "occupancy"], "primaryTrack": "tenant"},
+    {"id": "x1877dbdt18", "t": 1877.9, "date": "Nov 1877", "title": "DBDT/18/2 is a William Morris lease, not Williams; DBDT/18/1 remains an unauthenticated candidate.", "category": "chronology", "tracks": ["other", "tenant"], "primaryTrack": "other"},
+    {"id": "x1890furniture", "t": 1890.5, "date": "Late 1800s (family account, 28 Dec 2026)", "title": "Family account, stated 28 December 2026, not proved: the family got Cardiff Castle furniture in the late 1800s when the castle was redecorated; no connecting document found.", "category": "chronology", "tracks": ["occupancy", "other"], "primaryTrack": "occupancy"},
+    {"id": "x1910vg41", "t": 1910.5, "date": "1910 (GAP)", "title": "GAP: the 1910 valuation entry and map for the farm are located but unread; ownership not held.", "category": "chronology", "tracks": ["ownership", "tenant"], "primaryTrack": "ownership"},
+    {"id": "x1916gap", "t": 1916.5, "date": "1916 (GAP)", "title": "GAP: the 1916 tenancy instrument and plan are not held; the plan is the settling record.", "category": "chronology", "tracks": ["tenant", "occupancy", "ownership"], "primaryTrack": "tenant"},
+    {"id": "x1922mountjoy", "t": 1922.15, "date": "27 Feb 1922", "title": "Mountjoy Limited is incorporated on 27 February 1922, not 1926.", "category": "chronology", "tracks": ["lordship", "ownership"], "primaryTrack": "lordship"},
+    {"id": "x1927alfred", "t": 1927.95, "date": "14 Dec 1927", "title": "Alfred dies on 14 December 1927, so a literal rent payment to Alfred in 1928 is impossible.", "category": "chronology", "tracks": ["tenant", "occupancy"], "primaryTrack": "tenant"},
+    {"id": "x1928probate", "t": 1928.18, "date": "8 Mar 1928", "title": "Alfred's probate is granted 8 March 1928; effects £37,022 8s 4d. Timing and size only.", "category": "chronology", "tracks": ["other", "tenant"], "primaryTrack": "other"},
+    {"id": "x1928gap", "t": 1928.5, "date": "1928 (GAP)", "title": "GAP: no 1928 rent receipt is held, and the house-parcel freehold transfer is unproved, not disproved.", "category": "chronology", "tracks": ["tenant", "ownership", "occupancy"], "primaryTrack": "tenant"},
+    {"id": "x1937dthomas", "t": 1937, "date": "1937", "title": "D. Thomas of Llandough Farm is a candidate successor occupier; identity and parcel unproved.", "category": "chronology", "tracks": ["occupancy", "tenant"], "primaryTrack": "occupancy"},
+    {"id": "x1939pink", "t": 1939.4, "date": "May 1939", "title": "The 1939 pink plan land, Parcel B, measures 5.30 acres; it is not the whole farm.", "category": "chronology", "tracks": ["ownership", "tenant"], "primaryTrack": "ownership"},
+    {"id": "x1949furniture", "t": 1949.45, "date": "Jun 1949", "title": "Cardiff Castle contents are sold by Stephenson and Alexander in June 1949; a lead only, no Great House connection proved.", "category": "chronology", "tracks": ["other", "occupancy"], "primaryTrack": "other"},
+    {"id": "x1950knappsale", "t": 1950.36, "date": "11 May 1950", "title": "W.C.W. Knapp and Son auction Cardiff leaseholds at the Royal Hotel to close estates; purchasers unknown, no Great House link legible.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
+    {"id": "x1950knapp", "t": 1950.45, "date": "Jun 1950 (family account)", "title": "Mary's account, suspected not proved: Mr Knapp brought Bruce Sutherland in June 1950 and blanket-box farm papers, including the farm agreement, were taken to Knapp.", "category": "chronology", "tracks": ["occupancy", "tenant", "ownership"], "primaryTrack": "occupancy"},
+    {"id": "x1951gap", "t": 1951, "date": "c.1951 (GAP)", "title": "GAP: no c.1951 registration record is held and the day list and index map have never been asked for.", "category": "chronology", "tracks": ["ownership", "tenant"], "primaryTrack": "ownership"},
+    {"id": "x1958gazette", "t": 1958.83, "date": "31 Oct 1958", "title": "The Gazette records the Leckwith compulsory purchase order confirmed on 8 September 1958.", "category": "chronology", "tracks": ["ownership", "occupancy"], "primaryTrack": "ownership"},
+    {"id": "x1958commons", "t": 1958.9, "date": "25 Nov 1958", "title": "The Commons record of 25 November 1958 concerns the Leckwith common land.", "category": "chronology", "tracks": ["ownership", "lordship"], "primaryTrack": "ownership"},
+    {"id": "x1971gap", "t": 1971, "date": "1971 (GAP)", "title": "GAP: the 1971 abstract schedules are not held, so what the later titles rested on is unread.", "category": "chronology", "tracks": ["ownership"], "primaryTrack": "ownership"},
+    {"id": "x1974partheard", "t": 1974.6, "date": "1974", "title": "The 1974 possession case is part-heard and never finally heard; possession is not ownership.", "category": "chronology", "tracks": ["occupancy", "ownership"], "primaryTrack": "occupancy"},
+    {"id": "x1981cefn", "t": 1981.3, "date": "Apr 1981", "title": "BP sells about 4,600 Cardiff house freeholds; the buyer identity is unproved and Great House inclusion is very unlikely.", "category": "chronology", "tracks": ["ownership"], "primaryTrack": "ownership"},
+    {"id": "x1982wa231076", "t": 1982.91, "date": "30 Nov 1982", "title": "Title WA231076 is registered on 30 November 1982; notice to Mary Williams is unproved.", "category": "chronology", "tracks": ["ownership", "occupancy"], "primaryTrack": "ownership"},
+    {"id": "x1983wa240304", "t": 1983.15, "date": "23 Feb 1983", "title": "Title WA240304 follows on 23 February 1983, a month before Mary Williams dies.", "category": "chronology", "tracks": ["ownership", "occupancy"], "primaryTrack": "ownership"},
+    {"id": "x1983mary", "t": 1983.23, "date": "26 Mar 1983", "title": "Mary Williams dies on 26 March 1983, still in the farmhouse story's centre.", "category": "chronology", "tracks": ["occupancy"], "primaryTrack": "occupancy"},
+    {"id": "x1987amalg", "t": 1987.09, "date": "2 Feb 1987", "title": "The land titles are amalgamated on 2 February 1987.", "category": "chronology", "tracks": ["ownership"], "primaryTrack": "ownership"},
+    {"id": "x1994s25", "t": 1994.3, "date": "21 Apr 1994", "title": "The section 25 excavation licence expires on 21 April 1994 and is not renewed.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
+    {"id": "x2015gld", "t": 2015, "date": "2015", "title": "The Government Legal Department file on Western Ground Rents is destroyed in 2015; routine disposal is unevidenced.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
+    {"id": "x2026glamorgan", "t": 2026.96, "date": "18 Dec 2026", "title": "Glamorgan Archives replies the Penarth rating records are not held, yet its catalogue lists rate books 1900–1972, arrears 1928–1945 and valuation lists 1927–1957, UDPE/T/30–32; label-level conflict, no farm entry yet shown.", "category": "chronology", "tracks": ["other", "tenant", "occupancy"], "primaryTrack": "other"},
+    {"id": "x2026cadw", "t": 2026.94, "date": "8 Dec 2026", "title": "Cadw and the Welsh Government declare the family vexatious until 8 June 2027; new issues are still to be considered.", "category": "chronology", "tracks": ["other"], "primaryTrack": "other"}
+  ];
+  EV = EV.concat(EXTRA_STOPS).sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
   const script = SCRIPT?.schema === 'wales-revival-tour/1' ? SCRIPT.events : {};
   const episode = e => e && Object.hasOwn(script,e.id) ? script[e.id] : {};
   const displayTitle = e => cyOf(e)?.title_cy || esOf(e)?.title_es || episode(e).title || e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '');
@@ -675,17 +712,19 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const audioBtn = mkAction(svgIcon('<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h4M13 12h4M7 15.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'), 'Audio & Subtitles');
   const shareBtn = mkAction(svgIcon('<path d="M12 16V4m0 0L7 9m5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'), 'Share');
   nextStopBtn = mkAction(svgIcon('<path d="M6 5v14l9-7z" fill="currentColor"/><rect x="16" y="5" width="3" height="14" fill="currentColor"/>'), 'Next Event');
-  const prevStopBtn = mkAction(svgIcon('<rect x="5" y="5" width="3" height="14" fill="currentColor"/><path d="M18 5v14l-9-7z" fill="currentColor"/>'), 'Prev Event'); prevStopBtn.setAttribute('aria-label','Previous Event'); prevStopBtn.lastChild.textContent='Prev'; nfActions.append(stopsBtn, audioBtn, shareBtn, prevStopBtn, nextStopBtn);
+  const prevStopBtn = mkAction(svgIcon('<rect x="5" y="5" width="3" height="14" fill="currentColor"/><path d="M18 5v14l-9-7z" fill="currentColor"/>'), 'Prev Event'); prevStopBtn.setAttribute('aria-label','Previous Event'); prevStopBtn.lastChild.textContent='Prev'; nfActions.append(prevStopBtn, nextStopBtn); /* owner 28 Dec: no Events/Audio/Share panels */
   const fsBtn = el('button','tlnf-icon','⛶'); fsBtn.type='button'; fsBtn.title='Fullscreen'; fsBtn.setAttribute('aria-label','Fullscreen');
   fsBtn.addEventListener('click',()=>{ const r=document.getElementById('w3d'); if(document.fullscreenElement) document.exitFullscreen(); else if(r.requestFullscreen) r.requestFullscreen(); });
   audioBtn.setAttribute('aria-label', 'Audio & Subtitles'); audioBtn.lastChild.textContent = 'Audio';
-  nextStopBtn.setAttribute('aria-label', 'Next Event'); nextStopBtn.lastChild.textContent = 'Next';
-  const gear=document.getElementById('w3dsettingsbtn'); if(gear){ gear.classList.add('tlnf-gear'); nfActions.append(gear); }
+  nextStopBtn.setAttribute('aria-label', 'Next Event'); nextStopBtn.title = 'Next event (right arrow)'; prevStopBtn.title = 'Previous event (left arrow)'; nextStopBtn.lastChild.textContent = 'Next';
+  /* settings gear scrapped (owner 28 Dec: no text modals) */
   const modeWrap=el('label','w3d-mode-toggle'); modeWrap.innerHTML='<span>Playback</span><input type="checkbox" id="w3dmode" aria-label="Interactive mode"><span class="w3d-mode-track"><span class="w3d-mode-thumb"></span></span><span>Interactive</span>';
+  let wasPlayingBeforeExplore = false;
   function pauseTourForExplore() {
-    // v0.37.0 owner fix: toggling Interactive never stops narration or
-    // playback progression. The tour keeps playing underneath exploration;
-    // returning to Playback is seamless because nothing was paused.
+    // Owner 28 Dec: toggling to Interactive stops playback — same outcome,
+    // less fuss. Returning to Playback resumes where it stopped.
+    wasPlayingBeforeExplore = playing;
+    if (playing) setPlaying(false);
   }
   function setExploreMode(interactive) {
     const input = modeWrap.querySelector('input');
@@ -696,8 +735,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       pauseTourForExplore();
       window.__w3dNarrationChrome?.flashYear?.(year.textContent?.trim());
       if (window.__w3dStreet?.active) { /* street view stays inside interactive */ }
-    } else if (window.__w3dStreet?.active) {
-      window.__w3dStreet.exit();
+    } else {
+      if (window.__w3dStreet?.active) window.__w3dStreet.exit();
+      if (wasPlayingBeforeExplore) { wasPlayingBeforeExplore = false; setPlaying(true); }
     }
     window.__w3dMode = interactive ? (window.__w3dStreet?.active ? 'street' : 'interactive') : 'guided';
   }
@@ -721,9 +761,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   function offerInteract(e) {
     if (!inPlayback()) return;
     if (e) { e.preventDefault(); e.stopPropagation(); }
-    if (pinchDlg.open || performance.now() < pinchSuppressUntil) return;
-    try { pinchDlg.showModal(); } catch { pinchDlg.setAttribute('open',''); }
-    pinchDlg.querySelector('#w3dpinchyes')?.focus();
+    // Owner 28 Dec: no text modal. A pinch in playback simply switches to
+    // Interactive — that is what the gesture is asking for.
+    if (controls) controls.enableZoom = true;
+    setExploreMode(true);
   }
   pinchDlg.querySelector('#w3dpinchyes').addEventListener('click', () => { pinchDlg.close(); if (controls) controls.enableZoom = true; setExploreMode(true); });
   pinchDlg.querySelector('#w3dpinchno').addEventListener('click', () => { pinchDlg.close(); pinchSuppressUntil = performance.now() + 2500; if (controls) controls.enableZoom = false; });
@@ -759,7 +800,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   new ResizeObserver(() => bar.style.setProperty('--tour-dock-height', `${nfBottom.offsetHeight}px`)).observe(nfBottom);
   stopsPanel = el('div', 'tlnf-stops'); stopsPanel.hidden = true;
   stopsPanel.setAttribute('role', 'dialog'); stopsPanel.setAttribute('aria-label', 'Tour events');
-  stopsPanel.append(el('h2', null, 'Events'));
+  stopsPanel.append(el('h2', null, 'Events · ' + EV.length + ' stops'));
+  stopsBtn.setAttribute('aria-label', 'Events, ' + EV.length + ' stops');
   const indexButton = i => { const e=EV[i], b=el('button','tlnf-stop',displayDate(e)+' · '+displayTitle(e)); b.type='button'; b.dataset.eventIndex=String(i); b.dataset.track=trackOf(e).primary; b.style.borderLeft='5px solid '+trackOf(e).colour; b.onclick=()=>{ stopsPanel.hidden=true; seekEvent(i); stopsBtn.focus(); }; return b; };
   const tracks = el('details','tlstorytracks'); tracks.append(el('summary',null,'Story tracks'));
   const lanes = {manorial:'Manorial title',cydwinLeasehold:'Cydwin leasehold',occupationAndTenancy:'Family occupation and tenancy',documentedFreeholdAndRegistry:'Freehold and title records',separateProceedings:'Possession and court proceedings',separateCommonAndGreen:'Common and village green',corporateChanges:'Corporate changes'};
@@ -795,7 +837,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   audioPanel.append(el('p', null, 'Use CC to show or hide event subtitles. Choose Cymraeg or Español for available recorded audio.'), volumeWrap, hearNowBtn, narrationStatus, followLabel, speedL, loopL, narrationBtn);
   audioBtn.addEventListener('click', openAudioSettings);
   shareBtn.addEventListener('click', async () => {
-    const shareData = { title: document.title, text: nfTitle.textContent, url: location.href };
+    const shareData = { title: document.title, text: nfTitle.textContent + (currentEvent >= 0 ? ' (stop ' + (currentEvent + 1) + ' of ' + EV.length + ')' : ''), url: location.href };
     try {
       if (navigator.share) await navigator.share(shareData);
       else { await navigator.clipboard.writeText(location.href); shareBtn.lastChild.textContent = 'Copied'; setTimeout(() => { shareBtn.lastChild.textContent = 'Share'; }, 1800); }
@@ -832,7 +874,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
           ['#778493', 'Other / mixed occupiers or ownership not uniquely joined']
         ];
         rows.forEach(([colour,label]) => { const d=el('div'); const sw=el('i','d'); sw.style.background=colour; d.append(sw,label); legendBody.append(d); });
-        legendBody.append(el('small', null, histDrawn.length + ' outlines drawn from ' + histParcels.length + ' plan references; ' + (histParcels.length - histDrawn.length) + ' are unread or not placed. Labels identify plan references, not always one-to-one tithe plots. Dashed boundaries indicate unread, mixed or composite joins. Apportionment “owner” is not proof of registered freehold. Green figures mark Williams occupation; Union Jack standards mark the recorded landowner / estate interest.'));
+        legendBody.append(el('small', null, histDrawn.length + ' outlines drawn from ' + histParcels.length + ' plan references; ' + (histParcels.length - histDrawn.length) + ' are unread or not placed. Labels identify plan references, not always one-to-one tithe plots. Dashed boundaries indicate unread, mixed or composite joins. Apportionment “owner” is not proof of registered freehold. Green figures mark Williams occupation; the outline colours above mark the recorded landowner / estate interest. There are no flags or standards.'));
       } else {
         const d=el('div'),sw=el('i','d'); sw.style.background=TL.holders.unknown.col; d.append(sw,'Historical estate-plan outlines · owner and occupier state not yet applied'); legendBody.append(d);
         legendBody.append(el('small',null,'The estate-plan reconstruction identifies ' + histParcels.length + ' references, of which ' + histDrawn.length + ' have drawable outlines. The remaining entries are unread or not placed; they stay listed rather than being given invented boundaries.'));
@@ -845,7 +887,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       polys.forEach(p => { const c = cur[p.id], H = TL.holders[c.h], d = el('div'); const i = el('i', c.s === 'dashed' ? 'd' : ''); i.style.background = rgba(H.col, 0.8); i.style.borderColor = dark(H.col);
         d.append(i, TL.parcels[p.id] + ' · ' + H.short + (curNote[p.id] ? ' (' + curNote[p.id] + ')' : '')); legendBody.append(d); });
     }
-    legendBody.append(el('small', null, 'Colours show parties or interests identified in dated sources; they are not blanket findings of freehold title. Small cast figures appear only while the narrator is talking about their stop, then leave. There are no UK or Welsh flags. Court orders, tenancy offers and village-green registration do not themselves convey freehold. All figures and flags are symbolic.'));
+    legendBody.append(el('small', null, 'Colours show parties or interests identified in dated sources; they are not blanket findings of freehold title. Small cast figures appear only while the narrator is talking about their stop, then leave. There are no UK or Welsh flags. Court orders, tenancy offers and village-green registration do not themselves convey freehold. All figures are symbolic.'));
   }
   // v0.33.0: no detail modal on click; a stop shows marker year + one line only.
   const READ_WPS = 3, READ_SETTLE = 3, POST_GAP = 3;
@@ -870,7 +912,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       banner.style.boxShadow = 'inset 0 0 0 1px ' + tr.colour + '66, 0 4px 18px rgba(0,0,0,.35)';
       subtitleDate.style.color = tr.colour;
       subtitleTracks.replaceChildren(...tr.tracks.map(x => { const d = el('i','tl-track-dot'); d.style.background = TRACKS[x].colour; d.title = TRACKS[x].label; return d; }));
-      banner.setAttribute('aria-label', tr.label + (tr.tracks.length > 1 ? ' (also ' + tr.tracks.filter(x => x !== tr.primary).map(x => TRACKS[x].label).join(', ') + ')' : '') + ': ' + date + ' · ' + subtitle.text);
+      banner.setAttribute('aria-label', 'Stop ' + (i + 1) + ' of ' + EV.length + '. ' + tr.label + (tr.tracks.length > 1 ? ' (also ' + tr.tracks.filter(x => x !== tr.primary).map(x => TRACKS[x].label).join(', ') + ')' : '') + ': ' + date + ' · ' + subtitle.text);
       subtitleSummary.lang = subtitle.lang;
       if (nfTitle) nfTitle.textContent = date + ' · ' + displayTitle(e);
     }
@@ -1087,7 +1129,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   let dragging = false; track.addEventListener('pointerdown', ev => { dragging = true; track.setPointerCapture(ev.pointerId); seek(trackT(ev), { deferNarration: true }); });
   track.addEventListener('pointermove', ev => { if (dragging) seek(trackT(ev), { deferNarration: true }); }); track.addEventListener('pointerup', () => { const wasPlaying = playing; dragging = false; if (wasPlaying && currentEvent >= 0) { trigger(currentEvent); setPlaying(true); last = performance.now(); } });
   track.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { seek(t + 1); ev.preventDefault(); } else if (ev.key === 'ArrowLeft') { seek(t - 1); ev.preventDefault(); } });
-  addEventListener('keydown', ev => { if (ev.code === 'Space' && on && !document.querySelector('dialog[open]') && !ev.target.closest?.('input, textarea, select, button, a, summary, [contenteditable], .tlnf-stops, #wales-reading')) { ev.preventDefault(); play.click(); } else if (ev.key === 'Escape' && !document.querySelector('dialog[open]')) { if (!stopsPanel.hidden) { stopsPanel.hidden = true; stopsBtn.focus(); } else if (!audioPanel.hidden) { audioPanel.hidden = true; audioBtn.focus(); } } });
+  addEventListener('keydown', ev => { if ((ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') && on && !document.querySelector('dialog[open]') && !ev.target.closest?.('input, textarea, select, [contenteditable], .tlnf-stops, #wales-reading, #tltrack')) { ev.preventDefault(); seekEvent(Math.max(0, Math.min(EV.length - 1, currentEvent + (ev.key === 'ArrowRight' ? 1 : -1)))); } else if (ev.code === 'Space' && on && !document.querySelector('dialog[open]') && !ev.target.closest?.('input, textarea, select, button, a, summary, [contenteditable], .tlnf-stops, #wales-reading')) { ev.preventDefault(); play.click(); } else if (ev.key === 'Escape' && !document.querySelector('dialog[open]')) { if (!stopsPanel.hidden) { stopsPanel.hidden = true; stopsBtn.focus(); } else if (!audioPanel.hidden) { audioPanel.hidden = true; audioBtn.focus(); } } });
 
   // ---------- the loop ----------
   function frameTl(now) {

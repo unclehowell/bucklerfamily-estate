@@ -1,4 +1,4 @@
-// Argentina 3D v0.9.0 — Wales UX + 2027–2037 Cedwyn Park mock walkthrough.
+// Argentina 3D v0.10.0 — Wales UX + 2027–2037 Cedwyn Park mock walkthrough.
 // v0.9.0: the reconstruction sits on 220 acres of green pasture fields
 // (radius 532.3 m), green around and under the farm from the first stop;
 // trees, pond and paths still grow in over the ten years.
@@ -288,7 +288,9 @@ function buildPark() {
   const N = 420, trees = [];
   for (let i = 0; i < N; i++) {
     const r = 55 + Math.pow(rnd(), 0.7) * (PASTURE_R - 70), a = rnd() * Math.PI * 2;
-    trees.push({ x: Math.cos(a) * r, z: Math.sin(a) * r, s: 0.7 + rnd() * 0.9,
+    const tx = Math.cos(a) * r, tz = Math.sin(a) * r;
+    trees.push({ x: tx, z: tz, s: 0.7 + rnd() * 0.9,
+      y: world.hAt ? world.hAt(world.siteX + tx, world.siteZ + tz) - world.siteY : 0,
       th: 0.18 + (r / PASTURE_R) * 0.72 + rnd() * 0.08, hue: rnd() });
   }
   const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.3, 2.6, 6),
@@ -314,11 +316,73 @@ function applyGreen(g) {
   u.trees.forEach((t, i) => {
     const k = Math.max(0, Math.min(1, (g - t.th) / 0.16)) * t.s;
     _q.identity();
-    _p.set(t.x, 1.3 * k, t.z); _s.set(k, k, k); _m.compose(_p, _q, _s); u.trunk.setMatrixAt(i, _m);
-    _p.set(t.x, (2.6 + 2.2) * k, t.z); _s.set(k, k * 1.15, k); _m.compose(_p, _q, _s); u.canopy.setMatrixAt(i, _m);
+    _p.set(t.x, (t.y || 0) + 1.3 * k, t.z); _s.set(k, k, k); _m.compose(_p, _q, _s); u.trunk.setMatrixAt(i, _m);
+    _p.set(t.x, (t.y || 0) + (2.6 + 2.2) * k, t.z); _s.set(k, k * 1.15, k); _m.compose(_p, _q, _s); u.canopy.setMatrixAt(i, _m);
   });
   u.trunk.instanceMatrix.needsUpdate = true;
   u.canopy.instanceMatrix.needsUpdate = true;
+}
+
+// Grazing livestock on the pasture fields: horses for the stable blocks and
+// a sheep flock, instanced parts, grounded on the real terrain.
+function buildLivestock() {
+  const group = new THREE.Group(); group.name = "pasture-livestock";
+  let seed = 532220; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const groundY = (x, z) => world.hAt ? world.hAt(world.siteX + x, world.siteZ + z) - world.siteY + 0.22 : 0.02;
+  const place = (minR, maxR) => {
+    const r = minR + Math.pow(rnd(), 0.8) * (maxR - minR), a = rnd() * Math.PI * 2;
+    return { x: Math.cos(a) * r, z: Math.sin(a) * r, ry: rnd() * Math.PI * 2, s: 0.85 + rnd() * 0.3 };
+  };
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
+    v = new THREE.Vector3(), sc = new THREE.Vector3();
+  const setPart = (mesh, i, animal, dx, dy, dz, rz = 0) => {
+    const c = Math.cos(animal.ry), s = Math.sin(animal.ry);
+    v.set(animal.x + (dx * c + dz * s) * animal.s, animal.y + dy * animal.s,
+          animal.z + (-dx * s + dz * c) * animal.s);
+    e.set(0, animal.ry, rz); q.setFromEuler(e); sc.setScalar(animal.s);
+    m4.compose(v, q, sc); mesh.setMatrixAt(i, m4);
+  };
+  // horses
+  const NH = 16, horses = Array.from({ length: NH }, () => { const h = place(85, PASTURE_R - 45); h.y = groundY(h.x, h.z); return h; });
+  const coat = new THREE.MeshStandardMaterial({ roughness: 0.9 });
+  const body = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.95, 0.72), coat, NH);
+  const neck = new THREE.InstancedMesh(new THREE.BoxGeometry(0.85, 0.42, 0.34), coat, NH);
+  const head = new THREE.InstancedMesh(new THREE.BoxGeometry(0.72, 0.3, 0.28), coat, NH);
+  const legs = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.055, 1.25, 6), coat, NH * 4);
+  const tail = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.11, 0.95, 6),
+    new THREE.MeshStandardMaterial({ color: 0x2b2119, roughness: 1 }), NH);
+  const col = new THREE.Color(), coats = [0x6b4429, 0x4a3120, 0x8a5a34, 0x33302e, 0xb9b2a4];
+  horses.forEach((h, i) => {
+    const c = coats[(rnd() * coats.length) | 0];
+    [body, neck, head, legs].forEach(m => m.setColorAt(i, col.setHex(c)));
+    setPart(body, i, h, 0, 1.55, 0);
+    setPart(neck, i, h, 1.25, 1.95, 0, -0.7);
+    setPart(head, i, h, 1.72, 1.62, 0, 0.35); // head down, grazing
+    setPart(tail, i, h, -1.18, 1.45, 0, 0.25);
+    [[0.85, 0.24], [0.85, -0.24], [-0.85, 0.24], [-0.85, -0.24]].forEach(([dx, dz], j) =>
+      setPart(legs, i * 4 + j, h, dx, 0.62, dz));
+    for (let j = 0; j < 4; j++) legs.setColorAt(i * 4 + j, col.setHex(c));
+  });
+  // sheep
+  const NS = 48, sheep = Array.from({ length: NS }, () => { const s2 = place(70, PASTURE_R - 35); s2.y = groundY(s2.x, s2.z); s2.s *= 0.9; return s2; });
+  const woolGeo = new THREE.SphereGeometry(0.55, 10, 8); woolGeo.scale(1.25, 0.9, 0.85);
+  const wool = new THREE.InstancedMesh(woolGeo,
+    new THREE.MeshStandardMaterial({ color: 0xe8e2d4, roughness: 1, flatShading: true }), NS);
+  const sHead = new THREE.InstancedMesh(new THREE.BoxGeometry(0.42, 0.26, 0.24),
+    new THREE.MeshStandardMaterial({ color: 0x3a352e, roughness: 1 }), NS);
+  const sLegs = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.03, 0.55, 5),
+    new THREE.MeshStandardMaterial({ color: 0x3a352e, roughness: 1 }), NS * 4);
+  sheep.forEach((s2, i) => {
+    setPart(wool, i, s2, 0, 0.78, 0);
+    setPart(sHead, i, s2, 0.78, 0.52, 0, 0.3);
+    [[0.38, 0.18], [0.38, -0.18], [-0.38, 0.18], [-0.38, -0.18]].forEach(([dx, dz], j) =>
+      setPart(sLegs, i * 4 + j, s2, dx, 0.27, dz));
+  });
+  [body, neck, head, legs, tail, wool, sHead, sLegs].forEach(m => {
+    m.castShadow = true; m.receiveShadow = true; group.add(m);
+  });
+  group.userData = { horses: NH, sheep: NS };
+  return group;
 }
 
 // ---- walkthrough transport ----
@@ -420,6 +484,7 @@ async function boot() {
   const fly = $("tour-flywheel");
   if (fly) { fly.hidden = true; const t = $("tour-fly-toggle"); if (t) t.setAttribute("aria-pressed", "false"); }
   buildPark();
+  park.add(buildLivestock());
   buildSkewer();
   buildRail();
   bindTransport();
@@ -428,7 +493,7 @@ async function boot() {
   window.__argSkewer = { layers, MAP_LAYERS, solveAlignment, applyPreset, peelFromLayer,
     addLayerNote: "Supply {src, house:[u,v], pin:{at:[u,v], world:[x,z]}} in MAP_LAYERS; two-skewer solve registers it on the house anchor." };
   window.__argWalk = { STOPS, showStop, startPlay, stopPlay, get stop() { return stop; } };
-  window.__argPasture = { acres: PASTURE_ACRES, radiusM: PASTURE_R, areaAcres: Math.PI * PASTURE_R * PASTURE_R / 4046.8564224 };
+  window.__argPasture = { acres: PASTURE_ACRES, radiusM: PASTURE_R, areaAcres: Math.PI * PASTURE_R * PASTURE_R / 4046.8564224, livestock: park.children.find(o => o.name === "pasture-livestock")?.userData || null };
   // Wales begins on load: preset sandwich first, then the walkthrough plays.
   setTimeout(() => { if (!playing && stop < 0) startPlay(); }, 3000);
 }

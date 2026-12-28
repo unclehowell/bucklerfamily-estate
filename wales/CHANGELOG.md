@@ -1,3 +1,39 @@
+## 0.52.0 — 28 December 2026
+- Map alignment re-measured on the farm buildings, which do not change: house and church pins moved onto the building centres in the 1824, c.1841, OS 25-inch, OS 1:25,000, 1939 and WA231076 photographs; one house-to-church offset (8 m east, 56 m south) used on every church-pinned map so scale and orientation trace across levels. The c.1841 tithe Ely pin was on the wrong bend (its north arrow points right); moved to the Ely loop south-east of the village in the image. Pins remain photograph estimates, not georeferenced.
+- Green square fixed: the 2.6 km green terrain base sat 2 m under the lowest map and its hills rose through the stack, hiding the river and contour lines. It now sits well below the stack, writes no depth, and draws first; per-level green terrain likewise draws under its photograph. River and contours stay visible.
+
+## 0.51.0 — 28 December 2026
+- Every chronology event held is now a stop: 32 added, 269 total (was 237), including GAP stops where the missing record itself matters (1667, 1877, 1916, 1928, c.1951, 1971), Knapp June 1950 and the 11 May 1950 sale, Penarth rating records conflict, Cardiff Castle furniture family account dated 28 Dec 2026, Alfred probate 8 Mar 1928, Mountjoy incorporated 27 Feb 1922. Track colours and dots kept; surface unchanged: 1667 start, year + one line, no modals, Interactive stops playback.
+
+## 0.50.3 — 28 December 2026
+- Selected year button label readable again (was cream on cream); left buttons vanish completely after 5 seconds, no sliver; Street view button no longer overlaps the Playback/Interactive pill on a phone.
+
+## 0.50.2 — 28 December 2026
+- Owner direction: toggling to Interactive stops playback; toggling back to Playback resumes where it stopped.
+
+## 0.50.1 — 28 December 2026
+- Interactive toggle fixed: the tour layer override was forcing Playback back on every 600 ms while playing, so Interactive could never be switched on. Interactive now stays on while the tour plays; the narrated era still owns which map layer shows.
+- Year label moved below the top options so it no longer overlaps the Playback/Interactive pill on a phone.
+
+## 0.50.0 — 28 December 2026
+- Alignment fixed (owner was right: the maps did not align). The photograph offset had the wrong sign north–south, so the house in each map missed the house skewer by up to about 660 m (1841) and 607 m (1824). Now the house pin lands on the skewer and the second pin (Ely bend, or church where the river is off-frame) lands on its world offset on every level, proved map by map by tools/check_alignment.py (worst residual 0.0000 m). Pin positions in the photographs remain estimates; church-pin maps (1900, 1937, 1939, undated, 1989) align house and church exactly, Ely-pin maps (1824, 1841, 2022) align house and river bend.
+- Maps ordered 1 = top to 9 = bottom, newest on top: 2022, 1989, Undated, 1939, 1937, 1900, 1890, 1841, 1824. Selecting a year makes every map above it disappear; it and every map below stay (select 3 and 1–2 go).
+- Left year buttons only in interactive mode, and only for up to 5 seconds after the screen is touched.
+
+## 0.49.0 — 28 December 2026
+- Owner direction: text modals scrapped. No settings, house-evidence, map-panel, Events, Audio or pinch modal; a pinch in playback now simply switches to Interactive. Only year labels and subtitles with a brief description of the event being narrated remain on the tour surface.
+- Left buttons are named by map year (1824, 1841, 1890, 1900, 1937, 1939, Undated, 1989, 2022), not 1–9. One click opens that year's opacity; long hold selects that year and every newer map — the inverse of before.
+- One farmhouse model only: every map level repeats the longstanding tour farmhouse (12 × 6 × 6.2 m walls, pitched slate roof, chimney, barn) at exactly the same shape and size, never scaled to the photograph. The alternate white-box/red-cone marker and barn glyph are gone; church glyph fixed size.
+- Playback/Interactive and Street view sit all the way at the top and disappear together after 3 seconds untouched; the left year buttons disappear with them when nothing is being selected, and return on touch, move or key. Subtitles sit all the way at the bottom, player dock above them.
+
+## 0.48.0 — 27 December 2026
+- Share preview fixed: canonical address, Open Graph and large-card Twitter tags with the real Wales tile image, and a description that matches the tour as it now works (237 stops, year and one line, four track colours, nine real map layers) instead of the removed click-a-banner behaviour.
+- Stop denominator everywhere it helps: Events panel and button say how many stops there are, each subtitle announces "Stop N of 237" to screen readers, and Share includes the current stop position with its deep link.
+- Left and right arrow keys step to the previous and next event (not while typing, in a dialog, or in the reading list); Prev/Next buttons say so.
+- Legend corrected: no Union Jack standards or flags are drawn, so the key no longer claims they mark anything; outline colours and green occupation figures are what is shown.
+- Mirror fallback named in the footer: https://unclehowell.github.io/cedwyn-wales-3d/ (verified serving v0.47.0 on 27 Dec while the main site was down), so visitors have somewhere to land when bucklerfamily.estate hits its limit. Federated slice manifest, slice builder and flywheel added under data/, tools/ and FLYWHEEL.md.
+- Static footer version is current (0.48.0, as of 27 December 2026) even before scripts run, instead of the stale 0.37.1 the script had to patch; reading list heading counts all 237 events and says the tour begins at 1667 with earlier stops behind Prev/scrub.
+
 ## 0.47.0 — 27 December 2026
 - Playback pinch-zoom locked: a pinch (or ctrl-wheel) in playback no longer zooms the page or camera; it opens a modal — “It looks like you want to interact. Switch modes?” Yes switches to Interactive, No stays in playback.
 - On load every map layer is hidden (opacity 0) and both skewer poles are hidden, except the latest/most recent map (2020–22 LiDAR) at opacity 1. Choosing a preset brings the poles back. Playback shows only the narrated era layer, no ghost stack.

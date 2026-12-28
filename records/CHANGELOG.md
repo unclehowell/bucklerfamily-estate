@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.0] - 2026-12-28
+
+### Changed
+- Owner direction 28 Dec 2026: /records/ is a coming-soon page — loading bar counting down 3 seconds, then redirect to the catalogue search https://bucklerfamily.estate/catalogue/ , with a manual link. Nothing else on the page. Supersedes the queued 27 Dec dashboard register.
+
 ## [0.1.0] - 2026-10-24
 
 ### Changed

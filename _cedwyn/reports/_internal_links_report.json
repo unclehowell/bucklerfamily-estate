@@ -1,25 +1,25 @@
 {
   "audit": "Cedwyn internal HTML/CSS links and fragments",
-  "pages_scanned": 14802,
+  "pages_scanned": 14803,
   "references_checked": {
-    "resource": 368255,
-    "nav": 744240
+    "resource": 368259,
+    "nav": 742705
   },
-  "database_backed_paths": 8443,
-  "unique_missing_destinations": 15321,
-  "missing_references": 87894,
-  "missing_navigation_references": 61192,
-  "missing_resource_references": 26702,
+  "database_backed_paths": 8447,
+  "unique_missing_destinations": 15324,
+  "missing_references": 87918,
+  "missing_navigation_references": 61214,
+  "missing_resource_references": 26704,
   "unique_broken_fragments": 2547,
   "broken_fragment_references": 5571,
   "form_or_endpoint_actions_not_checked": {
-    "form[action]": 6767
+    "form[action]": 6770
   },
   "top_missing_destinations": [
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14768,
+      "references": 14769,
       "examples": [
         {
           "from": "/",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14764,
+      "references": 14765,
       "examples": [
         {
           "from": "/",
@@ -73,7 +73,7 @@
     {
       "kind": "resource",
       "path": "/blog/rss.xml",
-      "references": 12025,
+      "references": 12026,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -100,7 +100,7 @@
     {
       "kind": "resource",
       "path": "/blog/atom.xml",
-      "references": 12025,
+      "references": 12026,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -127,7 +127,7 @@
     {
       "kind": "nav",
       "path": "/subscribe/",
-      "references": 11315,
+      "references": 11316,
       "examples": [
         {
           "from": "/",
@@ -235,7 +235,7 @@
     {
       "kind": "nav",
       "path": "/catalogue/",
-      "references": 257,
+      "references": 260,
       "examples": [
         {
           "from": "/404.html",
@@ -262,7 +262,7 @@
     {
       "kind": "nav",
       "path": "/dartboard/catalogue/",
-      "references": 208,
+      "references": 213,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -2151,6 +2151,33 @@
     },
     {
       "kind": "nav",
+      "path": "/dartboard/that-old-chestnut/",
+      "references": 12,
+      "examples": [
+        {
+          "from": "/erp/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/erp/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/that-old-chestnut/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
       "path": "/forensic/wiki/top-level-understanding-williams-parcel-a-title-sabotaged-severed-and-buried-while-a-synthetic-mimic-estate-was-forged/",
       "references": 12,
       "examples": [
@@ -2254,6 +2281,33 @@
           "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_node_modules/@fortawesome/fontawesome-free/css/v5-font-face.css",
           "attribute": "css[url()]",
           "url": "../webfonts/fa-solid-900.woff2"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/peekaboo/",
+      "references": 10,
+      "examples": [
+        {
+          "from": "/peekaboo/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
         }
       ]
     },
@@ -2389,33 +2443,6 @@
           "from": "/qa/static/bpvsbuckler/content/graph/raw/catalogue/hm-land-registry-email-correspondence-catalogue-part-4.html",
           "attribute": "a[href]",
           "url": "/qa/scrutiny-and-accountability/government-public-authority-involvement/hm-land-registry-administrative-decisions/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/that-old-chestnut/",
-      "references": 9,
-      "examples": [
-        {
-          "from": "/erp/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/erp/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/that-old-chestnut/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
         }
       ]
     },
@@ -2740,33 +2767,6 @@
           "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index3.html",
           "attribute": "img[src]",
           "url": "./assets/img/default-150x150.png"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/peekaboo/",
-      "references": 7,
-      "examples": [
-        {
-          "from": "/peekaboo/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/peekaboo/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
-          "attribute": "a[href]",
-          "url": "/dartboard/peekaboo/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
-          "attribute": "a[href]",
-          "url": "/dartboard/peekaboo/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
-          "attribute": "a[href]",
-          "url": "/dartboard/peekaboo/"
         }
       ]
     },
@@ -3312,28 +3312,28 @@
     },
     {
       "kind": "nav",
-      "path": "/story/story/story/story/story/story/story/story/wiki/",
+      "path": "/story/story/story/story/story/story/story/story/story/wiki/",
       "references": 6,
       "examples": [
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/wiki/"
         }
       ]
     },

@@ -84,12 +84,16 @@ function box(w, h, d, material, x, y, z) {
   return m;
 }
 function addRange(group, spec, wallMat, roofMat, withRoof) {
-  const { x, z, len, dep, eave } = spec;
-  group.add(box(len, eave, dep, wallMat, x, eave / 2, z));
-  if (withRoof) {
+  const { x, z, len, dep, eave } = spec, ry = spec.ry || 0;
+  const holder = new THREE.Group(); holder.position.set(x, 0, z); holder.rotation.y = ry; group.add(holder);
+  holder.add(box(len, eave, dep, wallMat, 0, eave / 2, 0));
+  if (withRoof) { // two pitched slabs meeting at the ridge, never a flat slab
     const rise = dep / 2 * Math.tan((spec.pitch_deg || 40) * Math.PI / 180);
-    const roof = box(len + 0.3, 0.12, Math.hypot(dep / 2, rise) + 0.2, roofMat, x, eave + rise / 2, z);
-    group.add(roof);
+    const slope = Math.hypot(dep / 2, rise) + 0.3, a = Math.atan2(rise, dep / 2), c = slope / 2;
+    for (const s of [1, -1]) {
+      const slab = box(len + 0.3, 0.12, slope, roofMat, 0, eave + rise - c * Math.sin(a) + 0.07, s * c * Math.cos(a));
+      slab.rotation.x = -s * a; holder.add(slab);
+    }
   }
 }
 
@@ -134,8 +138,8 @@ function buildStages() {
   // 5 outbuildings
   addRange(groups[5], g.pantile_range, lime, pantile, true);
   addRange(groups[5], g.stable_range, lime, slate, true);
-  if (g.north_stable_range) addRange(groups[5], g.north_stable_range, lime, slate, true); // north block across the courtyard
-  groups[5].add(box(26, 0.06, 21.5, path, -21, 0.05, 23.4)); // gravel courtyard between barn, house and both stable blocks
+  if (g.north_stable_range) addRange(groups[5], g.north_stable_range, lime, slate, true); // north block off barn north end, behind south block
+  groups[5].add(box(g.courtyard.w, 0.06, g.courtyard.d, path, g.courtyard.x, 0.05, g.courtyard.z)); // gravel inside the U/C courtyard
   addRange(groups[5], g.west_barn, stone, slate, true);
   groups[5].add(box(37, 1.2, 0.5, stone, 7.5, 0.6, 13.5));
   groups[5].add(box(3.4, 1.2, 0.12, mat(0x8c8c86), 10.25, 0.7, 13.5));
@@ -145,7 +149,7 @@ function buildStages() {
   groups[6].add(box(2.2, 0.05, 36, path, 10, 0.04, 28));
   // 7 museum exhibits as labelled markers
   exhibitRoot = new THREE.Group();
-  const spots = [[0, 2.2, 4.2], [4, 2.2, 4.2], [-20, 2.2, 19], [-4, 2.2, 4.2], [2, 2.2, -4], [18, 1.4, 22]];
+  const spots = [[0, 2.2, 4.2], [4, 2.2, 4.2], [-20, 2.2, 4], [-4, 2.2, 4.2], [2, 2.2, -4], [18, 1.4, 22]];
   tour.exhibits.forEach((ex, i) => {
     const marker = box(0.7, 1.4, 0.12, mat(0xd5e9f3), spots[i][0], spots[i][1], spots[i][2]);
     marker.userData.exhibit = ex.id;

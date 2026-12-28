@@ -1,4 +1,4 @@
-/* Analytics webapp 45 of 59 · v1.1.0 · graphs only; one fixed colour per traffic class. - Cedwyn editors */
+/* Analytics · v1.3.1 · graphs only; one fixed colour per traffic class. - Cedwyn editors */
 .cfw{background:#f6f7f9;color:#1d2733}
 .cfw-w{max-width:880px;margin:0 auto;padding:12px 12px 24px;box-sizing:border-box;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 .cfw-w *{box-sizing:border-box}
@@ -34,3 +34,16 @@
 .cfw-key .k{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 0;vertical-align:-1px}
 .cfw-legend{gap:4px 10px;opacity:1;margin:2px 0 8px}
 .cfw-legend span{white-space:nowrap}
+
+/* v1.3.0 headline tiles, plain-English notes, modal; headings keep clear of floating buttons on phones */
+.cfw-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:0 0 10px}
+.cfw-tile{background:#fff;border:1px solid #e1e5ea;border-radius:10px;padding:10px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.cfw-tile:hover,.cfw-tile:focus-visible{border-color:#4a78a8;outline:2px solid #9fb8d4;outline-offset:1px}
+.cfw-tile-v{display:block;font-size:1.35rem;font-weight:700;line-height:1.15}
+.cfw-tile-l{display:block;font-size:.75rem;opacity:.75;margin-top:2px}
+.cfw-note{background:#eef4fb;border:1px solid #c7d8ec;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:.85rem}
+.cfw-warn{background:#fdf3e0;border-color:#ecd3a3}
+.cfw-modal{border:1px solid #c9d0d8;border-radius:12px;max-width:min(92vw,480px);padding:16px}
+.cfw-modal::backdrop{background:rgba(20,30,40,.45)}
+#cf-modal-x{float:right;font-size:1.2rem;background:none;border:0;cursor:pointer}
+@media (max-width:560px){.cfw-c h2{padding-right:76px}.cfw-tile-v{font-size:1.15rem}}

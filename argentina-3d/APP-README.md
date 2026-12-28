@@ -14,3 +14,17 @@ v0.7.0 adds the construction-through-time tour (stages 0–8), guided / interact
 What is evidence and what is a best guess: the Sources dialog in the page. Argentina scope: no money words. — Cedwyn editors
 
 Staging preview (Cloudflare Pages, rebuilt on every push to this branch): https://section-argentina-3d.cedwyn-274.pages.dev/
+
+## Federated slice, cache, mirror, flywheel (v0.10.0, prepared 27 Dec 2026)
+- Own backend slice: `data/catalogue-slice.json` holds in full only the records this webapp uses
+  (geometry, tour, north stable block, 220-acre pasture, views), drawn one way from the central
+  catalogue (mirror https://unclehowell.github.io/cedwyn-catalogue/); fingerprints drive sync,
+  re-pull only changed records, never hand-edit the slice. Union of all webapp slices rebuilds
+  the centre if it is lost.
+- Client cache: `sw.js` — page network-first so the front page is never stale, versioned assets
+  and the slice cache-first for speed and offline use.
+- Fallback mirror: https://unclehowell.github.io/cedwyn-argentina-3d/ (already serving v0.9.0);
+  worker redirects there on upstream failure instead of a dead page; page links to it.
+- Own flywheel: check apex VERSION/front page, mirror VERSION, slice fingerprints and stable/
+  pasture wording; publish only in the one approval bundle; verify rendered apex and mirror
+  before calling anything live; queue exact while blocked, never a separate prompt.

@@ -1,4 +1,4 @@
-// Great House II · Patagonia — 3D world (separate from the Wales world). v0.9.0 (north stable block across the courtyard from the south block; green pasture in wales-ux.js)
+// Great House II · Patagonia — 3D world (separate from the Wales world). v0.10.0 (courtyard and 220-acre views; north stable block across the courtyard from the south block; green pasture in wales-ux.js)
 // Tŷ Mawr reconstructed from the 1974 measured survey and the family-album photographs shown on the Patagonia pages.
 // Every dimension marked GUESS in SOURCES (see sources.json) is a best guess, not evidence. — Cedwyn editors
 import * as THREE from "three";
@@ -204,15 +204,15 @@ function farm() {
   const RF = mtx(13.5, 0, 2.6); for (const x of [-5.5, 0.5, 5.5]) windowAt(RF.clone().multiply(mtx(x, 1.4, 0)), 0.9, 0.85, 2); for (const x of [-2.6, 3.2]) doorAt(RF.clone().multiply(mtx(x, 0, 0)), 0.95, 1.95, "green");
   pick("Attached range", "Photograph 2: long single-storey range on the east end of the house, red pantile roof. Length scaled from the photograph.", 13.5, 2, 0, 16.5, 4.5, 6);
   // stable range west of the house: lime-washed, slate, a row of green stable doors (photograph 3)
-  const SR = range({ x: -20.5, z: 16.5, len: 14.0, dep: 5.6, eave: 2.9, pitch: 36, over: 0.3 });
-  const SRF = mtx(-20.5, 0, 19.3); for (let i = 0; i < 5; i++) { const x = -5.6 + i * 2.8; doorAt(SRF.clone().multiply(mtx(x, 0, 0)), 1.05, 2.05, "green"); put(new THREE.BoxGeometry(1.05, 0.05, 0.08), "frame", SRF.clone().multiply(mtx(x, 1.12, 0.08))); if (i < 4) windowAt(SRF.clone().multiply(mtx(x + 1.4, 1.75, 0)), 0.55, 0.5, 1); }
-  pick("Stable range", "Photograph 3: lower lime-washed range with a slate roof and a row of green stable doors, between the barn and the house. Sizes scaled from the photograph.", -20.5, 2, 16.5, 14.5, 4.5, 6);
-  // dressed-stone barn with a big green cart door under a gabled porch (photograph 3)
-  const BN = range({ x: -36.5, z: 18.5, len: 16.0, dep: 7.4, eave: 4.9, pitch: 40, wall: "dressed", over: 0.3 });
-  gabledPorch(mtx(-34.5, 0, 22.2), 4.6, 2.2, 4.0, 42, "dressed", 3.3, 3.5, "green");
-  const BF = mtx(-36.5, 0, 22.2); for (const x of [-6.0, -3.4, 3.4, 6.2]) put(new THREE.BoxGeometry(0.16, 0.9, 0.05), "dark", BF.clone().multiply(mtx(x, 2.9, 0.01)));
-  doorAt(BF.clone().multiply(mtx(5.0, 0, 0)), 1.0, 2.0, "green");
-  pick("Stone barn", "Photograph 3: dressed-stone barn with a large green cart door under a gabled porch, west of the stables. Sizes scaled from the photograph.", -36.5, 3, 19.5, 16.5, 7.5, 10);
+  const SR = range({ x: -20.5, z: 0, len: 14.0, dep: 5.6, eave: 2.9, pitch: 36, over: 0.3 });
+  const SRF = mtx(-20.5, 0, 2.8); for (let i = 0; i < 5; i++) { const x = -5.6 + i * 2.8; doorAt(SRF.clone().multiply(mtx(x, 0, 0)), 1.05, 2.05, "green"); put(new THREE.BoxGeometry(1.05, 0.05, 0.08), "frame", SRF.clone().multiply(mtx(x, 1.12, 0.08))); if (i < 4) windowAt(SRF.clone().multiply(mtx(x + 1.4, 1.75, 0)), 0.55, 0.5, 1); }
+  pick("South stable block", "Photograph 3 and owner helicopter image 28 Dec 2026: lower lime-washed range, slate roof, green stable doors, coming off the south end of the west barn, front level with the house. Sizes scaled from the photograph.", -20.5, 2, 0, 14.5, 4.5, 6);
+  // dressed-stone barn on the west side of the courtyard, running north-south;
+  // its length sets how far behind the north stable block sits (owner, 28 Dec 2026)
+  const BN = range({ x: -32.25, z: -7.9, ry: Math.PI / 2, len: 22.6, dep: 10.1, eave: 4.9, pitch: 36, wall: "dressed", over: 0.3 });
+  gabledPorch(mtx(-37.3, 0, -7.9, -Math.PI / 2), 4.6, 2.2, 4.0, 42, "dressed", 3.3, 3.5, "green");
+  const BF = mtx(-37.3, 0, -7.9, -Math.PI / 2); for (const x of [-8.0, -4.5, 4.5, 8.0]) put(new THREE.BoxGeometry(0.16, 0.9, 0.05), "dark", BF.clone().multiply(mtx(x, 2.9, 0.01)));
+  pick("Stone barn", "Photograph 3 and owner helicopter image 28 Dec 2026: dressed-stone barn on the west side of the courtyard, running north-south, south block connected at its south end; rear block separate, set further back than the barn extends. Sizes scaled from the photograph.", -32.25, 3, -7.9, 10.5, 7.5, 23);
   // church to the north-east, as the aerial photograph shows it (form simplified)
   const CH = range({ x: 56, z: -34, len: 18, dep: 7.6, eave: 5.2, pitch: 45, wall: "stone", over: 0.35 });
   const T = mtx(44.2, 0, -34); put(new THREE.BoxGeometry(5.6, 15, 5.6), "stone", T.clone().multiply(mtx(0, 7.5, 0)));
@@ -221,9 +221,9 @@ function farm() {
   pick("Church", "Photograph 1 (aerial): the church stands north-east of the house. Its position comes from the aerial view; its form is simplified.", 52, 6, -34, 26, 15, 9);
   // dry-stone walls and gravel yards (photographs 2 and 3)
   dsWall(-11, 13.5, 26, 13.5, 1.2, 0.62, [[1.0, 4.6]]); dsWall(-11, 4.8, -11, 13.5); dsWall(26, 3.2, 26, 13.5);
-  dsWall(-46, 33, -6, 33, 1.25, 0.65, [[-2.3, 1.3]]); dsWall(-46, 22.6, -46, 33); dsWall(-6, 20, -6, 33, 1.2, 0.62, [[1.6, 5.0]]);
-  gravel(-10.6, 25.6, 3.4, 13.1); gravel(-45.6, -6.4, 20.0, 32.6); gravel(8.6, 12.0, 13.5, 60); gravel(-6.4, 8.6, 14.5, 18.0);
-  fieldGate(-26.5, 33, 3.4); fieldGate(10.25, 13.5, 3.3);
+  dsWall(-10.8, -13.6, -10.8, -3.1, 1.15, 0.55, [[3.5, 6.5]]);
+  gravel(-10.6, 25.6, 3.4, 13.1); gravel(-27.2, -10.8, -13.6, -3.1); gravel(8.6, 12.0, 13.5, 60);
+  fieldGate(10.25, 13.5, 3.3);
   // a windbreak of poplars to the north, as estancias in the Chubut valley plant them (setting, best guess)
   for (let i = 0; i < 16; i++) { const x = -56 + i * 6.2 + rnd() * 1.5, z = -22 - rnd() * 3, h = 13 + rnd() * 5; put(new THREE.CylinderGeometry(0.16, 0.26, 3, 6), "bark", mtx(x, 1.5, z)); const c = new THREE.ConeGeometry(1.7 + rnd() * 0.5, h, 7, 1); put(c, "leaf", mtx(x, 2 + h / 2, z)); }
 }
@@ -252,23 +252,25 @@ M.gravel = new THREE.MeshStandardMaterial({ map: gravelTex, roughness: 1 }); UV_
 const SITE = { x: -5467.5, z: -3362.4, rotation: 147.3 * Math.PI / 180 };
 let siteX = 0, siteY = 0, siteZ = 0;
 
-// North stable block (owner, 27 Dec 2026, from the Tŷ Mawr courtyard painting):
-// the courtyard between barn and house has a stable block on its north side as
-// well as the south block. Built as its own group so it stands with the GLB
-// model (which hides the drawn farm) and with the drawn fallback alike.
-// Local frame: x east, z south; the block sits across the courtyard from the
-// south stable range (x -20.5, z 16.5) at z 36.8, doors facing the courtyard.
-// In the Argentina siting the farm group is turned 147.3°, so this far side of
-// the courtyard is the geographical north side.
+// North stable block (owner, corrected 28 Dec 2026 with a helicopter image):
+// south block comes off the west barn; rear block is separate (owner painting 28 Dec 2026).
+// South block centre (-20.5, 0), front level with the house, joined at the
+// barn's south-east corner and connected to it. North/rear block parallel,
+// BEHIND it, but a SEPARATE building: it does not connect to the barn, there
+// is a clear gap at its west gable, and it is set further back than the barn
+// extends: centre (-17, -19.2), west end x -24 (3.2 m clear of the barn east
+// face), back face z -22, beyond the barn north end z -19.2.
+// Doors face south into the courtyard. Own group so it stands with the GLB
+// model and with the drawn fallback alike.
 function northStableBlock() {
   const g = new THREE.Group(); g.name = "north-stable-block";
-  const cx = -20.5, cz = 36.8, len = 14.0, dep = 5.6, eave = 2.9, pitch = 36;
+  const cx = -17, cz = -19.2, len = 14.0, dep = 5.6, eave = 2.9, pitch = 36;
   const rise = dep / 2 * Math.tan(pitch * Math.PI / 180), ridgeY = eave + rise;
   const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => {
     const m = new THREE.Mesh(geo, M[mat]); m.position.set(x, y, z);
     m.rotation.set(rx, ry, rz); m.castShadow = mat !== "glass"; m.receiveShadow = true; g.add(m); return m;
   };
-  // lime-washed walls with gables, as the south block in the painting
+  // stone walls with gables, as the rear block in the owner painting 28 Dec 2026
   const sh = new THREE.Shape();
   sh.moveTo(-dep / 2, 0); sh.lineTo(dep / 2, 0); sh.lineTo(dep / 2, eave);
   sh.lineTo(0, ridgeY); sh.lineTo(-dep / 2, eave); sh.closePath();
@@ -276,7 +278,7 @@ function northStableBlock() {
   walls.translate(0, 0, -len / 2); walls.rotateY(Math.PI / 2);
   const wallsNI = walls.index ? walls.toNonIndexed() : walls;
   if (UV_SCALE.lime) boxUV(wallsNI, UV_SCALE.lime);
-  add(wallsNI, "lime", cx, 0, cz);
+  add(wallsNI, "dressed", cx, 0, cz);
   // slate roof slabs and ridge
   const slope = Math.hypot(dep / 2, rise) + 0.3, a = Math.atan2(rise, dep / 2), c = slope / 2;
   for (const s of [1, -1]) {
@@ -285,29 +287,29 @@ function northStableBlock() {
     add(roofGeo, "slate", cx, ridgeY - c * Math.sin(a) + 0.07, cz + s * c * Math.cos(a), -s * a);
   }
   add(new THREE.CylinderGeometry(0.13, 0.13, len + 0.3, 8), "ridge", cx, ridgeY + 0.08, cz, 0, 0, Math.PI / 2);
-  // five green stable doors and arched windows facing the courtyard (north face, -z)
-  const face = cz - dep / 2;
+  // five green stable doors and arched windows facing south into the courtyard (+z face)
+  const face = cz + dep / 2;
   for (let i = 0; i < 5; i++) {
     const x = cx - 5.6 + i * 2.8;
-    add(new THREE.BoxGeometry(1.05, 2.05, 0.07), "green", x, 1.025, face - 0.035);
-    add(new THREE.BoxGeometry(1.05, 0.05, 0.09), "frame", x, 1.12, face - 0.07);
-    add(new THREE.BoxGeometry(1.19, 0.1, 0.1), "frame", x, 2.1, face - 0.05);
+    add(new THREE.BoxGeometry(1.05, 2.05, 0.07), "green", x, 1.025, face + 0.035);
+    add(new THREE.BoxGeometry(1.05, 0.05, 0.09), "frame", x, 1.12, face + 0.07);
+    add(new THREE.BoxGeometry(1.19, 0.1, 0.1), "frame", x, 2.1, face + 0.05);
     if (i < 4) {
       const wx = x + 1.4;
-      add(new THREE.BoxGeometry(0.62, 0.72, 0.06), "glass", wx, 1.82, face - 0.03);
-      add(new THREE.CircleGeometry(0.31, 16, 0, Math.PI), "glass", wx, 2.18, face - 0.065, 0, Math.PI);
-      add(new THREE.BoxGeometry(0.78, 0.07, 0.12), "sill", wx, 1.42, face - 0.06);
+      add(new THREE.BoxGeometry(0.62, 0.72, 0.06), "glass", wx, 1.82, face + 0.03);
+      add(new THREE.CircleGeometry(0.31, 16, 0, Math.PI), "glass", wx, 2.18, face + 0.065);
+      add(new THREE.BoxGeometry(0.78, 0.07, 0.12), "sill", wx, 1.42, face + 0.06);
     }
   }
-  // gravel courtyard carried from the house/barn yard to the north block, so
-  // the court is enclosed between barn, house and the two stable blocks
-  const court = new THREE.PlaneGeometry(26, 21.5); court.rotateX(-Math.PI / 2);
-  { const uv = court.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 13, uv.getY(i) * 10.75); }
+  // arched green door in the west gable, as the painting shows
+  add(new THREE.BoxGeometry(0.07, 2.05, 1.25), "green", cx - len / 2 - 0.035, 1.025, cz);
+  add(new THREE.CircleGeometry(0.625, 16, 0, Math.PI), "green", cx - len / 2 - 0.07, 2.05, cz, 0, -Math.PI / 2);
+  // gravel courtyard inside the U: barn west, south block south, north block north
+  const court = new THREE.PlaneGeometry(16.4, 13.3); court.rotateX(-Math.PI / 2);
+  { const uv = court.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 8.2, uv.getY(i) * 6.65); }
   const courtMesh = new THREE.Mesh(court, M.gravel);
-  courtMesh.position.set(-21, 0.055, 23.4); courtMesh.receiveShadow = true; g.add(courtMesh);
-  for (const wx of [-34.2, -7.8]) // low stone walls down the court sides
-    add(new THREE.BoxGeometry(0.55, 1.15, 21.5), "stone", wx, 0.575, 23.4);
-  pick("North stable block", "Owner, 27 Dec 2026, from the Tŷ Mawr courtyard painting: a stable block on the north side of the courtyard between barn and house, as well as the south block. Lime-washed, slate roof, green doors facing the court, mirroring the south block; length and door count follow it and are a best guess.",
+  courtMesh.position.set(-19, 0.055, -9.75); courtMesh.receiveShadow = true; g.add(courtMesh);
+  pick("North stable block", "Owner, corrected 28 Dec 2026 from helicopter image and painting: rear stable block parallel to the south block and behind it, but a separate building - it does not connect to the barn, clear gap at its west gable, set further back than the barn extends. Stone, slate roof, arched green gable door, doors facing south into the court; length and door count mirror the south block, best guess.",
     cx, 2, cz, 14.5, 4.5, 6);
   return g;
 }
@@ -329,7 +331,7 @@ picks.forEach(p => farmGroup.add(p));
     if (window.__arg3d) window.__arg3d.glb = gl.scene;
   }, undefined, () => { window.__a3dmodel = 'drawn'; }); }
 try {
-  const geom = await (await fetch(new URL("data/tymawr-geometry.json?v=0.9.0", import.meta.url).href)).json();
+  const geom = await (await fetch(new URL("data/tymawr-geometry.json?v=0.10.0", import.meta.url).href)).json();
   window.__a3dgeom = geom;
 } catch (e) { console.warn("tymawr-geometry.json", e); }
 
@@ -445,9 +447,13 @@ function windMat(base) { base.onBeforeCompile = sh => { sh.uniforms.uT = windU; 
 // ---------- views ----------
 const VIEWS = {
   heli: [[52, 44, 74], [-10, 1, 6]],
-  ground: [[-9, 1.7, 80], [-27, 4, 16]],
+  ground: [[-9, 1.7, 42], [-24, 3, 0]],
   front: [[3, 2.2, 32], [-1, 3.6, 0]],
   above: [[8, 150, 60], [-8, 0, 4]],
+  // Courtyard: west barn + connected south block, separate rear block set further back
+  courtyard: [[12, 24, 14], [-20, 1, -11]],
+  // The whole 220 acres of pasture fields (radius 532.3 m) in one frame
+  pasture: [[0, 820, 640], [0, 0, 0]],
   // Geographic views: Puerto Madryn is NNW; the nearest coast is east of the replica site.
   sea: [[-100, 18, -20], [2344, -14, 0]],
   town: [[120, 180, 160], [-1453, -60, -3153]],

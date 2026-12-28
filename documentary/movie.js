@@ -553,7 +553,7 @@
   document.addEventListener("ghf-lang-change", function () { paintStatic(); render(); if (cur) { trackModes(); drawCue(); paintPlayer(); } });
   new MutationObserver(function () { paintStatic(); render(); if (cur) paintPlayer(); }).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
   paintStatic();
-  sizeBar(); setSize(sizeGet());
+  setSize("m"); // 28 Dec 2026: card-size control removed at owner word
   document.addEventListener("cedwyn-doc-scene-ver", function (e) { var c = e.detail && $("frame-" + e.detail.n), r = c && c.querySelector(".cm-vchips"); if (r) paintChips(r, e.detail.n); });
   get("frames.json").then(function (F) { S.frames = F; render();
     return get("manifest.json").then(function (m) { S.manifest = m || {filled: []}; render(); }).catch(function () {}); }).catch(function () { $("cm-grid").textContent = "…"; });
@@ -563,4 +563,82 @@
 (function () {
   var cv = document.getElementById("cd-ver"), pc = document.querySelector("#cm-player .cm-pc");
   if (cv && pc && cv.parentNode !== pc) { cv.classList.add("cm-pc-row", "cm-pc-ver"); pc.appendChild(cv); }
+})();
+
+
+// 28 Dec 2026 (owner): strip AI-slop furniture, wherever it is injected from —
+// the "latest scene cuts" cards, email signup, card-size control, page-versions
+// footer, glossary/e-books/small-print lines and bottom-of-page share buttons.
+// Share buttons live in the player instead, under the Version row, sharing the
+// scene being played.
+(function () {
+  var PHRASES = ["watch the latest scene cuts", "narrated evidence cards",
+    "get each new scene by email", "card size", "page versions",
+    "e-books · new records by email", "small print: dotted links"];
+  function norm(x) { return (x || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function kill(node) {
+    var n = node;
+    while (n && n.parentNode && !/^(BODY|MAIN|HTML)$/.test(n.parentNode.tagName)) {
+      var p = n.parentNode, txt = norm(p.textContent);
+      if (txt.length > 900 || p.id === "cm-grid" || p.id === "cm-player" || /privacy|cookies|all rights reserved/.test(txt)) break;
+      n = p;
+      if (/^(SECTION|FORM|FOOTER|DETAILS|ASIDE)$/.test(n.tagName)) break;
+    }
+    if (n && n.parentNode && !/^(BODY|MAIN|HTML)$/.test(n.tagName)) n.remove();
+  }
+  function strip() {
+    var els = document.querySelectorAll("section,form,footer,details,div,p,button,a,span,h1,h2,h3,label");
+    Array.prototype.forEach.call(els, function (e) {
+      if (!e.isConnected || e.closest("#cm-player") || e.closest("#cm-grid")) return;
+      var txt = norm(e.textContent);
+      if (txt === "glossary") { kill(e); return; }
+      for (var i = 0; i < PHRASES.length; i++) {
+        if (txt.indexOf(PHRASES[i]) >= 0 && txt.length < 900) { kill(e); return; }
+      }
+    });
+    // bottom-of-page share buttons (shared chrome): never inside the player
+    document.querySelectorAll('a[href*="facebook.com/sharer"],a[href*="twitter.com/intent"],a[href*="x.com/intent"],a[href*="wa.me"],a[href*="api.whatsapp.com"],a[href*="linkedin.com/sharing"],a[href*="t.me/share"]').forEach(function (a) {
+      if (!a.closest("#cm-player")) kill(a);
+    });
+  }
+  strip();
+  new MutationObserver(function () { strip(); }).observe(document.documentElement, {childList: true, subtree: true});
+  setTimeout(strip, 800); setTimeout(strip, 2500);
+
+  // Share row in the player, under the Version row.
+  var pc = document.querySelector("#cm-player .cm-pc");
+  if (pc && !document.getElementById("cm-share")) {
+    var row = document.createElement("div");
+    row.id = "cm-share"; row.className = "cm-pc-row"; row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "Share this scene");
+    var lab = document.createElement("span"); lab.className = "cm-pc-l"; lab.textContent = "Share";
+    row.appendChild(lab);
+    function shareURL(kind) {
+      var title = (document.getElementById("cm-p-title") || {}).textContent || "Cedwyn documentary";
+      var url = location.origin + location.pathname + location.hash;
+      var u = encodeURIComponent(url), tx = encodeURIComponent(title + " — Cedwyn documentary");
+      if (kind === "fb") return "https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Fwww.facebook.com%2Fsharer%2Fsharer.php%3Fu%3D" + u;
+      if (kind === "x") return "https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl%3D" + u + "&text=" + tx;
+      if (kind === "wa") return "https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Fwa.me%2F%3Ftext%3D" + tx + "%20" + u;
+      return url;
+    }
+    [["fb", "Facebook"], ["x", "X"], ["wa", "WhatsApp"]].forEach(function (pair) {
+      var a = document.createElement("a");
+      a.className = "cm-btn cm-pc-o"; a.textContent = pair[1];
+      a.target = "_blank"; a.rel = "noopener"; a.href = "#";
+      a.addEventListener("click", function () { a.href = shareURL(pair[0]); });
+      row.appendChild(a);
+    });
+    var cp = document.createElement("button");
+    cp.type = "button"; cp.className = "cm-btn cm-pc-o"; cp.textContent = "Copy link";
+    cp.addEventListener("click", function () {
+      var url = shareURL("copy");
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
+      cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy link"; }, 1600);
+    });
+    row.appendChild(cp);
+    var ver = document.getElementById("cd-ver");
+    if (ver && ver.parentNode === pc) pc.insertBefore(row, ver.nextSibling);
+    else pc.appendChild(row);
+  }
 })();

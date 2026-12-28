@@ -1,6 +1,6 @@
 # Analytics
 
-The Analytics webapp of [cedwyn.bucklerfamily.estate](https://cedwyn.bucklerfamily.estate/analytics/), in its own repository
+The Analytics webapp of [bucklerfamily.estate/analytics](https://bucklerfamily.estate/analytics/), in its own repository
 (webapp migration 59+1, issue #188 on unclehowell/cedwyn).
 
 Split out of `unclehowell/cedwyn` branch `section/analytics` on 5 Nov 2026. That repository holds about 300 branches; a job on one webapp
@@ -32,3 +32,10 @@ Cloudflare Pages project `cedwyn-analytics` builds every branch and pull request
 https://github.com/unclehowell/cedwyn/commits/section/analytics
 
 Never force-push; never delete the old branch.
+
+## Fallback mirror
+
+If bucklerfamily.estate is down, visitors land on the GitHub Pages mirror:
+https://unclehowell.github.io/cedwyn-analytics/ — the same page, reading the
+apex figures when reachable and otherwise the last copy saved on the visitor's
+device. Publishing the mirror is part of every release (see FLYWHEEL.md).
