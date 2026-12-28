@@ -16,15 +16,18 @@ from data/coming-soon.json and delete the coming-soon-NN repository. docs/NAV.md
 import json, pathlib, re, shutil, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RECORDS_URL = 'https://records.bucklerfamily.estate/'
+# Owner 28 Dec 2026: Records itself is a coming-soon page to the catalogue
+# search field page (header magnifier destination); placeholders go there
+# directly, never to Records (which looped /records/ back to itself).
+RECORDS_URL = 'https://bucklerfamily.estate/catalogue/'
 # Owner 21 Dec 2026: true coming-soon slots only (broken webapps are fixed, not
 # redirected) show a visible 3-second countdown + reverse loading bar, then go
-# to Records. Withdrawn/broken pages (e.g. /oldbill/) are deliberately absent.
+# to the catalogue search. Withdrawn/broken pages (e.g. /oldbill/) are deliberately absent.
 REDIRECT_SNIPPET = (
     '<div data-coming-soon-redirect role="status" aria-live="polite" '
     'style="max-width:640px;margin:24px auto;padding:0 20px;text-align:center;font:16px/1.5 Georgia,serif">'
     '<p style="margin:0 0 10px">This webapp is coming soon. Redirecting to '
-    '<a href="' + RECORDS_URL + '">Records</a> in <strong data-cs-count>3</strong> seconds…</p>'
+    '<a href="' + RECORDS_URL + '">the catalogue search</a> in <strong data-cs-count>3</strong> seconds…</p>'
     '<div aria-hidden="true" style="height:8px;background:#ddd6c8;border-radius:99px;overflow:hidden">'
     '<div data-cs-bar style="height:100%;width:100%;background:#7a5c2e;transition:width 3s linear"></div></div></div>'
     '<script>(function(){var n=3,c=document.querySelector("[data-cs-count]"),b=document.querySelector("[data-cs-bar]");'
@@ -38,6 +41,8 @@ def inject_redirect(html):
     """Add countdown/reverse-bar redirect once, preserving page identity/chrome."""
     if 'data-coming-soon-redirect' in html:
         return html
+    if 'http-equiv="refresh"' in html:
+        return html  # page carries its own countdown/redirect; never add a second timer
     if '</body>' in html:
         return html.replace('</body>', REDIRECT_SNIPPET + '</body>', 1)
     return html + REDIRECT_SNIPPET
