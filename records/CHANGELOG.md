@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.1] - 2026-12-28
+
+### Fixed
+- Owner report 28 Dec 2026: page looped to itself. The site build injects a redirect-to-Records snippet into any page whose title/h1 declares the placeholder wording; that second timer beat this page's own. Title no longer declares it, so the only countdown is this page's, to the catalogue search field page https://bucklerfamily.estate/catalogue/ — the header magnifier destination.
+
 ## [0.2.0] - 2026-12-28
 
 ### Changed

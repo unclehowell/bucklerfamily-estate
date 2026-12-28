@@ -1,6 +1,6 @@
 {
- "source": "https://cedwyn.bucklerfamily.estate/api/catalogue",
- "note": "This webapp's own data store: the central-catalogue fields for the record IDs cited in public/people.json, public/index.html. Derived and read-only; never edit by hand (tools/sync_central.py rewrites it).",
+ "source": "https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Funclehowell.github.io%2Fcedwyn-catalogue%2Fmirror%2Fmirror.json",
+ "note": "Pointer view generated from public/data/slice.json in the same sync run; the slice is the record, this file is derived. Never edit by hand.",
  "fields": [
   "id",
   "kind",
@@ -10,12 +10,35 @@
   "status",
   "page"
  ],
- "synced_utc": "2026-12-21T06:29:42Z",
- "count": 13,
+ "synced_utc": "2026-12-28T20:27:51Z",
+ "count": 19,
  "not_in_central": [
+  "CE-2026-0052",
+  "CE-2026-0053",
+  "CE-2026-0063",
+  "CE-2026-0069",
+  "CE-2026-0090",
+  "CE-2026-0091",
+  "CE-2026-0104",
+  "CE-2026-0105",
   "CE-2026-0108",
   "CE-2026-0109",
-  "CE-2026-0151"
+  "CE-2026-0111",
+  "CE-2026-0119",
+  "CE-2026-0122",
+  "CE-2026-0132",
+  "CE-2026-0151",
+  "CE-2026-0158",
+  "CE-2026-0160",
+  "CE-2026-0166",
+  "CE-2026-0176",
+  "CE-2026-0178",
+  "CE-2026-0187",
+  "CE-2026-0190",
+  "CE-2026-0208",
+  "CE-2026-0506",
+  "CE-2026-0507",
+  "CE-2026-0513"
  ],
  "items": {
   "EV-0014": {
@@ -23,8 +46,8 @@
    "kind": "evidence",
    "title": "Bute yearly agricultural tenancy to John Williams, with plan",
    "date_display": "February 1916",
-   "date_sort": "1916-02-00",
-   "status": "PENDING",
+   "date_sort": null,
+   "status": null,
    "page": "/research/evidence/ev-0014-bute-tenancy-john-williams-1916/"
   },
   "EV-0023": {
@@ -32,8 +55,8 @@
    "kind": "evidence",
    "title": "DBDT123/7 — 1939 agreement, Western Ground Rents to John Williams, with plan",
    "date_display": "May 1939",
-   "date_sort": "1939-05-00",
-   "status": "PARTLY HELD",
+   "date_sort": null,
+   "status": null,
    "page": "/research/evidence/ev-0023-1939-wgr-john-williams-tenancy-plan/"
   },
   "EV-0025": {
@@ -41,8 +64,8 @@
    "kind": "evidence",
    "title": "Surrender and re-grant of Frederick Buckler's yearly tenancy (unwritten; no written record)",
    "date_display": "2 February 1949",
-   "date_sort": "1949-02-02",
-   "status": "PENDING",
+   "date_sort": null,
+   "status": null,
    "page": "/research/evidence/ev-0025-frederick-buckler-unwritten-tenancy-1949/"
   },
   "EV-0067": {
@@ -50,8 +73,8 @@
    "kind": "evidence",
    "title": "Death index entry for Mary Doreen Williams, South Glamorgan, March 1983",
    "date_display": "March 1983",
-   "date_sort": "1983-03-00",
-   "status": "PENDING",
+   "date_sort": null,
+   "status": null,
    "page": "/research/evidence/ev-0067-mary-doreen-williams-death-index/"
   },
   "EV-0080": {
@@ -59,8 +82,8 @@
    "kind": "evidence",
    "title": "Court of Appeal judgment: BP Properties Ltd v Buckler [1987] EWCA Civ 2",
    "date_display": "31 July 1987",
-   "date_sort": "1987-07-31",
-   "status": "HELD-ONLINE",
+   "date_sort": null,
+   "status": null,
    "page": "/research/evidence/ev-0080-bp-properties-v-buckler-judgment/"
   },
   "EV-0215": {
@@ -68,8 +91,8 @@
    "kind": "evidence",
    "title": "Tithe apportionment, Landough, Cogan and Leckwith — John Williams’s holding",
    "date_display": "c.1841",
-   "date_sort": "1841",
-   "status": "HELD (public online copy)",
+   "date_sort": null,
+   "status": null,
    "page": "/research/evidence/ev-0215-tithe-apportionment-john-williams-c1841/"
   },
   "EV-0224": {
@@ -77,8 +100,8 @@
    "kind": "evidence",
    "title": "1881 census, Llandough, RG11/5288 page 2: “Llandough Home Farm”, John Williams, farmer",
    "date_display": "Census night, 3 April 1881",
-   "date_sort": "1881-04-03",
-   "status": "HELD (photo). Transcribed by Tab from the photo, 19 Oct 2026.",
+   "date_sort": null,
+   "status": null,
    "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0224-1881-census-llandough-rg11-5288/"
   },
   "EV-0225": {
@@ -86,8 +109,8 @@
    "kind": "evidence",
    "title": "Trade directories, 1868–1901: John Williams at “Great House”, Llandough",
    "date_display": "1868, 1875, 1880, 1887, 1891 and 1901",
-   "date_sort": "1868",
-   "status": "HELD (public online copy). Quotes read from the linked pages, 19 Oct 2026.",
+   "date_sort": null,
+   "status": null,
    "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0225-trade-directories-1868-1901-john-williams-great-house/"
   },
   "EV-0227": {
@@ -95,17 +118,26 @@
    "kind": "evidence",
    "title": "Cardiff Times: John Williams “of Llandough Farm”, guest at the Bute rent audit dinner; tenant since 1855",
    "date_display": "16 July 1904",
-   "date_sort": "1904-07-16",
-   "status": "HELD (public online copy).",
+   "date_sort": null,
+   "status": null,
    "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0227-cardiff-times-1904-john-williams-tenancy-since-1855/"
+  },
+  "EV-0229": {
+   "id": "EV-0229",
+   "kind": "evidence",
+   "title": "Western Mail: girl, “Mary Butler, aged five”, hurt near her home at Great House Farm, Llandough",
+   "date_display": "Friday 27 November 1959",
+   "date_sort": null,
+   "status": null,
+   "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0229-western-mail-1959-mary-butler-great-house-farm/"
   },
   "EV-0230": {
    "id": "EV-0230",
    "kind": "evidence",
    "title": "Western Mail: “LLANDOUGH BRIDE”, wedding of Mr. Fred Buckler and Miss Mary Doreen (Nancy) Williams, of Great House Farm",
    "date_display": "Wednesday 5 August 1936",
-   "date_sort": "1936-08-05",
-   "status": "PENDING — snippet only. Page image: British Newspaper Archive subscription.",
+   "date_sort": null,
+   "status": null,
    "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0230-western-mail-1936-llandough-bride-buckler-williams/"
   },
   "EV-0243": {
@@ -113,8 +145,8 @@
    "kind": "evidence",
    "title": "Barry Dock News, 23 October 1908, p.3: “Court Leet at Llandough” (court leet and court baron of the lordship of Bute)",
    "date_display": "23 October 1908 (court held “Thursday week last”)",
-   "date_sort": "1908-10-23",
-   "status": "HELD (public online copy; OCR read in full).",
+   "date_sort": null,
+   "status": null,
    "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0243-barry-dock-news-1908-court-leet-john-williams-great-house/"
   },
   "EV-0246": {
@@ -122,8 +154,8 @@
    "kind": "evidence",
    "title": "Death notices, 30 December 1864: Amy Williams, widow of John Williams of Great House farm",
    "date_display": "30 December 1864 (death 23 December 1864)",
-   "date_sort": "1864-12-30",
-   "status": "HELD (public online copies; OCR read). VERIFIED.",
+   "date_sort": null,
+   "status": null,
    "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0246-cardiff-times-1864-death-of-amy-williams-great-house-farm/"
   },
   "EV-0274": {
@@ -131,8 +163,53 @@
    "kind": "evidence",
    "title": "Probate calendar 1991: “BUCKLER, William Beverley … of Penarth … died 29 April 1990”, administration granted at Llandaff on 11 July 1991 (probable match for William “Billy” Buckler; identity not proven); no grant found for Mary (Nancy) Williams under “Buckler” in 1983–87",
    "date_display": null,
-   "date_sort": "1991",
-   "status": "catalogued",
+   "date_sort": null,
+   "status": null,
+   "page": null
+  },
+  "EV-0279": {
+   "id": "EV-0279",
+   "kind": "evidence",
+   "title": "Barry Dock News, 16 August 1889, p.2, “A Batch of Orchard Looters at Llandough”: four boys fined at Penarth for taking apples from “the orchard of Great House Farm … the property of John Williams”; John Williams junior gives evidence about “his father’s orchard”, which the boys entered “over the hedge from the railway”",
+   "date_display": "16 August 1889 (offence Sunday 11 August 1889; hearing Monday 12 August 1889)",
+   "date_sort": null,
+   "status": null,
+   "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0279-barry-dock-news-16-aug-1889-p-2-apples-taken-from-the-orchard-of-great-house-farm/"
+  },
+  "EV-0706": {
+   "id": "EV-0706",
+   "kind": "evidence",
+   "title": "1871 census, Llandough juxta Penarth (TNA RG10/5368, page 3, schedule 14): John Williams, head, 43, at “Great House Farm”",
+   "date_display": "2 Apr 1871",
+   "date_sort": null,
+   "status": null,
+   "page": null
+  },
+  "EV-0727": {
+   "id": "EV-0727",
+   "kind": "evidence",
+   "title": "The Cardiff and Merthyr Guardian, 4 December 1847, p.3, 'Agricultural Emulation': ploughing match for sons and servants of farmers in Leckwith, Llandough and Cogan; prize to William Williams, eldest son of Mr J. of the Great House Farm, Landough",
+   "date_display": "4 December 1847 (match held Wednesday 1 December 1847)",
+   "date_sort": null,
+   "status": null,
+   "page": null
+  },
+  "EV-0868": {
+   "id": "EV-0868",
+   "kind": "evidence",
+   "title": "The Cardiff and Merthyr Guardian, 21 August 1852, p.3, Family Notices: marriage on 8 August 1852 at St Mary's Church, Cardiff, of William, second son of Mr John Williams of Great House Farm, Landough, to Miss Martha Rees of Cardiff",
+   "date_display": "21 August 1852 (marriage 8 August 1852)",
+   "date_sort": null,
+   "status": null,
+   "page": null
+  },
+  "EV-2508": {
+   "id": "EV-2508",
+   "kind": "evidence",
+   "title": "Mary Williams statement c.1974: 1877 Bute sale to Daniel Thomas and Thomas-Williams tenancy, quarrying freehold clause",
+   "date_display": "c.1974, describing 1877",
+   "date_sort": null,
+   "status": null,
    "page": null
   }
  }

@@ -1,3 +1,19 @@
+## 0.55.0 — 28 December 2026
+- Wireframe shader fixed: white and coloured parcel fills are transparent; only dark linework, buildings and river render bold in the layer colour (dilated), calibration opacities 0.1-0.9 stack faintly. Terrain/skirt/parcel fill no longer wash solid colour; occupancy overlay clean on load.
+- Numbered boundary flags fixed: register coordinates are offsets from the house anchor (were plotted absolute, off-terrain); flags larger, depth-test off, portrait framing pulls back to show terrain and both silhouettes.
+- Undated year button full width inside safe area; any touch on the rail re-arms its 5 seconds.
+
+## 0.54.0 — 28 December 2026
+- Occupancy/parcel overlay opacity 0 by default on page load (overlay off until switched on).
+- Day by day button removed entirely, wherever it is injected from.
+- Calibration stack: every map resized and rotated about the house skewer as the fixed centre axis (farm buildings first, church second, Ely U-bend last); selecting a level sets level 1 = 0.1, level 2 = 0.2, … level 9 = 0.9 looking straight down, so buildings, church and river trace through the stack. Sliders still raise any level.
+- Wireframe maps: white in every map photograph is now translucent; parcel lines, buildings and river read as bold lines, one bold colour per layer (2022 light blue, 1989 pink, undated yellow, 1939 green, 1937 orange, 1900 cyan, 1890 red, 1841 violet, 1824 yellow), year buttons bordered in their layer colour. Honest per-layer note: retraced parcel polygons are recoloured per layer on all nine; the photograph linework itself is white-to-translucent chroma treatment with coloured edge emphasis on all nine — no layer is claimed as a full hand retrace of every line.
+
+## 0.53.0 — 28 December 2026
+- Numbered boundary marker flags on the terrain (owner direction): 40 flags equally spaced on the two silhouettes — 1–24 around Llandough (outer extent of the held 1824 parcels), 25–40 around Leckwith (approximate silhouette, GAP: no Leckwith boundary geometry held yet). Human-scale poles, readable from bird's-eye; owner-directed markers, not national flags.
+- Parcel elimination register started (data/parcel-elimination.json): 38 entries — 36 parcels on the 1824 map ordered outer-first by degree of separation, plus Coed Sion Hywel and Leckwith Common. Family working presumption recorded as a hypothesis to be tested parcel by parcel, not a finding: each parcel stands as presumed estate until disproved by an instrument. Unread parcel names are GAP with the settling record named; nothing invented.
+- Alignment flywheel folded in: 1824 house pin onto the farm buildings, second pin Ely→church (rotation −34.8° → +0.6°); 1841 house pin onto the farm-building range centre; 1890 junction pin onto the drawn junction with acreage scale (width 259→683 m, rotation −12.3° → +6.4°). Farm buildings first, church second, river last. Pins remain photograph estimates.
+
 ## 0.52.0 — 28 December 2026
 - Map alignment re-measured on the farm buildings, which do not change: house and church pins moved onto the building centres in the 1824, c.1841, OS 25-inch, OS 1:25,000, 1939 and WA231076 photographs; one house-to-church offset (8 m east, 56 m south) used on every church-pinned map so scale and orientation trace across levels. The c.1841 tithe Ely pin was on the wrong bend (its north arrow points right); moved to the Ely loop south-east of the village in the image. Pins remain photograph estimates, not georeferenced.
 - Green square fixed: the 2.6 km green terrain base sat 2 m under the lowest map and its hills rose through the stack, hiding the river and contour lines. It now sits well below the stack, writes no depth, and draws first; per-level green terrain likewise draws under its photograph. River and contours stay visible.
