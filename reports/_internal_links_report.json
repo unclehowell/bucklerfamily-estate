@@ -2,16 +2,16 @@
   "audit": "Cedwyn internal HTML/CSS links and fragments",
   "pages_scanned": 14803,
   "references_checked": {
-    "resource": 368260,
-    "nav": 742706
+    "resource": 368261,
+    "nav": 742668
   },
-  "database_backed_paths": 8447,
-  "unique_missing_destinations": 15323,
-  "missing_references": 87917,
-  "missing_navigation_references": 61213,
+  "database_backed_paths": 8454,
+  "unique_missing_destinations": 15322,
+  "missing_references": 87919,
+  "missing_navigation_references": 61215,
   "missing_resource_references": 26704,
-  "unique_broken_fragments": 2547,
-  "broken_fragment_references": 5571,
+  "unique_broken_fragments": 2537,
+  "broken_fragment_references": 20324,
   "form_or_endpoint_actions_not_checked": {
     "form[action]": 6770
   },
@@ -19,7 +19,7 @@
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14769,
+      "references": 14767,
       "examples": [
         {
           "from": "/",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14765,
+      "references": 14763,
       "examples": [
         {
           "from": "/",
@@ -235,7 +235,7 @@
     {
       "kind": "nav",
       "path": "/catalogue/",
-      "references": 260,
+      "references": 261,
       "examples": [
         {
           "from": "/404.html",
@@ -262,7 +262,7 @@
     {
       "kind": "nav",
       "path": "/dartboard/catalogue/",
-      "references": 213,
+      "references": 217,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -802,7 +802,7 @@
     {
       "kind": "nav",
       "path": "/research/>*.html",
-      "references": 35,
+      "references": 36,
       "examples": [
         {
           "from": "/research/evidence/ev-0050-1974-bp-licence-letters/",
@@ -3312,28 +3312,28 @@
     },
     {
       "kind": "nav",
-      "path": "/story/story/story/story/story/story/story/story/story/story/wiki/",
+      "path": "/story/story/story/story/story/story/story/story/story/story/story/wiki/",
       "references": 6,
       "examples": [
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         }
       ]
     },
@@ -4068,6 +4068,25 @@
     }
   ],
   "top_broken_fragments": [
+    {
+      "path": "/projects/",
+      "fragment": "cedwyn-snowball",
+      "references": 14767,
+      "examples": [
+        {
+          "from": "/",
+          "url": "/projects/#cedwyn-snowball"
+        },
+        {
+          "from": "/404.html",
+          "url": "/projects/#cedwyn-snowball"
+        },
+        {
+          "from": "/csscpsg/",
+          "url": "/projects/#cedwyn-snowball"
+        }
+      ]
+    },
     {
       "path": "/wayback/",
       "fragment": "websites",
@@ -5870,25 +5889,6 @@
         {
           "from": "/wiki/1939-revised-tenancy/",
           "url": "/wiki/mary-williams-statement/#:~:text=1928%3A%20The%20last%20rent%20to%20Alfred%20Thomas"
-        }
-      ]
-    },
-    {
-      "path": "/projects/",
-      "fragment": "role-descriptions",
-      "references": 4,
-      "examples": [
-        {
-          "from": "/projects/p3-artefacts-pid/",
-          "url": "/projects/#role-descriptions"
-        },
-        {
-          "from": "/projects/p2-title-justice-accountability-pid/",
-          "url": "/projects/#role-descriptions"
-        },
-        {
-          "from": "/projects/p4-t-mawr-replica-museum-pid/",
-          "url": "/projects/#role-descriptions"
         }
       ]
     },
