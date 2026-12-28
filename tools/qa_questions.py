@@ -287,14 +287,15 @@ def render_main(qs):
             '<p class="qx-count" id="qx-count" aria-live="polite">%d questions</p>\n<div id="qx-list">\n' % len(qs) +
             '\n'.join(card(x) for x in qs) + '\n</div>\n</div></dialog></main>')
 
-def patch_page(p, main_html):
+def patch_page(p, main_html, force=False):
     s = p.read_text(errors='ignore')
     # The current Q&A template uses id="q" (search), id="stats" and id="list";
     # the retired wrapper uses id="qx". Accept both, so a valid current page is
     # actually refreshed instead of silently reporting zero pages.
     current = ('id="q"' in s and 'id="stats"' in s and 'id="list"' in s
                and ('type="search"' in s or "type='search'" in s))
-    if 'Questions &amp; answers' not in s and 'id="qx"' not in s and not current:
+    if not force and 'Questions &amp; answers' not in s and 'id="qx"' not in s \
+            and 'id="qa-dash"' not in s and not current:
         return False
     # Replace the WHOLE main region: first <main> to LAST </main>. Pages
     # published by the 6e7d901 dashboard build already carry two mains
@@ -304,8 +305,15 @@ def patch_page(p, main_html):
     # now emits exactly one main, so this also keeps re-patching idempotent.
     m = re.search(r'<main\b[^>]*>.*</main>', s, flags=re.S)
     if not m:
-        return False
-    s2 = s[:m.start()] + main_html + s[m.end():]
+        if not force:
+            return False
+        # Canonical page with no main at all: put the Q&A main at body start.
+        b = re.search(r'<body\b[^>]*>', s)
+        if not b:
+            return False
+        s2 = s[:b.end()] + main_html + s[b.end():]
+    else:
+        s2 = s[:m.start()] + main_html + s[m.end():]
     # Legacy two-main pages leave a stray </dialog> after the replaced region.
     while s2.count('</dialog>') > s2.count('<dialog'):
         i = s2.rfind('</dialog>')
@@ -362,7 +370,13 @@ def run(dist):
     made = ensure_stubs(dist, qs)
     main_html = render_main(qs)
     pages = sorted(set(dist.rglob('qa/index.html')))  # canonical page plus nested static/overlay copies
-    n = sum(1 for p in pages if patch_page(p, main_html))
+    # The canonical page is patched by path, marker or not: CI run 52274437804
+    # assembled a dist/qa/index.html carrying none of the recognised markers,
+    # patching silently skipped it (0 pages), and the completeness guard then
+    # failed the build with "Q&A template marker absent" (#738). By contract
+    # dist/qa/index.html IS the Q&A page, so it always receives the list.
+    canon = dist / 'qa' / 'index.html'
+    n = sum(1 for p in pages if patch_page(p, main_html, force=(p == canon)))
     out = {'title': 'Great House Farm: questions asked and answers received', 'generated': idx.get('generated', ''),
            'count': len(qs), 'questions': [{k: x.get(k) for k in ('id', 'question', 'asked', 'status', 'answer', 'reference', 'asked_by', 'answered_by')} for x in qs]}
     (dist / 'qa').mkdir(parents=True, exist_ok=True)
