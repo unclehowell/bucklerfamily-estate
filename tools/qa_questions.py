@@ -200,6 +200,27 @@ button.tg span{font-weight:400;opacity:.8;margin-left:3px}
 .q .ans.ans{border-left-color:#1b7a3d;background:#f1f9f3}.q .ans.nh{border-left-color:#8a5300;background:#fff8ea}
 .q .ans p{margin:0 0 6px;font-size:.92rem}.q .ans .al{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--muted,#5c5c5c)}
 .qx-count{font-size:.9rem;color:var(--muted,#5c5c5c);margin:4px 2px 10px}
+.qa-asof{color:var(--muted,#5c5c5c);font-size:.85rem;margin:6px 2px 12px}
+.qa-gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.qa-gauge{background:#0b0b0d;color:#fff;border:1px solid #26262b;border-radius:14px;padding:16px;text-align:center;cursor:pointer;font:inherit}
+.qa-ring{width:104px;height:104px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#26262b 0)}
+.qa-ring i{width:80px;height:80px;border-radius:50%;background:#0b0b0d;display:grid;place-items:center;font-style:normal}
+.qa-ring b{font-size:1.35rem;display:block}.qa-ring span{font-size:.65rem;text-transform:uppercase;opacity:.75}
+.qa-gauge h2{font-size:.85rem;margin:10px 0 2px}
+.qa-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.qa-chart{background:#0b0b0d;color:#fff;border:1px solid #26262b;border-radius:14px;padding:16px}
+.qa-chart h2{font-size:.95rem;margin:0 0 12px}
+.qa-bar{display:grid;grid-template-columns:140px 1fr 42px;align-items:center;gap:8px;width:100%;background:none;border:0;padding:5px 0;cursor:pointer;font:inherit;text-align:left;color:#fff}
+.qa-bar label{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.qa-track{height:16px;background:#26262b;border-radius:8px;overflow:hidden}
+.qa-fill{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#1769aa,#39a7c7)}
+.qa-bar output{font-size:.8rem;font-weight:700;text-align:right}
+#qa-modal{border:0;border-radius:16px;padding:0;width:min(820px,94vw);max-height:88vh}
+#qa-modal::backdrop{background:rgba(8,47,99,.55)}
+.qa-mhead{position:sticky;top:0;background:#fff;padding:14px 16px;border-bottom:1px solid #e4eaf2;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.qa-mhead h2{margin:0;font-size:1.05rem}
+#qa-close{border:0;background:#f2f5fa;width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+@media(max-width:560px){.qa-bar{grid-template-columns:110px 1fr 36px}}
 </style>"""
 JS = """<script id="qa-questions-js">(function(){var L=document.getElementById('qx-list');if(!L)return;var st={t:'',s:'',q:''},Q=[].slice.call(L.querySelectorAll('article.q'));
 Q.forEach(function(e){e._h=e.textContent.toLowerCase();});
@@ -209,7 +230,38 @@ document.getElementById('qx-count').textContent=n+(n===1?' question':' questions
 [].forEach.call(document.querySelectorAll('[data-fs]'),function(b){b.setAttribute('aria-pressed',b.dataset.fs===st.s);});}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ft]');if(b){st.t=st.t===b.dataset.ft?'':b.dataset.ft;run();return;}b=e.target.closest('[data-fs]');if(b){st.s=b.dataset.fs;run();}});
 var q=document.getElementById('q');if(q){q.addEventListener('input',function(){st.q=q.value.trim();run();});}
+var M=document.getElementById('qa-modal');
+function openM(title){document.getElementById('qa-mtitle').textContent=title;if(M&&!M.open)M.showModal();}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b){st.s=b.dataset.open;st.t='';run();openM(b.dataset.title);return;}b=e.target.closest('[data-tag]');if(b){st.t=b.dataset.tag;st.s='';run();openM(b.dataset.title);}});
+var C=document.getElementById('qa-close');if(C)C.onclick=function(){M.close();};
+if(M)M.addEventListener('click',function(e){if(e.target===M)M.close();});
 try{var p=new URLSearchParams(location.search);if(p.get('tag'))st.t=p.get('tag').replace(/^#/,'');if(p.get('q')){st.q=p.get('q');if(q)q.value=st.q;}}catch(e){}run();})();</script>"""
+
+def render_dashboard(qs, cnt, n_ans, n_nh):
+    total = len(qs); waiting = total - n_ans - n_nh
+    gauges = [('Questions', total, 'asked', 100, '#39a7c7', ''),
+              ('Answered', n_ans, 'answered', round(n_ans * 100 / total) if total else 0, '#21865b', 'ans'),
+              ('Not held', n_nh, 'not held', round(n_nh * 100 / total) if total else 0, '#c88719', 'nh'),
+              ('No answer yet', waiting, 'waiting', round(waiting * 100 / total) if total else 0, '#c64c4c', 'open'),
+              ('Institutions', len(cnt), 'bodies', 100, '#1769aa', '')]
+    g = ''.join('<button type="button" class="qa-gauge" data-open="%s" data-title="%s"><span class="qa-ring" style="--p:%d;--c:%s"><i><b>%d</b><span>%s</span></i></span><h2>%s</h2></button>'
+                % (st, t, pct, c, v, u, t) for t, v, u, pct, c, st in gauges)
+    def bars(rows, attr):
+        mx = max([v for _, v in rows] or [1])
+        return ''.join('<button type="button" class="qa-bar" data-open="%s" data-title="%s"><label>%s</label><span class="qa-track"><span class="qa-fill" style="width:%d%%"></span></span><output>%d</output></button>'
+                       % (E(k) if attr == 'tag' else k, E(k), E(k), round(v * 100 / mx), v) for k, v in rows)
+    status_rows = [('Answered', n_ans), ('Not held', n_nh), ('No answer yet', waiting)]
+    # status bars carry the filter code, not the label
+    sb = ''.join('<button type="button" class="qa-bar" data-open="%s" data-title="%s"><label>%s</label><span class="qa-track"><span class="qa-fill" style="width:%d%%"></span></span><output>%d</output></button>'
+                 % (code, label, label, round(v * 100 / max(n_ans, n_nh, waiting, 1)), v)
+                 for label, v, code in [('Answered', n_ans, 'ans'), ('Not held', n_nh, 'nh'), ('No answer yet', waiting, 'open')])
+    body_rows = sorted(cnt.items(), key=lambda kv: -kv[1])[:12]
+    bb = ''.join('<button type="button" class="qa-bar" data-tag="%s" data-title="#%s"><label>#%s</label><span class="qa-track"><span class="qa-fill" style="width:%d%%"></span></span><output>%d</output></button>'
+                 % (E(t), E(t), E(t), round(v * 100 / max([c for _, c in body_rows] or [1])), v) for t, v in body_rows)
+    return ('<main class="wrap" id="qa-dash"><p class="qa-asof">%d questions \u00b7 %d institutions \u00b7 tap a gauge or bar</p>'
+            '<section class="qa-gauges" aria-label="Overview gauges">%s</section>'
+            '<section class="qa-charts"><div class="qa-chart"><h2>Question status</h2>%s</div>'
+            '<div class="qa-chart"><h2>Questions by institution</h2>%s</div></section></main>') % (total, len(cnt), g, sb, bb)
 
 def render_main(qs):
     cnt = {}
@@ -223,9 +275,11 @@ def render_main(qs):
     stb = ('<div class="qx-st" role="group" aria-label="Answer"><button type="button" data-fs="" aria-pressed="true">All %d</button>'
            '<button type="button" data-fs="ans" aria-pressed="false">Answered %d</button><button type="button" data-fs="nh" aria-pressed="false">Not held %d</button>'
            '<button type="button" data-fs="open" aria-pressed="false">No answer yet %d</button></div>') % (len(qs), n_ans, n_nh, len(qs) - n_ans - n_nh)
-    return ('<main class="wrap" id="qx">\n<details class="qx-f"><summary>Filter by institution (%d)</summary><div class="qx-legend">' % len(cnt) + leg + '</div></details>' + stb +
+    dash = render_dashboard(qs, cnt, n_ans, n_nh)
+    return (dash + '<dialog id="qa-modal" aria-label="Questions"><div class="qa-mhead"><h2 id="qa-mtitle">Questions</h2><button type="button" id="qa-close" aria-label="Close">\u00d7</button></div>'
+            '<main class="wrap" id="qx">\n<details class="qx-f"><summary>Filter by institution (%d)</summary><div class="qx-legend">' % len(cnt) + leg + '</div></details>' + stb +
             '<p class="qx-count" id="qx-count" aria-live="polite">%d questions</p>\n<div id="qx-list">\n' % len(qs) +
-            '\n'.join(card(x) for x in qs) + '\n</div>\n</main>')
+            '\n'.join(card(x) for x in qs) + '\n</div>\n</main></dialog>')
 
 def patch_page(p, main_html):
     s = p.read_text(errors='ignore')
@@ -250,6 +304,10 @@ def patch_page(p, main_html):
     s2 = s2.replace('<p class="sub">Every question put to a public body about Great House Farm, and the answer they gave.</p>',
                     '<p class="sub">What has been asked about Great House Farm, who was asked, and who has answered. Each hashtag opens the email.</p>')
     s2 = re.sub(r'<div class="stats" id="stats"[^>]*></div>', '', s2)
+    s2 = re.sub(r'<section class="dashboard".*?</section>', '', s2, count=1, flags=re.S)  # old Loading gauges; dashboard now in main
+    s2 = re.sub(r'<div class="search" role="search">.*?</div>', '', s2, count=1, flags=re.S)
+    s2 = re.sub(r'<p class="sub">.*?</p>', '', s2, flags=re.S)
+    s2 = re.sub(r'<p class="freshness"[^>]*></p>', '', s2)
     s2 = s2.replace('<a href="/qa/kb.json">kb.json</a>', '<a href="/qa/questions.json">questions.json</a>')
     # QA pages render their own card list with search, filters and coloured
     # hashtag chips; the cw-graph clip/levels "Read more" passes must not
