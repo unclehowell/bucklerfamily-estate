@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.0 (27 Dec 2026)
+Map and controls only, as directed on 23 Dec — but the controls now work. Tapping a field opens its number, size (from its own outline) and H3 hexagon in a popup; since the purge removed the panel the click wrote into, taps had done nothing. One map with a Chubut coast / Llandough switch comparing the same 43 fields in both places (satellite first on the Chubut coast, street map first at Llandough). Number tiles (43 fields · 54.4 ha · 2.65 km centre to sea · 2 records) open an About box: what the map is, plainly what it is not (a coastal comparison, not a land claim and not the chosen Cedwyn Park site inland south of Puerto Madryn), and the two records it rests on (EV-0211, EV-0215) read from this webapp's own catalogue slice. Full-screen button, scale bar, wheel zoom only after clicking into the map. The outline and slice are cached on the visitor's device and used as a fallback, so the page still opens from the github.io mirror if the main address is down. Federated slice added: `tools/build_slice.py` builds `data/slice.json` (full held payload per record, fields held and missing named, outline hashed); `FLYWHEEL.md` is the update cycle; the 6-hourly sync workflow now rebuilds the slice too.
+
 ## v0.2.3 (4 Dec 2026)
 The page no longer writes its own name and position number into the shared header (`chubut-h3.js` used to put a fixed number there whenever the header did not already show Chubut H3). The shared header and menu are the only source of the number, so it is always right and changes in one place (bucklerfamily-estate#141). The Garden-strip rule is kept.
 

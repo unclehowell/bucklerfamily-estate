@@ -1,0 +1,70 @@
+{
+ "webapp": "chubut-h3",
+ "url": "https://cedwyn.bucklerfamily.estate/dartboard/chubut-h3/",
+ "mirror": "https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Funclehowell.github.io%2Fcedwyn-chubut-h3%2F",
+ "generated_utc": "2026-12-27T20:58:13Z",
+ "centre": {
+  "source": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+  "synced_utc": "2026-11-07T16:24:45Z",
+  "fields_held": [
+   "id",
+   "kind",
+   "title",
+   "date_display",
+   "date_sort",
+   "status",
+   "page"
+  ],
+  "note": "Only these fields are held per record. A rebuild of the centre from webapp slices recovers these fields for these records; fields not listed here must be re-pulled from the centre while it exists, or held by another webapp's slice. Never hand-edit this file."
+ },
+ "records": [
+  {
+   "id": "EV-0211",
+   "used_for": "the parcel outlines: the Tithe H3 parcels are traced from this plan",
+   "central": {
+    "id": "EV-0211",
+    "kind": "evidence",
+    "title": "DB/E/1 plan 19 — Cedfin or Ty Mawr Farm, Stewart survey and reference table (1824)",
+    "date_display": "1824",
+    "date_sort": "1824-00-00",
+    "status": "PARTLY HELD",
+    "page": null
+   },
+   "held_in_slice": true
+  },
+  {
+   "id": "EV-0215",
+   "used_for": "the 1841 check of the parcels: the tracing runs through this tithe survey of Landough, Cogan and Leckwith",
+   "central": {
+    "id": "EV-0215",
+    "kind": "evidence",
+    "title": "Tithe apportionment, Landough, Cogan and Leckwith — John Williams’s holding",
+    "date_display": "c.1841",
+    "date_sort": "1841",
+    "status": "HELD (public online copy)",
+    "page": "/research/evidence/ev-0215-tithe-apportionment-john-williams-c1841/"
+   },
+   "held_in_slice": true
+  }
+ ],
+ "missing_from_centre": [],
+ "outline": {
+  "file": "data/outline.json",
+  "version": "0.1.0",
+  "source": "Tithe H3 v0.4.0 parcels (43), /tithe-h3/data/parcels.json",
+  "method": "offsets in metres east/north of the area-weighted centroid (azimuthal equidistant), rebuilt around the new centre; coastline = OpenStreetMap natural=coastline (read 3 Nov 2026)",
+  "sha256": "b2f0cca8a5287e798b50285ab54a3fb78950e5aebf2ed901d85de42e62c7228a",
+  "parcels": 43,
+  "area_ha": 54.4,
+  "centre_chubut": [
+   -42.823425,
+   -64.949666
+  ],
+  "centre_wales": [
+   51.454598,
+   -3.202428
+  ],
+  "d_centre_m": 2654
+ },
+ "sha256": "77bb049d6f164e4d4664e6f17009fda93ecb24362ce066d10b3b3922a1843206"
+}

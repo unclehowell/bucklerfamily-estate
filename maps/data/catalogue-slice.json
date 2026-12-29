@@ -1,0 +1,1475 @@
+{
+ "schema": "cedwyn-catalogue-slice/1",
+ "slice_id": "cedwyn-maps",
+ "webapp": "Map Room",
+ "route": "https://cedwyn.bucklerfamily.estate/dartboard/maps/",
+ "mirror": "https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Funclehowell.github.io%2Fcedwyn-maps%2Fpublic%2F%23dashboard",
+ "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+ "rule": "Only records pertaining to maps/parcels. Reference + cached copy; centre wins on drift. Union of all webapp slices rebuilds the centre record index (id/kind/title/dates/status/page per record).",
+ "derived_from": {
+  "central_synced_utc": "2026-12-26T18:27:29Z",
+  "central_count": 44,
+  "not_in_central": []
+ },
+ "counts": {
+  "catalogue_records": 44,
+  "parcel_outlines": 5
+ },
+ "gauge_inputs": {
+  "parcel_references_identified": 59,
+  "parcel_outlines_placed": "44/59",
+  "complete_all_four_chains": "0/59",
+  "chains": {
+   "occupancy": "0/59",
+   "lordship": "0/59",
+   "freeholder_owner": "0/59",
+   "virtual_freeholder_renter": "0/59"
+  },
+  "map_layers_held": 5,
+  "tithe_1841_john_williams": "36 plots, about 119 acres",
+  "parcel_acres": {
+   "A": "~7.2-7.3 estimated",
+   "B": "5.30"
+  },
+  "outlines_traced": "2/4",
+  "note": "Counts as displayed v1.9.0, derived from held data (parcels59.json, parcels.geojson, central.json, EV-0215). Flywheel recomputes and flags drift; never edit counts by hand to match a wish."
+ },
+ "records": [
+  {
+   "id": "EV-0006",
+   "kind": "evidence",
+   "title": "1877 Bute–Daniel Thomas & Son agreement (sale or quarry lease of house parcel)",
+   "date_display": "1877",
+   "date_sort": "1877-00-00",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0006-bute-thomas-agreement-1877/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0006",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "fe14f389b3a2f8a75c52e61e5513227ee78f4ded4585ec863aff5aece1319d7d",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0014",
+   "kind": "evidence",
+   "title": "Bute yearly agricultural tenancy to John Williams, with plan",
+   "date_display": "February 1916",
+   "date_sort": "1916-02-00",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0014-bute-tenancy-john-williams-1916/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0014",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "8e4adea53322666a70535ce848c9bff27e3295dfd630d6b800ecf2d60825848c",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0016",
+   "kind": "evidence",
+   "title": "1928 Last House-Parcel Rent Receipt and End of Quarrying",
+   "date_display": "1928",
+   "date_sort": "1928-00-00",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0016-1928-last-rent-receipt-quarrying/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0016",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "bebf9076694803bb4ddb5468b4e558ebb3e8b8ba6dea8dfa759b51d821f5ebef",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0019",
+   "kind": "evidence",
+   "title": "Bute Estate to Western Ground Rents Ltd conveyance of reversion, with plan",
+   "date_display": "1938",
+   "date_sort": "1938-00-00",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0019-bute-wgr-conveyance-plan-1938/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0019",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "406a375b434b9cb2f44bc917448c0381fa7e48eb3ab4c7e969f19bd6a3e66933",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0023",
+   "kind": "evidence",
+   "title": "DBDT123/7 — 1939 agreement, Western Ground Rents to John Williams, with plan",
+   "date_display": "May 1939",
+   "date_sort": "1939-05-00",
+   "status": "PARTLY HELD",
+   "page": "/research/evidence/ev-0023-1939-wgr-john-williams-tenancy-plan/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "e44578174b26b61f67559fb84f1fa45e543f63414393fc60ae564656d2d46272",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0031",
+   "kind": "evidence",
+   "title": "Reported 1954 further attempt to treat Frederick Buckler as a tenant (source pending)",
+   "date_display": "1954",
+   "date_sort": "1954-00-00",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0031-1954-buckler-tenancy-attempt/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0031",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "06b0555de3b1bcf5600c440b211b5cf6959a93f685e27304fa91845d4df5bcd4",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0032",
+   "kind": "evidence",
+   "title": "1955 Order 14 possession order against Frederick Buckler (not yet located)",
+   "date_display": "1955 (exact date to be confirmed)",
+   "date_sort": "1955-00-00",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0032-1955-order-14-possession-order/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0032",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "babe3520c1fb2c495f51d9f8acbbdcbade15e134de4066e19b2391f32fec149d",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0034",
+   "kind": "evidence",
+   "title": "Writ or warrant of possession, execution record and officer's return",
+   "date_display": "on or about 4 July 1955",
+   "date_sort": "1955-07-04",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0034-writ-possession-execution-return-1955/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0034",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "ccc040743a0b91235608eafdbabb01cac6735954c287aa870fb115e90e755235",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0035",
+   "kind": "evidence",
+   "title": "Western Mail: “City wants common for play-field” — Leckwith Common inquiry (Mrs Mary Doreen Buckler)",
+   "date_display": "7 May 1958 (inquiry 6 May 1958)",
+   "date_sort": "1958-05-07",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0035-western-mail-1958-leckwith-common-hearing/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0035",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "835ab43d8c6348b507ae9b2e1cc55563f0254c6a21842f9acb83f1a107e6e5f8",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0037",
+   "kind": "evidence",
+   "title": "Western Mail: “It’s a Crichel Down, says woman farmer” (Mrs M. D. Buckler)",
+   "date_display": "20 November 1958 (committee meeting 19 November 1958)",
+   "date_sort": "1958-11-20",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0037-western-mail-1958-crichel-down/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0037",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "487b7ea5e2017974709870eec261841fbfa62cd5888d1a04fc606c694bc01f7a",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0039",
+   "kind": "evidence",
+   "title": "WGR Tenancy Offers Concerning Remaining House and Garden (1959 and 1965)",
+   "date_display": "1959 and 1965",
+   "date_sort": "1959-00-00",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0039-wgr-tenancy-offers-1959-1965/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0039",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "65db0c199221b89659869a0e7f460cbc9506ea3fea989ad1d683726aeb3278e0",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0040",
+   "kind": "evidence",
+   "title": "Deed with plan between WGR, South Western Brick & Tile and Cardiff City",
+   "date_display": "29 March 1961",
+   "date_sort": "1961-03-29",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0040-1961-wgr-brick-tile-deed/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0040",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "a12f5e30528cffc029dd8acef1066f1ad0f8f4f6c9b49f366ba4f4040a23caa3",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0041",
+   "kind": "evidence",
+   "title": "Cardiff County Court possession order (farmhouse and garden) — not yet held",
+   "date_display": "11 December 1962",
+   "date_sort": "1962-12-11",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0041-cardiff-county-court-possession-order-1962/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0041",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "a9dd352d7a5c3a669ef0dbc2e496195811e1524bcfe5d2decb3c757f75755816",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0043",
+   "kind": "evidence",
+   "title": "Conveyance with plan, WGR to BP Pension Trust (recited as root of BP title)",
+   "date_display": "31 December 1969",
+   "date_sort": "1969-12-31",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0043-wgr-bp-pension-trust-conveyance/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0043",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "a675cebe9e07229714572e97f200f6555ab915d6a4cee7afbf3f4e1541767a11",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0044",
+   "kind": "evidence",
+   "title": "VG41 village-green registration: register entry, map and ownership section",
+   "date_display": "16 June 1970",
+   "date_sort": "1970-06-16",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0044-vg41-village-green-registration-1970/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0044",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "24e3d3081f665db76931562672280fd03e0d88b6b44926d584a97585c80f8343",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0045",
+   "kind": "evidence",
+   "title": "Abstract of Title, 1971 (BP Pension Trust) — Known Only from Recitals",
+   "date_display": "1971",
+   "date_sort": "1971-00-00",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0045-1971-abstract-title-bp-pension/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0045",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "70ad297adad3d8e2369a81aa27276c74d2dee1f2d5ab0a8481ae079436d8109b",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0048",
+   "kind": "evidence",
+   "title": "Daily Telegraph report: 'Open day' to save ancient Welsh house (Ty Mawr, Llandough)",
+   "date_display": "16 April 1974",
+   "date_sort": "1974-04-16",
+   "status": "HELD",
+   "page": "/research/evidence/ev-0048-telegraph-open-day-ancient-house/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0048",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "34527721f12ed86fe671786d16623896608d0bafb92df8bc095bfc880d3cf77f",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0049",
+   "kind": "evidence",
+   "title": "Mary Williams's plea of ownership in BP Pension Trust's 1974 county-court action",
+   "date_display": "3 July 1974 and the 1974 proceedings",
+   "date_sort": "1974-07-03",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0049-mary-williams-plea-ownership-pleadings/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0049",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "9b018bda85846bdef795daafec09d870d761c55b48811cd19f2354a5ac01d7d6",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0050",
+   "kind": "evidence",
+   "title": "Licence letters from BP Pension Trust and BP Properties to Mrs Buckler (Mrs Williams)",
+   "date_display": "31 October 1974",
+   "date_sort": "1974-10-31",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0050-1974-bp-licence-letters/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0050",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "4c0f01de360c88337457ea8152ab599e1adbfdd929acbde101d528a0dd2cdc2b",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0063",
+   "kind": "evidence",
+   "title": "WA240304 item 11: Form 1C application & solicitor's certificate of title",
+   "date_display": "1983 (undated on the schedule)",
+   "date_sort": "1983-00-01",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0063-hmlr-wa240304-item-11-form-1c/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0063",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "748f71db908de86d1b154e090951f9b5fc39377b12912fda050859cb68eac405",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0066",
+   "kind": "evidence",
+   "title": "WA240304 file item 10: register / first-registration application, 23 February 1983",
+   "date_display": "23 February 1983",
+   "date_sort": "1983-02-23",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0066-hmlr-wa240304-item-10-register-1983/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0066",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "9c8a91abeeab67494cdc0c77dba07fae9ecf9e437107f2dba294cbea3bafa69f",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0078",
+   "kind": "evidence",
+   "title": "Amalgamation application and supporting plan (WA231076 item 14)",
+   "date_display": "2 February 1987",
+   "date_sort": "1987-02-02",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0078-1987-title-amalgamation-application-plan/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0078",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "527519332a87a3a117794e11a1625280545b132a65ff2f39251a26bc7842d19f",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0080",
+   "kind": "evidence",
+   "title": "Court of Appeal judgment: BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+   "date_display": "31 July 1987",
+   "date_sort": "1987-07-31",
+   "status": "HELD-ONLINE",
+   "page": "/research/evidence/ev-0080-bp-properties-v-buckler-judgment/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0080",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "436ccd598ebf6c73c26bb561dfc7de74674c565abf14b55dab3b658dff05a556",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0108",
+   "kind": "evidence",
+   "title": "South Wales Echo search extract: villagers' anger at BP demolition of Llandough farmhouse",
+   "date_display": "Friday 9 December 1988",
+   "date_sort": "1988-12-09",
+   "status": "HELD",
+   "page": "/research/evidence/ev-0108-south-wales-echo-bp-demolition-anger/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0108",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "33a45a4d9c1ddf7bf4d5fd0ae90cee33e62d59a4b8f2865c05b3dc06675b75d9",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0124",
+   "kind": "evidence",
+   "title": "Outline planning permission 89/01396/OUT – residential development, Great House Farm, Leckwith Road",
+   "date_display": "Application received 8th November 1989 (decision/issue date not visible on pages 1–2)",
+   "date_sort": "1989-11-08",
+   "status": "HELD",
+   "page": "/research/evidence/ev-0124-outline-planning-permission-89-01396-out-residenti/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0124",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "f91e4ab55525a9622cc46e0d3bdfb6284ac960548866ac100488604b0ce4b916",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0127",
+   "kind": "evidence",
+   "title": "Planning application (Form D) for approval of reserved matters: 20 detached houses at Great House Farm, Leckwith Road",
+   "date_display": "14 May 1992",
+   "date_sort": "1992-05-14",
+   "status": "HELD",
+   "page": "/research/evidence/ev-0127-planning-application-form-d-for-approval-of-reserv/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0127",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "df651a56f031aaaab9a20ea4d754cc68cd6b23735c34af653f80ce88be083320",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0128",
+   "kind": "evidence",
+   "title": "GGAT letter (27 July 1992, page 2 missing) and reserved-matters approval 92/00671/RES",
+   "date_display": "27 July 1992; approval 38 days later",
+   "date_sort": "1992-07-27",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0128-ggat-letter-reserved-matters-approval/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0128",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "8c7c94b8557575cc339145faa308c584e122bcb409882edc9d1635d4d36af9c6",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0136",
+   "kind": "evidence",
+   "title": "Transfer of the woodland to Forest of Cardiff (title WA735527), with plan",
+   "date_display": "10 November 1994",
+   "date_sort": "1994-11-10",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0136-forest-of-cardiff-woodland-transfer-1994/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0136",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "829b7c3d1cfe1d5c06c7a644a6ed00acd40e9dc719e49ebc8a4727654cc5ba9c",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0139",
+   "kind": "evidence",
+   "title": "Transfer, Forest of Cardiff to Goldsworthy Homes, excision from title WA735527",
+   "date_display": "2005",
+   "date_sort": "2005-00-00",
+   "status": "PENDING",
+   "page": "/research/evidence/ev-0139-forest-cardiff-goldsworthy-transfer-excision/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0139",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "1f7c9e12dc3e382c9946f2a95e1beee1b0111181b7eaa476c99afe1cd4e77bc5",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0167",
+   "kind": "evidence",
+   "title": "HM Land Registry title plan for title WA231076",
+   "date_display": "September 2026",
+   "date_sort": "2026-09-00",
+   "status": "HELD",
+   "page": null,
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0167",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "2295ba042f41b3a918c72d456be9ba4edad63cf0f8227dd38863454b4c53b219",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0169",
+   "kind": "evidence",
+   "title": "HM Land Registry title register for WA735527, September 2026 copy",
+   "date_display": "September 2026",
+   "date_sort": "2026-09-00",
+   "status": "HELD",
+   "page": "/research/evidence/ev-0169-wa735527-title-register-september-2026/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0169",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "7a9b7685132ab640a89d25d6bdd0d845dd66ca8b0e0c03e054defba9f9ee09d1",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0170",
+   "kind": "evidence",
+   "title": "HM Land Registry title register for title WA231076",
+   "date_display": "September 2026",
+   "date_sort": "2026-09-00",
+   "status": "HELD",
+   "page": "/research/evidence/ev-0170-wa231076-title-register-september-2026/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0170",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "449d573e48367448c75ab5a06610adc46c9ca8663e74c8f5f204bbf75b110031",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0201",
+   "kind": "evidence",
+   "title": "Planning officer's report: outline application, former Great House Farm, Llandough",
+   "date_display": "Undated (refers to Welsh Office Circular 1/85)",
+   "date_sort": "0000-00-00",
+   "status": "HELD",
+   "page": "/research/evidence/ev-0201-planning-officer-s-report-on-outline-application-f/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0201",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "77fefd7e441e06760948a87a6aaf3ef139e5c1584ec1ed0fb00c24f9cd76a205",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0215",
+   "kind": "evidence",
+   "title": "Tithe apportionment, Landough, Cogan and Leckwith — John Williams’s holding",
+   "date_display": "c.1841",
+   "date_sort": "1841",
+   "status": "HELD (public online copy)",
+   "page": "/research/evidence/ev-0215-tithe-apportionment-john-williams-c1841/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0215",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "70a16c710d3126258b7b330b82e31ce0898fec6f273384d1067a33933687e60b",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0216",
+   "kind": "evidence",
+   "title": "1965 contract, condition F: root of title \"a Conveyance on sale dated 25th December 1938\"",
+   "date_display": "1965",
+   "date_sort": "1965",
+   "status": "HELD",
+   "page": "/research/evidence/ev-0216-1965-contract-condition-f-conveyance-25-december-1938/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0216",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "fce4c145ef701757f7e0a5fd0a6c10ee5f15ce4240ef16410865f0016a11895b",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0217",
+   "kind": "evidence",
+   "title": "Forest of Cardiff accounts to 30 Jun 2006: Sale of Land — Leckwith Road, Llandough £20,000",
+   "date_display": "year to 30 Jun 2006",
+   "date_sort": "2006-06-30",
+   "status": "HELD (public copy)",
+   "page": "/research/evidence/ev-0217-forest-of-cardiff-accounts-2006-sale-of-land-leckwith-road/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0217",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "fca56cecceb31b6b6fc90d1556aa9d6c729352b353e62113e3620da1db423dbd",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0220",
+   "kind": "evidence",
+   "title": "Leckwith Woods: WGR gift of c.109 acres to Cardiff council (1940–42)",
+   "date_display": "1940–Apr 1942",
+   "date_sort": "1940",
+   "status": "HELD (public online copy)",
+   "page": "/research/evidence/ev-0220-leckwith-woods-wgr-gift-1940-1942/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0220",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "0ce09f641dfdcabb55ddf498de380defd9654e2ab078f52123e8d52b00ec6607",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0243",
+   "kind": "evidence",
+   "title": "Barry Dock News, 23 October 1908, p.3: “Court Leet at Llandough” (court leet and court baron of the lordship of Bute)",
+   "date_display": "23 October 1908 (court held “Thursday week last”)",
+   "date_sort": "1908-10-23",
+   "status": "HELD (public online copy; OCR read in full).",
+   "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0243-barry-dock-news-1908-court-leet-john-williams-great-house/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0243",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "d4bc3a8dac96bf8a9584ac317c7426274807da6c02effdd47b4ad3cb59f1559a",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0263",
+   "kind": "evidence",
+   "title": "Commons Registration Act 1965 s.5 and SI 1968/989: registrations were publicised by public notice only; Glamorgan County Council’s London Gazette notices of 22 October 1968 and 24 October 1969; second objection period for VG41 ran 1 May 1970 – 31 July 1972",
+   "date_display": "1968–1972 (objection period ended 31 July 1972)",
+   "date_sort": "1972-07-31",
+   "status": "HELD (texts read 19 Oct 2026); the 1970 Glamorgan second-period notice listing VG41 NOT FOUND (Gazette OCR)",
+   "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0263-commons-registration-1965-publicity-glamorgan-notices-vg41/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0263",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "a41b36d3eb7d391c62f19444c8990bd70152f7eb31f28e14c3cafd083139f323",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0265",
+   "kind": "evidence",
+   "title": "Registration background: compulsory registration of title began in the Vale of Glamorgan on 1 December 1975 (SI 1975/160); the solicitor’s certificate on first registration (LRR 1925 r.29; 1989 text); the HMLR “about to be registered” Gazette notices ran only to about May 1975",
+   "date_display": "1 December 1975 (compulsory registration)",
+   "date_sort": "1975-12-01",
+   "status": "HELD (texts read 16–19 Oct 2026); the 1983 Form 1C and r.29 wording as used in Feb 1983 NOT SEEN",
+   "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0265-hmlr-registration-background-compulsory-1975-r29-certificate/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0265",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "e9f32889f77f3b6963d6e62843dc26bcdfebc17912fffa6a2185cce59a7aa637",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0274",
+   "kind": "evidence",
+   "title": "Probate calendar 1991: “BUCKLER, William Beverley … of Penarth … died 29 April 1990”, administration granted at Llandaff on 11 July 1991 (probable match for William “Billy” Buckler; identity not proven); no grant found for Mary (Nancy) Williams under “Buckler” in 1983–87",
+   "date_display": null,
+   "date_sort": "1991",
+   "status": "catalogued",
+   "page": null,
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0274",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "db8985895d372dca7f8fc94df00ad3d3cb12fedad0ccca32e6033d3ca987c9c5",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0288",
+   "kind": "evidence",
+   "title": "Press search snippets, Nov 1968 – Feb 1969: Amalgamated Investment & Property bids for Western Ground Rents (Nov 1968); a counter-bid (Jan 1969); the WGR board favours Great Portland Estates (8 Feb 1969); British Petroleum makes an agreed cash bid of 17s a share, about £18–19 million, on 15 Feb 1969, to pass WGR’s properties “on to the” BP pension fund; Amalgamated’s offer lapses (18 Feb 1969)",
+   "date_display": "19 November 1968 – 18 February 1969",
+   "date_sort": "1968-11-19",
+   "status": "SOURCE PENDING (snippets read 21 Oct 2026)",
+   "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0288-snippets-only-press-on-the-1968-69-takeover-battle-for-western-ground-rents-ltd-en/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0288",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "13b8b8fc2fb752e86b936a8120f92e86c798353c59644e0c559f8b404b4706fa",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0290",
+   "kind": "evidence",
+   "title": "SNIPPET ONLY: South Wales Echo, 2 Jun 1990, p.2: “Billy died suddenly this week”; he “made a detour around Llandough so never had to pass the site of Great House Farm”",
+   "date_display": null,
+   "date_sort": "1990",
+   "status": "catalogued",
+   "page": null,
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0290",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "095de89d9eded0cac41c33a777f584e64042bb95c5dabba9b4d79383ccde2565",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  },
+  {
+   "id": "EV-0293",
+   "kind": "evidence",
+   "title": "The 1994 excavation north of St Dochdwy’s: the HER records, the published report, the Museum Wales accession and Burial 631",
+   "date_display": "1994 (excavation); 28 Jul 1994 (donation); 2005 (published report); 2 May 2007 (museum article); HER record compiled 12 Mar 2004, updated 24 Aug 2024",
+   "date_sort": "1994-07-28",
+   "status": "HELD (public online records, read 21 Oct 2026). Cotswold Archaeological Trust Report 94213 and the 2005 full text: see the Archaeology and Heritage page.",
+   "page": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0293-llandough-1994-cemetery-excavation-her-ggat02272s-museum-wales-95-56h-burial-631/",
+   "canonical_url": "https://bucklerfamily.estate/catalogue/?id=EV-0293",
+   "pertains_to": [
+    "maps",
+    "parcels"
+   ],
+   "hash_sha256": "78159afbae1369d7d177746f73100c162d0f7fe0e4c1dbb5569b36869a09db8c",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "reference+cached-copy",
+    "centre_wins": true
+   }
+  }
+ ],
+ "parcel_outlines": [
+  {
+   "source_file": "public/data/parcels.geojson",
+   "properties": {
+    "name": "Parcel A — north wood (segment 1 of 3)",
+    "short": "A · north wood",
+    "os": "OS 1900 field 45 · 1·670 ac (OS figure)",
+    "traced_ac": 1.8,
+    "confidence": "estimated",
+    "conf_text": "Line traced by eye from OS 25-inch 1900 field 45 (about ±10 m). That this field is the Parcel A wood is the Williams-Buckler family’s reconstruction; the wood's title plan (later WA735527) is not held.",
+    "recon": true,
+    "src": [
+     "os1900",
+     "three",
+     "woods"
+    ],
+    "id": "AN"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.199491,
+       51.452909
+      ],
+      [
+       -3.199497,
+       51.453138
+      ],
+      [
+       -3.19927,
+       51.453404
+      ],
+      [
+       -3.198931,
+       51.453514
+      ],
+      [
+       -3.198253,
+       51.453575
+      ],
+      [
+       -3.197958,
+       51.453487
+      ],
+      [
+       -3.198003,
+       51.453166
+      ],
+      [
+       -3.198327,
+       51.452735
+      ],
+      [
+       -3.199093,
+       51.45286
+      ],
+      [
+       -3.199476,
+       51.4529
+      ],
+      [
+       -3.199491,
+       51.452909
+      ]
+     ]
+    ]
+   },
+   "hash_sha256": "5fe21816a683aed43af2c4fb5ce4d4e8da7d246916206cf267775dfade16fd91",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "webapp-held-geometry",
+    "centre_wins": false
+   }
+  },
+  {
+   "source_file": "public/data/parcels.geojson",
+   "properties": {
+    "name": "Parcel A — farmhouse, yard and buildings (segment 2 of 3)",
+    "short": "A · house & yard",
+    "os": "OS 1900 field 70 · 1·334 ac (OS figure); OS 1941: field 36, ·792 ac",
+    "traced_ac": 0.66,
+    "confidence": "traced",
+    "conf_text": "Traced by eye from the walls and buildings round the yard on OS 25-inch 1900 (about ±5 m). OS field 70 also takes in ground west of the yard wall, so the OS figure is larger than this outline. The registered boundary of WA240304 is not held.",
+    "recon": false,
+    "src": [
+     "os1900",
+     "os1947",
+     "reg83"
+    ],
+    "id": "AM"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.199476,
+       51.4529
+      ],
+      [
+       -3.199093,
+       51.45286
+      ],
+      [
+       -3.198327,
+       51.452735
+      ],
+      [
+       -3.198253,
+       51.452533
+      ],
+      [
+       -3.198695,
+       51.452533
+      ],
+      [
+       -3.199004,
+       51.452588
+      ],
+      [
+       -3.199137,
+       51.452506
+      ],
+      [
+       -3.199467,
+       51.452506
+      ],
+      [
+       -3.199505,
+       51.452717
+      ],
+      [
+       -3.199476,
+       51.4529
+      ]
+     ]
+    ]
+   },
+   "hash_sha256": "8b29110d6ddbc81f027bad718fca9ab2936bf040b35dc77f0d4fc2fbf6aa9596",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "webapp-held-geometry",
+    "centre_wins": false
+   }
+  },
+  {
+   "source_file": "public/data/parcels.geojson",
+   "properties": {
+    "name": "Parcel A — the green (lower third, VG41 area)",
+    "short": "A · green",
+    "os": "VG41 (registered 16 Jun 1970); 1990 condition: at least 0.25 ac kept as green",
+    "traced_ac": 0.64,
+    "confidence": "estimated",
+    "conf_text": "Drawn as the lower third of Parcel A: from the south wall of the house and yard down to the triangle by the Cross and Pound on the OS 25-inch sheet of 1947, the ground the 1985 certified VG41 register map points to by Leckwith Road. Basis: Editorial review of 21 Oct 2026 and the Legal Wiki’s Three Parts of Parcel A. The VG41 register map and boundary are not held.",
+    "recon": true,
+    "src": [
+     "pl_plans",
+     "three",
+     "loss55",
+     "ev44",
+     "os1947"
+    ],
+    "id": "AS"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.199468,
+       51.4525078
+      ],
+      [
+       -3.199137,
+       51.4525055
+      ],
+      [
+       -3.1991248,
+       51.4525129
+      ],
+      [
+       -3.1989551,
+       51.4525265
+      ],
+      [
+       -3.1986318,
+       51.4525325
+      ],
+      [
+       -3.1982618,
+       51.4525325
+      ],
+      [
+       -3.1982367,
+       51.4524612
+      ],
+      [
+       -3.1989551,
+       51.4524239
+      ],
+      [
+       -3.199247,
+       51.4523772
+      ],
+      [
+       -3.1992844,
+       51.4522746
+      ],
+      [
+       -3.1993368,
+       51.452158
+      ],
+      [
+       -3.1995913,
+       51.4521674
+      ],
+      [
+       -3.1998532,
+       51.4521907
+      ],
+      [
+       -3.2000104,
+       51.4522467
+      ],
+      [
+       -3.200175,
+       51.4524052
+      ],
+      [
+       -3.1999655,
+       51.4524519
+      ],
+      [
+       -3.1997036,
+       51.4524845
+      ],
+      [
+       -3.199468,
+       51.4525078
+      ]
+     ]
+    ]
+   },
+   "hash_sha256": "d84eef1347cfa5e2d9cf6c2470558bc5cc38ca91a3ce3d14d447e1437da1ad35",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "webapp-held-geometry",
+    "centre_wins": false
+   }
+  },
+  {
+   "source_file": "public/data/parcels.geojson",
+   "properties": {
+    "name": "Parcel B — the fields east of the house",
+    "short": "B · fields",
+    "os": "OS 1900 fields 71 + 78 · 1·577 + 5·128 ac (OS figures)",
+    "traced_ac": 4.73,
+    "confidence": "traced",
+    "conf_text": "Traced by eye from the colouring on the 1939 tenancy plan (DBDT123/7), matched to OS 1900 field lines (about ±10 m). The 1939 plan is a tenancy plan, not a freehold title plan.",
+    "recon": false,
+    "src": [
+     "ev23",
+     "os1900",
+     "reg83"
+    ],
+    "id": "B"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.198003,
+       51.453166
+      ],
+      [
+       -3.197588,
+       51.45308
+      ],
+      [
+       -3.197075,
+       51.453019
+      ],
+      [
+       -3.196518,
+       51.452992
+      ],
+      [
+       -3.196433,
+       51.452973
+      ],
+      [
+       -3.196005,
+       51.452613
+      ],
+      [
+       -3.195577,
+       51.452293
+      ],
+      [
+       -3.195235,
+       51.451947
+      ],
+      [
+       -3.194978,
+       51.451707
+      ],
+      [
+       -3.194871,
+       51.451587
+      ],
+      [
+       -3.195235,
+       51.451627
+      ],
+      [
+       -3.195663,
+       51.451693
+      ],
+      [
+       -3.196005,
+       51.451733
+      ],
+      [
+       -3.196433,
+       51.451893
+      ],
+      [
+       -3.196989,
+       51.45196
+      ],
+      [
+       -3.197545,
+       51.451973
+      ],
+      [
+       -3.197588,
+       51.452133
+      ],
+      [
+       -3.197716,
+       51.452347
+      ],
+      [
+       -3.19793,
+       51.4524
+      ],
+      [
+       -3.198187,
+       51.452507
+      ],
+      [
+       -3.198253,
+       51.452533
+      ],
+      [
+       -3.198327,
+       51.452735
+      ],
+      [
+       -3.198003,
+       51.453166
+      ]
+     ],
+     [
+      [
+       -3.197224,
+       51.4524
+      ],
+      [
+       -3.196668,
+       51.4524
+      ],
+      [
+       -3.196647,
+       51.45208
+      ],
+      [
+       -3.197224,
+       51.45208
+      ],
+      [
+       -3.197224,
+       51.4524
+      ]
+     ]
+    ]
+   },
+   "hash_sha256": "6d8f8a7022d8de4ee69ad9e2a3eef71b4c703aa9a775ec5906c170e67b32122f",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "webapp-held-geometry",
+    "centre_wins": false
+   }
+  },
+  {
+   "source_file": "public/data/parcelA.geojson",
+   "properties": {
+    "id": "A",
+    "name": "Parcel A (whole, from 1877; the Williams-Buckler family’s reconstruction)"
+   },
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -3.1995331,
+        51.452887
+       ],
+       [
+        -3.1995458,
+        51.4529077
+       ],
+       [
+        -3.1995496,
+        51.4531478
+       ],
+       [
+        -3.1993177,
+        51.4534209
+       ],
+       [
+        -3.1992999,
+        51.4534328
+       ],
+       [
+        -3.1989448,
+        51.4535473
+       ],
+       [
+        -3.1982555,
+        51.4536094
+       ],
+       [
+        -3.1982306,
+        51.4536064
+       ],
+       [
+        -3.1979333,
+        51.4535177
+       ],
+       [
+        -3.1979104,
+        51.4535041
+       ],
+       [
+        -3.1979033,
+        51.4534848
+       ],
+       [
+        -3.1979501,
+        51.453157
+       ],
+       [
+        -3.1982694,
+        51.4527311
+       ],
+       [
+        -3.1981993,
+        51.4525399
+       ],
+       [
+        -3.1982016,
+        51.452521
+       ],
+       [
+        -3.1981822,
+        51.4524652
+       ],
+       [
+        -3.1981859,
+        51.4524483
+       ],
+       [
+        -3.1982065,
+        51.4524325
+       ],
+       [
+        -3.1982309,
+        51.452427
+       ],
+       [
+        -3.198946,
+        51.4523899
+       ],
+       [
+        -3.1992011,
+        51.4523491
+       ],
+       [
+        -3.1992857,
+        51.4521455
+       ],
+       [
+        -3.1993008,
+        51.452132
+       ],
+       [
+        -3.1993242,
+        51.4521245
+       ],
+       [
+        -3.199598,
+        51.4521333
+       ],
+       [
+        -3.1998792,
+        51.4521604
+       ],
+       [
+        -3.2000533,
+        51.4522253
+       ],
+       [
+        -3.2002237,
+        51.4523894
+       ],
+       [
+        -3.200227,
+        51.4524162
+       ],
+       [
+        -3.2001984,
+        51.4524363
+       ],
+       [
+        -3.199978,
+        51.4524854
+       ],
+       [
+        -3.1995277,
+        51.4525367
+       ],
+       [
+        -3.1995598,
+        51.4527168
+       ],
+       [
+        -3.1995331,
+        51.452887
+       ]
+      ]
+     ]
+    ]
+   },
+   "hash_sha256": "483f5f6420b36c716c33ea84491565d7f936b6501e5088f7861e0a465cb75743",
+   "sync": {
+    "centre": "https://cedwyn.bucklerfamily.estate/api/catalogue",
+    "role": "webapp-held-geometry",
+    "centre_wins": false
+   }
+  }
+ ]
+}

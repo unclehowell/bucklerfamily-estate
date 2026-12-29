@@ -20,4 +20,4 @@ The directory provides full-text search, assessment-status and indicator filters
 
 Edit this repository's `main` branch. Keep public changes evidence-attributed, neutral and explicit about limitations. Do not expose private correspondence or CRM identifiers.
 
-Version: 1.4.1. See `CHANGELOG.md`.
+Version: 1.5.0 (27 December 2026). Directory regenerated from data.json (through 16 December 2026); passed next-dates flagged; data/slice.json holds the federated catalogue slice (full FA payloads + hash, rebuilt by tools/build_slice.py after tools/sync_central.py); github.io mirror verified serving 27 December 2026. See FLYWHEEL.md. See `CHANGELOG.md`.

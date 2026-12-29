@@ -1,4 +1,4 @@
-// Wales 3D v0.56.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.61.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,7 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.56.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.61.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -79,7 +79,7 @@ function boot() {
 
   const state = {
     gap: DEFAULT_GAP, contours: W.state?.contours !== false,
-    streetLevel: null, tourLevelId: null, tourTouched: false, groupY: 0, groupTargetY: 0, baseMode: 'green', presetId: 'lidar2022', polesShown: false,
+    streetLevel: null, tourLevelId: null, selectedId: null, tourTouched: false, groupY: 0, groupTargetY: 0, baseMode: 'green', presetId: null, polesShown: false,
   };
 
   // Owner 28 Dec: maps ordered 1 = top to 9 = bottom, newest on top
@@ -180,13 +180,13 @@ function boot() {
     // colour. Layers whose photograph cannot be retraced line-by-line get
     // this white-to-translucent + coloured edge emphasis treatment —
     // flagged honestly in the changelog, not claimed as retrace.
-    const LAYER_COLOURS = [0x38bdf8,0xff4fd8,0xffe600,0x39ff14,0xff6d00,0x00e5ff,0xff1744,0xb388ff,0xffea00];
+    const LAYER_COLOURS = [0xe8eef7,0xff4fd8,0xffe600,0x39ff14,0xff6d00,0x00c853,0xff1744,0xb388ff,0xffea00];
     const layerColour = new THREE.Color(LAYER_COLOURS[i % LAYER_COLOURS.length]);
     const mapMaterial = new THREE.ShaderMaterial({
-      uniforms: { map: { value: tex }, uOpacity: { value: 1 },
+      uniforms: { map: { value: tex }, uOpacity: { value: 1 }, uBold: { value: 0 },
         uColour: { value: layerColour } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform sampler2D map; uniform float uOpacity; uniform vec3 uColour; varying vec2 vUv;
+      fragmentShader: `uniform sampler2D map; uniform float uOpacity; uniform float uBold; uniform vec3 uColour; varying vec2 vUv;
         float inkAt(vec2 uv){ vec4 c = texture2D(map, uv);
           float lum = dot(c.rgb, vec3(0.299,0.587,0.114));
           float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
@@ -199,13 +199,37 @@ function boot() {
           float ink = inkAt(vUv);
           ink = max(ink, max(inkAt(vUv+vec2(tx.x,0.0)), inkAt(vUv-vec2(tx.x,0.0))));
           ink = max(ink, max(inkAt(vUv+vec2(0.0,tx.y)), inkAt(vUv-vec2(0.0,tx.y))));
-          float blue = smoothstep(0.22, 0.40, c.b - c.r);
-          vec3 col = mix(uColour, vec3(0.10,0.55,1.0), blue);
-          float a = ink * uOpacity;
+          // Selected layer: genuinely bold — wider dilation ring so parcel,
+          // building and river lines thicken, not just brighten.
+          if (uBold > 0.5) {
+            // Screen-space bold: dilation step scales with pixels-per-UV
+            // (fwidth), so selected parcel/building/river lines stay
+            // ~7-9 px wide even at pulled-back framing, not a fixed
+            // 4-texel ring that shrinks to a hairline when zoomed out.
+            float pxUv = length(fwidth(vUv));
+            float step = clamp(1.1 * pxUv, tx.x, 16.0 * tx.x);
+            for (int k = 1; k <= 4; k++) {
+              float r = step * float(k);
+              ink = max(ink, max(inkAt(vUv+vec2(r,0.0)), inkAt(vUv-vec2(r,0.0))));
+              ink = max(ink, max(inkAt(vUv+vec2(0.0,r)), inkAt(vUv-vec2(0.0,r))));
+              ink = max(ink, max(inkAt(vUv+vec2(r,r)), inkAt(vUv-vec2(r,r))));
+              ink = max(ink, max(inkAt(vUv+vec2(r,-r)), inkAt(vUv-vec2(r,-r))));
+            }
+          }
+          // Edge-only wireframe: interior of a coloured/dark fill has ink
+          // on every side at a wider offset, so it fades to a faint tint;
+          // true linework has paper beside it and stays bold.
+          vec2 wx = vec2(7.0/900.0, 0.0), wy = vec2(0.0, 7.0/900.0);
+          float fill = 0.25 * (inkAt(vUv+wx) + inkAt(vUv-wx) + inkAt(vUv+wy) + inkAt(vUv-wy));
+          float edge = ink * (uBold > 0.5 ? (0.85 + 0.15 * (1.0 - fill)) : (0.03 + 0.97 * (1.0 - fill)));
+          edge = clamp(edge * (uBold > 0.5 ? 2.4 : 1.0), 0.0, 1.0);
+          vec3 col = uColour; // river in layer colour; no blue wash sheets
+          float a = edge * uOpacity;
           if (a < 0.02) discard;
           gl_FragColor = vec4(col, a); }`,
       side: THREE.DoubleSide, transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2 });
+    mapMaterial.extensions = { derivatives: true }; // fwidth in shader
     mapMaterial.userData.layerColour = layerColour;
     const mesh = new THREE.Mesh(geo, mapMaterial);
     mesh.position.set(ox, 0.5, oz); mesh.renderOrder = 20 + i; mesh.name = 'map-' + m.id;
@@ -268,7 +292,7 @@ function boot() {
         pp.setY(k, sampleY(pp.getX(k), pp.getZ(k)) + 3.4);
       const col = mapMaterial.userData.layerColour.getHex();
       const fillMat = new THREE.MeshBasicMaterial({
-        color: col, transparent: true, opacity: 0.015, side: THREE.DoubleSide, depthWrite: false });
+        color: col, transparent: true, opacity: 0.004, side: THREE.DoubleSide, depthWrite: false });
       const fill = new THREE.Mesh(pg, fillMat); fill.renderOrder = 40 + i;
       parcelGroup.add(fill);
       const pts = poly.map(([u, v]) => {
@@ -287,7 +311,7 @@ function boot() {
         seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), b.clone().sub(a).normalize());
         seg.renderOrder = 41 + i; parcelGroup.add(seg);
       }
-      (parcelGroup.userData.mats ||= []).push([fillMat, 0.015], [lineMat, 0.95]);
+      (parcelGroup.userData.mats ||= []).push([fillMat, 0.004], [lineMat, 0.95]);
     });
     layer.add(parcelGroup);
 
@@ -342,7 +366,7 @@ function boot() {
       const crossH=new THREE.Mesh(new THREE.BoxGeometry(sc*0.5,sc*0.12,sc*0.12),gMat(0xffe9a8)); crossH.position.y=sc*1.32;
       g.add(nave,roof,crossV,crossH); });
     /* barn glyph scrapped (owner 28 Dec): the barn is part of the one farmhouse model above */
-    glyph([650,-450], g => { const ring=new THREE.Mesh(new THREE.RingGeometry(26,34,48),gMat(0x38bdf8));
+    glyph([650,-450], g => { const ring=new THREE.Mesh(new THREE.RingGeometry(26,34,48),gMat(0xffe9a8));
       ring.rotation.x=-Math.PI/2; ring.position.y=2; g.add(ring); });
     // Year overlay at clock position round the house skewer: oldest at
     // 12 o'clock (north), next at 1, and so on — years never overlap in
@@ -367,7 +391,7 @@ function boot() {
     group.add(layer);
     return { ...m, layer, terrain, contourGroup, parcelGroup, mapMaterial, terrainMaterial, ox, oz, rot,
       skirtMaterial, edgeMat, marker, PW, PH, i, level: i + 1,
-      shown: true, userOpacity: (i + 1) / 10, opacity: (i + 1) / 10, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF, glyphMats, markerMats, yearMesh, yearMat, chrono: ci, solvedWidth: PW, solvedRotDeg: rot*180/Math.PI };
+      shown: true, userOpacity: 0, opacity: 0, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF, glyphMats, markerMats, yearMesh, yearMat, chrono: ci, solvedWidth: PW, solvedRotDeg: rot*180/Math.PI };
   });
 
   // Vertical house line through every level's house (disappears under the
@@ -376,7 +400,7 @@ function boot() {
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 1, 10), poleMat);
   pole.name = 'house-pole'; pole.position.set(hx, houseY, hz); group.add(pole);
   // Second skewer through the Ely U-bend apex, same stack height.
-  const elyPoleMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 });
+  const elyPoleMat = new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.85 });
   const elyPole = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 1, 10), elyPoleMat);
   elyPole.name = 'ely-bend-pole'; elyPole.position.set(hx + 650, houseY, hz - 450); group.add(elyPole);
 
@@ -391,39 +415,51 @@ function boot() {
     [W.world?.trees, W.world?.shrubs, W.world?.trunks].forEach(m=>{ if(m) m.visible = !off && W.state?.trees !== false; }); };
   new MutationObserver(syncTrees).observe(document.body,{attributes:true,attributeFilter:['class']}); syncTrees();
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
+  const flagMeshes = [];
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.56.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.61.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
-      const poleGeo = new THREE.CylinderGeometry(1.2, 1.2, 70, 6);
-      const poleMatF = new THREE.MeshBasicMaterial({ color: 0xf5f0e1 });
+      const poleGeo = new THREE.CylinderGeometry(0.18, 0.18, 6, 6); // total flag height 6.6 m, under farmhouse top 7.2 m
+      const poleMatF = new THREE.MeshBasicMaterial({ color: 0xf5f0e1, depthTest: false, transparent: true });
+      const centroids = {};
+      for (const f of reg.flags) { const c = centroids[f.silhouette] ||= [0,0,0]; c[0]+=f.xz[0]; c[1]+=f.xz[1]; c[2]++; }
+      const seenPer = {};
       for (const f of reg.flags) {
         const fx = hx + f.xz[0], fz = hz + f.xz[1]; // register xz are offsets from the house anchor
-        const fy = hAt ? hAt(fx, fz) : 0;
+        // Alternate radial stagger: every second flag sits 60 m further
+        // out from its silhouette centroid and 26 m higher, so numerals
+        // stop hiding each other. Angular spacing stays equal.
+        const idx = seenPer[f.silhouette] = (seenPer[f.silhouette] || 0) + 1;
+        const c = centroids[f.silhouette];
+        let dx = f.xz[0] - c[0]/c[2], dz = f.xz[1] - c[1]/c[2];
+        const dl = Math.hypot(dx, dz) || 1; dx/=dl; dz/=dl;
+        const stagger = idx % 2 === 0 ? 60 : 0, lift = 0; // radial stagger only, never above height cap
+        const fy = ((hAt ? hAt(fx, fz) : houseY) - houseY) * RELIEF; // green-base surface height (local to baseGroup)
         const poleF = new THREE.Mesh(poleGeo, poleMatF);
-        poleF.position.set(fx, fy + 35, fz); poleF.renderOrder = 94;
+        poleF.position.set(f.xz[0] + dx*stagger, fy + 3, f.xz[1] + dz*stagger); poleF.renderOrder = 94;
         poleF.name = 'marker-flag-pole-' + f.number;
         flagGroup.add(poleF);
-        const cv = document.createElement('canvas'); cv.width = 128; cv.height = 80;
+        const cv = document.createElement('canvas'); cv.width = 256; cv.height = 160;
         const g = cv.getContext('2d');
-        g.fillStyle = f.silhouette.startsWith('Leckwith') ? '#7c2d12' : '#14532d';
-        g.fillRect(0, 0, 128, 80);
-        g.strokeStyle = '#ffe9a8'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 74);
-        g.fillStyle = '#ffffff'; g.font = '800 52px system-ui,sans-serif';
+        g.fillStyle = f.silhouette.startsWith('Leckwith') ? '#ff4fd8' : '#ffe600';
+        g.fillRect(0, 0, 256, 160);
+        g.strokeStyle = '#000000'; g.lineWidth = 14; g.strokeRect(7, 7, 242, 146);
+        g.fillStyle = '#000000'; g.font = '900 104px system-ui,sans-serif';
         g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText(String(f.number), 64, 44);
+        g.fillText(String(f.number), 128, 86);
         const tex = new THREE.CanvasTexture(cv);
-        const flag = new THREE.Mesh(new THREE.PlaneGeometry(120, 75),
+        const flag = new THREE.Mesh(new THREE.PlaneGeometry(11, 6.875),
           new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, depthTest: false, transparent: true })); flag.renderOrder = 95;
-        flag.rotation.x = -Math.PI/2; flag.position.set(fx, fy + 72, fz);
+        flag.rotation.x = -Math.PI/2; flag.position.set(f.xz[0] + dx*stagger, fy + 6.6, f.xz[1] + dz*stagger);
         flag.name = 'marker-flag-' + f.number;
-        flagGroup.add(flag);
+        flagGroup.add(flag); flagMeshes.push(flag);
       }
       window.__w3dMarkerFlags = reg.flags.length;
       const bb = new THREE.Box3().setFromObject(flagGroup);
       const meshes = flagGroup.children.filter(o=>o.name.startsWith('marker-flag-') && !o.name.includes('pole')).length;
       window.__w3dFlagSelfTest = { count: meshes, bbox: {min:bb.min.toArray(), max:bb.max.toArray()},
-        inInitialFraming: bb.min.x < hx+400 && bb.max.x > hx-400 };
+        inInitialFraming: bb.min.x < hx+400 && bb.max.x > hx-400, flagHeightM: 6.6, farmhouseHeightM: 7.2, onGreenBase: flagGroup.parent === baseGroup };
       root.dataset.markerFlags = String(meshes);
     }).catch(() => {});
 
@@ -433,15 +469,15 @@ function boot() {
   // Plain green / black / white / invisible only (see setBaseMode).
   const baseGroup = new THREE.Group(); baseGroup.name = 'green-terrain-base'; group.add(baseGroup);
   const baseMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0,
-    side: THREE.DoubleSide, transparent: true, opacity: 0.45, depthWrite: false });
+    side: THREE.DoubleSide, transparent: true, opacity: 0.30, depthWrite: false });
   {
-    const BW = 2600, seg = phone ? 40 : 56;
+    const BW = 4600, seg = phone ? 56 : 80; // covers both flag silhouettes (x -1950..184)
     const bg = new THREE.PlaneGeometry(BW, BW, seg, seg); bg.rotateX(-Math.PI / 2);
     const bp = bg.attributes.position, bc = new Float32Array(bp.count * 3);
     const cL = new THREE.Color(0x3f6b35), cM = new THREE.Color(0x6d8a45), cH = new THREE.Color(0x9a8a5e), tc = new THREE.Color();
     let lo = Infinity, hi = -Infinity; const hs = new Float32Array(bp.count);
     for (let k = 0; k < bp.count; k++) {
-      const y = ((hAt ? hAt(hx + bp.getX(k), hz + bp.getZ(k)) : houseY) - houseY) * RELIEF;
+      const y = ((hAt ? hAt(hx - 850 + bp.getX(k), hz + 300 + bp.getZ(k)) : houseY) - houseY) * RELIEF;
       hs[k] = y; bp.setY(k, y); if (y < lo) lo = y; if (y > hi) hi = y;
     }
     for (let k = 0; k < bp.count; k++) {
@@ -451,14 +487,15 @@ function boot() {
     }
     bg.setAttribute('color', new THREE.BufferAttribute(bc, 3)); bg.computeVertexNormals();
     const baseMesh = new THREE.Mesh(bg, baseMat); baseMesh.name = 'green-base-terrain';
-    baseMesh.position.set(hx, 0, hz); baseMesh.renderOrder = -10; baseGroup.add(baseMesh);
+    baseMesh.position.set(hx - 850, 0, hz + 300); baseMesh.renderOrder = -10; baseGroup.add(baseMesh);
   }
 
+  flagGroup.position.set(hx, 0, hz); baseGroup.add(flagGroup); // flags stand on the green base terrain, not on any map layer
   const levelY = p => houseY + (planes.length - 1 - p.i) * state.gap;
   function layout() {
     planes.forEach(p => { p.targetY = levelY(p); });
     const top = levelY(planes[0]), bottom = levelY(planes[planes.length - 1]);
-    baseGroup.position.y = bottom - 90; // well below the lowest map: its hills must never rise through the stack and hide river/contours
+    baseGroup.position.y = document.body.classList.contains('w3d-interactive') ? houseY : bottom - 90; // interactive: green base is the ground (opacity 1); playback: below stack
     pole.scale.y = Math.max(1, top - bottom + 90);
     pole.position.y = (top + bottom) / 2;
     elyPole.scale.y = pole.scale.y; elyPole.position.y = pole.position.y;
@@ -472,12 +509,16 @@ function boot() {
         vis = p === state.streetLevel; eff = vis ? 1 : 0;
       } else if (playing && state.tourLevelId) {
         vis = true; eff = p.id === state.tourLevelId ? 1 : 0; // playback: only the narrated/latest layer shows, no ghost stack
+      } else if (state.selectedId) {
+        // Selected layer bold at 1; every other layer at exactly its set
+        // opacity (default 0 on interactive entry, owner 28 Dec 23:36).
+        eff = p.id === state.selectedId ? 1 : p.userOpacity;
       }
       p.opacity = eff;
       p.layer.visible = vis && eff > 0.003;
-      p.mapMaterial.opacity = eff; if (p.mapMaterial.uniforms) p.mapMaterial.uniforms.uOpacity.value = eff;
+      p.mapMaterial.opacity = eff; if (p.mapMaterial.uniforms) { p.mapMaterial.uniforms.uOpacity.value = eff; if (p.mapMaterial.uniforms.uBold) p.mapMaterial.uniforms.uBold.value = (state.selectedId && p.id === state.selectedId && !playing) ? 1 : 0; }
       const baseOff = state.baseMode === 'invisible';
-      p.terrainMaterial.opacity = baseOff ? 0 : eff * 0.05;
+      p.terrainMaterial.opacity = baseOff ? 0 : eff * 0.02;
       p.skirtMaterial.opacity = 0; p.layer.traverse(o=>{ if(o.material===p.skirtMaterial) o.visible=false; });
       p.terrain.visible = !baseOff; p.yearMesh.visible = vis && eff > 0.03;
       p.yearMat.opacity = eff * 0.5; (p.markerMats||[]).forEach(mm=>{ mm.opacity = eff; });
@@ -492,6 +533,16 @@ function boot() {
     });
     pole.visible = state.polesShown && !state.streetLevel; elyPole.visible = state.polesShown && !state.streetLevel; // poles hidden on load until a preset is chosen
     baseGroup.visible = !state.streetLevel && state.baseMode !== 'invisible';
+    const interactive = document.body.classList.contains('w3d-interactive');
+    baseMat.opacity = interactive ? 1 : 0.30; baseMat.depthWrite = interactive;
+    baseGroup.position.y = interactive ? houseY : levelY(planes[planes.length - 1]) - 90;
+    // Aerial ground fades translucent in Interactive stack view, restored in playback.
+    if (W.terrainMat?.uniforms?.uGroundAlpha) {
+      const ga = document.body.classList.contains('w3d-interactive') && !state.streetLevel ? 0 : 1; // green base is the interactive ground
+      W.terrainMat.uniforms.uGroundAlpha.value = ga;
+      W.terrainMat.depthWrite = ga > 0.95;
+    }
+    root.dataset.mapOpacities = planes.map(p => p.id + ':' + p.opacity).join(',');
     root.dataset.mapLayers = planes.filter(p => p.layer.visible).map(p => p.id).join(',');
     root.dataset.mapActive = state.streetLevel ? state.streetLevel.id
       : (playing && state.tourLevelId) ? state.tourLevelId : 'all';
@@ -529,6 +580,47 @@ function boot() {
     camera.position.set(hx + (top ? 2 : 420), top ? levelY(planes[0]) + d : midY + 190, hz + (top ? 2 : d));
     controls.update();
   }
+
+  // Straight-down framing of the whole stack + both flag silhouettes.
+  function stackTopView() {
+    if (!controls) return;
+    W.cancelFlight?.();
+    const bb = new THREE.Box3().setFromObject(flagGroup);
+    let minX = hx - 900, maxX = hx + 900, minZ = hz - 900, maxZ = hz + 900;
+    if (isFinite(bb.min.x) && flagGroup.children.length) {
+      minX = Math.min(minX, bb.min.x); maxX = Math.max(maxX, bb.max.x);
+      minZ = Math.min(minZ, bb.min.z); maxZ = Math.max(maxZ, bb.max.z);
+    }
+    const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
+    const w = maxX - minX, h = maxZ - minZ;
+    const aspect = (root.clientWidth || 1) / Math.max(1, root.clientHeight || 1);
+    const fov = (camera.fov || 55) * Math.PI / 180;
+    const dH = (h / 2) / Math.tan(fov / 2);
+    const dW = (w / 2) / (Math.tan(fov / 2) * aspect);
+    const d = Math.max(dH, dW) * 1.12;
+    const y = levelY(planes[0]);
+    controls.target.set(cx, y, cz);
+    camera.position.set(cx, y + d, cz + 2); // straight down, tiny offset avoids gimbal flip
+    camera.up.set(0, 0, -1); controls.update(); camera.up.set(0, 1, 0);
+    root.dataset.stackFraming = Math.round(d) + 'm';
+  }
+  window.__w3dStackTopView = stackTopView;
+  // Switching to Interactive frames the stack from above; playback camera
+  // is untouched (tourOverride owns it while playing).
+  let wasInteractive = document.body.classList.contains('w3d-interactive');
+  new MutationObserver(() => {
+    const now = document.body.classList.contains('w3d-interactive');
+    if (now && !wasInteractive && !state.streetLevel) {
+      // Owner 28 Dec 23:36: interactive default — every map opacity 0,
+      // green terrain base opacity 1. Click a year to raise its opacity.
+      planes.forEach(q => { q.shown = true; q.userOpacity = 0;
+        if (q.opacityInput) { q.opacityInput.value = '0'; q.opacityOut.textContent = '0'; }
+        if (q.showInput) q.showInput.checked = true; });
+      state.selectedId = null; state.presetId = null; root.dataset.mapPreset = 'none';
+      applyEffective(); if (typeof syncRail === 'function') syncRail(); stackTopView(); }
+    if (!now && wasInteractive) applyEffective(); // restore opaque ground in playback
+    wasInteractive = now;
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   // ---- compact fit-to-content map panel with a real close button ----
   const style = document.createElement('style');
@@ -729,17 +821,16 @@ function boot() {
   let railTarget=null;
   railRange.addEventListener('input',()=>{ if(!railTarget) return;
     setUserOpacity(railTarget, Number(railRange.value)); });
-  function setUserOpacity(p,v){ p.userOpacity=clamp01(v); p.shown=true;
+  function setUserOpacity(p,v){ p.userOpacity=clamp01(v); p.shown=true; if(state.selectedId===p.id && p.userOpacity<1){ state.selectedId=null; state.presetId=null; root.dataset.mapPreset='none'; }
     if(p.showInput)p.showInput.checked=true;
     if(p.opacityInput){p.opacityInput.value=String(p.userOpacity);p.opacityOut.textContent=p.userOpacity.toFixed(2).replace(/0$/,'');}
     state.tourTouched=true; applyEffective(); syncRail(); }
   function presetLevel(p){ // owner 28 Dec: select N, numbers below N (above it in the stack) disappear; N and below stay
-    planes.forEach(q=>{ q.shown=true; q.userOpacity=q.level>=p.level?q.level/10:0;
-      if(q.showInput)q.showInput.checked=true;
-      if(q.opacityInput){q.opacityInput.value=String(q.userOpacity);q.opacityOut.textContent=q.userOpacity?'1.0':'0';} });
-    state.presetId=p.id; state.tourTouched=true; state.polesShown=true; railSlider.hidden=true;
+    planes.forEach(q=>{ q.shown=true; // others stay at their set opacity (default 0)
+      if(q.showInput)q.showInput.checked=true; });
+    state.presetId=p.id; state.selectedId=p.id; state.tourTouched=true; state.polesShown=true; railSlider.hidden=true;
     root.dataset.mapPreset=String(p.level);
-    applyEffective(); syncRail(); focusLevel(p,true);
+    applyEffective(); syncRail(); stackTopView();
     // Year big top-left (standard size, fades after 10 s) + description subtitle,
     // initial year number stripped from the description.
     const desc=p.label.replace(/^(?:c\.\s*)?\d{4}(?:[–-]\d{2,4})?\s*[·\-:]?\s*/,'');
@@ -762,11 +853,17 @@ function boot() {
       railSliderLabel.textContent=(p.year??'Undated')+' · opacity';
       railRange.value=String(p.userOpacity);
       railSlider.style.top=(66+(p.level-1)*45)+'px'; railSlider.hidden=false; railRange.focus(); };
-    b.addEventListener('pointerdown',e=>{ longFired=false;
-      timer=setTimeout(()=>{ longFired=true; presetLevel(p); },480); });
+    let downAt=0, downX=0, downY=0;
+    b.addEventListener('pointerdown',e=>{ longFired=false; downAt=performance.now(); downX=e.clientX; downY=e.clientY;
+      try{ b.setPointerCapture(e.pointerId); }catch(_){}
+      timer=setTimeout(()=>{ longFired=true; presetLevel(p); },350); });
+    b.addEventListener('pointermove',e=>{ // drift tolerance: small finger drift keeps the hold; only a real drag cancels
+      if (timer && Math.hypot(e.clientX-downX, e.clientY-downY) > 28) cancel(); });
     const cancel=()=>{ if(timer)clearTimeout(timer); timer=null; };
-    b.addEventListener('pointerup',e=>{ cancel(); if(!longFired) openOpacity(); });
-    b.addEventListener('pointerleave',cancel); b.addEventListener('pointercancel',cancel);
+    b.addEventListener('pointerup',e=>{ cancel();
+      if(!longFired && performance.now()-downAt>=350){ longFired=true; presetLevel(p); return; }
+      if(!longFired) openOpacity(); });
+    b.addEventListener('pointercancel',cancel);
     b.addEventListener('contextmenu',e=>{ e.preventDefault(); cancel(); presetLevel(p); });
     rail.append(b);
   });
@@ -834,10 +931,11 @@ function boot() {
 
   layout();
   planes.forEach(p => { p.y = p.targetY; p.layer.position.y = p.y; });
-  root.dataset.mapPreset='1'; applyEffective(); syncRail();
+  root.dataset.mapPreset='none'; applyEffective(); syncRail();
   if (!window.__w3dStreet?.active) { const latest=planes.find(p=>p.id==='lidar2022'); if(latest) focusLevel(latest,true); } // load: latest map only, aerial, poles hidden, minimal gap
   (function animate() {
     requestAnimationFrame(animate);
+    // Flags fixed small size (owner 28 Dec 23:36): no screen-space scaling.
     planes.forEach(p => {
       p.y += (p.targetY - p.y) * 0.10;
       if (Math.abs(p.targetY - p.y) < 0.02) p.y = p.targetY;
@@ -878,8 +976,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.56.0 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.56.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.61.0 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.61.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

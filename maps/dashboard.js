@@ -1,4 +1,4 @@
-/* Map Room dashboard v1.9.0 — label + gauge/bar only on the
+/* Map Room dashboard v1.10.0 — label + gauge/bar only on the
    surface; all detail in the modal each tile opens (owner, 27 Dec 2026).
    Numbers derived from held data, as of 27 Dec 2026:
    - cedwyn-wales-3d data/parcels59.json (candidate references 59,
@@ -11,6 +11,10 @@
    v1.9.0 (owner, 27 Dec 2026): the old map story is archived (archive/,
    superseded by the Wales 3D tour); no rotate prompt; banner ad at the
    top promotes Wales 3D; modern gauges. Story-derived tiles removed.
+   v1.10.0 (prepared 27 Dec 2026, federated architecture): this webapp's
+   catalogue slice (data/catalogue-slice.json, 44 records) + service
+   worker client cache; modal as-of line reads the slice sync date and
+   says so plainly when it is stale. Surface and counts unchanged.
    - EV-0215 tithe apportionment (John Williams, 36 plots, about 119 ac)
    Per-parcel chain completeness is not recorded in any held data file,
    so complete-chain counts are 0/59 until records prove otherwise. */
@@ -160,7 +164,7 @@
     modal.setAttribute("aria-labelledby", "dashModalTitle");
     modal.innerHTML = '<div class="dash-box"><button id="dashClose" class="dash-close" type="button" aria-label="Close">✕</button>' +
       '<h2 id="dashModalTitle"></h2><div id="dashModalBody"></div>' +
-      '<p class="dash-asof">As of ' + ASOF + "</p></div>";
+      '<p class="dash-asof" id="dashAsof">As of ' + ASOF + "</p></div>";
     document.body.appendChild(modal);
 
     var lastFocus = null;
@@ -187,6 +191,19 @@
       if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
     });
     window.__dash = { tiles: TILES.length, open: openTile };
+    /* Slice freshness, modal only — surface stays label+gauge/bar. */
+    if (window.fetch) fetch("data/catalogue-slice.json").then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (slice) {
+      var el = document.getElementById("dashAsof");
+      if (!el || !slice) return;
+      var synced = slice.derived_from && slice.derived_from.central_synced_utc;
+      var n = slice.counts && slice.counts.catalogue_records;
+      var stale = synced && (Date.now() - Date.parse(synced) > 7 * 864e5);
+      el.textContent = "As of " + ASOF + " · catalogue slice " + n +
+        " records, centre synced " + (synced || "date not recorded") +
+        (stale ? " — stale, refresh owed" : "");
+    }).catch(function () {});
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);

@@ -1,3 +1,33 @@
+## 0.61.0 — 28 December 2026
+
+- Owner 23:36: interactive mode defaults every map layer to opacity 0 with
+  the green terrain base at opacity 1 as the solid ground; click a year to
+  raise that map's opacity from 0, long-hold selects it bold with others at
+  their set opacity. Boundary flags much smaller (6.6 m total, under the
+  7.2 m farmhouse top) and standing on the green base terrain, not on any
+  map layer.
+
+## 0.60.0 — 28 December 2026
+- Selected map layer linework now screen-space bold: dilation scales with zoom so parcel, building and river lines stay about 7-9 px wide at pulled-back framing instead of thinning to a hairline; selected edge alpha strengthened.
+- Long-hold to select a year: 400 ms to 350 ms.
+- Boundary marker flags: alternate radial stagger (60 m out, 26 m higher) so numerals no longer hide each other; equal angular spacing kept.
+
+## 0.59.0 — 28 December 2026
+- Boundary flags: bright yellow/pink grounds with bold black numerals, screen-space sizing so numbers stay legible at pulled-back portrait framing; stack framing margin widened so both silhouettes stay in frame.
+- Selected layer linework genuinely bold: wider dilation ring plus alpha boost for the selected layer only (parcel, building and river lines thicken).
+- Aerial ground fades translucent (0.22) in Interactive stack view; opaque restored in playback and street view.
+- Year-button long-hold 480ms → 400ms with 28px drift tolerance.
+
+## 0.58.0 — 28 December 2026
+- Interactive and year selection frame the whole stack and both flag silhouettes straight down (portrait fit), instead of staying in playback close-up.
+- Selected layer bold; every other layer capped at a quarter strength and at most its calibration opacity. Calibration 0.1–0.9 applies when nothing is selected. Ground translucent in interactive stack view.
+- Blue sheets removed: no blue wash in the wireframe shader (river in layer colour), 2022 layer pale silver not sky blue, 1900 green not cyan, Ely ring/pole cream, fill interiors near-invisible.
+- Long-hold select robust at 480 ms (pointer capture, no cancel on drift, timestamp fallback); click still opacity.
+- Marker flags smaller (64x40) for the pulled-back framing, numbers still readable.
+
+## 0.57.0 — 28 December 2026
+- Saturated fills removed: map ink shader is edge-only (fill interiors fade to a faint tint, linework bold in layer colour, river blue only on the line); occupancy parcel overlay defaults to 0 on load and its fills are near-zero with outlines kept; terrain overlay gain and water sky-reflection reduced so no blue wash covers playback; parcel/terrain/base fills near-zero. Calibration 0.1–0.9 stacks faintly looking down.
+
 ## 0.56.0 — 28 December 2026
 - Wireframe fix: photograph ink threshold tightened so coloured parcel fills and LiDAR hillshade no longer flood as solid colour; only parcel lines, buildings and river read, in layer colour. Terrain slab capped at 0.05, skirt invisible, parcel fill 0.015, year labels half strength, farmhouse marker follows level opacity — calibration 0.1–0.9 now applies to everything on the level. Tree blobs off in Interactive. Numbered boundary flags laid flat and enlarged (120 m) so numbers read looking down, with a self-test count/bounding box.
 

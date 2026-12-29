@@ -1,5 +1,16 @@
 # Changelog — Forensic Assessments (webapp 39 of 59)
 
+## [1.5.0] - 2026-12-27
+### Changed
+- Directory cards and counters regenerated from `data.json` instead of the stale October/November snapshot: Vale of Glamorgan (16 Dec, admitted EIR logging failure), House of Lords and Parliamentary Archives (5 Dec), National Archives (2 Dec) now show their December position. Counters counted from the data: 64 assessed, 17 not yet assessed, 246 new since assessment, 22 status changes.
+- Added a plain "How current is this?" line: data through 16 December 2026, reviewed 27 December 2026, 15 passed "next" dates flagged on their cards rather than rolled forward, later December correspondence not yet reconciled into every card (SWP IOPC submission 19 December 2026 noted as procedural only).
+- Footer version corrected to match VERSION; canonical and share-preview tags point at the main address; fallback mirror linked.
+### Added
+- `data/slice.json`: this webapp's federated slice of the central catalogue — full FA-0001–FA-0064 payloads, the 81-institution directory, counts and sha256, so the union of webapp slices can rebuild these central records. The 17 not-yet-assessed institutions are listed as having no FA record yet. Rebuilt by `tools/build_slice.py` after `tools/sync_central.py`; the page caches the slice hash on the visitor's device.
+- `FLYWHEEL.md`, `llms.txt`, `sitemap.xml`.
+### Preserved
+- Every assessment page and its findings; indicator labels remain our reading, not formal findings.
+
 ## [1.4.1] - 2026-11-16
 ### Changed
 - Removed the duplicate 81-row priority table; the institution directory is now the single searchable, filterable and sortable list.

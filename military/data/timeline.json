@@ -1,6 +1,6 @@
 {
- "version": "0.2.0",
- "generated_utc": "2026-11-07",
+ "version": "0.3.0",
+ "generated_utc": "2026-12-27",
  "title": "Military involvement: timeline",
  "strands": {
   "0": "Context",
@@ -641,5 +641,15 @@
    "cuts": "A memorial to the parish's dead, not a military presence. The names on the hall's plaques have not been read; War Memorials Online memorial 254737 did not answer on 7 Nov 2026 (not checked).",
    "next": "Read the plaque names on War Memorials Online 254737 or the IWM War Memorials Register (free); list them as written, with no family relationship assumed."
   }
- ]
+ ],
+ "slice": {
+  "webapp": "military",
+  "canonical": "https://cedwyn.bucklerfamily.estate/dartboard/military/",
+  "mirror": "https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Funclehowell.github.io%2Fcedwyn-military%2F",
+  "centre": "central evidence catalogue (catalogue records are the central database)",
+  "rule": "This file is the military webapp slice: only records pertaining to military activity/presence around Ty Mawr, Llandough, Lavernock, Flat Holm and Penarth. Entries are copied from the centre, never edited here first; quotes are never rewritten. The union of all webapp slices must be able to rebuild the centre if it is lost, so every entry keeps its full quote, source, url, label, cuts and next fields, plus catalogue ids where they exist.",
+  "flywheel": "On each catalogue change touching a military-pertaining record, regenerate this slice from the centre, bump version, set generated_utc, redeploy apex and mirror together, verify both rendered. Entries with no catalogue id are the intake queue: catalogue them first, then add the id here.",
+  "entries_without_catalogue_id": 29,
+  "entries_total": 40
+ }
 }

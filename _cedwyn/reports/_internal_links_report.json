@@ -1,17 +1,17 @@
 {
   "audit": "Cedwyn internal HTML/CSS links and fragments",
-  "pages_scanned": 14803,
+  "pages_scanned": 14804,
   "references_checked": {
-    "resource": 368262,
-    "nav": 742669
+    "resource": 368279,
+    "nav": 742736
   },
-  "database_backed_paths": 8454,
-  "unique_missing_destinations": 15322,
-  "missing_references": 87917,
-  "missing_navigation_references": 61213,
+  "database_backed_paths": 8475,
+  "unique_missing_destinations": 15340,
+  "missing_references": 87971,
+  "missing_navigation_references": 61267,
   "missing_resource_references": 26704,
   "unique_broken_fragments": 2537,
-  "broken_fragment_references": 20324,
+  "broken_fragment_references": 20325,
   "form_or_endpoint_actions_not_checked": {
     "form[action]": 6770
   },
@@ -19,7 +19,7 @@
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14767,
+      "references": 14768,
       "examples": [
         {
           "from": "/",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14763,
+      "references": 14764,
       "examples": [
         {
           "from": "/",
@@ -127,7 +127,7 @@
     {
       "kind": "nav",
       "path": "/subscribe/",
-      "references": 11316,
+      "references": 11317,
       "examples": [
         {
           "from": "/",
@@ -262,7 +262,7 @@
     {
       "kind": "nav",
       "path": "/dartboard/catalogue/",
-      "references": 217,
+      "references": 219,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -802,7 +802,7 @@
     {
       "kind": "nav",
       "path": "/research/>*.html",
-      "references": 34,
+      "references": 35,
       "examples": [
         {
           "from": "/research/evidence/ev-0050-1974-bp-licence-letters/",
@@ -2151,33 +2151,6 @@
     },
     {
       "kind": "nav",
-      "path": "/dartboard/that-old-chestnut/",
-      "references": 12,
-      "examples": [
-        {
-          "from": "/erp/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/erp/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/that-old-chestnut/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
       "path": "/forensic/wiki/top-level-understanding-williams-parcel-a-title-sabotaged-severed-and-buried-while-a-synthetic-mimic-estate-was-forged/",
       "references": 12,
       "examples": [
@@ -2286,6 +2259,60 @@
     },
     {
       "kind": "nav",
+      "path": "/dartboard/ebooks/",
+      "references": 11,
+      "examples": [
+        {
+          "from": "/ebooks/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/ebooks/"
+        },
+        {
+          "from": "/shop/",
+          "attribute": "a[href]",
+          "url": "/dartboard/ebooks/"
+        },
+        {
+          "from": "/shop/",
+          "attribute": "a[href]",
+          "url": "/dartboard/ebooks/"
+        },
+        {
+          "from": "/shop/404.html",
+          "attribute": "a[href]",
+          "url": "/dartboard/ebooks/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/that-old-chestnut/",
+      "references": 11,
+      "examples": [
+        {
+          "from": "/erp/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/erp/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
       "path": "/dartboard/peekaboo/",
       "references": 10,
       "examples": [
@@ -2335,6 +2362,33 @@
           "from": "/peekaboo/",
           "attribute": "a[href]",
           "url": "/peekaboo/that-old-chestnut/#cn-toc-f01"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/docs/",
+      "references": 10,
+      "examples": [
+        {
+          "from": "/ebooks/",
+          "attribute": "a[href]",
+          "url": "/dartboard/docs/"
+        },
+        {
+          "from": "/ebooks/",
+          "attribute": "a[href]",
+          "url": "/dartboard/docs/"
+        },
+        {
+          "from": "/shop/",
+          "attribute": "a[href]",
+          "url": "/dartboard/docs/"
+        },
+        {
+          "from": "/shop/404.html",
+          "attribute": "a[href]",
+          "url": "/dartboard/docs/"
         }
       ]
     },
@@ -3096,6 +3150,33 @@
     },
     {
       "kind": "nav",
+      "path": "/dartboard/preservation/",
+      "references": 6,
+      "examples": [
+        {
+          "from": "/csscpsg/",
+          "attribute": "a[href]",
+          "url": "/dartboard/preservation/"
+        },
+        {
+          "from": "/csscpsg/",
+          "attribute": "a[href]",
+          "url": "/dartboard/preservation/"
+        },
+        {
+          "from": "/csscpsg/",
+          "attribute": "a[href]",
+          "url": "/dartboard/preservation/"
+        },
+        {
+          "from": "/preservation/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/preservation/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
       "path": "/dartboard/wales-3d/",
       "references": 6,
       "examples": [
@@ -3312,28 +3393,28 @@
     },
     {
       "kind": "nav",
-      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
+      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
       "references": 6,
       "examples": [
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         }
       ]
     },
@@ -3523,33 +3604,6 @@
           "from": "/kissed-frogs/kf-15-fluoride-government-overreach-lead-per-a-family/",
           "attribute": "a[href]",
           "url": "/kissed-frogs/values/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/preservation/",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/csscpsg/",
-          "attribute": "a[href]",
-          "url": "/dartboard/preservation/"
-        },
-        {
-          "from": "/csscpsg/",
-          "attribute": "a[href]",
-          "url": "/dartboard/preservation/"
-        },
-        {
-          "from": "/csscpsg/",
-          "attribute": "a[href]",
-          "url": "/dartboard/preservation/"
-        },
-        {
-          "from": "/preservation/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/preservation/"
         }
       ]
     },
@@ -4011,67 +4065,13 @@
           "url": "/research/scrutiny-and-accountability/government-public-authority-involvement/persimmon-forensic-institutional-review/"
         }
       ]
-    },
-    {
-      "kind": "nav",
-      "path": "/wiki/>*",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/wiki/evidence/justice-courts-correspondence/",
-          "attribute": "a[href]",
-          "url": "/wiki/>*"
-        },
-        {
-          "from": "/wiki/evidence/mps-parliament-correspondence/",
-          "attribute": "a[href]",
-          "url": "/wiki/>*"
-        },
-        {
-          "from": "/wiki/evidence/museum-wales-heneb-correspondence/",
-          "attribute": "a[href]",
-          "url": "/wiki/>*"
-        },
-        {
-          "from": "/wiki/evidence/bp-correspondence/",
-          "attribute": "a[href]",
-          "url": "/wiki/>*"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/forensic/wiki/evidence-library/ghf-e115-1877-bute-thomas-agreement/",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/forensic/bute-estate/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e115-1877-bute-thomas-agreement/"
-        },
-        {
-          "from": "/forensic/glamorgan-archives/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e115-1877-bute-thomas-agreement/"
-        },
-        {
-          "from": "/forensic/national-library-of-wales/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e115-1877-bute-thomas-agreement/"
-        },
-        {
-          "from": "/forensic/llandough-community-council/",
-          "attribute": "a[href]",
-          "url": "/forensic/wiki/evidence-library/ghf-e115-1877-bute-thomas-agreement/"
-        }
-      ]
     }
   ],
   "top_broken_fragments": [
     {
       "path": "/projects/",
       "fragment": "cedwyn-snowball",
-      "references": 14767,
+      "references": 14768,
       "examples": [
         {
           "from": "/",
