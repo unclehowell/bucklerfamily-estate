@@ -4,7 +4,7 @@ import { rampStatus } from "./dartboard-db.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const $ = (s) => document.querySelector(s);
-const CAT = location.hostname.endsWith("bucklerfamily.estate") ? "" : "https://bucklerfamily.estate";
+const CAT = location.hostname.endsWith("bucklerfamily.estate") ? "" : "https://cedwyn.bucklerfamily.estate/dartboard";
 const catUrl = (id) => `${CAT}/catalogue/?id=${encodeURIComponent(id)}`;
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const fmt = (d) => (d ? `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : "—");

@@ -1,4 +1,4 @@
-/* Bloculous · webapp 41 of 59 · v0.1.0 · theme from the Bloculus paper (white page, cobalt honeycomb) */
+/* Bloculous · webapp 41 of 59 · v0.2.0 · theme from the Bloculus paper (white page, cobalt honeycomb) */
 :root{--bg:#ffffff;--paper:#f5f8fe;--ink:#14213d;--mute:#55627a;--line:#d7e1f4;--cob:#1f4fb5;--sky:#5b8de8;--pale:#e8effc}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}
 body.blo{font:16px/1.6 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -51,3 +51,15 @@ dialog.blo-lb button{font:600 14px system-ui;background:#fff;color:var(--ink);bo
 .blo-issue{border:1px dashed var(--sky);border-radius:10px;padding:10px 12px;background:#fff;font-size:15px}
 footer.blo-foot{margin-top:34px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--mute)}
 @media (min-width:700px){.blo-gal{grid-template-columns:repeat(3,1fr)}.blo-hero{min-height:420px}}
+
+.blo-info{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(20,33,61,.72);color:#fff;font:700 22px Georgia,serif;font-style:italic;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.blo-info:hover,.blo-info:focus-visible{background:var(--cob);outline:3px solid var(--sky);outline-offset:2px}
+dialog.blo-about{border:0;border-radius:14px;padding:22px 20px 16px;max-width:min(560px,94vw);max-height:88vh;overflow:auto;color:var(--ink);background:#fff;box-shadow:0 18px 50px rgba(20,33,61,.35)}
+dialog.blo-about::backdrop{background:rgba(10,16,30,.72)}
+dialog.blo-about h2{margin-top:0;border-bottom:2px solid var(--pale)}
+.blo-about-x{float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}
+.blo-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.blo-tiles a{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);display:block}
+.blo-tiles b{display:block;color:var(--cob);font-size:clamp(17px,4.6vw,23px);line-height:1.15}
+.blo-tiles span{font-size:13px;color:var(--mute)}
+@media (min-width:700px){.blo-tiles{grid-template-columns:repeat(4,1fr)}}

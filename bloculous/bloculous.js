@@ -1,4 +1,4 @@
-/* Bloculous v0.1.0: honeycomb demo, resolution table, address builder, lightbox. No network calls. */
+/* Bloculous v0.2.0: info dialog, honeycomb demo, resolution table, address builder, lightbox. No network calls. */
 (function(){
 var NS='http://www.w3.org/2000/svg',svg=document.getElementById('blo-grid');
 if(svg){var R=20,W=Math.sqrt(3)*R,cols=9,rows=7,cells=[],layer=document.createElementNS(NS,'g');
@@ -28,4 +28,17 @@ var lb=document.getElementById('blo-lb'),li=document.getElementById('blo-lb-img'
  if(lb.showModal)lb.showModal();else lb.setAttribute('open','')})});
 document.getElementById('blo-lb-x').addEventListener('click',function(){if(lb.close)lb.close();else lb.removeAttribute('open')});
 lb.addEventListener('click',function(e){if(e.target===lb&&lb.close)lb.close()});
+var info=document.getElementById('blo-info'),about=document.getElementById('blo-about');
+if(info&&about){info.addEventListener('click',function(){if(about.showModal)about.showModal();else about.setAttribute('open','')});
+ document.getElementById('blo-about-x').addEventListener('click',function(){if(about.close)about.close();else about.removeAttribute('open')});
+ about.addEventListener('click',function(e){if(e.target===about&&about.close)about.close()});}
+/* Federated slice: cache this webapp's slice of the central catalogue on the
+   visitor's device; fall back to the cache, then to the page as printed. */
+try{var KEY='bloculous-slice-v0.2.0';
+ fetch('data/slice.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(s){
+  try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+  document.documentElement.setAttribute('data-slice',s.version+' · '+s.entries.length+' entries');
+ }).catch(function(){try{var c=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(c)document.documentElement.setAttribute('data-slice','cached '+c.version)}catch(e){}});
+}catch(e){}
 })();

@@ -1,4 +1,4 @@
-# Bloculous — webapp 41 of 59 (slot provisional)
+# Bloculous — v0.2.0 (29 Dec 2026)
 
 Served at /bloculous/ on cedwyn.bucklerfamily.estate from the snapshot branch `section/bloculous`
 (pinned in `sections.lock` on main; themes.json id `bloculous`; listed in the Online area only).
@@ -18,3 +18,17 @@ the owner for this webapp; captions never name anyone.
 Files: index.html, bloculous.css, bloculous.js, lang.json (interface strings), img/. Static, no network calls, no outbound links,
 390 px first, scope tag data-scope="online". No paid version, so no version gate (docs/VERSION-STANDARD.md §1).
 When the page changes: bump VERSION, add a CHANGELOG entry and the footer changelog line.
+
+## v0.2.0 additions
+Info button top-right opens a dialog saying what Bloculous is: a protocol
+for algocracy and the Dragon Scale routers/network of Dragon Eggs
+(Beowulf-scaling fractal geodesic-dome communications equipment rooms),
+to ship from the Welsh Settlement manufacturing facility in Patagonia,
+Argentina, to Wales — owner account 29 Dec 2026, section 9, kept apart
+from the 2021 paper (sections 1–8). Federated slice in data/slice.json
+(central catalogue is the database; this slice is by reference and
+fingerprint, cached on the visitor's device). Agent layer:
+.well-known/mcp.json + agent-instructions.md + llms.txt. Guide:
+guide/bloculous-guide-v0.2.0.pdf for Docs/Library. Maintenance:
+FLYWHEEL.md. Mirror: enable GitHub Pages from main root (.nojekyll in
+place); 404 verified 29 Dec 2026 until then.

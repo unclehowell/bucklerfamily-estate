@@ -1,0 +1,35 @@
+{
+ "webapp": "bloculous",
+ "route": "/bloculous/",
+ "version": "0.2.0",
+ "as_of": "2026-12-29",
+ "central_catalogue": "Catalogue records are the central database. This slice holds only what pertains to Bloculous, by reference and fingerprint, never a copied record. The union of all webapp slices must be able to rebuild the centre's index.",
+ "sync": "Regenerate from the central catalogue on every Bloculous release and whenever a pertaining record is added, corrected or tombstoned; symlink-type sync, no duplication across repos.",
+ "client_cache": "bloculous.js caches this file on the visitor's device (localStorage key bloculous-slice-v0.2.0) and falls back to the cache, then to the printed page.",
+ "entries": [
+  {
+   "id": "bloculous-paper-2021",
+   "kind": "documentary",
+   "title": "Bloculus \u2013 Business Case, Communications Protocol v0.0.0 (DATRO Consortium, 24 July 2021)",
+   "pertinence": "The paper sections 1-8 restate; held in unclehowell/datro library branch, wayback/2021-08-24_dao_society-bloculus_businesscase_v0.0.0.pdf",
+   "central_catalogue": "link, do not copy: catalogue record to be confirmed by catalogue flywheel; never invent an EV id",
+   "sha256": "87424d11b210fa1dfe4dd70ff1ed5110e1f084e271fb843f315a83032e816815"
+  },
+  {
+   "id": "bloculous-dome-photographs",
+   "kind": "family-evidence",
+   "title": "Six photographs of the geodesic domes (img/dome-*.jpg), supplied by the owner for this webapp",
+   "pertinence": "Shown in section 8; captions never name anyone",
+   "central_catalogue": "link, do not copy",
+   "sha256": "4ede80f980dfd36e01a11ae09cd8894471f11b492185bcd824a13565c881d039"
+  },
+  {
+   "id": "bloculous-owner-account-2026-12-29",
+   "kind": "owner-account",
+   "title": "Algocracy purpose, Dragon Scale routers/network, Dragon Eggs (Beowulf-scaling fractal geodesic dome comms rooms), Welsh Settlement Patagonia to Wales shipping intention",
+   "pertinence": "Section 9 and the info dialog; owner stated 29 Dec 2026; design/intention, not proved facility or shipment",
+   "central_catalogue": "spill/catalogue routing owed by flywheel; link once catalogued",
+   "sha256": "f7d012bad0e748d7582de07c890f87c01aaf9bb830c4661dcf238d248ba8d11c"
+  }
+ ]
+}

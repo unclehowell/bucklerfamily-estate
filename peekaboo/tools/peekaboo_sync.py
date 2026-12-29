@@ -10,8 +10,16 @@ with no JavaScript and agents can read it as plain HTML.
   python3 tools/peekaboo_sync.py                              # read main on GitHub
   python3 tools/peekaboo_sync.py --ref main --ref core/peekaboo-records   # later refs overlay earlier ones (unmerged PRs)
   python3 tools/peekaboo_sync.py --core /path/to/checkout/data/core/records   # read a local checkout instead
+
+Drop guard (v0.4.0, 29 Dec 2026): if a record shown in the current data/peekaboo.json would
+disappear or land in skipped, the sync refuses to write and exits 2, naming the records.
+Two Peekaboo records live only on the unmerged overlay branch core/peekaboo-records of the
+central catalogue; a main-only sync on 29 Dec 2026 would have cut the page from 6 records
+to 4. Pass --allow-drop only when a record is deliberately retired, and say why in the commit.
+The sync also writes data/slice-manifest.json: every claimed record id with a sha256
+fingerprint of its full shown payload, so this webapp's slice can help rebuild the centre.
 """
-import json, os, re, sys, html, datetime as dt, urllib.request, urllib.parse
+import json, os, re, sys, html, hashlib, datetime as dt, urllib.request, urllib.parse
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = 'unclehowell/bucklerfamily-estate'
 UA = {'User-Agent': 'cedwyn-peekaboo-sync'}
@@ -43,11 +51,12 @@ def records(files):
                 yield name, r
 
 def main(argv):
-    refs, core = [], None
+    refs, core, allow_drop = [], None, False
     i = 0
     while i < len(argv):
         if argv[i] == '--ref': refs.append(argv[i + 1]); i += 2
         elif argv[i] == '--core': core = argv[i + 1]; i += 2
+        elif argv[i] == '--allow-drop': allow_drop = True; i += 1
         else: sys.exit(__doc__)
     picks = json.load(open(os.path.join(HERE, 'tools', 'picks.json'), encoding='utf-8'))
     tag, ids = picks.get('tag', 'peekaboo'), picks.get('ids', {})
@@ -89,11 +98,33 @@ def main(argv):
         entries.append(e)
     entries.sort(key=lambda e: e['found_on'] or '0000', reverse=True)
     notices = json.load(open(os.path.join(HERE, 'data', 'notices.json'), encoding='utf-8'))
-    db = {'schema': 'peekaboo/1', 'synced_at': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'sources': sources,
+    db = {'schema': 'peekaboo/1', 'synced_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'sources': sources,
           'counts': {'entries': len(entries), 'found_by_us': sum(e['found_by'] == 'us' for e in entries),
                      'found_by_holder': sum(e['found_by'] == 'holder' for e in entries),
                      'notices': len(notices.get('notices', []))},
           'entries': entries, 'skipped': skipped}
+    prev_path = os.path.join(HERE, 'data', 'peekaboo.json')
+    if os.path.exists(prev_path) and not allow_drop:
+        prev = json.load(open(prev_path, encoding='utf-8'))
+        now_ids = {e['id'] for e in entries}
+        dropped = [e['id'] for e in prev.get('entries', []) if e['id'] not in now_ids]
+        if dropped:
+            sys.exit('DROP GUARD: refusing to write; these shown records would disappear: %s. '
+                     'Check the overlay ref (core/peekaboo-records) is being read, or pass '
+                     '--allow-drop for a deliberate retirement.' % ', '.join(dropped))
+    manifest = {'schema': 'cedwyn-slice/1', 'webapp': 'peekaboo', 'route': '/peekaboo/',
+                'generated_at': db['synced_at'], 'sources': sources,
+                'centre': 'unclehowell/bucklerfamily-estate data/core/records (main + core/peekaboo-records overlay)',
+                'rule': 'Records tagged peekaboo in the central catalogue, plus tools/picks.json ids. '
+                        'Full shown payload per record in data/peekaboo.json; fingerprint below is sha256 of the '
+                        'canonical JSON of that payload. Union of all webapp slices rebuilds the centre index; '
+                        'a record leaving the slice is a tombstone here, never a silent deletion.',
+                'records': [{'id': e['id'], 'file': e['file'], 'record_version': e['record_version'],
+                             'sha256': hashlib.sha256(json.dumps(e, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()}
+                            for e in entries],
+                'skipped': skipped, 'tombstones': []}
+    open(os.path.join(HERE, 'data', 'slice-manifest.json'), 'w', encoding='utf-8').write(
+        json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     text = json.dumps(db, ensure_ascii=False, indent=1)
     bad = sorted({m.group(0) for m in BANNED.finditer(text)})
     if bad: sys.exit('banned words in output: %s' % bad)

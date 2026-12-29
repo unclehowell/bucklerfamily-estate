@@ -2,9 +2,9 @@
  "app": "gifts",
  "slot": null,
  "of": null,
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "Gifts",
- "scope": "Parcels A (A1, A2), B and C, Tŷ Mawr (Great House), Llandough, 1877 onwards",
+ "scope": "Parcels A (A1, A2), B and C, Tŷ Mawr (Great House), Llandough, c.1570 onwards, plus estates left on death and recorded gifts touching the story",
  "gift_markers": {
   "recorded": "recorded as a gift, or for a nominal sum",
   "noprice": "no price stated in the source",
@@ -43,6 +43,71 @@
  },
  "rows": [
   {
+   "sort": "1570",
+   "date": "c.1570 or earlier",
+   "event": "One of the Herberts of Cogan Pill gives the house and land by the church in Llandough to a forefather of Edmond Vaughan, who was Herbert’s servant. The gift is recorded in William Thomas’s diary entry of 17 May 1770, which calls it a gift of \"200 years or more\" before then.",
+   "title": "Herbert of Cogan Pill → Vaughan forefather (gift, as the diary records it)",
+   "custody": "Vaughan family (the church-side house is a Great House candidate, not proved)",
+   "parcels": "A (candidate: house and land by the church)",
+   "gift": "recorded",
+   "kind": "gift",
+   "to": "Vaughan family",
+   "gift_note": "Recorded as a gift in the diary. No conveyance has been seen, and whether this church-side house is Great House is not proved.",
+   "src": [],
+   "ext_sources": [
+    {
+     "label": "Diary of William Thomas, p.236 (South Wales Record Society no. 11, 1995, ISBN 0952596105), photographed pages held"
+    }
+   ],
+   "seen": "diary entry read; conveyance not seen; catalogue record for the diary pages owed",
+   "band": [
+    "williams"
+   ]
+  },
+  {
+   "sort": "1770-05-17",
+   "date": "before 17 May 1770",
+   "event": "Edmond Vaughan of Corner’s Well sells the church-side house and land in Llandough to Mathews of Llandaff. The diary says he \"ruinated a good piece of freehold\" in selling it.",
+   "title": "Edmond Vaughan → Mathews of Llandaff (sale)",
+   "custody": "Mathews of Llandaff (candidate)",
+   "parcels": "A (candidate: house and land by the church)",
+   "gift": null,
+   "kind": "sale",
+   "to": "Mathews of Llandaff",
+   "gift_note": "A sale, not a gift. No record read shows a Vaughan estate passing to Bute for want of heirs; that version is not proved.",
+   "src": [],
+   "ext_sources": [
+    {
+     "label": "Diary of William Thomas, p.236 (South Wales Record Society no. 11, 1995, ISBN 0952596105), photographed pages held"
+    }
+   ],
+   "seen": "diary entry read; conveyance not seen; catalogue record for the diary pages owed",
+   "band": []
+  },
+  {
+   "sort": "1870-02",
+   "date": "Feb 1870",
+   "event": "William Evans Williams of Pwllypant, Caerphilly — bachelor magistrate, wealthy from land and colliery and railway royalties — dies aged 62 leaving everything to the Marquess of Bute instead of his relatives. The 3rd Marquess received and accepted the Pwllypant estate bequest, rented the house out and divided the personal estate among Williams’s relations. Bute Trustees had rented the Pwllypant quarry from Williams in 1866.",
+   "title": "William Evans Williams estate → Marquess of Bute (bequest on death)",
+   "custody": "Bute (house rented out)",
+   "parcels": "Outside Llandough on records read: Pwllypant, Eglwysilan, near Caerphilly. No Llandough parcel is named in the property note read; the full parish list is unread",
+   "gift": "recorded",
+   "kind": "estate-death",
+   "to": "Bute",
+   "gift_note": "Estate left on death, land included. It is not shown to include any Llandough land; the quarry Bute rented from Williams was at Pwllypant, and its stone went to Cardiff.",
+   "src": [],
+   "ext_sources": [
+    {
+     "label": "History Points: former Pwllypant House, Caerphilly",
+     "url": "https://cedwyn.bucklerfamily.estate/wayback/go/?u=https%3A%2F%2Fhistorypoints.org%2Findex.php%3Fpage%3Dformer-pwllypant-house-caerphilly"
+    }
+   ],
+   "seen": "secondary sources read; will and full parish list not seen (NLW D242/17-18, D255, D258/97 are the settling records)",
+   "band": [
+    "bute"
+   ]
+  },
+  {
    "date": "1877",
    "sort": "1877",
    "event": "Bute trustees and Daniel Thomas & Son: an agreement over the house parcel with its buildings and about 10 acres, for quarrying (sale or quarry lease: not checked).",
@@ -62,7 +127,9 @@
     "EV-0280",
     "EV-1816"
    ],
-   "seen": "deed not seen (not checked); lime works record held"
+   "seen": "deed not seen (not checked); lime works record held",
+   "kind": "gift",
+   "to": "Williams family"
   },
   {
    "date": "23 Feb 1905",
@@ -83,7 +150,9 @@
     "EV-0169",
     "EV-0627"
    ],
-   "seen": "register entry held; deed not seen"
+   "seen": "register entry held; deed not seen",
+   "kind": "unchecked",
+   "to": "Cardiff Corporation"
   },
   {
    "date": "Feb 1916",
@@ -126,6 +195,26 @@
    "seen": "catalogue and search-result text read; company records not seen"
   },
   {
+   "sort": "1927-12-14",
+   "date": "14 Dec 1927",
+   "event": "Alfred Thomas, son of Daniel Thomas, dies unmarried. The bulk of his estate — residue reported at £25,000–£30,000, unconditional — goes to Cardiff Corporation for the citizens of Cardiff, and is acted on: a hospital opens in 1929 and Bronwydd is sold on.",
+   "title": "Alfred Thomas estate → Cardiff Corporation (bequest on death)",
+   "custody": "Cardiff Corporation",
+   "parcels": "Estate generally; whether any house-parcel or rent interest was in it is not checked",
+   "gift": "recorded",
+   "kind": "estate-death",
+   "to": "Cardiff Corporation",
+   "gift_note": "Estate left on death. This is Alfred Thomas, not Daniel Thomas (died 1887). If Alfred held any legal house-parcel interest at his death, the residue would prima facie have swept it to Cardiff, subject to any prior Williams obligation; the will schedule is not held, so that is not proved either way.",
+   "src": [
+    "EV-0284"
+   ],
+   "seen": "reported and acted on; will schedule not held",
+   "band": [
+    "cardiff",
+    "dts"
+   ]
+  },
+  {
    "date": "c.1928",
    "sort": "1928",
    "event": "Last rent for the house parcel paid to the Thomas side; quarrying ended (Alfred Thomas, son of Daniel Thomas, died 14 Dec 1927).",
@@ -144,7 +233,9 @@
     "EV-0284",
     "EV-0061"
    ],
-   "seen": "receipt not found (not checked)"
+   "seen": "receipt not found (not checked)",
+   "kind": "gift",
+   "to": "Williams family"
   },
   {
    "date": "17 May – 25 Dec 1938",
@@ -207,7 +298,10 @@
     "EV-0259",
     "EV-0627"
    ],
-   "seen": "public online copy held; deed not seen"
+   "seen": "public online copy held; deed not seen",
+   "kind": "gift",
+   "to": "Cardiff Corporation",
+   "acres": 109
   },
   {
    "date": "2 Feb 1949",
@@ -249,7 +343,7 @@
   {
    "date": "2 Feb – 4 Jul 1955",
    "sort": "1955-02-02",
-   "event": "High Court possession order (Order 14), WGR v Frederick Buckler, for “the whole of the farm”; executed about 4 July 1955: possession taken of all parts except the farmhouse and garden.",
+   "event": "High Court possession order (Order 14), WGR v Frederick Buckler, for “the whole of the farm”; executed about 4 July 1955: possession taken of all parts except the farmhouse and garden. Possession taken is not a gift: no record read shows Western Ground Rents gifting the Parcel A woodland to Cardiff Corporation in 1955. The recorded Western Ground Rents gift to Cardiff is the roughly 109 acres of Leckwith Woods in 1940–42 (see that row), outside Parcels A, B and C on our measurement.",
    "title": "WGR",
    "custody": "WGR in possession of the fields; the family keeps the farmhouse and garden",
    "parcels": "B (the family's working account also names A1 and C); A2 house and garden retained",
@@ -305,7 +399,9 @@
     "EV-0169",
     "EV-0627"
    ],
-   "seen": "register entry held; deed not seen"
+   "seen": "register entry held; deed not seen",
+   "kind": "unchecked",
+   "to": "Cardiff Corporation"
   },
   {
    "date": "5 Mar – 11 Dec 1962",
@@ -349,7 +445,9 @@
     "MR-0015",
     "EV-0080"
    ],
-   "seen": "recited; deed not seen"
+   "seen": "recited; deed not seen",
+   "kind": "unchecked",
+   "to": "BP"
   },
   {
    "date": "16 Jun 1970",
@@ -368,7 +466,9 @@
     "MR-0017",
     "EV-0263"
    ],
-   "seen": "register file not seen (not checked)"
+   "seen": "register file not seen (not checked)",
+   "kind": "unchecked",
+   "to": "Owner not checked"
   },
   {
    "date": "25 Jul 1972",
@@ -429,7 +529,9 @@
     "EV-0052",
     "EV-0169"
    ],
-   "seen": "register entries held; deed not seen"
+   "seen": "register entries held; deed not seen",
+   "kind": "unchecked",
+   "to": "BP"
   },
   {
    "date": "19 – 30 Nov 1982",
@@ -449,7 +551,9 @@
     "EV-0059",
     "EV-0071"
    ],
-   "seen": "register held; conveyance not seen"
+   "seen": "register held; conveyance not seen",
+   "kind": "unchecked",
+   "to": "BP"
   },
   {
    "date": "23 Feb – 26 Mar 1983",
@@ -526,7 +630,9 @@
     "EV-0135",
     "EV-0133"
    ],
-   "seen": "drawings held"
+   "seen": "drawings held",
+   "kind": "unchecked",
+   "to": "Llandough Community Council"
   },
   {
    "date": "1994 – 1996",
@@ -553,12 +659,14 @@
    "parcels": "A1 (north woods)",
    "band": [],
    "gift": "unchecked",
-   "gift_note": "The register summary reads “Last sold for: No price recorded”. Forest of Cardiff's accounts to 31 Mar 1995 list no land among fixed assets and note no land purchase. Neither shows how it was acquired; the transfer itself has not been seen.",
+   "gift_note": "The register summary reads “Last sold for: No price recorded”. Forest of Cardiff's accounts to 31 Mar 1995 list no land among fixed assets and note no land purchase. Neither shows how it was acquired; the transfer itself has not been seen. A story that a Llandough couple were gifted this woodland in the 1990s is a lead only: no name, date or transfer is held, and Forest of Cardiff’s own letter says it bought the woodland from Ideal Homes. The charity holds the woodland now, less the part sold in 2005.",
    "src": [
     "EV-0169",
     "EV-0136"
    ],
-   "seen": "register held; transfer not seen"
+   "seen": "register held; transfer not seen",
+   "kind": "unchecked",
+   "to": "Forest of Cardiff (charity)"
   },
   {
    "date": "2 Dec 2005 – 2006",
@@ -585,11 +693,13 @@
    "parcels": "C (the green)",
    "band": [],
    "gift": "unchecked",
-   "gift_note": "How and when the council came to hold the green, and for what: not checked.",
+   "gift_note": "How and when the council came to hold the green, and for what: not checked. Whether VG41 was gifted or sold to the council, and by whom, is not checked; registration in 1970 alone does not vest a green in a council.",
    "src": [
     "EV-0711"
    ],
-   "seen": "public online copy held"
+   "seen": "public online copy held",
+   "kind": "unchecked",
+   "to": "Llandough Community Council"
   }
  ],
  "not_checked": [
@@ -608,9 +718,13 @@
   "The s.25 licence expiry date in our notes (21 Apr 1994): link its catalogue record before it becomes a dated row here.",
   "Parcel A is measured at about 7.2–7.3 acres in our records against Mary Williams’s about 10 acres: a shortfall of about 2.68–2.81 acres, or A and B together making 10 only if they overlap by about 2.55 acres. Title to any shortfall is not proved.",
   "Cefn Estates, April 1981: a BP sale of about 4,600 Cardiff house freeholds is recorded in our notes, with Great House inclusion assessed as very low (under 5%). It is not a transfer row here without a record naming this land.",
-  "VG41 entry, map and ownership section: not held (see the 1970 row)."
+  "VG41 entry, map and ownership section: not held (see the 1970 row).",
+  "William Evans Williams of Caerphilly: full parish list of his real estate (NLW D242/17-18, D255 rentals, D258/97) — does it name any Llandough land?",
+  "Alfred Thomas will schedule and Cardiff Corporation acceptance schedule: was any house-parcel or rent interest in the residue?",
+  "The Llandough couple said to have been gifted the woodland in the 1990s: name, date and transfer, or the story is withdrawn.",
+  "VG41: the instrument, if any, by which the green passed to Llandough Community Council — gift, sale or vesting — and from whom."
  ],
- "interpretation": "Reviewed 27 Dec 2026 against our current notes; this review added no new recorded gift and corrected wording where the notes had moved on. On the records read so far, one transfer is recorded as a gift: Western Ground Rents' gift of about 109 acres of Leckwith Woods to Cardiff council (1940–42), land our boundary measurement places in Leckwith parish, outside Parcels A, B and C. Two steps for the house parcel carry no price as the family's c.1974 statement gives them: the 1877 reversion term and its effect around 1928. 9 grants, transfers or holdings touching the parcels have a price we have not seen. Among them: the 1961 rights granted to Cardiff City Corporation over the north woods; the 1994 transfer of those woods to the Forest of Cardiff, where the register reads “No price recorded” and that year's accounts list no land; and the green, which the 1992 approved plan puts in the community council's care and which the community council now lists among its assets. The 1990 permission enlarged and protected the green by a planning condition; the planning record shows no transfer. The deed named in each row is the record that would settle it.",
+ "interpretation": "Reviewed 29 Dec 2026. On the records read so far, 4 transfers are recorded as gifts or estates left on death. 2 are gifts — the Herbert gift of the church-side house and land to a Vaughan forefather (c.1570 or earlier, Great House candidate not proved) and Western Ground Rents’ gift of about 109 acres of Leckwith Woods to Cardiff council (1940–42, outside Parcels A, B and C on our boundary measurement). 2 estates were left on death to bodies in this story: William Evans Williams of Caerphilly’s Pwllypant estate to the Marquess of Bute (1870, no Llandough parcel named in the note read) and Alfred Thomas’s residue to Cardiff Corporation (1927, will schedule not held). Two steps for the house parcel carry no price as the family’s c.1974 statement gives them: the 1877 reversion term and its effect around 1928. 9 grants, transfers or holdings touching the parcels have a price we have not seen, among them the 1994 woodland transfer to the Forest of Cardiff charity and the green the community council now lists among its assets. No record read shows a Vaughan estate passing to Bute for want of heirs, Western Ground Rents gifting the Parcel A woodland in 1955, a couple being gifted that woodland in the 1990s, or VG41 being gifted or sold to the council; each is a lead on the not-checked list, not a finding. The deed named in each row is the record that would settle it.",
  "changelog": [
   {
    "version": "0.0.1",
@@ -623,10 +737,16 @@
    "date": "2026-12-27",
    "editor": "Cedwyn editors",
    "change": "Prepared, not live until the rendered page is verified: reviewed-as-of date; stale slot count removed (registry unresolved); 1877 and c.1928 wording corrected to what records prove; 1939 Parcel B acreage and 1974 part-heard note added; search with a live result count; catalogue-slice manifest listing every linked record ID; client-side cache; root redirect and standalone fallback prepared for GitHub Pages (not yet enabled, 404 checked 27 Dec 2026); flywheel check tool added."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-29",
+   "editor": "Cedwyn editors",
+   "change": "Dashboard of land gifted: counted tiles and bars by kind and recipient, each opening a modal of its rows; info icon. Chronology extended to c.1570: Herbert gift to Vaughan, Vaughan sale to Mathews, Williams of Caerphilly estate to Bute (1870), Alfred Thomas estate to Cardiff Corporation (1927). 1955, 1994 woodland and VG41 rows now state plainly what is lead and what is record."
   }
  ],
  "sources_note": "Every row links its records at https://bucklerfamily.estate/catalogue/?id=<ID>.",
- "reviewed_as_of": "2026-12-27",
+ "reviewed_as_of": "2026-12-29",
  "registry_note": "Registry count unresolved in our records (59 vs 71, and this page has been numbered both 66 and 67); no slot count is shown until the registry is reconciled.",
  "catalogue_slice": {
   "central_database": "https://bucklerfamily.estate/catalogue/",

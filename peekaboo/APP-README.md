@@ -12,7 +12,7 @@ apex router; no route of its own).
 
 ## Its own database
 `data/peekaboo.json` holds only the fields this page shows. It is pulled from the central evidence catalogue
-(`data/core/records/*.json` on `unclehowell/cedwyn` main) by `tools/peekaboo_sync.py`:
+(`data/core/records/*.json` on `unclehowell/bucklerfamily-estate`, refs main + core/peekaboo-records overlay) by `tools/peekaboo_sync.py`:
 - every record whose `scope.tags` carries `peekaboo` is picked up automatically;
 - records listed in `tools/picks.json` are added by hand, with the short "said / found / why" lines;
 - missing or non-public records are left out and listed under `skipped`.
@@ -34,7 +34,12 @@ After PR #141 is merged, run it against `main` alone and commit `data/peekaboo.j
 - Header ‹ › step to the previous and next webapp in the one shared list.
 - Agent guest book in the footer: injected by the site build (collapsed by default, rows from this branch's commit history).
 - Version v0.1.0, changelog table in the ⓘ modal and `CHANGELOG.md`, release tag `peekaboo-v0.1.0`.
-- WebMCP tools `peekaboo_list` and `peekaboo_notice` (read-only).
+- WebMCP tools `peekaboo_list`, `peekaboo_record`, `peekaboo_notice`, `peekaboo_status` (read-only), manifest `.well-known/mcp.json`, instructions `agent-instructions.md`.
+- Dashboard-first landing (v0.4.0): gauges/bars/rows counted from the slice at load, modal detail, full text collapsed below.
+- Drop guard: the sync refuses to write if a shown record would disappear (two records live only on the overlay branch).
+- `data/slice-manifest.json` fingerprints every claimed record; client cache stale-while-revalidate.
+- Flywheel: 6-hourly sync + weekly health check raising one issue; see `FLYWHEEL.md`. Guide: `docs/peekaboo-guide-v0.1.0.md` (+ PDF; Docs/Library copy queued for cedwyn-docs).
+- Mirror: https://unclehowell.github.io/cedwyn-peekaboo/ (gh-pages branch, same tree, pushed every release).
 
 ## Evidence
 `evidence/` keeps the dated copies read on 3 Nov 2026 01:34 UTC for the Newman entry: the Internet Archive item metadata JSON

@@ -1,4 +1,5 @@
-/* Peekaboo v0.3.1 (4 Dec 2026) - Cedwyn editors.
+/* Peekaboo v0.4.0 (29 Dec 2026): dashboard-first landing, slice cached on the device
+   (stale-while-revalidate), WebMCP tools peekaboo_list/record/notice/status. Was v0.3.1 (4 Dec 2026) - Cedwyn editors.
    The page is server-rendered from data/peekaboo.json by tools/peekaboo_sync.py. This script adds the changelog modal and WebMCP tools for agents, and (v0.3.0) builds the
    "At a glance" strip (folded under the introduction) from data/peekaboo.json and data/notices.json with the shared kit in
    dashboard.js: KPI tiles, a gauge, a donut, bars, a timeline and record/notice lists, each with an (i) that opens the detail.
@@ -29,8 +30,15 @@ if(nav&&cards.length){nav.hidden=false;
 var dlg=d.getElementById("pk-changelog");
 d.addEventListener("click",function(ev){var o=ev.target.closest("[data-pk-info]");if(o&&dlg&&dlg.showModal){ev.preventDefault();dlg.showModal();}
  if(ev.target.closest("[data-pk-close]")&&dlg)dlg.close();if(ev.target===dlg)dlg.close();});
-var db=null;function load(){if(db)return Promise.resolve(db);return fetch("data/peekaboo.json",{cache:"no-cache"}).then(function(r){return r.json();}).then(function(j){db=j;return j;});}
-var nts=null;function loadN(){if(nts)return Promise.resolve(nts);return fetch("data/notices.json",{cache:"no-cache"}).then(function(r){return r.json();}).then(function(j){nts=j;return j;});}
+var mem={};
+function cached(u){if(mem[u])return Promise.resolve(mem[u]);
+ var hit=null;try{hit=JSON.parse(localStorage.getItem("pk-cache:"+u)||"null");}catch(e){}
+ var fresh=fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json();})
+  .then(function(j){mem[u]=j;try{localStorage.setItem("pk-cache:"+u,JSON.stringify(j));}catch(e){}return j;});
+ if(hit){mem[u]=hit;fresh.catch(function(){});return Promise.resolve(hit);}
+ return fresh;}
+function load(){return cached("data/peekaboo.json");}
+function loadN(){return cached("data/notices.json");}
 var mc=(navigator&&navigator.modelContext)||d.modelContext;
 if(mc&&typeof mc.registerTool==="function"){try{
  mc.registerTool({name:"peekaboo_list",description:"List the records Peekaboo shows: records found despite an incorrect label, catalogue description or a 'not held' reply. Optional filter found_by: 'us' or 'holder'.",
@@ -39,6 +47,12 @@ if(mc&&typeof mc.registerTool==="function"){try{
  mc.registerTool({name:"peekaboo_notice",description:"Return one draft correction notice by id (N1, N2, ...), or all when no id is given. Drafts only; nothing is sent.",
   inputSchema:{type:"object",properties:{id:{type:"string"}}},
   execute:function(a){return loadN().then(function(j){var n=j.notices.filter(function(x){return !a||!a.id||x.id===a.id;});return {content:[{type:"text",text:JSON.stringify(n)}]};});}});
+ mc.registerTool({name:"peekaboo_record",description:"Return one Peekaboo record by catalogue id: what the label said, what was there, why it matters, holder, reference, evidence ids.",
+  inputSchema:{type:"object",properties:{id:{type:"string"}},required:["id"]},
+  execute:function(a){return load().then(function(j){var e=j.entries.filter(function(x){return x.id===a.id;});return {content:[{type:"text",text:JSON.stringify(e[0]||{error:"no such record",id:a.id,known:j.entries.map(function(x){return x.id;})})}]};});}});
+ mc.registerTool({name:"peekaboo_status",description:"Peekaboo counts, when the slice was synced from the central catalogue, and any skipped records. Check this before quoting the page.",
+  inputSchema:{type:"object",properties:{}},
+  execute:function(){return load().then(function(j){return {content:[{type:"text",text:JSON.stringify({counts:j.counts,synced_at:j.synced_at,sources:j.sources,skipped:j.skipped,notices_held:"drafts only, none sent"})}]};});}});
 }catch(e){}}
 })();
 
@@ -46,7 +60,10 @@ if(mc&&typeof mc.registerTool==="function"){try{
 var d=document,D=window.CwDash,root=d.getElementById("pk-dash"),box=d.getElementById("pk-glance");
 function off(){if(box)box.hidden=true;}
 if(!D||!root||!window.fetch||!window.Promise){off();return;}
-function j(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json();});}
+function j(u){var hit=null;try{hit=JSON.parse(localStorage.getItem("pk-cache:"+u)||"null");}catch(e){}
+ var fresh=fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json();})
+  .then(function(x){try{localStorage.setItem("pk-cache:"+u,JSON.stringify(x));}catch(e){}return x;});
+ if(hit){fresh.catch(function(){});return Promise.resolve(hit);}return fresh;}
 var el=D.el,CAT={"Not held, then found":"Not held","Outside scope, then found":"Outside scope","Catalogue description does not match the item":"Wrong description","Catalogue corrected by the holder":"Corrected"};
 function short(hd){hd=String(hd||"").split(" (")[0];if(hd.indexOf(" – ")>0)hd=hd.split(" – ").pop();if(hd.indexOf(" / ")>0)hd=hd.split(" / ").pop();return hd;}
 function cat(c){return CAT[c]||c;}
