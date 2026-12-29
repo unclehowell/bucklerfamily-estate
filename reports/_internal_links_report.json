@@ -1,17 +1,17 @@
 {
   "audit": "Cedwyn internal HTML/CSS links and fragments",
-  "pages_scanned": 14805,
+  "pages_scanned": 14806,
   "references_checked": {
-    "resource": 368289,
-    "nav": 742780
+    "resource": 368293,
+    "nav": 742694
   },
-  "database_backed_paths": 8476,
+  "database_backed_paths": 8500,
   "unique_missing_destinations": 15344,
-  "missing_references": 87982,
-  "missing_navigation_references": 61278,
-  "missing_resource_references": 26704,
+  "missing_references": 87941,
+  "missing_navigation_references": 61236,
+  "missing_resource_references": 26705,
   "unique_broken_fragments": 2537,
-  "broken_fragment_references": 20326,
+  "broken_fragment_references": 20302,
   "form_or_endpoint_actions_not_checked": {
     "form[action]": 6770
   },
@@ -19,7 +19,7 @@
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14769,
+      "references": 14770,
       "examples": [
         {
           "from": "/",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14765,
+      "references": 14766,
       "examples": [
         {
           "from": "/",
@@ -73,7 +73,7 @@
     {
       "kind": "resource",
       "path": "/blog/rss.xml",
-      "references": 12026,
+      "references": 12027,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -100,7 +100,7 @@
     {
       "kind": "resource",
       "path": "/blog/atom.xml",
-      "references": 12026,
+      "references": 12027,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -127,7 +127,7 @@
     {
       "kind": "nav",
       "path": "/subscribe/",
-      "references": 11318,
+      "references": 11319,
       "examples": [
         {
           "from": "/",
@@ -262,25 +262,25 @@
     {
       "kind": "nav",
       "path": "/dartboard/catalogue/",
-      "references": 219,
+      "references": 179,
       "examples": [
         {
-          "from": "/csscpsg/",
+          "from": "/nomenclature/",
+          "attribute": "a[href]",
+          "url": "/dartboard/catalogue/?id=EV-0037"
+        },
+        {
+          "from": "/nomenclature/",
           "attribute": "a[href]",
           "url": "/dartboard/catalogue/"
         },
         {
-          "from": "/csscpsg/",
+          "from": "/terrain/",
           "attribute": "a[href]",
-          "url": "/dartboard/catalogue/?id=EV-0006"
+          "url": "/dartboard/catalogue/"
         },
         {
-          "from": "/csscpsg/",
-          "attribute": "a[href]",
-          "url": "/dartboard/catalogue/?id=EV-0008"
-        },
-        {
-          "from": "/csscpsg/",
+          "from": "/authorities/",
           "attribute": "a[href]",
           "url": "/dartboard/catalogue/"
         }
@@ -802,7 +802,7 @@
     {
       "kind": "nav",
       "path": "/research/>*.html",
-      "references": 36,
+      "references": 35,
       "examples": [
         {
           "from": "/research/evidence/ev-0050-1974-bp-licence-letters/",
@@ -3150,60 +3150,6 @@
     },
     {
       "kind": "nav",
-      "path": "/dartboard/preservation/",
-      "references": 6,
-      "examples": [
-        {
-          "from": "/csscpsg/",
-          "attribute": "a[href]",
-          "url": "/dartboard/preservation/"
-        },
-        {
-          "from": "/csscpsg/",
-          "attribute": "a[href]",
-          "url": "/dartboard/preservation/"
-        },
-        {
-          "from": "/csscpsg/",
-          "attribute": "a[href]",
-          "url": "/dartboard/preservation/"
-        },
-        {
-          "from": "/preservation/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/preservation/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/wales-3d/",
-      "references": 6,
-      "examples": [
-        {
-          "from": "/csscpsg/",
-          "attribute": "a[href]",
-          "url": "/dartboard/wales-3d/"
-        },
-        {
-          "from": "/terrain/",
-          "attribute": "a[href]",
-          "url": "/dartboard/wales-3d/"
-        },
-        {
-          "from": "/maps/",
-          "attribute": "a[href]",
-          "url": "/dartboard/wales-3d/"
-        },
-        {
-          "from": "/projects/estate-office/",
-          "attribute": "a[href]",
-          "url": "/dartboard/wales-3d/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
       "path": "/peekaboo/watchtower/",
       "references": 6,
       "examples": [
@@ -3393,28 +3339,28 @@
     },
     {
       "kind": "nav",
-      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
+      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
       "references": 6,
       "examples": [
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         }
       ]
     },
@@ -3604,6 +3550,33 @@
           "from": "/kissed-frogs/kf-15-fluoride-government-overreach-lead-per-a-family/",
           "attribute": "a[href]",
           "url": "/kissed-frogs/values/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/wales-3d/",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/terrain/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/maps/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/projects/estate-office/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/maps/video/",
+          "attribute": "meta[refresh]",
+          "url": "/dartboard/wales-3d/"
         }
       ]
     },
@@ -4065,13 +4038,40 @@
           "url": "/research/scrutiny-and-accountability/government-public-authority-involvement/persimmon-forensic-institutional-review/"
         }
       ]
+    },
+    {
+      "kind": "nav",
+      "path": "/wiki/>*",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/wiki/evidence/justice-courts-correspondence/",
+          "attribute": "a[href]",
+          "url": "/wiki/>*"
+        },
+        {
+          "from": "/wiki/evidence/mps-parliament-correspondence/",
+          "attribute": "a[href]",
+          "url": "/wiki/>*"
+        },
+        {
+          "from": "/wiki/evidence/museum-wales-heneb-correspondence/",
+          "attribute": "a[href]",
+          "url": "/wiki/>*"
+        },
+        {
+          "from": "/wiki/evidence/bp-correspondence/",
+          "attribute": "a[href]",
+          "url": "/wiki/>*"
+        }
+      ]
     }
   ],
   "top_broken_fragments": [
     {
       "path": "/projects/",
       "fragment": "cedwyn-snowball",
-      "references": 14769,
+      "references": 14770,
       "examples": [
         {
           "from": "/",
@@ -4236,44 +4236,6 @@
         {
           "from": "/docs/ghf_wiki/co_mpsparliamentcorrespondence/latest/html/en/1-record.html",
           "url": "#m86"
-        }
-      ]
-    },
-    {
-      "path": "/wayback/artifacts/",
-      "fragment": "EV-0045",
-      "references": 10,
-      "examples": [
-        {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0045"
-        },
-        {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0045"
-        },
-        {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0045"
-        }
-      ]
-    },
-    {
-      "path": "/wayback/artifacts/",
-      "fragment": "EV-0216",
-      "references": 9,
-      "examples": [
-        {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0216"
-        },
-        {
-          "from": "/docs/ghf_evidence/ev_0216/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0216"
-        },
-        {
-          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0216"
         }
       ]
     },
@@ -4450,20 +4412,20 @@
     },
     {
       "path": "/wayback/artifacts/",
-      "fragment": "EV-0124",
+      "fragment": "EV-0216",
       "references": 8,
       "examples": [
         {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0124"
+          "from": "/docs/ghf_evidence/ev_0216/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0216"
         },
         {
-          "from": "/docs/ghf_evidence/ev_0114/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0124"
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0216"
         },
         {
-          "from": "/docs/ghf_evidence/ev_0124/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0124"
+          "from": "/wiki/evidence/ev-0216-1965-contract-condition-f-conveyance-25-december-1938/",
+          "url": "/wayback/artifacts/#EV-0216"
         }
       ]
     },
@@ -4526,58 +4488,39 @@
     },
     {
       "path": "/wayback/artifacts/",
-      "fragment": "EV-0042",
+      "fragment": "EV-0124",
       "references": 7,
       "examples": [
         {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0042"
+          "from": "/docs/ghf_evidence/ev_0114/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0124"
         },
         {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0042"
+          "from": "/docs/ghf_evidence/ev_0124/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0124"
         },
         {
-          "from": "/docs/ghf_evidence/ev_0042/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0042"
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0124"
         }
       ]
     },
     {
       "path": "/wayback/artifacts/",
-      "fragment": "EV-0147",
+      "fragment": "EV-0045",
       "references": 7,
       "examples": [
         {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0147"
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0045"
         },
         {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0147"
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0045"
         },
         {
-          "from": "/docs/ghf_evidence/ev_0147/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0147"
-        }
-      ]
-    },
-    {
-      "path": "/wayback/artifacts/",
-      "fragment": "EV-0094",
-      "references": 7,
-      "examples": [
-        {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0094"
-        },
-        {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0094"
-        },
-        {
-          "from": "/docs/ghf_evidence/ev_0094/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0094"
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0045"
         }
       ]
     },
@@ -5476,58 +5419,20 @@
     },
     {
       "path": "/wayback/artifacts/",
-      "fragment": "EV-0148",
+      "fragment": "EV-0147",
       "references": 5,
       "examples": [
         {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0148"
-        },
-        {
-          "from": "/docs/ghf_evidence/ev_0148/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0148"
+          "from": "/docs/ghf_evidence/ev_0147/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0147"
         },
         {
           "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0148"
-        }
-      ]
-    },
-    {
-      "path": "/wayback/artifacts/",
-      "fragment": "EV-0153",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0153"
-        },
-        {
-          "from": "/docs/ghf_evidence/ev_0153/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0153"
+          "url": "/wayback/artifacts/#EV-0147"
         },
         {
           "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0153"
-        }
-      ]
-    },
-    {
-      "path": "/wayback/artifacts/",
-      "fragment": "EV-0159",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0159"
-        },
-        {
-          "from": "/docs/ghf_evidence/ev_0159/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0159"
-        },
-        {
-          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0159"
+          "url": "/wayback/artifacts/#EV-0147"
         }
       ]
     },
@@ -5547,6 +5452,44 @@
         {
           "from": "/wiki/evidence/ev-0294-welsh-womens-peace-petition-1923-llandough-nlw-petition-1-92/",
           "url": "/wayback/artifacts/#WB-0039"
+        }
+      ]
+    },
+    {
+      "path": "/wayback/artifacts/",
+      "fragment": "EV-0042",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/docs/ghf_evidence/ev_0042/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0042"
+        },
+        {
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0042"
+        },
+        {
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0042"
+        }
+      ]
+    },
+    {
+      "path": "/wayback/artifacts/",
+      "fragment": "EV-0094",
+      "references": 5,
+      "examples": [
+        {
+          "from": "/docs/ghf_evidence/ev_0094/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0094"
+        },
+        {
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0094"
+        },
+        {
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0094"
         }
       ]
     },
@@ -5855,25 +5798,6 @@
       ]
     },
     {
-      "path": "/wayback/artifacts/",
-      "fragment": "EV-0249",
-      "references": 4,
-      "examples": [
-        {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0249"
-        },
-        {
-          "from": "/csscpsg/",
-          "url": "/wayback/artifacts/#EV-0249"
-        },
-        {
-          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
-          "url": "/wayback/artifacts/#EV-0249"
-        }
-      ]
-    },
-    {
       "path": "/wiki/mary-williams-statement/",
       "fragment": ":~:text=1928%3A%20The%20last%20rent%20to%20Alfred%20Thomas",
       "references": 4,
@@ -5889,6 +5813,63 @@
         {
           "from": "/wiki/1939-revised-tenancy/",
           "url": "/wiki/mary-williams-statement/#:~:text=1928%3A%20The%20last%20rent%20to%20Alfred%20Thomas"
+        }
+      ]
+    },
+    {
+      "path": "/wayback/artifacts/",
+      "fragment": "EV-0148",
+      "references": 4,
+      "examples": [
+        {
+          "from": "/docs/ghf_evidence/ev_0148/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0148"
+        },
+        {
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0148"
+        },
+        {
+          "from": "/wiki/evidence/ev-0148-hmlr-foi-f260213-response/",
+          "url": "/wayback/artifacts/#EV-0148"
+        }
+      ]
+    },
+    {
+      "path": "/wayback/artifacts/",
+      "fragment": "EV-0159",
+      "references": 4,
+      "examples": [
+        {
+          "from": "/docs/ghf_evidence/ev_0159/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0159"
+        },
+        {
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0159"
+        },
+        {
+          "from": "/wiki/evidence/ev-0159-south-wales-police-foi-719-26/",
+          "url": "/wayback/artifacts/#EV-0159"
+        }
+      ]
+    },
+    {
+      "path": "/wayback/artifacts/",
+      "fragment": "EV-0153",
+      "references": 4,
+      "examples": [
+        {
+          "from": "/docs/ghf_evidence/ev_0153/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0153"
+        },
+        {
+          "from": "/docs/ghf_research/tl_centralchronology/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0153"
+        },
+        {
+          "from": "/wiki/evidence/ev-0153-hmlr-stage-two-complaint-decision/",
+          "url": "/wayback/artifacts/#EV-0153"
         }
       ]
     },
@@ -6915,6 +6896,25 @@
         {
           "from": "/research/evidence/ev-0158-hmlr-n610cgv-letter-wa231076/",
           "url": "/wayback/artifacts/#EV-0158"
+        }
+      ]
+    },
+    {
+      "path": "/wayback/artifacts/",
+      "fragment": "EV-0108",
+      "references": 3,
+      "examples": [
+        {
+          "from": "/docs/ghf_evidence/ev_0108/latest/html/en/1-record.html",
+          "url": "/wayback/artifacts/#EV-0108"
+        },
+        {
+          "from": "/wiki/evidence/ev-0108-south-wales-echo-bp-demolition-anger/",
+          "url": "/wayback/artifacts/#EV-0108"
+        },
+        {
+          "from": "/research/evidence/ev-0108-south-wales-echo-bp-demolition-anger/",
+          "url": "/wayback/artifacts/#EV-0108"
         }
       ]
     }
