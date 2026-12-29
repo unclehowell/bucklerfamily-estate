@@ -632,7 +632,7 @@ function render(){
   var dt=document.createElement("span");dt.className="date";dt.textContent=date(r.date);b.append(dt);
   var org=document.createElement("span");org.className="org";org.textContent=r.institution||"Institution not recorded";b.append(org);
   var id=document.createElement("span");id.className="ev";id.textContent=r.id;b.append(id);
-  b.title=date(r.date)+" · "+(r.institution||"Institution not recorded")+" · "+r.id;
+  b.title=date(r.date)+" · "+(r.institution||"Institution not recorded")+" · "+(r.subject||"")+" · "+r.id;
   b.addEventListener("click",function(){openRecord(r)});results.append(b);
  });
  renderPages(total);
@@ -660,7 +660,7 @@ function fetchPart(part){
 function addLink(parent,label,url){var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent=label;parent.append(a)}
 async function openRecord(r){
  var token=++openToken,a=assessments[r.id];
- mTitle.textContent="Received email · "+(r.institution||"Institution not recorded");
+ mTitle.textContent=r.subject||"Received email";
  mMeta.textContent=date(r.date)+" · "+(r.institution||"Institution not recorded")+" · "+r.id;
  mAssessment.className="assessment "+(a?a.status:"");
  mAssessment.replaceChildren();var h=document.createElement("h3");h.textContent=a?a.status+" assessment":"Not yet reviewed";mAssessment.append(h);
