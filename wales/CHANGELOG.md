@@ -1,3 +1,66 @@
+## 0.67.0 — 29 December 2026
+
+- Maps as originally (owner 29 Dec 12:09): no tint, no white-to-
+  translucent wireframe treatment; original photograph colours and
+  white paper intact, only layer opacity applies.
+- Selecting a map year (or opening its opacity) never resets the
+  view/camera.
+- Anchor skewers visible through the whole stack: farmhouse, barn
+  buildings west of the farmhouse, church, and the Ely river bend.
+- Interactive opacity graduated by default: top map most transparent
+  (0.15) to bottom least transparent (0.95), so looking down the
+  stack appears to align. Default layer spacing 36 (exploded
+  sandwich from the side); spacing slider unchanged.
+- Kept: 256 count, dedupe guard, flags, 1667 wording, subtitles,
+  landmark terrain, no white sheet.
+
+## 0.66.0 — 29 December 2026
+
+- One true stop count: 256 everywhere. Three non-event stops
+  (1905 Cardiff Corporation note, 1990 probate-date disagreement,
+  2011 Mountjoy Cwmbargoed disclaimer) were slipping past the
+  fine-comb drop filter because it matched summaries, not titles;
+  dropped by id. Exact-duplicate guard added (same date + same line
+  renders once). Elias May 4 Sep 1877 appears once.
+- Farmhouse skewer always visible in playback and Interactive
+  (was hidden until a preset was chosen): thicker bright-red pole
+  through the farmhouse on every map plus a ground ring at its foot.
+- Boundary flags visible on the ground: larger flat numbered faces
+  (38 m wide, still flat at 6.6 m, under the farmhouse top) and
+  thicker poles.
+
+## 0.66.0 — 29 December 2026
+
+- Fine-comb (owner 29 Dec 11:18): tour states what exists and what is
+  said, attributed plainly. Removed 13 non-event stops (7 GAP stops:
+  1667/1877/1910/1916/1928/c.1951/1971; 1873 Owners of Land; July 1877
+  Adamsdown lease; 1905 research note; 1979-81 no-record; 1990 death-date
+  disagreement; 2011 Cwmbargoed disclaimer). 269 -> 256 stops. Undermining
+  riders stripped from remaining stops; later accounts record, family
+  account says. Scrutiny on dispossession, not Williams occupancy.
+- Interactive normal again: aerial terrain with landmarks like playback,
+  normal map stack (0.85 default, per-year opacity still works), white
+  sheet removed (14 km base from 0.64.0), sky normal.
+- Layer spacing slider on the Interactive surface, live.
+- Alignment: skewer through farmhouse every map; barn east of farmhouse
+  (28 m E, 4 m S) second anchor where drawn (1824, 1900, 1937, 1939,
+  red-outline), least-squares house+barn+church. Barn not separately
+  drawn on 1841/1890/1989/2022: church/Ely/junction secondary, not guessed.
+
+## 0.64.0 — 29 December 2026
+
+- Interactive white-sheet fix: the sheet was sky showing past the old
+  4.6 km green-base edge once the aerial ground faded to alpha 0 in
+  top-down Interactive framing, with the tour override also able to
+  hold the near-white pre-1824 LiDAR layer at opacity 1 across the
+  mode toggle. Green base enlarged to 14 km, sky hidden and clear
+  colour green in Interactive (restored in playback), narrated-layer
+  override is playback-only, Interactive entry (including toggled
+  before the sandwich loads) resets every map to opacity 0, green
+  base opacity 1, small flags on the base; duplicate injected 80 m
+  boundary-flag group hidden. Dual-db flag-off module untouched
+  (no rendering; not the cause).
+
 ## 0.63.0 — 29 December 2026
 
 - Dual central database federation (owner 29 Dec 09:42), flag OFF by

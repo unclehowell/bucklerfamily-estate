@@ -1,25 +1,25 @@
 {
   "audit": "Cedwyn internal HTML/CSS links and fragments",
-  "pages_scanned": 14806,
+  "pages_scanned": 14807,
   "references_checked": {
-    "resource": 368289,
-    "nav": 742688
+    "resource": 368302,
+    "nav": 742786
   },
   "database_backed_paths": 8500,
-  "unique_missing_destinations": 15346,
-  "missing_references": 87945,
-  "missing_navigation_references": 61240,
-  "missing_resource_references": 26705,
+  "unique_missing_destinations": 15348,
+  "missing_references": 87979,
+  "missing_navigation_references": 61272,
+  "missing_resource_references": 26707,
   "unique_broken_fragments": 2537,
-  "broken_fragment_references": 20302,
+  "broken_fragment_references": 20303,
   "form_or_endpoint_actions_not_checked": {
-    "form[action]": 6770
+    "form[action]": 6773
   },
   "top_missing_destinations": [
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14771,
+      "references": 14772,
       "examples": [
         {
           "from": "/",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14767,
+      "references": 14768,
       "examples": [
         {
           "from": "/",
@@ -73,7 +73,7 @@
     {
       "kind": "resource",
       "path": "/blog/rss.xml",
-      "references": 12027,
+      "references": 12028,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -100,7 +100,7 @@
     {
       "kind": "resource",
       "path": "/blog/atom.xml",
-      "references": 12027,
+      "references": 12028,
       "examples": [
         {
           "from": "/csscpsg/",
@@ -127,7 +127,7 @@
     {
       "kind": "nav",
       "path": "/subscribe/",
-      "references": 11319,
+      "references": 11320,
       "examples": [
         {
           "from": "/",
@@ -235,7 +235,7 @@
     {
       "kind": "nav",
       "path": "/catalogue/",
-      "references": 261,
+      "references": 264,
       "examples": [
         {
           "from": "/404.html",
@@ -262,7 +262,7 @@
     {
       "kind": "nav",
       "path": "/dartboard/catalogue/",
-      "references": 179,
+      "references": 188,
       "examples": [
         {
           "from": "/nomenclature/",
@@ -2070,6 +2070,60 @@
     },
     {
       "kind": "nav",
+      "path": "/dartboard/that-old-chestnut/",
+      "references": 14,
+      "examples": [
+        {
+          "from": "/erp/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/erp/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/peekaboo/",
+      "references": 13,
+      "examples": [
+        {
+          "from": "/peekaboo/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
       "path": "/forensic/wiki/evidence-library/press-archive-transcripts/",
       "references": 13,
       "examples": [
@@ -2281,60 +2335,6 @@
           "from": "/shop/404.html",
           "attribute": "a[href]",
           "url": "/dartboard/ebooks/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/that-old-chestnut/",
-      "references": 11,
-      "examples": [
-        {
-          "from": "/erp/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/erp/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/peekaboo/",
-      "references": 10,
-      "examples": [
-        {
-          "from": "/peekaboo/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/peekaboo/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
-          "attribute": "a[href]",
-          "url": "/dartboard/peekaboo/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
-          "attribute": "a[href]",
-          "url": "/dartboard/peekaboo/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-27-the-plan-that-may-not-be-a-plan/",
-          "attribute": "a[href]",
-          "url": "/dartboard/peekaboo/"
         }
       ]
     },
@@ -2686,6 +2686,33 @@
           "from": "/patagonia/",
           "attribute": "style-block[url()]",
           "url": "/dartboard/fonts/barlow-latin-300-normal.woff2"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/wales-3d/",
+      "references": 8,
+      "examples": [
+        {
+          "from": "/terrain/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/maps/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/projects/estate-office/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/maps/video/",
+          "attribute": "meta[refresh]",
+          "url": "/dartboard/wales-3d/"
         }
       ]
     },
@@ -3339,28 +3366,28 @@
     },
     {
       "kind": "nav",
-      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
+      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
       "references": 6,
       "examples": [
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         }
       ]
     },
@@ -3555,28 +3582,28 @@
     },
     {
       "kind": "nav",
-      "path": "/dartboard/wales-3d/",
-      "references": 5,
+      "path": "/dartboard/api/catalogue",
+      "references": 6,
       "examples": [
         {
-          "from": "/terrain/",
+          "from": "/blog/p/podcast-2026-12-28-the-empty-blanket-box/",
           "attribute": "a[href]",
-          "url": "/dartboard/wales-3d/"
+          "url": "/dartboard/api/catalogue"
         },
         {
-          "from": "/maps/",
+          "from": "/blog/p/podcast-2026-12-28-the-empty-blanket-box/",
           "attribute": "a[href]",
-          "url": "/dartboard/wales-3d/"
+          "url": "/dartboard/api/catalogue"
         },
         {
-          "from": "/projects/estate-office/",
+          "from": "/blog/p/podcast-2026-12-28-the-empty-blanket-box/",
           "attribute": "a[href]",
-          "url": "/dartboard/wales-3d/"
+          "url": "/dartboard/api/catalogue"
         },
         {
-          "from": "/maps/video/",
-          "attribute": "meta[refresh]",
-          "url": "/dartboard/wales-3d/"
+          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
+          "attribute": "a[href]",
+          "url": "/dartboard/api/catalogue"
         }
       ]
     },
@@ -4038,40 +4065,13 @@
           "url": "/research/scrutiny-and-accountability/government-public-authority-involvement/persimmon-forensic-institutional-review/"
         }
       ]
-    },
-    {
-      "kind": "nav",
-      "path": "/wiki/>*",
-      "references": 5,
-      "examples": [
-        {
-          "from": "/wiki/evidence/justice-courts-correspondence/",
-          "attribute": "a[href]",
-          "url": "/wiki/>*"
-        },
-        {
-          "from": "/wiki/evidence/mps-parliament-correspondence/",
-          "attribute": "a[href]",
-          "url": "/wiki/>*"
-        },
-        {
-          "from": "/wiki/evidence/museum-wales-heneb-correspondence/",
-          "attribute": "a[href]",
-          "url": "/wiki/>*"
-        },
-        {
-          "from": "/wiki/evidence/bp-correspondence/",
-          "attribute": "a[href]",
-          "url": "/wiki/>*"
-        }
-      ]
     }
   ],
   "top_broken_fragments": [
     {
       "path": "/projects/",
       "fragment": "cedwyn-snowball",
-      "references": 14770,
+      "references": 14771,
       "examples": [
         {
           "from": "/",
