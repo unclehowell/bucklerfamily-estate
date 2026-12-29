@@ -23,7 +23,7 @@ main{padding:14px clamp(16px,5vw,60px) 40px;max-width:1100px}
 .result:hover{background:#f8f9fa}.result:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .statusbar{flex:0 0 4px;width:4px;height:18px;border-radius:3px;margin-right:9px}
 .red .statusbar{background:var(--red)}.orange .statusbar{background:#e37400}.green .statusbar{background:#188038}.unreviewed .statusbar{background:#9aa0a6}
-.date{display:inline-block;flex:0 0 104px;color:var(--muted);font-variant-numeric:tabular-nums}.org{display:inline-block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#5f6368}.ev{flex:0 0 auto;color:#777;font-size:11px;margin-left:8px}.statuschip{display:none}
+.date{display:inline-block;flex:0 0 104px;color:var(--muted);font-variant-numeric:tabular-nums}.org{display:inline-block;flex:0 0 155px;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#5f6368}.subject{display:inline-block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#202124;margin-left:7px}.ev{flex:0 0 auto;color:#777;font-size:11px;margin-left:8px}.statuschip{display:none}
 .empty{padding:40px 0;color:var(--muted)}
 .pagination{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;padding:18px 0}.pagebtn{min-width:34px;height:34px;border:1px solid transparent;border-radius:4px;background:#fff;color:#1a73e8;cursor:pointer}.pagebtn.current{background:#e8f0fe;color:#174ea6;font-weight:700}.pagebtn:disabled{color:#aaa;cursor:default}.pageinfo{color:var(--muted);font-size:12px;margin:0 10px}
 footer{padding:16px clamp(16px,5vw,60px);border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
@@ -40,7 +40,7 @@ dialog{border:0;border-radius:12px;padding:0;width:min(900px,94vw);max-width:900
 mark{padding:1px 2px;border-radius:3px;color:inherit}.mark-red{background:#f4b4b0;box-shadow:inset 0 0 0 1px #d93025}.mark-orange{background:#ffd59c;box-shadow:inset 0 0 0 1px #e37400}
 .catalogue{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:13px}
 .private{background:#f1f3f4;border-radius:7px;padding:14px;color:#4b5563}
-@media(max-width:650px){.date{flex-basis:83px}.org{flex-basis:auto}.result{font-size:12px}.metrics{gap:10px}.modalbody{padding:15px}.modalhead{padding:15px}}
+@media(max-width:650px){.date{flex-basis:83px}.org{flex-basis:100px}.subject{margin-left:4px}.result{font-size:12px}.metrics{gap:10px}.modalbody{padding:15px}.modalhead{padding:15px}}
 </style>
 </head>
 <body>
@@ -69,7 +69,7 @@ mark{padding:1px 2px;border-radius:3px;color:inherit}.mark-red{background:#f4b4b
  <nav id="pagination" class="pagination" aria-label="Search result pages"></nav>
 </main>
 <footer>
- Toothcomb lists received messages from the requested 18-month window, oldest first. Search covers date, institution and catalogue ID. Sender names and subjects are omitted from the public index. Metadata-only message bodies remain withheld. A colour is an evidence assessment, not a finding of legal liability or dishonesty.
+ Toothcomb lists received messages from the requested 18-month window, oldest first. Search covers date, institution, subject and catalogue ID. Sender names and subjects are omitted from the public index. Metadata-only message bodies remain withheld. A colour is an evidence assessment, not a finding of legal liability or dishonesty.
 </footer>
 <dialog id="modal">
  <div class="modalhead"><div><h2 class="modaltitle" id="m-title">Email</h2><div class="modalmeta" id="m-meta"></div></div><button class="close" id="close" aria-label="Close">×</button></div>
@@ -618,7 +618,7 @@ var mTitle=document.getElementById("m-title"),mMeta=document.getElementById("m-m
 var rows=[],filter="all",page=1,partCache={},openToken=0;
 function date(s){return new Date(s+"T12:00:00Z").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"})}
 function status(r){return assessments[r.id]?assessments[r.id].status:"unreviewed"}
-function searchable(r){return [r.id,r.date,r.institution].join(" ").toLowerCase()}
+function searchable(r){return [r.id,r.date,r.institution,r.subject].join(" ").toLowerCase()}
 function filtered(){var q=search.value.trim().toLowerCase();return rows.filter(function(r){return (filter==="all"||status(r)===filter)&&(!q||searchable(r).indexOf(q)!==-1)})}
 function render(){
  var list=filtered(),total=Math.max(1,Math.ceil(list.length/PAGE_SIZE));if(page>total)page=total;
@@ -631,6 +631,7 @@ function render(){
   var bar=document.createElement("span");bar.className="statusbar";b.append(bar);
   var dt=document.createElement("span");dt.className="date";dt.textContent=date(r.date);b.append(dt);
   var org=document.createElement("span");org.className="org";org.textContent=r.institution||"Institution not recorded";b.append(org);
+  var subj=document.createElement("span");subj.className="subject";subj.textContent="— "+(r.subject||"");b.append(subj);
   var id=document.createElement("span");id.className="ev";id.textContent=r.id;b.append(id);
   b.title=date(r.date)+" · "+(r.institution||"Institution not recorded")+" · "+(r.subject||"")+" · "+r.id;
   b.addEventListener("click",function(){openRecord(r)});results.append(b);
