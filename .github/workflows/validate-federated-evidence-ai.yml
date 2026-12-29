@@ -1,0 +1,41 @@
+name: validate-federated-evidence-ai
+on:
+  pull_request:
+    paths:
+      - "workers/evidence-ai/**"
+      - ".github/evidence-resync/resync.py"
+      - ".github/workflows/evidence-resync-daily.yml"
+      - ".github/workflows/webapps-refresh-twice-weekly.yml"
+      - ".github/workflows/validate-federated-evidence-ai.yml"
+  push:
+    branches: [main]
+    paths:
+      - "workers/evidence-ai/**"
+      - ".github/evidence-resync/resync.py"
+      - ".github/workflows/evidence-resync-daily.yml"
+      - ".github/workflows/webapps-refresh-twice-weekly.yml"
+      - ".github/workflows/validate-federated-evidence-ai.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Worker JavaScript
+        working-directory: workers/evidence-ai
+        run: |
+          node --check src/index.js
+          node --check deploy-config.mjs
+
+      - name: Validate generated Wrangler bootstrap configuration
+        working-directory: workers/evidence-ai
+        run: |
+          node deploy-config.mjs
+          node -e 'JSON.parse(require("node:fs").readFileSync("wrangler.generated.jsonc", "utf8"))'
+
+      - name: Compile evidence resync Python
+        run: python3 -m py_compile .github/evidence-resync/resync.py .github/evidence-resync/refresh.py

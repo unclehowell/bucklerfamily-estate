@@ -5,10 +5,10 @@ data/core -> each app's _db/view.json). This job:
   1. snapshots the central catalogue counts (kinds, data/core record files, candidates awaiting review),
   2. dispatches ONE build-cedwyn run on main, only if no build-cedwyn run is queued, waiting or in progress
      (and not in dry-run), so the webapps pick up everything added to the central DB since the last build,
-  3. optional LLM triage: with NVIDIA_API_KEY (tried first), ANTHROPIC_API_KEY or OPENAI_API_KEY set, adds a scope/kind
-     label to up to --max-label candidates in resync/candidates/latest.json that have none yet (labeller: resync.py,
-     fetched beside this file). A failing provider falls through to the next; with no key or no working provider the
-     step is skipped and the run goes on. Labels sit on the review list only; no record is touched.
+  3. optional LLM triage: when FEDERATED_LLM_URL is configured, resync.py obtains a short-lived GitHub Actions OIDC
+     token and asks the dedicated Cloudflare Worker to label up to --max-label candidates using Anthropic/OpenAI
+     federated credentials. NVIDIA_API_KEY remains an optional fallback. With no available provider, triage is skipped.
+     Labels sit on the review list only; no record is touched.
   4. writes resync/refresh/<date>.json + latest.json on branch evidence-resync.
 It never edits a record and never merges anything. Stdlib only. Env: GITHUB_TOKEN, GITHUB_REPOSITORY.
 Usage: python3 refresh.py --data <evidence-resync checkout> --core <main checkout>/data/core [--dry-run]
