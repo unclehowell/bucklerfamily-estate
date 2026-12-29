@@ -553,7 +553,7 @@
   document.addEventListener("ghf-lang-change", function () { paintStatic(); render(); if (cur) { trackModes(); drawCue(); paintPlayer(); } });
   new MutationObserver(function () { paintStatic(); render(); if (cur) paintPlayer(); }).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
   paintStatic();
-  setSize("m"); // 28 Dec 2026: card-size control removed at owner word
+  sizeBar(); setSize(sizeGet()); // reinstated 29 Dec 2026 at owner word: Card size Small/Medium/Large, remembered
   document.addEventListener("cedwyn-doc-scene-ver", function (e) { var c = e.detail && $("frame-" + e.detail.n), r = c && c.querySelector(".cm-vchips"); if (r) paintChips(r, e.detail.n); });
   get("frames.json").then(function (F) { S.frames = F; render();
     return get("manifest.json").then(function (m) { S.manifest = m || {filled: []}; render(); }).catch(function () {}); }).catch(function () { $("cm-grid").textContent = "…"; });
@@ -573,7 +573,7 @@
 // scene being played.
 (function () {
   var PHRASES = ["watch the latest scene cuts", "narrated evidence cards",
-    "get each new scene by email", "card size", "page versions",
+    "get each new scene by email", "page versions",
     "e-books · new records by email", "small print: dotted links", "share this page"];
   function norm(x) { return (x || "").replace(/\s+/g, " ").trim().toLowerCase(); }
   function kill(node) {
