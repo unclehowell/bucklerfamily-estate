@@ -112,10 +112,18 @@
     (e.cuts || []).slice().sort(function (a, b) { return subN(b.version) - subN(a.version); }).forEach(function (c) {
       var v = String(c.version || "").replace(/^v/, ""); if (v && v !== cv) out.push({v: v, cut: c, note: c.note || ""}); });
     var made = out.filter(function (c) { return !c.coming; }), single = made.length === 1;
+    // SOP (owner, 28 Dec 2026): semantic versions count in order, never skipping:
+    // 0.0.1 … 0.0.9, then 0.1.0, 0.1.1 … 0.1.9, 0.2.0 … 0.9.9, then 1.0.0.
+    // Never 0.0.6 → 0.1.0, never 0.2.1 → 1.3.0. Oldest release is 0.0.1; each newer
+    // re-release is exactly one step up, so labels shift down a role as a new
+    // release lands. Selector shows four only: Latest paid, Latest free, Old, Oldest.
+    function semStep(k) { var v = [0, 0, 1]; for (var j = 0; j < k; j++) { v[2]++; if (v[2] > 9) { v[2] = 0; v[1]++; if (v[1] > 9) { v[1] = 0; v[0]++; } } } return v.join("."); }
     made.forEach(function (c, i) {
-      if (i === 0) { c.latest = true; c.label = VS.latest; c.paid = !single && VS.price > 0; c.free = !c.paid; c.price = c.paid ? VS.price : 0; c.open = !c.paid || owns(n, c.v); }
-      else if (i === 1) { c.label = VS.previous; c.free = true; c.prev = true; }
-      else { c.label = "0.0." + (VS.older_start + i - 2); c.neg = true; c.free = true; }   // 1.7.2: the minus series starts at -v0.0.2 (rule 30 Oct 2026 21:50: no -v0.0.1; i = 2 is the most recent older cut)
+      c.label = semStep(made.length - 1 - i); c.neg = false;
+      c.role = i === 0 ? "Latest paid" : i === 1 ? "Latest free" : i === made.length - 1 ? "Oldest" : "Old";
+      c.shown = i < 3 || i === made.length - 1;
+      if (i === 0) { c.latest = true; c.paid = !single && VS.price > 0; c.free = !c.paid; c.price = c.paid ? VS.price : 0; c.open = !c.paid || owns(n, c.v); if (single) c.role = "Latest free"; }
+      else { c.free = true; if (i === 1) c.prev = true; }
     });
     out.forEach(function (c) { if (c.coming) c.label = VS.next; });
     return out;
@@ -130,8 +138,8 @@
     document.dispatchEvent(new CustomEvent("cedwyn-doc-vlabels")); }).catch(function () {}); } catch (e) {}
   G.vs = function () { return VS; };
   function chipOf(n, v) { v = String(v || "").replace(/^v/, ""); return G.chips(n).filter(function (c) { return c.v === v; })[0] || null; }
-  G.vlabel = function (n, v) { var c = chipOf(n, v); return c ? (c.coming ? VS.next : (c.neg ? "-" : "") + "v" + c.label) : "v" + String(v).replace(/^v/, ""); };   // plain text: v0.0.2, v0.0.1, -v0.0.2, -v0.0.3 …
-  G.vtag = function (c) { return "#" + (c.coming ? VS.next : (c.neg ? "_" : "") + "v" + (c.label || c.v)); };   // hashtag: #v0.0.2, #v0.0.1, #_v0.0.2, #_v0.0.3 …, #next
+  G.vlabel = function (n, v) { var c = chipOf(n, v); return c ? (c.coming ? VS.next : "v" + c.label) : "v" + String(v).replace(/^v/, ""); };   // plain text: v0.0.2, v0.0.1, -v0.0.2, -v0.0.3 …
+  G.vtag = function (c) { return "#" + (c.coming ? VS.next : "v" + (c.label || c.v)); };   // hashtag: #v0.0.2, #v0.0.1, #_v0.0.2, #_v0.0.3 …, #next
   // v1.7.0: a paid cut is open on this device when a valid access code for that scene and cut was entered here (or the viewer is a member).
   function codes() { try { return JSON.parse(ls("cedwyn-doc-codes") || "{}") || {}; } catch (e) { return {}; } }
   function owns(n, v) { if (isMem()) return true; var c = codes(); return !!(c[n + "|" + v] || c["0|*"]); }

@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var P = window.CedwynPlayer; if (!P || !P.video) return;
-  var V = P.video, AT = 10, shownFor = null, busy = false;
+  var V = P.video, AT = 4, shownFor = null, busy = false, ready = false; // owner 29 Dec: loaded from start, greyed 'Download' only, enables after a few seconds' playback
   var T = {
     en: {dl: "Download", wait: "Downloading", nos: "No subtitles", subs: {cy: "Welsh subtitles", en: "English subtitles", es: "Spanish subtitles"}, na: "Not available for this choice yet", fail: "Download failed, opening the file"},
     cy: {dl: "Lawrlwytho", wait: "Yn lawrlwytho", nos: "Dim isdeitlau", subs: {cy: "Isdeitlau Cymraeg", en: "Isdeitlau Saesneg", es: "Isdeitlau Sbaeneg"}, na: "Ddim ar gael i'r dewis hwn eto", fail: "Methodd, yn agor y ffeil"},
@@ -23,12 +23,12 @@
     ".cm-dl{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;max-width:100%;padding:6px 14px 6px 12px;font-weight:600;text-align:left;cursor:pointer;box-sizing:border-box}" +
     ".cm-dl::before{content:'';flex:0 0 18px;width:18px;height:18px;background:currentColor;-webkit-mask:" + ICO + ";mask:" + ICO + "}" +
     ".cm-dl small{font-weight:400;font-size:.86em;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}" +
-    ".cm-dl.is-busy{cursor:progress}@media (prefers-reduced-motion:reduce){.cm-dl-row.is-on{animation:none}}";
+    ".cm-dl.is-busy{cursor:progress}.cm-dl:disabled{opacity:.45;cursor:default;filter:grayscale(1)}@media (prefers-reduced-motion:reduce){.cm-dl-row.is-on{animation:none}}";
   document.head.appendChild(st);
   var ROW = document.createElement("div"); ROW.className = "cm-pc-row cm-dl-row";
   var B = document.createElement("button"); B.type = "button"; B.className = "cm-btn cm-pc-o cm-dl"; B.id = "cm-dl"; ROW.appendChild(B);
   var b1 = document.createElement("span"), b2 = document.createElement("small"); B.appendChild(b1); B.appendChild(b2);
-  var host = document.querySelector("#cm-stage .cm-pc") || V.parentNode; host.appendChild(ROW);   // under the audio and subtitle choices it follows
+  var host = document.querySelector("#cm-stage .cm-pc") || V.parentNode; host.appendChild(ROW); ROW.classList.add("is-on"); B.disabled = true; b1.textContent = tt().dl; b2.textContent = "";
   function cur() { return P.current && P.current(); }
   function choice() {
     var c = cur(), m = c && c.m; if (!m) return null;
@@ -44,7 +44,9 @@
     return {n: c.f && c.f.n, a: a, s: s, e: e, title: (e && e.title) || ("Cedwyn – Door " + (c.f && c.f.n) + " – " + NAT[a] + " audio – " + (s === "off" ? "No subtitles" : T.en.subs[s]))};
   }
   function paint() {
-    if (busy) return; var c = choice(), x = tt(); if (!c) return;
+    if (busy) return; var x = tt();
+    if (!ready) { B.disabled = true; b1.textContent = x.dl; b2.textContent = ""; return; }
+    var c = choice(); if (!c) return; B.disabled = false;
     var cm = cur() && cur().m, vv = cm ? (cm.cut || cm.version || "") : "", DG = window.CedwynDoc, vl = "";
     if (c.n && DG && DG.chosen && DG.vlabel) { try { vl = DG.vlabel(c.n, DG.chosen(c.n)); } catch (e) { vl = ""; } }   // 1.0.4: the version selected in the scene's dropdown (v0.0.2, v0.0.1, -v0.0.2 …)
     if (!vl && vv && !/-/.test(String(vv))) vl = "v" + vv;
@@ -55,9 +57,9 @@
   function hasAny() { var c = cur(); return !!(c && c.m && (c.m.downloads || c.m.video)); }
   V.addEventListener("timeupdate", function () {
     var c = cur(); if (!c) return; var id = c.f && c.f.n;
-    if (shownFor !== id && hasAny() && (V.currentTime || 0) >= AT) { shownFor = id; paint(); show(true); }
+    if (shownFor !== id && hasAny() && (V.currentTime || 0) >= AT) { shownFor = id; ready = true; paint(); show(true); }
   });
-  V.addEventListener("loadstart", function () { shownFor = null; busy = false; B.classList.remove("is-busy"); show(false); });
+  V.addEventListener("loadstart", function () { shownFor = null; ready = false; busy = false; B.classList.remove("is-busy"); show(true); paint(); });
   document.addEventListener("click", function (ev) { var t = ev.target && ev.target.closest && ev.target.closest(".cm-pa,.cm-ps"); if (t) setTimeout(paint, 0); }, true);
   V.addEventListener("webkitendfullscreen", function () { setTimeout(paint, 0); });
   function save(blob, name) {
@@ -84,5 +86,5 @@
     }).catch(function () { b2.textContent = x.fail; window.open(url, "_blank", "noopener"); })
       .then(function () { busy = false; B.classList.remove("is-busy"); setTimeout(paint, 1200); });
   });
-  window.CedwynDownload = {choice: choice, button: B, version: "1.1.0"};
+  window.CedwynDownload = {choice: choice, button: B, version: "1.1.1"};
 })();

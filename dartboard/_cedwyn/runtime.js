@@ -42,7 +42,7 @@
       a.target = '_top';
     }, true);
   }
-  // the shared header (basecamp.js) reads the theme's former address from <html data-ghf-host / data-ghf-path>
+  // the shared header (basecamp.js) reads the theme's former address from <html data-ghf-theme-default="night" data-ghf-host / data-ghf-path>
   (function () { var v = VHOST[T]; if (!v) return; var de = document.documentElement, rest = LP.slice(P.length).replace(/^\/+/, '');
     if (!de.getAttribute('data-ghf-host')) de.setAttribute('data-ghf-host', v[0]);
     if (!de.getAttribute('data-ghf-path')) de.setAttribute('data-ghf-path', v[1] + rest); })();

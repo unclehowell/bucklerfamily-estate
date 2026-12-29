@@ -227,7 +227,7 @@
     var lab = DG && DG.vlabel ? DG.vlabel(n, c.v) : "v" + (c.label || c.v);
     var tag = c.coming ? t("vcoming") : c.paid ? (c.open ? t("vopen") : "£" + Number(c.price || 4.99).toFixed(2)) : t("vfree");
     var ln = lenOf(DG, n, c);
-    return lab + (tag ? " — " + tag : "") + (ln ? " (" + ln + ")" : "");   // 1.11.1: no "now playing" in the label (§2a: exact labels)
+    return (c.role ? c.role + " · " : "") + lab + (tag ? " — " + tag : "") + (ln ? " (" + ln + ")" : "");   // SOP 28 Dec 2026: Latest paid / Latest free / Old / Oldest   // 1.11.1: no "now playing" in the label (§2a: exact labels)
   }
   var picked = {};   // the version a visitor chose for a scene on this visit (none until they choose)
   var NFT = ["0014","0016","0019","0020","0021","0023","0026","0029","0032","0035","0038","0043","0044","0048","0050","0051","0052","0055","0057","0058","0059","0060","0067","0069","0070","0071","0072","0076","0077","0078","0079","0080"].map(function (k) { return "/nft-art/art/nfa-" + k + "-v0.0.2-t.webp"; });
@@ -239,7 +239,7 @@
     if (!list.length) { list = [{v: String((m0 && m0.version) || "0.0.1"), current: true, latest: true, free: true, label: "0.0.2"}]; }
     var s = el("select", "cm-vs"); s.id = "cm-vs-" + f.n; s.setAttribute("data-ghf-keep", ""); s.setAttribute("aria-label", t("vsel") + ": " + t("scene") + " " + f.n);
     var ph = el("option", "cm-vph", t("vsel")); ph.value = ""; ph.disabled = true; ph.selected = true; s.appendChild(ph);
-    list.forEach(function (c) { var o = el("option", "", c.soon ? t("vsoon") : optText(DG, f.n, c)); o.value = c.v; if (c.coming) o.disabled = true; s.appendChild(o); });
+    list.filter(function (c) { return c.shown !== false; }).forEach(function (c) { var o = el("option", "", c.soon ? t("vsoon") : optText(DG, f.n, c)); o.value = c.v; if (c.coming) o.disabled = true; s.appendChild(o); });
     var ib = el("button", "cm-vi", "i"); ib.type = "button"; ib.setAttribute("data-ghf-keep", ""); ib.setAttribute("aria-label", t("vers") + ": " + t("scene") + " " + f.n);
     [s, ib].forEach(function (x) { ["click", "pointerdown", "touchstart", "keydown"].forEach(function (ev) { x.addEventListener(ev, function (e) { e.stopPropagation(); }); }); });
     ib.addEventListener("click", function (e) { e.preventDefault(); vTable(f); });
@@ -277,7 +277,7 @@
     var hd = el("div", "cm-vt-h"); hd.appendChild(el("strong", "", t("vers") + " · " + t("scene") + " " + f.n)); var x = el("button", "cm-vt-x", "×"); x.type = "button"; x.setAttribute("aria-label", "×"); hd.appendChild(x); box.appendChild(hd);
     var tb = el("table", "cm-vt-t"), bd = el("tbody"), th = el("thead"), hr = el("tr");
     ["vt_v", "vt_d", "vt_c", "vt_l", "vt_p"].forEach(function (k) { hr.appendChild(el("th", "", t(k))); }); th.appendChild(hr); tb.appendChild(th);
-    list.forEach(function (c) { var tr = el("tr"), made = (c.cut && c.cut.made) || (c.current && e && (e.made || e.released)) || "";
+    list.filter(function (c) { return c.shown !== false; }).forEach(function (c) { var tr = el("tr"), made = (c.cut && c.cut.made) || (c.current && e && (e.made || e.released)) || "";
       tr.appendChild(el("td", "cm-vt-v", DG && DG.vlabel ? DG.vlabel(f.n, c.v) : "v" + c.v)); tr.appendChild(el("td", "", String(made).slice(0, 10)));
       tr.appendChild(el("td", "", c.note || "")); tr.appendChild(el("td", "cm-vt-l", lenOf(DG, f.n, c))); tr.appendChild(el("td", "cm-vt-p", c.coming ? t("vcoming") : c.paid ? "£" + Number(c.price || 4.99).toFixed(2) : t("vfree"))); bd.appendChild(tr); });
     tb.appendChild(bd); box.appendChild(tb); bg.appendChild(box); document.body.appendChild(bg);
@@ -574,7 +574,7 @@
 (function () {
   var PHRASES = ["watch the latest scene cuts", "narrated evidence cards",
     "get each new scene by email", "card size", "page versions",
-    "e-books · new records by email", "small print: dotted links"];
+    "e-books · new records by email", "small print: dotted links", "share this page"];
   function norm(x) { return (x || "").replace(/\s+/g, " ").trim().toLowerCase(); }
   function kill(node) {
     var n = node;
@@ -601,6 +601,29 @@
       if (!a.closest("#cm-player")) kill(a);
     });
   }
+
+  // SOP enforcement on any injected selector (owner, 28 Dec 2026): four options
+  // only — Latest paid, Latest free, Old, Oldest. Future/in-production versions
+  // are not shown; older ones between Old and Oldest are not shown.
+  function fixSelectors() {
+    document.querySelectorAll("select").forEach(function (sel) {
+      var opts = Array.prototype.slice.call(sel.options).filter(function (o) { return /v\d+\.\d+\.\d+/.test(o.textContent); });
+      if (!opts.length) return;
+      var made = opts.filter(function (o) { return !/not yet made|in production|coming/i.test(o.textContent); });
+      made.sort(function (a, b) {
+        var pa = a.textContent.match(/v(\d+)\.(\d+)\.(\d+)/), pb = b.textContent.match(/v(\d+)\.(\d+)\.(\d+)/);
+        for (var i = 1; i <= 3; i++) { if (+pa[i] !== +pb[i]) return +pb[i] - +pa[i]; } return 0;
+      });
+      var keep = made.filter(function (o, i) { return i < 3 || i === made.length - 1; });
+      opts.forEach(function (o) { if (keep.indexOf(o) < 0) o.remove(); });
+      keep.forEach(function (o, i) {
+        var role = keep.length === 1 ? "Latest free" : i === 0 ? "Latest paid" : i === 1 ? "Latest free" : i === keep.length - 1 ? "Oldest" : "Old";
+        if (o.textContent.indexOf(role) !== 0) o.textContent = role + " · " + o.textContent.replace(/^(Latest paid|Latest free|Old|Oldest) · /, "");
+      });
+    });
+  }
+  fixSelectors();
+  new MutationObserver(function () { fixSelectors(); }).observe(document.documentElement, {childList: true, subtree: true});
   strip();
   new MutationObserver(function () { strip(); }).observe(document.documentElement, {childList: true, subtree: true});
   setTimeout(strip, 800); setTimeout(strip, 2500);
@@ -637,8 +660,9 @@
       cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy link"; }, 1600);
     });
     row.appendChild(cp);
-    var ver = document.getElementById("cd-ver");
-    if (ver && ver.parentNode === pc) pc.insertBefore(row, ver.nextSibling);
-    else pc.appendChild(row);
+    // owner 29 Dec: share row at the BOTTOM of the playing modal, in place of
+    // the Version vX cy/en/es line, which is removed.
+    ["cd-ver", "cm-rv-row"].forEach(function (id) { var v = document.getElementById(id); if (v) v.remove(); });
+    pc.appendChild(row);
   }
 })();
