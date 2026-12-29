@@ -23,7 +23,7 @@ main{padding:14px clamp(16px,5vw,60px) 40px;max-width:1100px}
 .result:hover{background:#f8f9fa}.result:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .statusbar{flex:0 0 4px;width:4px;height:18px;border-radius:3px;margin-right:9px}
 .red .statusbar{background:var(--red)}.orange .statusbar{background:#e37400}.green .statusbar{background:#188038}.unreviewed .statusbar{background:#9aa0a6}
-.date{display:inline-block;flex:0 0 104px;color:var(--muted);font-variant-numeric:tabular-nums}.org{display:inline-block;flex:0 0 190px;overflow:hidden;text-overflow:ellipsis;color:#5f6368}.subject{min-width:0;flex:1;margin-left:8px;overflow:hidden;text-overflow:ellipsis;color:#202124}.ev{flex:0 0 auto;color:#777;font-size:11px;margin-left:8px}.statuschip{display:none}
+.date{display:inline-block;flex:0 0 104px;color:var(--muted);font-variant-numeric:tabular-nums}.org{display:inline-block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#5f6368}.ev{flex:0 0 auto;color:#777;font-size:11px;margin-left:8px}.statuschip{display:none}
 .empty{padding:40px 0;color:var(--muted)}
 .pagination{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;padding:18px 0}.pagebtn{min-width:34px;height:34px;border:1px solid transparent;border-radius:4px;background:#fff;color:#1a73e8;cursor:pointer}.pagebtn.current{background:#e8f0fe;color:#174ea6;font-weight:700}.pagebtn:disabled{color:#aaa;cursor:default}.pageinfo{color:var(--muted);font-size:12px;margin:0 10px}
 footer{padding:16px clamp(16px,5vw,60px);border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
@@ -40,7 +40,7 @@ dialog{border:0;border-radius:12px;padding:0;width:min(900px,94vw);max-width:900
 mark{padding:1px 2px;border-radius:3px;color:inherit}.mark-red{background:#f4b4b0;box-shadow:inset 0 0 0 1px #d93025}.mark-orange{background:#ffd59c;box-shadow:inset 0 0 0 1px #e37400}
 .catalogue{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:13px}
 .private{background:#f1f3f4;border-radius:7px;padding:14px;color:#4b5563}
-@media(max-width:650px){.date{flex-basis:83px}.org{flex-basis:100px}.subject{margin-left:4px}.result{font-size:12px}.metrics{gap:10px}.modalbody{padding:15px}.modalhead{padding:15px}}
+@media(max-width:650px){.date{flex-basis:83px}.org{flex-basis:auto}.result{font-size:12px}.metrics{gap:10px}.modalbody{padding:15px}.modalhead{padding:15px}}
 </style>
 </head>
 <body>
@@ -48,7 +48,7 @@ mark{padding:1px 2px;border-radius:3px;color:inherit}.mark-red{background:#f4b4b
  <div class="brand"><div class="tooth">T</div><div><h1>Toothcomb</h1><div class="tagline">An evidence-led audit of received correspondence</div></div></div>
  <div class="searchrow"><input id="q" class="search" type="search" placeholder="Search sender, institution, subject or EV reference" aria-label="Search correspondence"></div>
  <div class="metrics" id="metrics"><span>Loading the email catalogue…</span></div>
- <div class="coverage">The current catalogue index ends on <strong>25 December 2026</strong>. Received emails dated 26–29 December are not yet indexed and are not included in these results.</div>
+ <div class="coverage">Index coverage is based on the public case-email catalogue as at <strong>28 December 2026</strong>. The latest included received email is dated 25 December 2026.</div>
 </header>
 <main>
  <div class="statusline" id="summary">Loading received messages…</div>
@@ -82,9 +82,9 @@ mark{padding:1px 2px;border-radius:3px;color:inherit}.mark-red{background:#f4b4b
 <script>
 (function(){
 "use strict";
-var ROOT="https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/data/core/records/emails/";
-var CATALOGUE="https://bucklerfamily.estate/catalogue/?id=";
-var START="2025-06-29T00:00:00Z", END="2026-12-26T00:00:00Z", PAGE_SIZE=20;
+var ROOT="/toothcomb/data/";
+var CATALOGUE="/catalogue/?id=";
+var PAGE_SIZE=20;
 var assessments={
 "EV-0990":{status:"orange",why:"The referral to The National Archives was reasonable, but saying it holds responsibility for public records across England and Wales was materially overbroad. Local authority archives and other repositories hold local public records. The National Archives' own reply (EV-0967) also pointed to local or county archives for some land records. This is an overstatement; the evidence does not show the sender knew it was false.",marks:[{quote:"They hold responsibility for public records in England and Wales",kind:"orange"}],compare:["EV-0967"]},
 "EV-1000":{status:"orange",why:"This compresses the legal history in a potentially misleading way. The 1882 Act already provided statutory protection through guardianship of specified monuments. The 1913 Act substantially widened the framework and introduced statutory scheduling on a broader basis. The distinction is between the limited 1882 framework and the expanded 1913 regime—not between no legal recognition and the first legal recognition.",marks:[{quote:"The first Ancient Monuments Act was passed in 1882, focusing solely on bringing threatened ancient monuments into guardianship. The legal recognition of nationally important archaeology did not come about until the Ancient Monuments Consolidation and Amendment Act of 1913.",kind:"orange"}],sources:[{label:"Ancient Monuments Protection Act 1882",url:"https://www.legislation.gov.uk/ukpga/Vict/45-46/73/pdfs/ukpga_18820073_en.pdf"},{label:"Historic England research on the 1913 Act",url:"https://historicengland.org.uk/research/results/reports/6213/AHistoryoftheNationalHeritageCollectionVolumeFour_1913-1931TheAncientMonumentsBranchunderPeersandBaines"}]},
@@ -110,29 +110,40 @@ var assessments={
 "EV-1410":{status:"green",why:"The Council openly says further historical documentation was found and was still assessing its relevance and possible third-party consultation. This is a transparent update, not a false assertion that material had already been searched and disclosed."},
 "EV-1764":{status:"green",why:"The archivist's description of DBDT/123/7 is limited to the 5.30-acre area shown on the plan, says it does not mention the farmhouse or other structures, and identifies the reserved quarrying rights. This is consistent with treating the 1939 plan as Parcel B rather than evidence about the farmhouse parcel."},
 "EV-1804":{status:"green",why:"This is a general statement about Glamorgan Archives' preservation remit and identifies the planning committee references it holds. It does not say that the planning files themselves are held."},
-"EV-2052":{status:"green",why:"The National Archives distinguishes a cause-book entry from surviving pleadings and describes the limits of its court series. This is a qualified summary of identified records, not proof that no copies or related papers exist elsewhere."}
+"EV-2052":{status:"green",why:"The National Archives distinguishes a cause-book entry from surviving pleadings and describes the limits of its court series. This is a qualified summary of identified records, not proof that no copies or related papers exist elsewhere."},
+"EV-1037":{status:"orange",why:"The Senedd casework manager identified the wrong constituency and supplied an incorrect list of local Senedd Members after using a postcode that you later said was not yours. The following day's reply (EV-1042) explicitly corrected the postcode and constituency and apologised. This is a confirmed administrative error, not evidence of deliberate deception.",marks:[{quote:"I used the postcode",kind:"orange"},{quote:"found you live in Pen-y-bont Bro Morgannwg.",kind:"orange"},{quote:"Your local Senedd Members are:",kind:"orange"}],compare:["EV-1042"]},
+"EV-1042":{status:"green",why:"This is the correction to the previous day's constituency error. The officer says the correct postcode was used, identifies Cardiff Penarth rather than Pen-y-bont Bro Morgannwg, and apologises that the earlier contacts were wrong. It is retained as corrective evidence and is not itself a material misstatement.",marks:[{quote:"you are actually in a Caerdydd Penarth NOT Penybont Bro Morgannwg so the contacts in the previous email are wrong.",kind:"orange"}],compare:["EV-1037"]},
+"EV-1125":{status:"orange",why:"The email states that Llandough was within Cardiff Rural District Council from 1875 to 1974. That is the wrong local-authority area for the Llandough-juxta-Penarth site: later Glamorgan Archives correspondence specifically clarified that this area was not covered by Cardiff Rural District Council but by Penarth Urban District Council. The wrong authority could misdirect searches of plans and council records. This is a factual error, not proof of knowing misrepresentation.",marks:[{quote:"Llandough came under Cardiff Rural District Council, 1875-1974.",kind:"orange"}],compare:["EV-1764"]},
+"EV-1180":{status:"orange",why:"Cadw stated that the photographs were taken as part of a listing assessment and that the building had been considered for listing. Its later 29 July clarification (EV-1239) says the photograph is the only documentary evidence that the site was visited, no assessment/report/case file was found, and the destruction/transfer explanation was based on an inspector's experience rather than a disposal record. The 10 July assertion therefore goes further than the documentary record supports.",marks:[{quote:"The two photographs illustrate that the building was inspected for listing",kind:"orange"},{quote:"would have been taken as part of the listing assessment.",kind:"orange"},{quote:"I can confirm that the building was considered for listing",kind:"orange"}],compare:["EV-1054","EV-1239"]},
+"EV-1244":{status:"orange",why:"The Postal Museum said that for Marconi and the Telegraph Departments 'all the files would be held at BT Archives'. Earlier advice (EV-1238) had been more qualified ('most' telecommunications records transferred), and the Postal Museum later said it no longer retained the transfer records needed to identify the particular files. The categorical 'all' was not substantiated by an itemised transfer schedule or records search demonstrating that every relevant file had gone to BT. This is an overstatement, not proof of a knowingly false claim.",marks:[{quote:"For Marconi and the Telegraph Departments, all the files would be held at BT Archives.",kind:"orange"}],compare:["EV-1238","EV-1280","EV-1283"]},
+"EV-1346":{status:"orange",why:"HMCTS said old possession-case records would ordinarily be retained for three years after the last meaningful transaction and then destroyed, but expressly admitted it did not hold the specific historical retention schedule applicable to the 1974 proceedings and had found no destruction register, certificate or transfer schedule. The general retention statement is not proof that this particular case file was destroyed, nor does it establish the actual schedule in force at the time.",marks:[{quote:"The conclusion that records of this age would not ordinarily be held is based on HMCTS records retention arrangements for possession proceedings.",kind:"orange"},{quote:"paper records are retained for three years from the last meaningful transaction and then destroyed.",kind:"orange"}],compare:["EV-1751"]},
+"EV-1465":{status:"orange",why:"The National Archives' response says that because the property dispute and demolition were private/local matters, 'there would have been no records to transfer'. That is too categorical: the same response acknowledges likely National Farm Survey records and Glamorgan Agricultural Executive Committee papers, while saying they cannot be searched online by farm name. The reply does not establish that no relevant material ever reached a public archive; it establishes only the limits of the searches and the records identified. This is an unsupported inference, not proof of a deliberate lie.",marks:[{quote:"As such, there would have been no records to transfer.",kind:"orange"}],compare:["EV-1294","EV-1311"]},
+"EV-1582":{status:"orange",why:"Museum Wales initially described a page in MS 3360/3 as relating to Great House Farm. Its subsequent clarification (EV-1645) established that the page related to a holding in the Parish of Llanfair, not the Great House Farm/Tŷ Mawr at Llandough-juxta-Penarth near Penarth/Cardiff. This is a material place-identification error. The later correction is recorded separately.",marks:[{quote:"Collections staff identified a page relating to Great House Farm within the document.",kind:"orange"}],compare:["EV-1592","EV-1645"]},
+"EV-1592":{status:"green",why:"This reply clarifies the location problem with MS 3360/3: the 'Great House' in the 1924 sale particulars was a holding in the Parish of Llanfair, not the Great House Farm at Llandough-juxta-Penarth. It corrects the scope of the earlier response rather than repeating the error.",marks:[{quote:"it relates to a holding in the Parish of Llanfair",kind:"orange"},{quote:"and not to Great House Farm/Tŷ Mawr, Llandough (near Penarth/Cardiff)",kind:"orange"}],compare:["EV-1582","EV-1645"]},
+"EV-1645":{status:"green",why:"This is the explicit correction confirming that the 'Great House' on MS 3360/3 is in Llanfair and not the Penarth/Cardiff Great House Farm. The email prevents the wrong property from being conflated with the Llandough-juxta-Penarth site.",marks:[{quote:"it relates to a holding in the Parish of Llanfair and not to Great House Farm/Tŷ Mawr, Llandough (near Penarth/Cardiff)",kind:"orange"}],compare:["EV-1582","EV-1592"]},
+"EV-1671":{status:"green",why:"Heneb distinguishes the HER source file from other planning/project or administrative archives: it says the source file for record 02038s has been digitised and, following a physical search of that source file, no further material was held in that particular file. This is a limited and clearly scoped search result, not a claim that Heneb holds no related records anywhere."},
+"EV-1762":{status:"orange",why:"Historic England's answer says it cannot provide anything because it holds no information within scope, but the same response then discloses information about a relevant Welsh microfiche collection transferred to RCAHMW on 12 January 2018 and points to a possible corresponding Coflein record. The absolute 'nothing held' formulation is inconsistent with the transfer information disclosed in the response. It is an inaccurate/overbroad answer; no evidence establishes that the officer knowingly intended to mislead.",marks:[{quote:"I am unable to provide you with anything on this occasion, as we do not hold any information that falls within the scope of your request.",kind:"orange"}],compare:["EV-1587","EV-1999"]}
 };
 var results=document.getElementById("results"),pagination=document.getElementById("pagination"),summary=document.getElementById("summary"),metrics=document.getElementById("metrics"),search=document.getElementById("q"),dialog=document.getElementById("modal");
 var mTitle=document.getElementById("m-title"),mMeta=document.getElementById("m-meta"),mAssessment=document.getElementById("m-assessment"),mTranscript=document.getElementById("m-transcript"),mCatalogue=document.getElementById("m-catalogue");
 var rows=[],filter="all",page=1,partCache={},openToken=0;
-function safe(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function date(s){return new Date(s).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"Europe/London"})}
-function status(r){return assessments[r[0]]?assessments[r[0]].status:"unreviewed"}
-function searchable(r){return [r[0],(r[3]||[]).join(" "),r[4],r[5],r[1]].join(" ").toLowerCase()}
+function date(s){return new Date(s+"T12:00:00Z").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"})}
+function status(r){return assessments[r.id]?assessments[r.id].status:"unreviewed"}
+function searchable(r){return [r.id,r.date,r.institution].join(" ").toLowerCase()}
 function filtered(){var q=search.value.trim().toLowerCase();return rows.filter(function(r){return (filter==="all"||status(r)===filter)&&(!q||searchable(r).indexOf(q)!==-1)})}
 function render(){
  var list=filtered(),total=Math.max(1,Math.ceil(list.length/PAGE_SIZE));if(page>total)page=total;
- var start=(page-1)*PAGE_SIZE,items=list.slice(start,start+PAGE_SIZE);summary.textContent=list.length.toLocaleString("en-GB")+" received messages · oldest first · results "+(list.length?start+1:0)+"–"+Math.min(start+PAGE_SIZE,list.length);
+ var start=(page-1)*PAGE_SIZE,items=list.slice(start,start+PAGE_SIZE);
+ summary.textContent=list.length.toLocaleString("en-GB")+" received messages · oldest first · results "+(list.length?start+1:0)+"–"+Math.min(start+PAGE_SIZE,list.length);
  results.replaceChildren();
  if(!items.length){var empty=document.createElement("div");empty.className="empty";empty.textContent="No emails match this search.";results.append(empty)}
  items.forEach(function(r){
   var b=document.createElement("button");b.type="button";b.className="result "+status(r);
   var bar=document.createElement("span");bar.className="statusbar";b.append(bar);
-  var dt=document.createElement("span");dt.className="date";dt.textContent=date(r[1]);b.append(dt);
-  var org=document.createElement("span");org.className="org";org.textContent=(r[3]||[]).join(", ")||r[4]||"Unknown sender";b.append(org);
-  var sub=document.createElement("span");sub.className="subject";sub.textContent="— "+(r[5]||"(no subject)");b.append(sub);
-  var id=document.createElement("span");id.className="ev";id.textContent=r[0];b.append(id);
-  b.title=date(r[1])+" · "+((r[3]||[]).join(", "))+" · "+(r[5]||"")+" · "+r[0];
+  var dt=document.createElement("span");dt.className="date";dt.textContent=date(r.date);b.append(dt);
+  var org=document.createElement("span");org.className="org";org.textContent=r.institution||"Institution not recorded";b.append(org);
+  var id=document.createElement("span");id.className="ev";id.textContent=r.id;b.append(id);
+  b.title=date(r.date)+" · "+(r.institution||"Institution not recorded")+" · "+r.id;
   b.addEventListener("click",function(){openRecord(r)});results.append(b);
  });
  renderPages(total);
@@ -154,24 +165,33 @@ function highlight(parent,body,marks){
  parent.append(document.createTextNode(body.slice(cursor)));
 }
 function fetchPart(part){
- if(!partCache[part]){var url=ROOT+"emails-"+String(part).padStart(2,"0")+".json";partCache[part]=fetch(url,{cache:"force-cache"}).then(function(res){if(!res.ok)throw new Error("Catalogue transcript unavailable");return res.json()})}
+ if(!partCache[part]){partCache[part]=fetch(ROOT+"public-"+String(part).padStart(2,"0")+".json",{cache:"force-cache"}).then(function(res){if(!res.ok)throw new Error("Public transcript chunk unavailable");return res.json()})}
  return partCache[part];
 }
 function addLink(parent,label,url){var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent=label;parent.append(a)}
 async function openRecord(r){
- var token=++openToken,a=assessments[r[0]];
- mTitle.textContent=r[5]||"(no subject)";mMeta.textContent=date(r[1])+" · "+((r[3]||[]).join(", ")||r[4]||"Unknown sender")+" · "+(r[4]||"")+" · "+r[0];
+ var token=++openToken,a=assessments[r.id];
+ mTitle.textContent="Received email · "+(r.institution||"Institution not recorded");
+ mMeta.textContent=date(r.date)+" · "+(r.institution||"Institution not recorded")+" · "+r.id;
  mAssessment.className="assessment "+(a?a.status:"");
  mAssessment.replaceChildren();var h=document.createElement("h3");h.textContent=a?a.status+" assessment":"Not yet reviewed";mAssessment.append(h);
  var p=document.createElement("p");p.textContent=a?a.why:"This email has not yet been compared with the later documentary record. It remains ungraded; it is not presumed accurate or inaccurate.";mAssessment.append(p);
  if(a&&a.compare&&a.compare.length){var cp=document.createElement("p");cp.append(document.createTextNode("Compare with: "));a.compare.forEach(function(id,i){if(i)cp.append(document.createTextNode(" · "));addLink(cp,id,CATALOGUE+id)});mAssessment.append(cp)}
  if(a&&a.sources&&a.sources.length){var src=document.createElement("p");src.append(document.createTextNode("Legal / reference sources: "));a.sources.forEach(function(s,i){if(i)src.append(document.createTextNode(" · "));addLink(src,s.label,s.url)});mAssessment.append(src)}
- mTranscript.replaceChildren();var load=document.createElement("div");load.textContent="Loading catalogue transcript…";mTranscript.append(load);
- mCatalogue.replaceChildren();addLink(mCatalogue,"Open catalogue record "+r[0]+" ↗",CATALOGUE+r[0]);
- if(Number(r[7])!==1){mTranscript.replaceChildren();var box=document.createElement("div");box.className="private";box.textContent="The catalogue does not provide a public transcript for this record. The email body is not reproduced here. Use the catalogue record link below for available metadata and access information.";mTranscript.append(box);dialog.showModal();return}
+ mTranscript.replaceChildren();var load=document.createElement("div");load.textContent="Loading the public catalogue transcript…";mTranscript.append(load);
+ mCatalogue.replaceChildren();addLink(mCatalogue,"Open catalogue record "+r.id+" ↗",CATALOGUE+r.id);
  dialog.showModal();
- try{var data=await fetchPart(Number(r[8]));if(token!==openToken)return;var record=(data.records||[]).find(function(x){return x.id===r[0]});if(!record)throw new Error("This email was not found in its catalogue part.");var body=record.transcript||"";mTranscript.replaceChildren();if(!body.trim()){var no=document.createElement("div");no.className="private";no.textContent="No public transcript text is available for this record.";mTranscript.append(no)}else highlight(mTranscript,body,a?a.marks:[])}
- catch(e){if(token!==openToken)return;mTranscript.replaceChildren();var err=document.createElement("div");err.className="private";err.textContent="The transcript could not be loaded from the catalogue feed. The catalogue record link remains available below.";mTranscript.append(err)}
+ if(r.classification!=="public-safe"){
+  mTranscript.replaceChildren();var box=document.createElement("div");box.className="private";box.textContent="The public catalogue classifies this email as metadata-only. Its body is withheld from the public app pending redaction review. The catalogue record link remains available below.";mTranscript.append(box);return;
+ }
+ try{
+  var data=await fetchPart(r.part);if(token!==openToken)return;
+  var record=(data.records||[]).find(function(x){return x.id===r.id});
+  if(!record)throw new Error("No public transcript was packaged for this catalogue record.");
+  var body=record.transcript||"";mTranscript.replaceChildren();
+  if(!body.trim()){var no=document.createElement("div");no.className="private";no.textContent="No redacted transcript text is available for this record.";mTranscript.append(no)}
+  else highlight(mTranscript,body,a?a.marks:[]);
+ }catch(e){if(token!==openToken)return;mTranscript.replaceChildren();var err=document.createElement("div");err.className="private";err.textContent="The public transcript could not be loaded. The catalogue record link remains available below.";mTranscript.append(err)}
 }
 document.getElementById("close").addEventListener("click",function(){dialog.close()});
 dialog.addEventListener("click",function(e){if(e.target===dialog)dialog.close()});
@@ -179,13 +199,13 @@ document.querySelectorAll(".filter").forEach(function(b){b.addEventListener("cli
 search.addEventListener("input",function(){page=1;render()});
 async function init(){
  try{
-  var res=await fetch(ROOT+"index.json",{cache:"no-cache"});if(!res.ok)throw new Error("Email catalogue unavailable");var index=await res.json();
-  rows=(index.records||[]).filter(function(r){return r[2]==="r"&&r[1]>=START&&r[1]<END}).sort(function(a,b){return a[1].localeCompare(b[1])||a[0].localeCompare(b[0])});
-  var counts={red:0,orange:0,green:0,unreviewed:0,public:0};
-  rows.forEach(function(r){counts[status(r)]++;if(Number(r[7])===1)counts.public++});
-  metrics.innerHTML="<span><strong>"+rows.length.toLocaleString("en-GB")+"</strong> received records</span><span><strong>"+counts.public.toLocaleString("en-GB")+"</strong> public transcripts</span><span><strong>"+Object.keys(assessments).length+"</strong> records assessed</span><span><strong>"+counts.red+"</strong> red · <strong>"+counts.orange+"</strong> orange · <strong>"+counts.green+"</strong> green</span>";
+  var res=await fetch(ROOT+"index.json",{cache:"no-cache"});if(!res.ok)throw new Error("Toothcomb index unavailable");var index=await res.json();
+  rows=(index.records||[]).slice().sort(function(a,b){return a.date.localeCompare(b.date)||a.id.localeCompare(b.id)});
+  var counts={red:0,orange:0,green:0,unreviewed:0,public:0,metadata:0};
+  rows.forEach(function(r){counts[status(r)]++;if(r.classification==="public-safe")counts.public++;else counts.metadata++});
+  metrics.innerHTML="<span><strong>"+rows.length.toLocaleString("en-GB")+"</strong> received records</span><span><strong>"+counts.public.toLocaleString("en-GB")+"</strong> public transcripts</span><span><strong>"+counts.metadata.toLocaleString("en-GB")+"</strong> metadata-only</span><span><strong>"+Object.keys(assessments).length+"</strong> assessed</span><span><strong>"+counts.red+"</strong> red · <strong>"+counts.orange+"</strong> orange · <strong>"+counts.green+"</strong> green</span>";
   render();
- }catch(e){summary.textContent="The catalogue feed could not be loaded.";metrics.textContent=e.message;results.textContent="The public catalogue feed is unavailable. Open the main email catalogue at bucklerfamily.estate/catalogue/ to browse source records."}
+ }catch(e){summary.textContent="The public catalogue feed could not be loaded.";metrics.textContent=e.message;results.textContent="The Toothcomb catalogue feed is unavailable. Please use the main email catalogue."}
 }
 init();
 })();
