@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Contract tests for the BP v Buckler unified-inference case specification."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = json.loads((ROOT / "data/bp-v-buckler-unified-inference.json").read_text(encoding="utf-8"))
+
+assert spec["schema"] == "bucklerfamily_unified_inference_case/v1"
+assert spec["case_id"] == "BP-V-BUCKLER-1987"
+assert spec["owner_attributed_working_hypothesis"]["status"] == "serious testable working hypothesis; unproven"
+assert spec["candidate_domain"]["status"] == "open and non-exhaustive"
+assert "evidence_bundle_hash" in spec["assessment_event_required_fields"]
+assert "source_locators_actually_inspected" in spec["assessment_event_required_fields"]
+assert "supported_answer_set" in spec["assessment_event_required_fields"]
+assert "contrary_grounds" in spec["assessment_event_required_fields"]
+assert spec["comparison_protocol"]["agreement_is_not_truth"]
+assert "No case-wide probabilities" in spec["probability_and_alignment"]["probabilities"]
+assert "not historical evidence" in spec["probability_and_alignment"]["dpo_rlhf"]
+assert "WA231076" in spec["research_scope"]["proceeding_rule"]
+assert spec["non_claims"]
+print("unified inference contract: OK")
