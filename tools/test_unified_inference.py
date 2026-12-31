@@ -17,6 +17,6 @@ assert "contrary_grounds" in spec["assessment_event_required_fields"]
 assert spec["comparison_protocol"]["agreement_is_not_truth"]
 assert "No case-wide probabilities" in spec["probability_and_alignment"]["probabilities"]
 assert "not historical evidence" in spec["probability_and_alignment"]["dpo_rlhf"]
-assert "WA231076" in spec["research_scope"]["proceeding_rule"]
+assert "1982/1983 registrations" in spec["research_scope"]["proceeding_rule"]
 assert spec["non_claims"]
 print("unified inference contract: OK")
