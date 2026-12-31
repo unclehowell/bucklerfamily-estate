@@ -67,3 +67,8 @@ Agents must not infer legal conclusions or parcel identity from weak matches. Ea
 ## 7. Completion report
 
 A completion report must identify the task, work performed, files/commits or external records changed, tests/verification performed, remaining limitations and next action. A task remains open if its acceptance criteria are not met.
+
+
+## 8. Unified inference and human–AI comparison
+
+For case research, use the versioned case contract and protocol in `data/bp-v-buckler-unified-inference.json` and `docs/UNIFIED-INFERENCE-BP-V-BUCKLER.md`. Keep the owner's fraud, concealment and government-involvement explanation in the candidate set as a serious, unproven working hypothesis; do not suppress it or promote it to fact. Compare independent human and AI assessments only against the same frozen proposition scope, evidence bundle, source locators actually inspected, candidate domain and inference-rule version. Record complete supported answers, contrary grounds, assumptions, unknowns and what would change the assessment. Agreement, votes, institutional status and model preference are not proof. Do not invent priors, independence or case-wide probabilities. Append revisions; preserve prior assessments. The visible entry point is `/unified-inference/`.
