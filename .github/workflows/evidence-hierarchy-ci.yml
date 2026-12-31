@@ -6,6 +6,8 @@ on:
       - 'tools/**'
       - 'data/artifact-assessments.json'
       - 'data/observations.json'
+      - 'data/bp-v-buckler-unified-inference.json'
+      - 'tools/test_unified_inference.py'
       - 'data/site-areas.json'
       - 'data/spatial/**'
       - 'web/_cedwyn/**'
@@ -41,11 +43,13 @@ jobs:
         run: |
           python -m json.tool data/artifact-assessments.json > /dev/null
           python -m json.tool data/observations.json > /dev/null
+          python -m json.tool data/bp-v-buckler-unified-inference.json > /dev/null
           python -m json.tool data/site-areas.json > /dev/null
           python -m json.tool data/parcel-stories.json > /dev/null
           python -m json.tool data/spatial/cedwyn.json > /dev/null
       - name: Section database and hierarchy tests
         run: |
+          python tools/test_unified_inference.py
           python tools/test_evidence_hierarchy.py
           python tools/test_parcel_stories.py
           python tools/test_landing_map_views.py
