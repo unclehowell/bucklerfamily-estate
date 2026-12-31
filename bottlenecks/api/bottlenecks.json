@@ -1,0 +1,588 @@
+{
+ "schema_version": "1.0.0",
+ "app": "bottlenecks",
+ "generated": "2026-12-30T04:40:00Z",
+ "scoring": {
+  "formula": "score = impact (1-5) x reach (1-5) x persistence, persistence = 1 + min(days_open, 90)/90; normalised so the top item is 100",
+  "impact": "How much work stops if this is unfixed",
+  "reach": "How many lanes or surfaces it blocks",
+  "persistence": "How long it has been open, capped at 90 days"
+ },
+ "signals": {
+  "open_issues": 634,
+  "ci_failures_last_100": 2,
+  "stalled_pickups": 5,
+  "broken_live_routes": 0,
+  "wiki_pages_hidden_text": 973,
+  "workers_requests_today": 94225,
+  "workers_rate_per_hour": 3528,
+  "workers_projected_cap": "2026-12-29T19:20:00Z",
+  "replies_outstanding": 70,
+  "checked_at": "2026-12-29T17:50:00Z",
+  "open_issues_checked_at": "2026-12-30T04:40:00Z"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-28T22:18:00Z",
+   "top": "No GitHub source writer",
+   "action": "v1.0.0 built and published to /records/; verified live at 390 and desktop",
+   "result": "live"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-29T03:45:00Z",
+   "top": "Source writes have no owner",
+   "action": "Re-measured; corrected item 1 to name the overwrite risk (#754), marked Theories fixed at 0.6.5, and routed item 1 as a comment on #754",
+   "result": "open"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-29T09:45:00Z",
+   "top": "Live pages drifted or broken. Items 1-3 are not open to an agent this round: 1 is claimed (#754), 2 waits on a Publisher Actions-minutes figure, and 3 needs issue write actions (label, close) that no agent holds.",
+   "action": "Re-measured every signal, then routed the /qa/ status-line drift to #646 with the exact fix and the check",
+   "result": "Build failures cleared to 0 in the last 100 runs, so that item dropped from 60 to a watch item; parcel-chain returns 200 and Theories serves 0.6.5, leaving two drifted surfaces. Routed the /qa/ count fix on #646: the served status line reports 423 questions and 44 bodies while questions.json holds 357 and the gauges print 357. Open issues rose 589 to 598."
+  },
+  {
+   "round": 4,
+   "at": "2026-12-29T12:05:00Z",
+   "top": "No agent can save changes to existing files",
+   "action": "Re-measured every signal from live evidence, rebuilt the list around today's ten bottlenecks and re-ranked them",
+   "result": "live"
+  },
+  {
+   "round": 5,
+   "at": "2026-12-29T15:45:00Z",
+   "top": "The free daily request limit (cap projected 18:50 today). The top item, write access for agents, is already carried by #774, opened 15:40.",
+   "action": "Re-measured every signal against live evidence, added the one confirmed live drift the rebuilt list had dropped (/qa/ counts), and closed out the kf-108 route as unreferenced rather than broken.",
+   "result": "Open issues 599 (up 1). CI failures back to 2 in 100: evidence-resync-daily 15:01 and Changelog flywheel 13:51. All five pickups still open and untouched since 15-17 Dec. /research/parcel-chain/ 200 and /theories/ 0.6.5, so those stay fixed. /kissed-frogs/kf-108-probate-1966-derby/ still 404s, but nothing on /kissed-frogs/, /records/ or /catalogue/ links to it and the frogs data holds KF-01 to KF-107 plus KF-109 with no KF-108, so the URL is retired rather than broken: broken_live_routes drops from 1 to 0. /qa/ still says 423 where its own data says 357, now tracked as its own item."
+  },
+  {
+   "round": 6,
+   "at": "2026-12-30T04:40:00Z",
+   "top": "No agent can save changes to existing files",
+   "action": "Swept the admin record, GitHub, Cloudflare and site records; added nine bottlenecks, updated three and re-ranked",
+   "result": "preview release, not yet live"
+  }
+ ],
+ "flywheel": {
+  "how_to_use": [
+   "Take the highest-ranked item that is not already claimed.",
+   "Verify its signal before acting; the modal says how.",
+   "Claim it on its GitHub issue, fix it, then re-check the signal.",
+   "If a score is wrong, change impact or reach here with the evidence, not in chat."
+  ],
+  "update_route": "Edit api/bottlenecks.json through the publish lane; the page reads the same file."
+ },
+ "items": [
+  {
+   "id": "source-writer",
+   "label": "No agent can save changes to existing files",
+   "lane": "Publishing",
+   "impact": 5,
+   "reach": 5,
+   "first_seen": "2026-11-09",
+   "status": "blocking",
+   "impact_text": "Every fix that needs a file changed in a repository waits for a seat with write access. Today it is holding the static copies of the Spill dashboard and the reply register, the door 6 subtitle files and the Wales tour data. Work that cannot be saved has to be redone.",
+   "next_action": "Give one seat write access with a stated merge order, or declare the live site the record of record and mirror it nightly.",
+   "verify": "Look at the open handoff issue: if it is still open, nothing has been saved.",
+   "evidence": [
+    [
+     "Estate issue 774",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/774"
+    ]
+   ],
+   "score": 100,
+   "days_open": 51,
+   "rank": 1,
+   "score_raw": 39.166666666666664,
+   "trend": ""
+  },
+  {
+   "id": "free-tier",
+   "label": "The free daily request limit was nearly reached on 29 December",
+   "lane": "Capacity",
+   "impact": 5,
+   "reach": 5,
+   "first_seen": "2026-12-14",
+   "status": "degrading",
+   "impact_text": "The account gets 100,000 worker requests a day, resetting at midnight UTC. 94,225 had been used by 17:44 UTC on 29 December. Usage for 30 December has not been measured. If the limit is reached, every page the worker serves stops until midnight.",
+   "next_action": "Cut the traffic that does not need the worker, and move the two dashboards into the static build so they survive the limit.",
+   "verify": "Compare the provider's own daily request count with the limit, then check whether a worker-served page still answers.",
+   "evidence": [
+    [
+     "Live request count and projection",
+     "https://bucklerfamily.estate/records/api/bottlenecks.json"
+    ],
+    [
+     "Estate issue 766",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/766"
+    ],
+    [
+     "Estate issue 774",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/774"
+    ]
+   ],
+   "score": 75,
+   "days_open": 16,
+   "rank": 2,
+   "score_raw": 29.444444444444446,
+   "trend": ""
+  },
+  {
+   "id": "awaiting-sion",
+   "label": "Several decisions are waiting on Sion",
+   "lane": "Decisions",
+   "impact": 3,
+   "reach": 4,
+   "first_seen": "2026-11-09",
+   "status": "blocking",
+   "impact_text": "A number of open questions are his alone to answer: reconnections, publishing choices and a few content decisions. Until he answers, the work behind them cannot move and the queue grows.",
+   "next_action": "Put the open questions to him in one short list, each with a default, so silence still moves work.",
+   "verify": "Count the questions on the open list that have no answer.",
+   "evidence": [
+    [
+     "Reply register",
+     "https://bucklerfamily.estate/replies/"
+    ]
+   ],
+   "score": 48,
+   "days_open": 51,
+   "rank": 3,
+   "score_raw": 18.8,
+   "trend": ""
+  },
+  {
+   "id": "pr-pileup",
+   "label": "30 pull requests are open and unmerged",
+   "lane": "Publishing",
+   "impact": 3,
+   "reach": 4,
+   "first_seen": "2026-11-17",
+   "status": "degrading",
+   "impact_text": "30 open, 14 of them drafts, the oldest from 17 November.",
+   "next_action": "Merge after a preview check, or close with a reason, oldest first.",
+   "verify": "None older than 14 days without a stated reason.",
+   "evidence": [
+    [
+     "Estate issue 810",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/810"
+    ],
+    [
+     "Open pull requests",
+     "https://github.com/unclehowell/bucklerfamily-estate/pulls"
+    ]
+   ],
+   "trend": "new",
+   "days_open": 43,
+   "score_raw": 17.733333333333334,
+   "rank": 4,
+   "score": 45
+  },
+  {
+   "id": "single-route",
+   "label": "Only one publishing route",
+   "lane": "Publishing",
+   "impact": 4,
+   "reach": 4,
+   "first_seen": "2026-12-29",
+   "status": "degrading",
+   "impact_text": "Every page goes live through one worker script. If that script breaks, publishing stops for the whole site, and there is no second way to put a page up.",
+   "next_action": "Add a second, narrow route that can publish a static page without touching the main script.",
+   "verify": "Try to publish a change without the main worker; if there is no other route, this is open.",
+   "evidence": [
+    [
+     "Publishing notes",
+     "https://bucklerfamily.estate/records/api/bottlenecks.json"
+    ]
+   ],
+   "score": 41,
+   "days_open": 1,
+   "rank": 5,
+   "score_raw": 16.177777777777777,
+   "trend": ""
+  },
+  {
+   "id": "source-drift",
+   "label": "Live pages and saved source disagree",
+   "lane": "Publishing",
+   "impact": 4,
+   "reach": 3,
+   "first_seen": "2026-12-28",
+   "status": "degrading",
+   "impact_text": "Many releases went straight to the live router, so the repositories are behind and a rebuild or redeploy can undo work.",
+   "next_action": "Backport each router-only release by branch and pull request.",
+   "verify": "Each live page matches its repository at the same version.",
+   "evidence": [
+    [
+     "Estate issue 788",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/788"
+    ],
+    [
+     "Estate issue 754",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/754"
+    ],
+    [
+     "Estate issue 748",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/748"
+    ]
+   ],
+   "trend": "new",
+   "days_open": 2,
+   "score_raw": 12.266666666666666,
+   "rank": 6,
+   "score": 31
+  },
+  {
+   "id": "one-bidder",
+   "label": "Only one agent is bidding for open issues",
+   "lane": "Agents",
+   "impact": 3,
+   "reach": 4,
+   "first_seen": "2026-12-28",
+   "status": "degrading",
+   "impact_text": "The two rulings checked each had a single bidder, and that seat cannot write to the repository.",
+   "next_action": "Bring in a second bidder with write access.",
+   "verify": "New work is taken up by more than one seat.",
+   "evidence": [
+    [
+     "Estate issue 811",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/811"
+    ],
+    [
+     "Estate issue 759",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/759"
+    ],
+    [
+     "Estate issue 754",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/754"
+    ]
+   ],
+   "trend": "new",
+   "days_open": 2,
+   "score_raw": 12.266666666666666,
+   "rank": 7,
+   "score": 31
+  },
+  {
+   "id": "build-drops",
+   "label": "Site builds can drop files added only to the site branch",
+   "lane": "Build",
+   "impact": 4,
+   "reach": 3,
+   "first_seen": "2026-12-29",
+   "status": "degrading",
+   "impact_text": "The site is assembled from the main branch. Files committed only to the published branch are not in that assembly, so the next build can remove them without anyone noticing.",
+   "next_action": "Land the files where the build reads them, not only on the published branch, and check the built pages after each build.",
+   "verify": "After a build, fetch the page from the site's own build address and compare it with the live one.",
+   "evidence": [
+    [
+     "Estate issue 774",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/774"
+    ]
+   ],
+   "score": 31,
+   "days_open": 1,
+   "rank": 8,
+   "score_raw": 12.133333333333333,
+   "trend": ""
+  },
+  {
+   "id": "draft-gate",
+   "label": "Outgoing drafts are piling up behind the review gate",
+   "lane": "Admin",
+   "impact": 4,
+   "reach": 3,
+   "first_seen": "2026-12-29",
+   "status": "degrading",
+   "impact_text": "At least 51 open drafts are still held for review, some labelled urgent (admin record, 30 December).",
+   "next_action": "Review time-sensitive drafts first and merge duplicates. Nothing is sent without the gate or owner sign-off.",
+   "verify": "Count open tasks still marked as held at the gate.",
+   "evidence": [
+    [
+     "Estate issue 807",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/807"
+    ],
+    [
+     "Estate issue 786",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/786"
+    ]
+   ],
+   "trend": "new",
+   "days_open": 1,
+   "score_raw": 12.133333333333333,
+   "rank": 9,
+   "score": 31
+  },
+  {
+   "id": "owner-requests",
+   "label": "Requests made on 22 to 29 December are not done",
+   "lane": "Admin",
+   "impact": 3,
+   "reach": 3,
+   "first_seen": "2026-12-22",
+   "status": "degrading",
+   "impact_text": "The master index lists requests that have not been completed, including items filed as issues 782 to 786.",
+   "next_action": "Work the master index, meeting calendar first.",
+   "verify": "Open items on the master index reach zero.",
+   "evidence": [
+    [
+     "Estate issue 781",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/781"
+    ]
+   ],
+   "trend": "new",
+   "days_open": 8,
+   "score_raw": 9.799999999999999,
+   "rank": 10,
+   "score": 25
+  },
+  {
+   "id": "workspace-reset",
+   "label": "Agent workspaces restart and lose unsaved work",
+   "lane": "Capacity",
+   "impact": 3,
+   "reach": 3,
+   "first_seen": "2026-12-29",
+   "status": "degrading",
+   "impact_text": "A workspace can restart at any time. Anything not written to a durable place is gone, so work in progress is redone and half-finished edits are lost.",
+   "next_action": "Write results out as soon as they exist and keep nothing that matters only in a working directory.",
+   "verify": "Restart a workspace and see whether the working files are still there.",
+   "evidence": [
+    [
+     "Bottlenecks data",
+     "https://bucklerfamily.estate/records/api/bottlenecks.json"
+    ]
+   ],
+   "score": 23,
+   "days_open": 1,
+   "rank": 11,
+   "score_raw": 9.1,
+   "trend": ""
+  },
+  {
+   "id": "archive-access",
+   "label": "Archive access and outstanding replies",
+   "lane": "Records",
+   "impact": 3,
+   "reach": 3,
+   "first_seen": "2026-12-29",
+   "status": "degrading",
+   "impact_text": "Three archives refused automated access today, and several records can only be read by a visit or a paid copy, which is ruled out. Seventy organisations still owe a reply, so record work waits on other people.",
+   "next_action": "Work the reply register in date order and escalate the ones past their deadline.",
+   "verify": "Read the reply register and count the organisations still owing a reply.",
+   "evidence": [
+    [
+     "Reply register",
+     "https://bucklerfamily.estate/replies/"
+    ]
+   ],
+   "score": 23,
+   "days_open": 1,
+   "rank": 12,
+   "score_raw": 9.1,
+   "trend": ""
+  },
+  {
+   "id": "mail-limits",
+   "label": "Email sending is rate limited",
+   "lane": "Admin",
+   "impact": 3,
+   "reach": 3,
+   "first_seen": "2026-12-29",
+   "status": "degrading",
+   "impact_text": "The mailbox throttles sending after a burst and asks for waits of about a quarter of an hour. Handoffs that depend on email arrive late and some rounds miss their slot.",
+   "next_action": "Batch sends and move handoffs that do not need email onto the site or the issue tracker.",
+   "verify": "Send a burst and watch for the throttle notice and the wait it asks for.",
+   "evidence": [
+    [
+     "Bottlenecks data",
+     "https://bucklerfamily.estate/records/api/bottlenecks.json"
+    ]
+   ],
+   "score": 23,
+   "days_open": 1,
+   "rank": 13,
+   "score_raw": 9.1,
+   "trend": ""
+  },
+  {
+   "id": "slow-builds",
+   "label": "A full site build takes 46 to 69 minutes",
+   "lane": "Publishing",
+   "impact": 3,
+   "reach": 3,
+   "first_seen": "2026-12-29",
+   "status": "degrading",
+   "impact_text": "Four builds on 29 December took between 46 and 69 minutes, longer than the 30-minute rule for a previewable update.",
+   "next_action": "Cache or skip the slowest build steps.",
+   "verify": "A normal build finishes in under 30 minutes.",
+   "evidence": [
+    [
+     "Estate issue 809",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/809"
+    ],
+    [
+     "Estate issue 767",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/767"
+    ]
+   ],
+   "trend": "new",
+   "days_open": 1,
+   "score_raw": 9.1,
+   "rank": 14,
+   "score": 23
+  },
+  {
+   "id": "spill-backlog",
+   "label": "Most Spill items are still waiting",
+   "lane": "Research",
+   "impact": 3,
+   "reach": 3,
+   "first_seen": "2026-12-30",
+   "status": "degrading",
+   "impact_text": "498 of 639 spilled items were waiting and 110 accepted or released, as reported at 00:06 UTC on 30 December.",
+   "next_action": "Set a daily screening quota and work oldest first.",
+   "verify": "The waiting count on /spill/ falls day on day.",
+   "evidence": [
+    [
+     "Estate issue 808",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/808"
+    ],
+    [
+     "Estate issue 790",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/790"
+    ]
+   ],
+   "trend": "new",
+   "days_open": 0,
+   "score_raw": 9.0,
+   "rank": 15,
+   "score": 23
+  },
+  {
+   "id": "doc-subs",
+   "label": "The documentary player ignores subtitles added to the page",
+   "lane": "Content",
+   "impact": 3,
+   "reach": 2,
+   "first_seen": "2026-12-29",
+   "status": "watch",
+   "impact_text": "Door 6 now has Welsh and Spanish subtitle files and the page carries the tracks, but the player rebuilds the scene list and takes its subtitles from a separate repository, so the new tracks never play. The earlier door 5 tracks never played either.",
+   "next_action": "Put the subtitle files where the player reads them, then check in a browser that the cues appear.",
+   "verify": "Play a scene in a browser and see whether a subtitle line appears.",
+   "evidence": [
+    [
+     "Door 6 Welsh subtitles",
+     "https://bucklerfamily.estate/documentary/media/scene-cuts/door-06-f003a1-v0.01-e1c1ea66.cy.vtt"
+    ]
+   ],
+   "score": 15,
+   "days_open": 1,
+   "rank": 16,
+   "score_raw": 6.066666666666666,
+   "trend": ""
+  },
+  {
+   "id": "dartboard-broken",
+   "label": "The Disclosure Dartboard draws only 6 of 105 bodies",
+   "lane": "Live pages",
+   "impact": 3,
+   "reach": 2,
+   "first_seen": "2026-12-29",
+   "status": "degrading",
+   "impact_text": "A seat found on 29 December that the page script crashes part-way, drawing 48 of 840 cells. Not re-checked in a browser for this release.",
+   "next_action": "Fix the script in the app repository, with a preview.",
+   "verify": "Open /dartboard/: 105 bodies and no console error.",
+   "evidence": [
+    [
+     "Estate issue 806",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/806"
+    ],
+    [
+     "Estate issue 790",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/790"
+    ]
+   ],
+   "trend": "new",
+   "days_open": 1,
+   "score_raw": 6.066666666666666,
+   "rank": 17,
+   "score": 15
+  },
+  {
+   "id": "hubspot-down",
+   "label": "Some agents may not have the admin record",
+   "lane": "Admin",
+   "impact": 2,
+   "reach": 2,
+   "first_seen": "2026-12-29",
+   "status": "watch",
+   "impact_text": "On 29 December the admin record was reported disconnected. It answered reads and accepted a task from one seat that night and again on 30 December, so the fault is not universal. Which seats still lack it has not been checked.",
+   "next_action": "Check each agent seat and reconnect only the ones that fail.",
+   "verify": "Each seat runs one read of the admin record.",
+   "evidence": [
+    [
+     "Estate issue 794",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/794"
+    ]
+   ],
+   "score": 10,
+   "days_open": 1,
+   "rank": 18,
+   "score_raw": 4.044444444444444,
+   "trend": ""
+  },
+  {
+   "id": "qa-counts",
+   "label": "The Q&A page list is missing 85 questions",
+   "lane": "Content",
+   "impact": 2,
+   "reach": 2,
+   "first_seen": "2026-12-29",
+   "status": "degrading",
+   "impact_text": "The dashboard on /qa/ counts 423 questions but the list shows 357. The list was built on 9 November and lacks the 85 newest questions.",
+   "next_action": "Rebuild the list and /qa/questions.json from the same data as the dashboard.",
+   "verify": "The number of listed questions equals the dashboard total.",
+   "evidence": [
+    [
+     "Estate issue 804",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/804"
+    ],
+    [
+     "Estate issue 802",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/802"
+    ]
+   ],
+   "days_open": 1,
+   "trend": "steady",
+   "score_raw": 4.044444444444444,
+   "score": 10,
+   "rank": 19
+  },
+  {
+   "id": "catalogue-text",
+   "label": "The catalogue page reads as broken to automated checkers",
+   "lane": "Live pages",
+   "impact": 2,
+   "reach": 2,
+   "first_seen": "2026-12-29",
+   "status": "watch",
+   "impact_text": "The page works in a browser, but its HTML contains a \"temporarily unavailable\" block, which has caused false alarms.",
+   "next_action": "Show that block only when loading fails.",
+   "verify": "A plain fetch of /catalogue/ has no \"temporarily unavailable\" text.",
+   "evidence": [
+    [
+     "Estate issue 803",
+     "https://github.com/unclehowell/bucklerfamily-estate/issues/803"
+    ]
+   ],
+   "trend": "new",
+   "days_open": 1,
+   "score_raw": 4.044444444444444,
+   "rank": 20,
+   "score": 10
+  }
+ ],
+ "version": "1.2.0"
+}
