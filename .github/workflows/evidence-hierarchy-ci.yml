@@ -7,6 +7,7 @@ on:
       - 'data/artifact-assessments.json'
       - 'data/observations.json'
       - 'data/bp-v-buckler-unified-inference.json'
+      - 'data/bp-v-buckler-owner-claims.json'
       - 'tools/test_unified_inference.py'
       - 'data/site-areas.json'
       - 'data/spatial/**'
@@ -44,6 +45,7 @@ jobs:
           python -m json.tool data/artifact-assessments.json > /dev/null
           python -m json.tool data/observations.json > /dev/null
           python -m json.tool data/bp-v-buckler-unified-inference.json > /dev/null
+          python -m json.tool data/bp-v-buckler-owner-claims.json > /dev/null
           python -m json.tool data/site-areas.json > /dev/null
           python -m json.tool data/parcel-stories.json > /dev/null
           python -m json.tool data/spatial/cedwyn.json > /dev/null
