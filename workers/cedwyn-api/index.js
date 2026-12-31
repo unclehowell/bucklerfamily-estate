@@ -223,7 +223,12 @@ async function catalogue(req, env, url) {
   // browsers: max-age alone does not populate the Workers Cache API. Without this,
   // every record opened in every session spends D1 row reads again.
   const edge = caches.default;
-  const cacheKey = new Request(url.toString(), { method: "GET" });
+  // Version the catalogue cache key when core records change. URL purges do not
+  // reliably target custom Worker Cache API keys, so a new version prevents stale
+  // six-hour record snapshots from masking corrected D1 rows.
+  const cacheUrl = new URL(url.toString());
+  cacheUrl.searchParams.set("__core_catalogue_cache", "2026-12-31-ev0285-split");
+  const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
   try {
     const hit = await edge.match(cacheKey);
     if (hit) return hit;
