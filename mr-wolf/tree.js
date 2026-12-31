@@ -613,7 +613,7 @@
     var rl = Object.keys(LK.relations).map(function (k) { return '<li><span class="tw-rel tw-rel-' + k + '">' + E(LK.relations[k]) + '</span></li>'; }).join('');
     var kd = '<li>■ rounded: pathway · ◆ diamond: legal gateway · ▢ square: legal test · ● circle: element · ◌ dashed circle: evidential requirement · ⯃ octagon: procedural obstacle</li>';
     modal('<p>' + E(T.note) + '</p><h3>Shapes</h3><ul class="tw-leg">' + kd + '</ul><h3>Status of a legal requirement</h3><ul class="tw-leg">' + st + '</ul><h3>Leaf colour: strength for that requirement</h3><ul class="tw-leg">' + sg + '</ul><h3>Leaf relationship</h3><ul class="tw-leg">' + rl + '<li>Contrary leaves carry a dark outline and a cross; needed-but-missing leaves are hollow.</li></ul><h3>Authorities</h3><ul class="tw-leg">' +
-      Object.keys(T.verified).map(function (k) { return '<li><span class="tw-ver tw-ver-' + k + '">' + E(T.verified[k]) + '</span></li>'; }).join('') + '</ul><p class="m-note">' + E(LK.note) + '</p><p class="m-note">Data: <a href="/mr-wolf/legal-tree.json">legal-tree.json</a> · <a href="/mr-wolf/evidence-links.json">evidence-links.json</a> v' + E(T.version) + '</p>', 'How to read the tree', 'The Legal Threshold Tree');
+      Object.keys(T.verified).map(function (k) { return '<li><span class="tw-ver tw-ver-' + k + '">' + E(T.verified[k]) + '</span></li>'; }).join('') + '</ul><p class="m-note">' + E(LK.note) + '</p><p class="m-note">Data: <a href="data/mw-legal-tree.json">legal-tree.json</a> · <a href="data/mw-evidence-links.json">evidence-links.json</a> v' + E(T.version) + '</p>', 'How to read the tree', 'The Legal Threshold Tree');
   }
   window.MrWolfTree = { fit: function () { if (svg) fit(); } };
 })();

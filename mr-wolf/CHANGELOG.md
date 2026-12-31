@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.1] - 2026-12-31
+### Fixed
+- Data links now point to the current bundled files under `data/mw-*.json` instead of the stale root copies from 17 November 2026. This covers the no-JavaScript fallbacks in the page, the "How the score works" link, the gauge load-error link and the tree legend.
+- `APP-README.md` now names `mr-wolf` as the production source branch and the pull-request target, matching `README.md`.
+- Bumped script and style cache keys. No change to the evidence dataset, legal analysis, scoring or layout.
+- Refreshed `lang.json` for 4.2.1: removed labels that no longer appear in the interface and added the view toggle labels. The note on pending Welsh and Spanish review is unchanged.
+
 ## [4.2.0] - 2026-12-06
 ### Updated
 - Refreshed the evidence board from the current research record: added 1982–94 archaeology and 1986–88 archive-gap leads, including the unheld 1982 GGAT warning, the held-but-untranscribed 1990 assessment, the 1994 excavation and the separate Roman-villa / 1983 fire context. No score uplift; limits on what the records can prove are explicit.

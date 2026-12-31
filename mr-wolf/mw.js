@@ -1,4 +1,4 @@
-/* Mr Wolf v3.0.0 · gauge dashboard, built in the browser from leaderboard.json, routes.json and data/central.json.
+/* Mr Wolf v4.2.1 · gauge dashboard, built in the browser from leaderboard.json, routes.json and data/central.json.
    New scores appear on the next page load with no page edit. Evidence only: every statement cites a catalogue record. Not a finding of any court. — Claude agent */
 (function () {
   'use strict';
@@ -129,7 +129,7 @@
     dialog('I-how', 'How the score works',
       '<p>' + E(L.evidence_note) + '</p><p>Four limbs, 0–50 each, add up to ' + MAX + '.</p><ol>' + LIMBS.map(function (lb) { return '<li>' + E(lb.label) + ' (0–' + lb.max + ')</li>'; }).join('') +
       '</ol><p class="m-note">' + E(L.rubric.mapping) + ' ' + E(L.rubric.threshold_note) + '</p>' + law + '<p class="m-note">' + E(RT.note) + '</p>' +
-      '<p class="m-note">' + E(L.quarantine_note) + ' <a href="/kissed-frogs/">Kissed frogs</a> · <a href="/mr-wolf/leaderboard.json">leaderboard.json</a> v' + E(L.version) + '</p>');
+      '<p class="m-note">' + E(L.quarantine_note) + ' <a href="/kissed-frogs/">Kissed frogs</a> · <a href="data/mw-leaderboard.json">leaderboard.json</a> v' + E(L.version) + '</p>');
 
     app.innerHTML =
       '<section class="hero"><button type="button" class="hero-g" data-open="I-hero">' + arc(best.score, MAX, TRIAGE, 'l') +
@@ -142,7 +142,7 @@
     var upd = document.getElementById('mw-upd'); if (upd) upd.textContent = L.updated;
     var h = location.hash.slice(1).toUpperCase(); if (/^MW-\d+$/.test(h)) open('L-' + h);
   }).catch(function (err) {
-    app.innerHTML = '<p class="frame">The leaderboard could not load. <a href="leaderboard.json">leaderboard.json</a></p>';
+    app.innerHTML = '<p class="frame">The leaderboard could not load. <a href="data/mw-leaderboard.json">leaderboard.json</a></p>';
     if (window.console) console.error(err);
   });
 })();
