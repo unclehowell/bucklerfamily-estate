@@ -14,7 +14,7 @@ Before presenting an actionable recommendation, proposed investigation, defect, 
 2. If a matching record exists, add a comment/update with the new evidence, rationale, concrete next action, dependencies and acceptance criteria. Do not create a duplicate.
 3. If no matching record exists, create a GitHub issue in the relevant repository. Create/link a HubSpot TASK where it is useful for assignment, reminders, CRM workflow or cross-agent coordination.
 4. Include the canonical issue/task URL or ID in the response.
-5. If the write fails or the relevant connector is unavailable, state plainly that the recommendation is not lodged. Never imply that an unrecorded suggestion is safely handed off.
+5. If the write fails or the relevant connector is unavailable, state plainly that the recommendation is not logged. Never imply that an unrecorded suggestion is safely handed off.
 
 A suggestion is actionable if another agent could investigate, decide, build, verify, contact, monitor or otherwise progress it. Record worthwhile ideas for deliberation even when implementation is not yet approved; label them as proposals and identify the decision required.
 
@@ -58,7 +58,7 @@ Do not claim exhaustive recovery unless the relevant history and systems were ac
 
 ## 6. Self-constructing research workflow
 
-For FOI/EIR/SAR replies, archive responses, emails and new discoveries, the intended workflow is:
+For FOI/EIR/SAR replies, archive responses, emails and new discoveries, the intended workflowis:
 
 intake -> preserve source -> extract claims, dates, entities and records -> assess provenance and confidence -> compare with existing catalogue/chronology -> identify gaps and new questions -> create or update canonical tasks -> prepare follow-up drafts subject to owner approval -> update the evidence catalogue/site through reviewed changes -> verify the deployed visitor-facing result.
 
@@ -67,3 +67,13 @@ Agents must not infer legal conclusions or parcel identity from weak matches. Ea
 ## 7. Completion report
 
 A completion report must identify the task, work performed, files/commits or external records changed, tests/verification performed, remaining limitations and next action. A task remains open if its acceptance criteria are not met.
+
+## 8. Unity of method and standing frame (unclehowell/bucklerfamily-estate#832)
+
+- **One structure.** One axiom: a single positive dot product measures displacement (emad-ii/dot-product, "A Dot Product Is All You Need"); readings are events; maximum entropy gives the probabilities; consistent inference is possible within the stated class.
+- **Standing frame (owner's reading, FAMILY).** In the owner's words, the BP v Buckler 1987 backstory is "a criminal racket land grab using fraud, concealment and government involvement to annex indigenous Britons' ancestral birthland"; a housing estate stands on Wales' largest medieval burial site; the custodians of 320 consecutive years are displaced and dispossessed for the 40th year "whilst still owning the land (last parcel: ownership not legally extinguished in 1974, the case was adjourned)". It is carried as the owner's reading (FAMILY) beside the recorded evidence (RECORD) and inference (INFERENCE): never dropped, never stated as proved.
+- **Labels and undermining.** Every page, record and agent keeps RECORD / FAMILY / INFERENCE labels on its statements and states the undermining beside any contested claim.
+- **Two registrations, never one.** Never conflate the 1982 registration (WA231076) with the 1983 registration (WA240304).
+- **Attribution.** Never write "family account" or "family testimony" on the site: attribute each statement to its giver.
+
+Canonical text: docs/UNITY-OF-METHOD.md. Linked from the shared footer as "How this site is unified".
