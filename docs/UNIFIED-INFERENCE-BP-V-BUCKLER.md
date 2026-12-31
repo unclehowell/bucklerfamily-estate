@@ -73,3 +73,18 @@ The owner's proposed mechanism is that the family’s title evidence and practic
 The owner describes a possible “hack”: not open, uncontested occupation known to the owner, but apparent possession and legal/administrative framing operating while the family did not know the true asserted extent or legal status. This is retained as a testable mechanism. The legal test still requires factual possession and intention to possess; the owner's lack of knowledge, by itself, does not negate adverse possession. Conversely, the Court of Appeal records that the alleged acts for the remainder of the farm were too tenuous and equivocal. That finding should be tested against the trial evidence and exact parcel rather than treated as proof of a coordinated scheme.
 
 **Assessment:** the cumulative account is a coherent and serious research theory, not merely a single unverified suspicion. Whether it proves criminal dishonesty or coordination turns on the original instruments, reliable identity/signature and payment evidence, parcel overlays, notice/service records, actor knowledge and the links between each stage. The ledger is an investigative control, not a finding of criminal guilt or legal title.
+
+
+### Confirmed distinction inside the 1974 chronology
+
+The 1987 judgment explicitly identifies two different 1974 proceedings. On 3 July, BP Pension Trust began a **fresh possession and mesne-profits action** against Mary (sued as Mrs Williams) and family members. It was adjourned part-heard for a formal defence; Mary pleaded limitation/adverse possession. The Court of Appeal expressly says this action **“has never been finally heard”**. That defence was therefore not adjudicated in that fresh action.
+
+Separately, on 17–19 September 1974, BP Pension Trust applied for and obtained leave to enforce the **11 December 1962 possession order**. The warrant was not to be enforced until 31 October. The 31 October letters then went to Mary's solicitor, who received them on 4 November immediately before the hearing; the bailiff instructions were withdrawn and the warrant was withdrawn before 25 November. Mary did not expressly accept or reject the letters and remained in possession until her death in March 1983. The Court of Appeal later treated the letters as a unilateral lifetime licence and held that they stopped adverse possession. That legal ruling did not convert the separate 3 July action into a tried case.
+
+### Court-recited evidence of the proposed limitation strategy
+
+Paragraph 8 of the 1987 judgment says Western Ground Rents' advisers appeared to believe that occasional attendance at the farmhouse and assertions of title were enough to stop limitation time. The Court of Appeal rejected that belief under section 13 of the Limitation Act 1939: a formal entry or continuing claim alone did not preserve the right of action.
+
+Paragraph 32 then recognises that a unilateral licence could keep a paper owner's title alive for years without bringing or enforcing possession proceedings until it suited the owner to evict. The court nevertheless applied that reasoning to Mary. This is a documented legal mechanism with the strategic effect the owner describes; it is not, by itself, proof that every institution involved coordinated a criminal scheme.
+
+The chronology must therefore preserve three separate legal mechanisms: (1) visits/assertions rejected as insufficient; (2) the 1962 order and 1974 leave to enforce; and (3) the separate, unadjudicated 3 July 1974 fresh action and the unilateral lifetime licence. 
