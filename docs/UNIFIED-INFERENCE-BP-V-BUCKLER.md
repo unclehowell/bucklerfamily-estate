@@ -51,3 +51,25 @@ No case-wide numerical probability model is certified by this first version.
 ## Current limitations
 
 The candidate domain and evidence catalogue are not certified exhaustive. No human/AI comparative assessment set, calibrated probability distribution, independent legal review or all-app integration is claimed by this first pass. The next useful increment is a claim-by-claim assessment ledger for the disputed parcels and proceedings, starting with the original 1955, 1962 and 1974 instruments and the two Land Registry files.
+
+
+## Owner's additional linked chronology submission (31 December 2026)
+
+The owner has supplied a connected account of alleged record manipulation, parcel conflation, physical execution, interruption of the ownership claim and later registration/enforcement. It is preserved in the machine-readable register [`data/bp-v-buckler-owner-claims.json`](../../data/bp-v-buckler-owner-claims.json). The register deliberately distinguishes the owner's assertions, court recitals, currently catalogued material and the primary documents still required.
+
+The owner's proposed mechanism is that the family’s title evidence and practical ability to assert ownership were progressively undermined, while Parcel B documents or proceedings were made to cover, or were treated as covering, Parcel A and Parcel C. This is a serious cumulative working theory. Each event must be tested both individually and as part of the proposed chain, including actor knowledge, intent, beneficiary, parcel, legal consequence and causal connection.
+
+### Important documentary and legal tensions to preserve
+
+- The 1939 signature, identity of John Williams and payment/consideration are challenged. The bank's inability to confirm a cashier or payment is a lack of corroboration, not affirmative proof of non-payment; handwriting age or appearance is not proof of forgery. The original and proper exemplars are needed.
+- The 1987 Court of Appeal judgment describes the 1955 Order 14 as covering the “whole” farm and records that execution took all parts except the farmhouse and garden. The catalogue records the original 1955 order and execution return as not independently inspected: the current recital is one source lineage. The owner's Parcel B-only reading and the alleged A1/C execution footprint must be checked against the original order, warrant, plans and return.
+- The judgment records that Mary had recently returned from hospital after a leg amputation and strongly objected to leaving the farmhouse. The owner's point that her ownership assertion was framed as mere resistance requires comparison of contemporaneous pleadings, bailiff notes and witness accounts.
+- The judgment records a 1962 possession order for the farmhouse and garden, no enforcement action before 1974, leave to enforce on 19 September 1974, and a later unilateral lifetime licence. It held that title had not been extinguished by 31 October 1974 and that the letters stopped adverse possession. This must not be simplified to “the 1962 order failed”. The separate 1974 proceeding referred to by the owner must be located and distinguished from the leave-to-enforce application.
+- The 1971 OS revision / 1983 first-registration theory must be tested by comparing actual OS editions, revision history and the WA240304 filed plan/application/notice file. OS maps show topographic features rather than legal ownership or exact legal boundaries; they can still matter as the mapping base used to depict a registered extent.
+- WA231076, WA240304 and the 1987 amalgamation are separate events and files. Effective notice, parcel extent, timing and the relationship between the pleaded possession land and the merged register must be proved from the full records.
+
+### Adverse-possession mechanism
+
+The owner describes a possible “hack”: not open, uncontested occupation known to the owner, but apparent possession and legal/administrative framing operating while the family did not know the true asserted extent or legal status. This is retained as a testable mechanism. The legal test still requires factual possession and intention to possess; the owner's lack of knowledge, by itself, does not negate adverse possession. Conversely, the Court of Appeal records that the alleged acts for the remainder of the farm were too tenuous and equivocal. That finding should be tested against the trial evidence and exact parcel rather than treated as proof of a coordinated scheme.
+
+**Assessment:** the cumulative account is a coherent and serious research theory, not merely a single unverified suspicion. Whether it proves criminal dishonesty or coordination turns on the original instruments, reliable identity/signature and payment evidence, parcel overlays, notice/service records, actor knowledge and the links between each stage. The ledger is an investigative control, not a finding of criminal guilt or legal title.
