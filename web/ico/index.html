@@ -10,7 +10,7 @@
 <meta property="og:description" content="17 submissions on 30 Dec 2026: 13 intended new complaints and 4 supplements registered as new cases. Only MoJ IC-626482-G3D9 mapped; 16 unassigned. Containment in force. Suspected, not proved.">
 <meta property="og:url" content="https://bucklerfamily.estate/ico/">
 <style>
-/* ICO complaints dashboard v0.8.0 — as at 1 Jan 2027.
+/* ICO complaints dashboard v0.8.1 — as at 1 Jan 2027.
    Presentation standard: owner 29 Dec 15:50 dashboard lock (gauges/bars landing,
    text only in modal, header thirds, standard footer/theme) + owner 22:21 GMT
    design standardisation (incremental, first webapp): liquid-glass panels
@@ -99,7 +99,8 @@ animation:ico-grow .9s cubic-bezier(.2,.85,.25,1) both;transform-origin:left cen
 .ico-dialog{width:min(560px,calc(100% - 20px));max-height:calc(100dvh - 24px);padding:24px;border:1px solid color-mix(in srgb,var(--edge) 80%,transparent);border-radius:var(--r-lg);background:var(--card);color:var(--ink);backdrop-filter:blur(var(--blur)) saturate(var(--sat));box-shadow:var(--layer-1),var(--layer-3)}
 .ico-dialog::backdrop{background:color-mix(in srgb,#0b0d0c 58%,transparent);backdrop-filter:blur(8px)}
 .ico-dialog button{float:right;min-height:44px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
-.ico-ref{font-family:ui-monospace,monospace;color:var(--teal);font-weight:700}
+.ico-ref{font-family:ui-monospace,monospace;color:var(--teal);font-weight:700;overflow-wrap:anywhere}
+.ico-dialog dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;margin:14px 0}.ico-dialog dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}.ico-dialog dd{margin:0;overflow-wrap:anywhere}.ico-pool{font-family:ui-monospace,monospace;font-size:13px;line-height:1.9;overflow-wrap:anywhere}@media(max-width:520px){.ico-dialog dl{grid-template-columns:1fr;gap:2px}.ico-dialog dd{margin-bottom:8px}}
 @container (max-width:560px){.ico-gauges{grid-template-columns:1fr;gap:10px}.ico-tile{grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto;justify-content:start;align-items:center;gap:0 14px;padding:10px 14px}.ico-mark{grid-row:auto;width:52px}.ico-number{align-self:center;font-size:30px}.ico-label{align-self:center;margin-top:0;font-size:11px}.ico-bar-label{font-size:12px}.ico-panels{grid-template-columns:1fr}.ico-head .r{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.ico *,.ico *::after,.ico *::before{animation:none!important;transition:none!important}.ico-tile,.ico-panel{transform:none!important}}
 </style>
@@ -109,44 +110,65 @@ animation:ico-grow .9s cubic-bezier(.2,.85,.25,1) both;transform-origin:left cen
 <header class="ico-head">
 <div class="l"><a href="https://bucklerfamily.estate/">Cedwyn estate</a></div>
 <div class="c"><h1>ICO complaints</h1></div>
-<div class="r" id="version">v0.8.0 · as at 1 Jan 2027</div>
+<div class="r" id="version">v0.8.1 · as at 1 Jan 2027</div>
 </header>
 <section class="ico-gauges" id="gauges" aria-label="Counts"></section>
 <section class="ico-panels">
 <div class="ico-panel"><h2 class="ico-panel-title">30 Dec 2026 submissions</h2><div class="ico-bars" id="live"></div></div>
-<div class="ico-panel"><h2 class="ico-panel-title">Supplements &amp; pre-existing</h2><div class="ico-bars" id="prepared"></div></div>
+<div class="ico-panel"><h2 class="ico-panel-title">Supplements, pre-existing &amp; pool</h2><div class="ico-bars" id="prepared"></div></div>
 </section>
 <p class="ico-status" id="status">Containment: nothing further is being sent to the ICO.</p>
-<noscript><p>As at 1 Jan 2027: 17 ICO submissions were made on 30 Dec 2026 (13 intended new complaints and 4 intended supplements registered as new cases). Only the Ministry of Justice reference IC-626482-G3D9 is mapped; 16 references are unassigned. Containment is in force: nothing further is being sent, amended or withdrawn.</p></noscript>
-<footer class="ico-foot" id="mirror">Cedwyn estate · ICO complaints v0.8.0 · as at 1 Jan 2027 · <a href="https://bucklerfamily.estate/">Estate</a> · <a href="https://bucklerfamily.estate/catalogue/">Catalogue</a> · <a href="api/llms.txt">API status</a> · Suspected, not proved.</footer>
+<noscript><p>As at 1 Jan 2027: 17 ICO submissions were made on 30 Dec 2026 (13 intended new complaints and 4 intended supplements registered as new cases). Only the Ministry of Justice reference IC-626482-G3D9 is mapped; 16 references are unassigned. Containment is in force: nothing further is being sent, amended or withdrawn. Gmail receipts were rate-limited on 1 Jan 2027, so no new mapping was made.</p></noscript>
+<footer class="ico-foot" id="mirror">Cedwyn estate · ICO complaints v0.8.1 · as at 1 Jan 2027 · <a href="https://bucklerfamily.estate/">Estate</a> · <a href="https://bucklerfamily.estate/catalogue/">Catalogue</a> · <a href="api/llms.txt">API status</a> · Suspected, not proved.</footer>
 </main>
 <dialog class="ico-dialog" id="detail" aria-label="Detail"><button id="close" aria-label="Close">Close</button><div id="detailbody"></div></dialog>
 <script>
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const HONEST="Fraud and concealment are suspected, not proved. On the material seen there is no primary evidence justifying alleging either against any named person or body. This is public-interest historical and documentary research.";
+const UNASSIGNED="unassigned — in pool below, mapping only from receipt body";
+const EV="No catalogue EV ID verified for this complaint yet — none is shown rather than guessing; no search link is used.";
+const POOL=["IC-626682-S4G0","IC-626684-W8G2","IC-626686-Y7B1","IC-626687-V8Z2","IC-626690-T7T8","IC-626694-R2G8","IC-626695-F2L5","IC-626697-W3H9","IC-626698-B9W8","IC-626700-L0C1","IC-626702-K7X5","IC-626704-B6Y2","IC-626707-T5V4","IC-626709-J2D3","IC-626710-H6B2","IC-626713-V1Y3"];
+/* who, badge, theirRef, grounds, submittedGMT, icoRef, status */
 const NEW=[
-["Ministry of Justice","IC-626482-G3D9 · mapped","FOI 250628005. Only reference mapped by receipt. 1988 letters said destroyed under retention; internal review unanswered since 20 Jun 2026. Intended new complaint, filed 30 Dec 2026."],
-["Ministry of Defence","reference unassigned","FOI2026/09019. Neither-confirm-nor-deny in part, not-held for the rest; review upheld. Intended new complaint, filed 30 Dec 2026."],
-["Wales Office","reference unassigned","26FOI 103, review IR/26/16 upheld 26 Oct 2026; search and severability unevidenced. Intended new complaint, filed 30 Dec 2026."],
-["NPCC","reference unassigned","3203/2026. Questions omitted, not-held without a search record. Intended new complaint, filed 30 Dec 2026."],
-["Heneb","reference unassigned","HER change log and 1990 commissioning identities withheld; severability in issue. Intended new complaint, filed 30 Dec 2026."],
-["The National Archives","reference unassigned","CAS-356384-B2F5L9. Disclosure not obtained; search and severability unevidenced. Intended new complaint, filed 30 Dec 2026."],
-["Ordnance Survey","reference unassigned","FOI-26-46. Review upheld not-held 21 Dec 2026; source record unidentified. Intended new complaint, filed 30 Dec 2026."],
-["Llandough Community Council","reference unassigned","Blanket habitual/vexatious bar 10 Dec 2026; no request-specific refusal notice; review outstanding. Intended new complaint, filed 30 Dec 2026."],
-["South Wales Police — SAR","reference unassigned","SAR 1293/26. Handling records withheld. Data-protection route. Intended new complaint, filed 30 Dec 2026."],
-["Vale of Glamorgan","reference unassigned","00211483, overdue since 16 Oct 2026. Intended new complaint, filed 30 Dec 2026."],
-["South Wales Police — FOI","reference unassigned","FOI 1264/26, due 9 Nov 2026, no response. Distinct from FOI 719/26. Intended new complaint, filed 30 Dec 2026."],
-["HM Land Registry — SAR","reference unassigned","SAR D260928. Whole register class withheld. Data-protection route. Intended new complaint, filed 30 Dec 2026."],
-["MHCLG","reference unassigned","Delayed FOI via WhatDoTheyKnow; deadline passed, no reply recorded. Intended new complaint, filed 30 Dec 2026."]];
+["Ministry of Justice","IC-626482-G3D9 · mapped","FOI250628005","1988 letters said destroyed under retention; internal review unanswered since 20 Jun 2026. Intended new complaint.","30 Dec 2026, about 16:00 GMT","IC-626482-G3D9 (mapped from receipt body — the only mapped 30 Dec reference)","Submitted; containment in force — nothing further sent, amended or withdrawn."],
+["Ministry of Defence","reference unassigned","FOI2026/09019","Neither-confirm-nor-deny in part, not-held for the rest; review upheld. Intended new complaint.","30 Dec 2026, 21:19 GMT",UNASSIGNED,"Submitted; containment in force."],
+["Wales Office","reference unassigned","26FOI103 / IR26/16","Review IR26/16 upheld 26 Oct 2026; search and severability unevidenced. Intended new complaint.","30 Dec 2026, 21:22 GMT",UNASSIGNED,"Submitted; containment in force."],
+["NPCC","reference unassigned","3203/2026","Questions omitted, not-held without a search record. Intended new complaint.","30 Dec 2026, 21:23 GMT",UNASSIGNED,"Submitted; containment in force."],
+["Heneb","reference unassigned","HER log","HER change log and 1990 commissioning identities withheld; severability in issue. Intended new complaint.","30 Dec 2026, 21:25 GMT",UNASSIGNED,"Submitted; containment in force."],
+["The National Archives","reference unassigned","CAS-356384-B2F5L9","Disclosure not obtained; search and severability unevidenced. Intended new complaint.","30 Dec 2026, 21:27 GMT",UNASSIGNED,"Submitted; containment in force."],
+["Ordnance Survey","reference unassigned","FOI-26-46","Review upheld not-held 21 Dec 2026; source record unidentified. Intended new complaint.","30 Dec 2026, 21:28 GMT",UNASSIGNED,"Submitted; containment in force."],
+["Llandough Community Council","reference unassigned","Blanket bar (10 Dec 2026)","Blanket habitual/vexatious bar; no request-specific refusal notice; review outstanding. Intended new complaint.","30 Dec 2026, 21:30 GMT",UNASSIGNED,"Submitted; containment in force."],
+["South Wales Police — SAR","reference unassigned","SAR1293/26","Handling records withheld. Data-protection route. Intended new complaint.","30 Dec 2026, 21:34 GMT",UNASSIGNED,"Submitted; containment in force."],
+["Vale of Glamorgan","reference unassigned","00211483","Overdue since 16 Oct 2026. Intended new complaint.","30 Dec 2026, 21:36 GMT",UNASSIGNED,"Submitted; containment in force."],
+["South Wales Police — FOI","reference unassigned","FOI1264/26","Due 9 Nov 2026, no response. Distinct from FOI 719/26. Intended new complaint.","30 Dec 2026, 21:38 GMT",UNASSIGNED,"Submitted; containment in force."],
+["HM Land Registry — SAR","reference unassigned","SAR D260928","Whole register class withheld. Data-protection route. Intended new complaint.","30 Dec 2026, 21:43 GMT",UNASSIGNED,"Submitted; containment in force."],
+["MHCLG","reference unassigned","WhatDoTheyKnow FOI (delayed)","Delayed FOI via WhatDoTheyKnow; deadline passed, no reply recorded. Intended new complaint.","30 Dec 2026, 21:48 GMT",UNASSIGNED,"Submitted; containment in force."]];
 const SUPP=[
-["Cadw / Welsh Government","supplement → IC-618109-F4Z0","Intended supplement (ATISN 26-0425, 26-0423, 26-0010 coverage) registered as a new case on 30 Dec 2026. Link to the original case is the gated remedy."],
-["South Wales Police 1524/26","supplement → IC-618033-Z8P8","Distinct request; a separate case may be policy-correct, linked to FOI 719/26 case IC-618033-Z8P8. Registered 30 Dec 2026."],
-["HM Land Registry F260213","supplement → IC-546505-W6P0","Coverage confirmation owed: does IC-546505-W6P0 cover F260213? Registered as a new case on 30 Dec 2026."],
-["Museum Wales 2026-40","supplement → IC-591931-B6H0","Case chase registered as new on 30 Dec 2026; link to IC-591931-B6H0."],
-["Pre-existing cases","4 live","IC-591931-B6H0 Museum Wales · IC-618109-F4Z0 Cadw/Welsh Government · IC-618033-Z8P8 South Wales Police · IC-546505-W6P0 HM Land Registry."],
-["Realignment drafts","14 · gate 0/10","One amalgamated HubSpot draft per institution replying to each ICO receipt, supplements asking to be linked to the original case. One created, thirteen queued exact. Hive gate 0/10, then 48-hour review. Nothing sent ungated."],
-["Forensic export","17 of 17","Verbatim submitted text recovered for all 17; 16 of 16 attachments hashed. Attachments were identification sheets, not original documents — flagged plainly. Originals preserved separate from proposed corrections."],
-["Held packs","3 · not ready","Prime Minister's Office Oct 2025, Vale 00209998 and HM Land Registry F260213 are not ready to file; settling evidence named for each. Nothing filed."]];
+["Cadw / Welsh Government","supplement → IC-618109-F4Z0","ATISN26-0425 / ATISN26-0423 / ATISN26-0010","Intended supplement on coverage of those requests, registered by the ICO as a new case. Linking it to the original case is the gated remedy.","30 Dec 2026, 21:50 GMT","Original case IC-618109-F4Z0; new-case reference "+UNASSIGNED,"Submitted as supplement, registered as new; containment in force; gated realignment only."],
+["South Wales Police 1524/26","supplement → IC-618033-Z8P8","FOI 1524/26","Distinct request; a separate case may be policy-correct, linked to the FOI 719/26 case.","30 Dec 2026, 21:51 GMT","Original case IC-618033-Z8P8; new-case reference "+UNASSIGNED,"Submitted as supplement, registered as new; containment in force; gated realignment only."],
+["HM Land Registry F260213","supplement → IC-546505-W6P0","F260213","Coverage confirmation owed: does IC-546505-W6P0 cover F260213?","30 Dec 2026, 21:53 GMT","Original case IC-546505-W6P0; new-case reference "+UNASSIGNED,"Submitted as supplement, registered as new; containment in force; gated realignment only."],
+["Museum Wales 2026-40","supplement → IC-591931-B6H0","FOI 2026-40","Case chase registered as new; link to the original case is the gated remedy.","30 Dec 2026, 21:55 GMT","Original case IC-591931-B6H0; new-case reference "+UNASSIGNED,"Submitted as supplement, registered as new; containment in force; gated realignment only."]];
+const PRE=[
+["Museum Wales (pre-existing)","IC-591931-B6H0","FOI 2026-40 (supplemented 30 Dec, see above)","Pre-existing ICO case, separate from the 30 Dec submissions.","Before 30 Dec 2026 (exact submission time not verified here)","IC-591931-B6H0","Live pre-existing case; containment in force."],
+["Cadw / Welsh Government (pre-existing)","IC-618109-F4Z0","ATISN requests (supplemented 30 Dec, see above)","Pre-existing ICO case, separate from the 30 Dec submissions.","Before 30 Dec 2026 (exact submission time not verified here)","IC-618109-F4Z0","Live pre-existing case; containment in force."],
+["South Wales Police (pre-existing)","IC-618033-Z8P8","FOI 719/26","Pre-existing ICO case, separate from the 30 Dec submissions.","Before 30 Dec 2026 (exact submission time not verified here)","IC-618033-Z8P8","Live pre-existing case; containment in force."],
+["HM Land Registry (pre-existing)","IC-546505-W6P0","F260213 coverage in issue (supplemented 30 Dec, see above)","Pre-existing ICO case, separate from the 30 Dec submissions.","Before 30 Dec 2026 (exact submission time not verified here)","IC-546505-W6P0","Live pre-existing case; containment in force."]];
+const OTHER=[
+["Unassigned reference pool","16 references","—","The 16 ICO references from the 30 Dec submissions that are not yet mapped to a complaint. They are never assigned by sequence or timing; a reference maps only when its receipt body names the complaint. Gmail receipts were rate-limited on 1 Jan 2027, so no new mapping was made; MoJ IC-626482-G3D9 remains the only mapped reference.","30 Dec 2026 submissions (see each complaint)","POOL","Unassigned pool; containment in force."],
+["Realignment drafts","14 · gate 0/10","—","One amalgamated HubSpot draft per institution replying to each ICO receipt, supplements asking to be linked to the original case. Hive gate 0/10, then 48-hour review. Nothing sent ungated.","—","—","Gate 0/10; nothing sent."],
+["Forensic export","17 of 17","—","Verbatim submitted text recovered for all 17; attachments hashed. Originals preserved separate from proposed corrections.","—","—","Complete 17/17."],
+["Held packs","3 · not ready","—","Prime Minister's Office Oct 2025, Vale 00209998 and HM Land Registry F260213 are not ready to file; settling evidence named for each. Nothing filed.","—","—","Not ready; nothing filed."]];
+function showComplaint(r){
+ const pool=r[5]==="POOL";
+ document.getElementById("detailbody").innerHTML=`<p class="ico-ref">${esc(r[1])}</p><h3>${esc(r[0])}</h3><dl>`+
+ `<dt>Who it is about</dt><dd>${esc(r[0])}</dd>`+
+ `<dt>What it is for</dt><dd>${esc(r[2])} — ${esc(r[3])}</dd>`+
+ `<dt>Submitted</dt><dd>${esc(r[4])}</dd>`+
+ (pool?`<dt>ICO references</dt><dd class="ico-pool">${POOL.map(esc).join("<br>")}</dd>`
+      :`<dt>ICO reference</dt><dd>${esc(r[5])}</dd>`)+
+ `<dt>Status</dt><dd>${esc(r[6])}</dd>`+
+ `<dt>Catalogue EV IDs</dt><dd>${esc(EV)}</dd></dl><p>${esc(HONEST)}</p>`;
+ document.getElementById("detail").showModal();}
 function show(t,badge,body){
  document.getElementById("detailbody").innerHTML=`<p class="ico-ref">${esc(badge)}</p><h3>${esc(t)}</h3><p>${esc(body)}</p><p>${esc(HONEST)}</p>`;
  document.getElementById("detail").showModal();}
@@ -161,13 +183,16 @@ function bar(row,pct,accent){
  const b=document.createElement("button");b.type="button";b.className="ico-bar";b.style.setProperty("--accent",accent);
  b.setAttribute("aria-haspopup","dialog");
  b.innerHTML=`<span class="ico-bar-label">${esc(row[0])}</span><span class="ico-bar-value">${esc(row[1])}</span><span class="ico-bar-track" aria-hidden="true"><span class="ico-bar-fill" style="width:${pct}%"></span></span>`;
- b.onclick=()=>show(row[0],row[1],row[2]);return b;}
+ b.onclick=()=>showComplaint(row);return b;}
 const g=document.getElementById("gauges");
-g.appendChild(gauge(17,17,"submissions 30 Dec","var(--teal)","30 December 2026","13 intended new complaints and 4 intended supplements. The supplements went through the new-complaint form, so the ICO appears to have registered each as a new case. No confirmed duplicate of the same underlying complaint. As at 1 Jan 2027."));
-g.appendChild(gauge(1,17,"reference mapped","var(--amber)","References","Only Ministry of Justice IC-626482-G3D9 is mapped by receipt. The other 16 references are an unassigned pool and are never assigned by sequence; they map only from receipt bodies. Unassigned as at 1 Jan 2027."));
-g.appendChild(gauge(4,4,"pre-existing cases","var(--blue)","Containment","Containment is in force: no further ICO submission, email, withdrawal, amendment, deletion or retry. Gated HubSpot/hive supplements only, after the ten-improvement gate and 48-hour review. As at 1 Jan 2027."));
+g.appendChild(gauge(17,17,"submissions 30 Dec","var(--teal)","30 December 2026","13 intended new complaints and 4 intended supplements, each selectable below with who it is about, what it is for, when it was submitted (GMT), its ICO reference or unassigned status, and its status. The supplements went through the new-complaint form, so the ICO appears to have registered each as a new case. As at 1 Jan 2027."));
+g.appendChild(gauge(1,17,"reference mapped","var(--amber)","References","Only Ministry of Justice IC-626482-G3D9 is mapped, from its receipt body. The other 16 references are the unassigned pool selectable below and are never assigned by sequence; they map only from receipt bodies. Gmail receipts were rate-limited on 1 Jan 2027, so no new mapping was made."));
+g.appendChild(gauge(4,4,"pre-existing cases","var(--blue)","Containment","Containment is in force: no further ICO submission, email, withdrawal, amendment, deletion or retry. Gated HubSpot/hive supplements only, after the ten-improvement gate and 48-hour review. The 4 pre-existing cases are each selectable below. As at 1 Jan 2027."));
 const live=document.getElementById("live");NEW.forEach(r=>live.appendChild(bar(r,r[1].includes("mapped")?100:62,"var(--teal)")));
-const prep=document.getElementById("prepared");SUPP.forEach(r=>prep.appendChild(bar(r,45,"var(--amber)")));
+const prep=document.getElementById("prepared");
+SUPP.forEach(r=>prep.appendChild(bar(r,55,"var(--amber)")));
+PRE.forEach(r=>prep.appendChild(bar(r,80,"var(--blue)")));
+OTHER.forEach(r=>prep.appendChild(bar(r,r[0].startsWith("Unassigned")?94:45,"var(--coral)")));
 /* Cursor-led gentle physics (fine pointers, no reduced-motion). Delegated, passive,
    never prevents clicks or covers content; touch and keyboard are unaffected. */
 (function(){

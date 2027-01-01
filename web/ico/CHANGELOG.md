@@ -1,5 +1,12 @@
 # Changelog — ICO complaints (/ico/)
 
+## v0.8.1 — 1 Jan 2027 (+0.0.1 on the same pending PR #864)
+- Every complaint is now individually selectable: the 13 intended new complaints and 4 intended supplements submitted 30 Dec 2026 (with GMT submission times), plus the 4 pre-existing cases separately.
+- Each modal shows who it is about, what it is for (the body's own reference and grounds), when submitted (GMT, 30 Dec 2026), ICO reference or "unassigned — in pool below, mapping only from receipt body", status, and catalogue EV IDs. No EV ID was verified for these complaints, so the modal says so plainly rather than guessing; no search links are used.
+- Added a selectable unassigned-pool modal listing the 16 unmapped references. Gmail receipts were rate-limited on 1 Jan 2027, so no new mapping was made; Ministry of Justice IC-626482-G3D9 remains the only mapped reference, from its receipt body. References are never assigned by sequence.
+- Header/footer/theme, gauges/bars landing and modal-only text preserved. Suspected, not alleged; no private data.
+- Rollback: revert this commit on PR #864 to return to v0.8.0; auto-merge only after 4 hours idle, preview verified, owner approval.
+
 ## v0.8.0 — 1 Jan 2027 (placeholder until merge; re-release +0.0.1 after merge)
 - Owner decision 21:03, approved via Muse 22:24: v0.8.0, one PR, preview first. Reconciled onto the existing pending PR #864 branch; no parallel PR (the named branch `fix/ico-live-v080-2027-01-01` was never pushed; no commit `f8dc6d3` exists).
 - v0.8.0 is a placeholder version shown on the page until merge. After merge the SOP says re-release +0.0.1 (v0.8.1).
