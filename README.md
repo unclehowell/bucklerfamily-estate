@@ -344,3 +344,7 @@ shell on top: the rewrites, the two hubs, `web/_cedwyn/section.js` (ribbon, defa
 few lines in the shared runtime and header. The former "Virtual Tour · Wales" theme home was retired on 26 Oct 2026: `/wales/tour/`, `/wales/wales/` and `/argentina/wales/` 301 to `/wales/#stop-1`, and its gift vouchers moved to the hub's `#shop`.
 Language (`ghf_lang`) and day/night (`ghf-theme`) are the shared choices, kept in the visitor's browser; a section only sets the
 default language until the visitor picks one.
+
+## Unity of method and standing frame (1 January 2027)
+
+The site shares one unification clause, carried in [docs/UNITY-OF-METHOD.md](docs/UNITY-OF-METHOD.md) and in `AGENTS.md` section 8. It sets one method (the dot-product determination theorem used as method, with its scope stated), keeps the RECORD / FAMILY / INFERENCE labels, forbids conflating the 1982 registration (WA231076) with the 1983 registration (WA240304), and attributes each statement to its giver. The owner's reading of the BP v Buckler 1987 backstory is carried as FAMILY, never as proof. The shared footer (`tools/agent_footer/footer.html` v1.0.9) links to the canonical file as "How this site is unified". Source: #832, PR #836. Rollback: revert the merge commit with a new pull request, or use the Cloudflare Pages rollback runbook for a deployed regression (see docs/ops/release-and-rollback.md). Never push source to `site`.
