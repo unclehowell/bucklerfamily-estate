@@ -344,3 +344,7 @@ shell on top: the rewrites, the two hubs, `web/_cedwyn/section.js` (ribbon, defa
 few lines in the shared runtime and header. The former "Virtual Tour · Wales" theme home was retired on 26 Oct 2026: `/wales/tour/`, `/wales/wales/` and `/argentina/wales/` 301 to `/wales/#stop-1`, and its gift vouchers moved to the hub's `#shop`.
 Language (`ghf_lang`) and day/night (`ghf-theme`) are the shared choices, kept in the visitor's browser; a section only sets the
 default language until the visitor picks one.
+
+## Unified inference and BP v Buckler case framework (1 January 2027)
+
+The `/unified-inference/` entry page presents the human/AI comparison protocol for the BP v Buckler case. The versioned case contract is `data/bp-v-buckler-unified-inference.json`; the protocol is `docs/UNIFIED-INFERENCE-BP-V-BUCKLER.md`. The owner's fraud, concealment and government-involvement explanation stays in the candidate set as a serious, unproven hypothesis; the page does not prove fraud or state involvement, does not decide title or liability and does not certify the evidence domain exhaustive. See #838 and PR #839. Rollback: revert the merge commit with a new pull request; never push source to `site`; for a deployed regression, use the Cloudflare Pages rollback runbook in docs/ops/release-and-rollback.md.
