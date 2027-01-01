@@ -1,5 +1,11 @@
 # Changelog — ICO complaints (/ico/)
 
+## v0.8.2 — 1 Jan 2027 (+0.0.1 on the same pending PR #864)
+- References identified by timing correlation, labelled as correlation not receipt fact: MoJ IC-626482-G3D9 confirmed by receipt; the other 16 identified by submission order/times against ICO receipt timestamps (1–5 minutes after submission, monotonic, ascending references), confidence very high, receipt confirmation pending. Each modal now shows its reference, that identification basis and the receipt GMT time; the Reference identification modal lists all 16 with institution and receipt time.
+- Wording corrected wherever it appeared: 17 submissions on 30 Dec 2026; 14 is the count of realignment drafts (gate 0/10), not complaints.
+- Header/footer/theme, gauges/bars landing and modal-only text preserved. Suspected, not alleged; no private data.
+- Rollback: revert this commit on PR #864 to return to v0.8.1.
+
 ## v0.8.1 — 1 Jan 2027 (+0.0.1 on the same pending PR #864)
 - Every complaint is now individually selectable: the 13 intended new complaints and 4 intended supplements submitted 30 Dec 2026 (with GMT submission times), plus the 4 pre-existing cases separately.
 - Each modal shows who it is about, what it is for (the body's own reference and grounds), when submitted (GMT, 30 Dec 2026), ICO reference or "unassigned — in pool below, mapping only from receipt body", status, and catalogue EV IDs. No EV ID was verified for these complaints, so the modal says so plainly rather than guessing; no search links are used.

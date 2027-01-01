@@ -1,12 +1,12 @@
 # ICO complaints — bucklerfamily.estate/ico/
 
 Dashboard of Information Commissioner complaints arising from the Great House Farm / Cedwyn estate research.
-Version v0.8.1, as at 1 Jan 2027.
+Version v0.8.2, as at 1 Jan 2027.
 Gauges/bars landing, detail in modal, standard header/footer/theme (shared GHF header via ghf-boot.js, injected by the site build).
 
 ## State shown
 - 30 Dec 2026: 17 submissions = 13 intended new complaints + 4 intended supplements registered as new cases.
-- Only MoJ IC-626482-G3D9 mapped by receipt; 16 references unassigned, never by sequence.
+- Only MoJ IC-626482-G3D9 mapped by receipt; 16 references identified by timing correlation in v0.8.2 (very high, receipt confirmation pending).
 - Containment: nothing further is sent to the ICO; gated HubSpot/hive supplements only.
 - Suspected, not proved: no allegation against any named person or body.
 - Private material (dates of birth, home addresses, complaint dossiers) is never published here.
@@ -28,6 +28,9 @@ Order: direction -> tokens -> components -> references -> implementation -> resp
 - One pending PR (#864); auto-merge only after 4 hours idle (timer resets on any update), preview verified, owner approval.
 - Rollback: revert the merge commit; `themes.json` ico entry and `web/ico/` removed; previous router-served page returns.
 
-## v0.8.1 selectable complaints
-- Every complaint (13 new + 4 supplements from 30 Dec 2026, and the 4 pre-existing cases separately) is selectable; its modal shows who, what for (their reference + grounds), submitted GMT time, ICO reference or unassigned-pool wording, status and catalogue EV IDs (none verified yet — stated plainly, never a search link).
-- Unassigned pool modal lists the 16 unmapped references; Gmail receipts rate-limited 1 Jan 2027, so no new mapping; only MoJ IC-626482-G3D9 mapped, from receipt body.
+## v0.8.2 selectable complaints
+- Every complaint (13 new + 4 supplements from 30 Dec 2026, and the 4 pre-existing cases separately) is selectable; its modal shows who, what for (their reference + grounds), submitted GMT time, ICO reference and identification basis, status and catalogue EV IDs (none verified yet — stated plainly, never a search link).
+- Reference identification modal lists the 16 correlated references with receipt times (v0.8.2).
+
+## v0.8.2 reference identification
+- MoJ IC-626482-G3D9 confirmed by receipt; other 16 identified by timing correlation (confidence very high, receipt confirmation pending — correlation, not receipt fact), receipt GMT shown in each modal. 17 submissions; 14 = realignment drafts, not complaints.
