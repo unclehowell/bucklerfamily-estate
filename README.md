@@ -301,7 +301,7 @@ Every theme now reads its data and evidence from the catalogue database. Before 
 
 **/wiki/ is a full copy of greathousefarmwiki.wordpress.com** (`tools/wiki.py`, run by the build in place of the wget crawl).
 - Every page the wiki's own sitemap lists is fetched with GETs only, robots.txt obeyed, 6 at a time: **976 of 976 pages** in about 45 seconds. Each is saved as `<path>/index.html`. Addresses with encoded characters (for example the → arrows) are saved under their decoded folder name, which is what the host looks up.
-- WordPress.com combines scripts and styles on the fly (`/_static/??...`). A static host cannot serve that address, so each combination is saved under a fixed name (`/_static/c-<hash>.css|js`) and the page points at it. Theme files, modules, fonts and uploads on the wiki's own host are saved at their own path. Fonts the wp.com CDN refuses (403) are read from the wiki's own host.
+- WordPress.com combines scripts and styles on the fly (`/_static/??...`). A static host cannot serve that address, so each combination is saved under a fixed name (`_static/c-<hash>.css|js`). Theme files, modules, fonts and uploads on the wiki's own host are saved at their own path. Fonts the wp.com CDN refuses (403) are read from the wiki's own host.
 - Left out, because they only work against wordpress.com: stats, Gravatar hovercards, likes, the marketing bar, ad consent and the cookie banner, the subscribe bar, emoji images (the browser draws the same emoji), feed links and the hidden post-embed frames. Images the wiki loads from the datro repo's wayback folder point at the wayback theme.
 - Live check (build 11, 06:05 UTC): all 976 sitemap addresses answer 200 on cedwyn. In a sample of 60 pages compared with the live wiki, all 60 have the same visible text length within 10 % (median ratio 1.00). On build 9 it was 741 files and 43 of the same 60 pages.
 
@@ -344,3 +344,9 @@ shell on top: the rewrites, the two hubs, `web/_cedwyn/section.js` (ribbon, defa
 few lines in the shared runtime and header. The former "Virtual Tour · Wales" theme home was retired on 26 Oct 2026: `/wales/tour/`, `/wales/wales/` and `/argentina/wales/` 301 to `/wales/#stop-1`, and its gift vouchers moved to the hub's `#shop`.
 Language (`ghf_lang`) and day/night (`ghf-theme`) are the shared choices, kept in the visitor's browser; a section only sets the
 default language until the visitor picks one.
+
+## Splash (apex `/`)
+
+The splash is the apex homepage at `/` on `bucklerfamily.estate`. Its source is `tools/splash.py` on `main`. The workflow `publish-splash.yml` builds `index.html` from it and publishes it to the `site` branch, which Cloudflare Pages serves at `https://bucklerfamily.estate/`. There is no `/splash/` path and no separate `cedwyn-splash` repository.
+
+Current version: splash 1.3.1, staged in draft PR #847 and pending owner approval. 1.3.1 adds a visible Pause/Play button to the Wales tile picture-in-picture loop (WCAG 2.2.2) and changes first-load video `preload` from `auto` to `metadata`. See `CHANGELOG.md`. Splash changes follow the rigid SOP in [AGENTS.md](AGENTS.md) section 8: one PR at a time, a Cloudflare preview shown to the owner before any deploy, the version bump with `CHANGELOG.md` and these notes in the same PR, the rollback stated in the PR, and owner approval before merge or deploy.
