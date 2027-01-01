@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview - splash 1.3.1 (PR #847)</title>
+<style>body{background:#07090b;color:#f4f4f2;font-family:system-ui,sans-serif;padding:24px}pre{white-space:pre-wrap}</style>
+</head>
+<body>
+<p id="preview-status">Loading the live page and applying splash 1.3.1...</p>
+<script>
+(async function(){
+  var CSS = "\nbody[data-cedwyn-page=\"landing\"] .hv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}\nbody[data-cedwyn-page=\"landing\"] a.land-place{text-decoration:none}\nbody[data-cedwyn-page=\"landing\"] #cedwyn-guestbook{display:none!important}\nbody[data-cedwyn-page=\"landing\"] .sp-wales-pip{position:absolute;z-index:2;top:12px;right:12px;width:50%;max-width:50%;max-height:50%;aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(255,255,255,.45);border-radius:10px;background:#000;box-shadow:0 6px 24px rgba(0,0,0,.45);pointer-events:auto;cursor:pointer}\nbody[data-cedwyn-page=\"landing\"] .sp-wales-pip video{display:block;width:100%;height:100%;object-fit:cover}\nbody[data-cedwyn-page=\"landing\"] .sp-wales-pip-sound{position:absolute;left:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:600 12px/1.4 Barlow,system-ui,sans-serif;pointer-events:none}\nbody[data-cedwyn-page=\"landing\"] .sp-wales-pip-pause{position:absolute;top:8px;left:8px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:600 12px/1.4 Barlow,system-ui,sans-serif;pointer-events:auto;cursor:pointer;border:0}\n@media(max-width:540px){body[data-cedwyn-page=\"landing\"] .hv-tiles{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}body[data-cedwyn-page=\"landing\"] .sp-wales-pip{top:10px;right:10px}}\n", JS = "<script id='approved-minimal-splash-js'>(function(){var v=document.querySelector('[data-sp-wales-pip]');if(v){var src=['https://github.com/unclehowell/cedwyn-catalogue/releases/download/catalogue-media-2026-12-27/attachment-1-7a10ba.mp4','https://github.com/unclehowell/cedwyn-catalogue/releases/download/catalogue-media-2026-12-27/attachment-1-19e97a.mp4'],i=0,f=0,tried={};var lab=v.parentNode?v.parentNode.querySelector('.sp-wales-pip-sound'):null;var btn=v.parentNode?v.parentNode.querySelector('.sp-wales-pip-pause'):null;var label=function(){if(lab)lab.textContent=v.muted?'Tap for sound':'Sound on'};var syncPause=function(){if(btn)btn.textContent=v.paused?'Play':'Pause'};if(btn)btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();syncPause()});var play=function(){var p=v.play();if(p&&p.catch)p.catch(function(){if(!v.muted){v.muted=true;label();var q=v.play();if(q&&q.catch)q.catch(function(){})}})};if(v.parentNode)v.parentNode.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();v.muted=!v.muted;label();play()});var set=function(n){i=((n%src.length)+src.length)%src.length;v.src=src[i];v.load();play()};v.addEventListener('playing',function(){f=0});v.addEventListener('play',syncPause);v.addEventListener('pause',syncPause);v.addEventListener('ended',function(){set(i+1)});v.addEventListener('error',function(){f++;if(f>3){if(v.parentNode)v.parentNode.style.display='none';return}if(tried[i]){set(i+1);return}tried[i]=1;fetch(src[i]).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){v.src=URL.createObjectURL(b);v.load();play()}).catch(function(){set(i+1)})},true);document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else play();syncPause()});label();syncPause();if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();syncPause()}else play()}})();<\/script>", MAIN = "<main class=\"wrap hv\" data-no-translate data-removed=\"sp-burger-menu\"><div class=\"hv-land\"><nav class=\"hv-tiles\" aria-label=\"Choose a place\"><a class=\"land-place\" href=\"/wales-3d/\"><img src=\"/_cedwyn/halves/img/tile-wales.webp?v=3\" alt=\"\" fetchpriority=\"high\"><span class=\"sp-wales-pip\" role=\"button\" aria-label=\"Toggle video sound\"><video autoplay playsinline preload=\"metadata\" disablepictureinpicture tabindex=\"-1\" data-sp-wales-pip=\"MED-0233 MED-0234\" src=\"https://github.com/unclehowell/cedwyn-catalogue/releases/download/catalogue-media-2026-12-27/attachment-1-7a10ba.mp4\"><\/video><button class=\"sp-wales-pip-pause\" type=\"button\" aria-label=\"Pause video\">Pause<\/button><span class=\"sp-wales-pip-sound\">Tap for sound<\/span><\/span><span class=\"land-place-label\">Great House &amp; Cedwyn Estate Erazure<\/span><\/a><a class=\"land-place\" href=\"/argentina-3d/\"><img src=\"/_cedwyn/halves/img/tile-patagonia.webp?v=3\" alt=\"\" fetchpriority=\"high\"><span class=\"land-place-label\">Great House &amp; Cedwyn Rebirth; Museum &amp; Park<\/span><\/a><\/nav><\/div><\/main>";
+  try {
+    var res = await fetch('https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/site/index.html', {cache:'no-store'});
+    if (!res.ok) throw new Error('fetch status ' + res.status);
+    var src = await res.text();
+    var doc = new DOMParser().parseFromString(src, 'text/html');
+    var main = doc.querySelector('main.wrap.hv');
+    if (!main) throw new Error('landing main not found');
+    main.outerHTML = MAIN;
+    doc.querySelectorAll('style#approved-minimal-splash').forEach(function(n){n.remove()});
+    doc.querySelectorAll("script#approved-minimal-splash-js").forEach(function(n){n.remove()});
+    var base = doc.createElement('base');
+    base.href = 'https://bucklerfamily.estate/';
+    var head = doc.head;
+    head.insertBefore(base, head.firstChild);
+    var st = doc.createElement('style');
+    st.id = 'approved-minimal-splash';
+    st.textContent = CSS;
+    head.appendChild(st);
+    var sc = doc.createElement('script');
+    sc.id = 'approved-minimal-splash-js';
+    sc.textContent = JS.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '');
+    doc.body.appendChild(sc);
+    var out = '<!doctype html>\n' + doc.documentElement.outerHTML;
+    document.open();
+    document.write(out);
+    document.close();
+  } catch (e) {
+    var el = document.getElementById('preview-status');
+    if (el) el.textContent = 'Preview failed: ' + e.message;
+  }
+})();
+</script>
+</body>
+</html>
