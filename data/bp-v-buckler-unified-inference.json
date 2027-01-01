@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema": "bucklerfamily_unified_inference_case/v1",
+  "case_id": "BP-V-BUCKLER-1987",
+  "version": "1.0.0",
+  "status": "working research specification; not a finding of fact or law",
+  "canonical_repository": "unclehowell/bucklerfamily-estate",
+  "tracking_issue": "https://github.com/unclehowell/bucklerfamily-estate/issues/838",
+  "case_anchor": {
+    "name": "BP Properties Ltd v Buckler",
+    "citation": "[1987] EWCA Civ 2",
+    "source_record": "EV-0080",
+    "source_url": "https://bucklerfamily.estate/research/evidence/ev-0080-bp-properties-v-buckler-judgment/"
+  },
+  "research_scope": {
+    "place": "Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth",
+    "time_window": "To be set separately for each proposition; do not assume one case-wide date range",
+    "parcel_rule": "Keep c.1841 tithe plots, provisional Parcels A/B/C and A1/A2/A3 separate until reconciled against original maps, deeds and plans.",
+    "proceeding_rule": "Keep the 1939 agreement, 1955 Order 14 and execution, 1962 possession proceedings, 1974 proceedings said to have been adjourned, 1982/1983 registrations, 1987 appeal and 1988/1989 events as distinct instruments/events. Never merge them by narrative shorthand."
+  },
+  "owner_attributed_working_hypothesis": {
+    "id": "H-FCG-01",
+    "label": "Fraud, concealment and government-involvement / coordinated land-grab hypothesis",
+    "status": "serious testable working hypothesis; unproven",
+    "summary": "The owner's leading hypothesis is that fraud, concealment and government involvement may have contributed to the separation, transfer, registration, possession or treatment of ancestral land and the displacement of the family custodians. This explanation must remain in the candidate set and be tested against primary records, contrary evidence and viable alternatives. Its inclusion is not a finding that fraud, conspiracy, unlawful conduct or state involvement occurred.",
+    "disconfirming_or_weakening_tests": [
+      "Original instruments and complete registration/proceeding files establish a coherent lawful chain with notice and parcel scope matching the later account.",
+      "Independent contemporaneous records contradict key alleged acts, actors, dates, knowledge or causal links.",
+      "The proposed mechanism cannot explain material events without unsupported assumptions."
+    ],
+    "strengthening_tests": [
+      "Independent primary records show material discrepancies, concealment, false statements, irregular registration/service, coordinated conduct or state action linked by evidence to a defined parcel and legal consequence.",
+      "Contemporaneous records corroborate actor knowledge, intent, communications or benefit rather than merely repeating later allegations."
+    ]
+  },
+  "candidate_domain": {
+    "status": "open and non-exhaustive",
+    "rule": "Include the owner's hypothesis and all materially viable alternatives. Candidate hypotheses are explanatory models, not mutually exclusive unless the proposition makes them so. Record omitted candidates and why they were excluded. If no candidate fits, expand the domain or report inconsistency; never force a winner."
+  },
+  "proposition_scope_fields": [
+    "claim_id",
+    "exact_question",
+    "actor",
+    "place",
+    "parcel_or_interest",
+    "start_date",
+    "end_date",
+    "act_or_omission",
+    "instrument_or_proceeding",
+    "jurisdiction",
+    "legal_or_causal_consequence"
+  ],
+  "evidence_classes": {
+    "primary_artifact": "Original or best-available contemporaneous record, with provenance and inspection status stated.",
+    "source_statement": "What a person, court, authority or later record says; not automatically the underlying fact.",
+    "derived_observation": "Pattern or synthesis with source artifacts and dependence/limitations declared.",
+    "owner_position": "Owner's recollection, contention or hypothesis; essential research input but not silently upgraded to an independently verified fact.",
+    "inference": "Conclusion derived under an explicit rule from identified grounds."
+  },
+  "assessment_event_required_fields": [
+    "assessment_id",
+    "reviewer_type",
+    "reviewer_id_or_model",
+    "timestamp_utc",
+    "case_spec_version",
+    "claim_id",
+    "exact_proposition_scope",
+    "evidence_bundle_id",
+    "evidence_bundle_hash",
+    "source_locators_actually_inspected",
+    "source_independence_and_copy_lineage",
+    "inference_rule_version",
+    "candidate_domain_version",
+    "supported_answer_set",
+    "contrary_grounds",
+    "assumptions",
+    "unknowns",
+    "unresolved_questions",
+    "what_would_change_this_assessment"
+  ],
+  "comparison_protocol": {
+    "id": "MU-HUMAN-AI-BP-V-BUCKLER-1",
+    "steps": [
+      "Freeze the exact proposition, scope, candidate domain, evidence bundle and rule version.",
+      "Have owner, independent human reviewer and AI assess independently before seeing one another's conclusions where practicable.",
+      "Compare what each actually inspected, including source access, copy lineage and omissions.",
+      "Compare scope, candidate domain, inference rules, assumptions and complete supported answer sets.",
+      "Classify each disagreement: access, transcription, provenance, dependence, scope, omitted candidate, rule, causal link, prior/reference, calibration, value judgement or underdetermination.",
+      "Record agreement only where scope and grounds match and materially equivalent complete answer sets are supported.",
+      "Append a new assessment when evidence or reasoning changes; retain prior assessments and explain the change."
+    ],
+    "agreement_is_not_truth": "Agreement is a reproducibility/alignment result, not proof. Votes, institutional prestige, model consensus and owner preference are not evidence."
+  },
+  "consistency_and_limits": {
+    "resting_place": "A conclusion may be provisionally accepted when it is internally coherent, externally grounded, scope-correct, consistent with all inspected evidence and open to revision. This is a fallibilist resting place, not an indubitable foundation.",
+    "circularity": "A claim supported only by another claim in the same narrative loop has no independent evidential support. Trace each material proposition to an independently originating source or mark the chain as dependent.",
+    "infinite_regress": "Do not demand an impossible final foundation. Stop provisionally at disclosed source/provenance limits, record the residual assumption and identify what could test it.",
+    "munchhausen_trilemma": "Recognise circular, regressive and dogmatic stopping points; use explicit, revisable, externally testable grounds rather than pretending to eliminate all epistemic limits.",
+    "godel": "Gödel incompleteness applies to sufficiently expressive formal systems; it does not by itself decide historical facts or make legal records undecidable. Keep formal-system claims separate from empirical case assessment.",
+    "identifiability": "If evidence cannot distinguish two or more candidates, report the equivalence class/underdetermination. Do not manufacture precision."
+  },
+  "probability_and_alignment": {
+    "maximum_entropy": "Use only after defining the outcome space and justified constraints. State the counting measure/symmetry assumption. Maximum entropy does not supply missing evidence or prove a hypothesis.",
+    "kl_divergence": "KL divergence is directional and depends on a declared reference distribution q and fitted distribution p. Do not call it a symmetric distance or truth score. Do not invent q or equal priors.",
+    "dependence": "Repeated recitals, copies, derivative catalogues and documents sharing one source are not independent observations. Model their lineage.",
+    "dpo_rlhf": "DPO/RLHF can shape model behaviour and preference-following; they are not historical evidence and must not reward agreement with the owner, institutions, majority or another model as a substitute for grounding.",
+    "probabilities": "No case-wide probabilities are certified by this specification. Any future numerical distribution must publish outcome space, priors/reference, likelihood assumptions, dependence structure, calibration and sensitivity."
+  },
+  "current_canonical_inputs": {
+    "title_theory": "data/title-theory.json (TT-0001; explicitly unproven working hypothesis)",
+    "observations": "data/observations.json (derived Level 2 observations; not primary artifacts)",
+    "evidence_assessments": "data/artifact-assessments.json",
+    "evidence_grades": "data/evidence-grades.json",
+    "chronology": "chronology.json",
+    "owner_submissions": "data/bp-v-buckler-owner-claims.json (31 Dec 2026; attributed claims and verification tests, not findings)"
+  },
+  "audit_policy": "Append assessments and corrections. Never silently overwrite a prior judgement; retain timestamp, author/model, evidence hash, rule version and reason for change.",
+  "non_claims": [
+    "This specification does not find that fraud, concealment, conspiracy or government involvement occurred.",
+    "This specification does not determine title, parcel boundaries, legal liability or the correctness of the 1987 judgment.",
+    "A citation to a judgment is not independent proof of every recital in it.",
+    "No completeness claim is made for the evidence catalogue or candidate domain."
+  ]
+}
