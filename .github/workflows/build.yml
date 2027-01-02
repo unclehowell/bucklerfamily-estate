@@ -130,6 +130,7 @@ jobs:
           git clone -q --depth 1 -b main "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" rep
           mkdir -p rep/reports
           cp dist/_cedwyn/reports/*.json rep/reports/ 2>/dev/null || true
+          cp dist/_cedwyn/reports/router.production.js rep/reports/ 2>/dev/null || true
           cp dist/db/stats.json rep/reports/db.json 2>/dev/null || true
           for f in _assemble_report.json _rewrite_report.json _outbound_test.json _outbound_fix.json; do
             if [ -f "dist/$f" ]; then cp "dist/$f" rep/reports/; fi
