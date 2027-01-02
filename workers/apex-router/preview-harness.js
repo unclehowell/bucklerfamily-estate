@@ -12,7 +12,11 @@ async function registry(env) {
         if (a.apex) {
           try { slug = new URL(a.apex, "https://bucklerfamily.estate/").pathname.split("/")[1] || slug; } catch (e) {}
         }
-        if (slug && href && href !== "/" + slug + "/") map[slug] = href;
+        if (slug && href) {
+          if (!map.__known) map.__known = new Set();
+          map.__known.add(slug);
+          if (href !== "/" + slug + "/") map[slug] = href;
+        }
       }
       REG = map; REG_AT = Date.now();
     }
@@ -50,7 +54,7 @@ export default {
       if (r.status === 404) {
         // Production candidate change: don't fan unknown flat paths into three origin probes.
         const knownApp = await registry(env);
-        if (knownApp[seg]) {
+        if (knownApp.__known && knownApp.__known.has(seg)) {
           registryHit = true;
           for (const s of SECTIONS) {
             sectionProbes++;
