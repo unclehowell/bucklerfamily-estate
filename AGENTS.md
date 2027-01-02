@@ -67,3 +67,16 @@ Agents must not infer legal conclusions or parcel identity from weak matches. Ea
 ## 7. Completion report
 
 A completion report must identify the task, work performed, files/commits or external records changed, tests/verification performed, remaining limitations and next action. A task remains open if its acceptance criteria are not met.
+
+## 8. Splash release SOP (rigid, owner instruction)
+
+The apex splash is `/` on `bucklerfamily.estate` (source `tools/splash.py`; workflow `publish-splash.yml` publishes `index.html` to the `site` branch). This procedure is rigid. Bypass only on the owner's express instruction.
+
+- Changes go through a pull request. Do not open a parallel PR while one is pending; update the pending PR.
+- Every PR carries the version bump, `CHANGELOG.md`, and the README and agent.md notes in the same PR.
+- Every PR carries a Cloudflare preview URL. Show it to the owner before any deploy. No production deploy without owner approval.
+- State the rollback in the PR.
+- Semver: +0.0.1 per release (splash 1.3.1 is staged). Do not bump again unless the scope changes.
+- After merge: complete the release (semver, CHANGELOG, release notes) and verify the apex `/` and the mirror.
+- Auto-merge only after 4 hours idle with no activity; any activity resets the timer. Owner approval still gates merge and deploy.
+- Muse is a messenger. The Muse Chats API is unpublished and has no endpoint. Once it is published, adopt it and add a WebMCP manifest.

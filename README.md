@@ -344,3 +344,9 @@ shell on top: the rewrites, the two hubs, `web/_cedwyn/section.js` (ribbon, defa
 few lines in the shared runtime and header. The former "Virtual Tour · Wales" theme home was retired on 26 Oct 2026: `/wales/tour/`, `/wales/wales/` and `/argentina/wales/` 301 to `/wales/#stop-1`, and its gift vouchers moved to the hub's `#shop`.
 Language (`ghf_lang`) and day/night (`ghf-theme`) are the shared choices, kept in the visitor's browser; a section only sets the
 default language until the visitor picks one.
+
+## Splash (apex `/`)
+
+The splash is the apex homepage at `/` on `bucklerfamily.estate`. Its source is `tools/splash.py` on `main`. The workflow `publish-splash.yml` builds `index.html` from it and publishes it to the `site` branch, which Cloudflare Pages serves at `https://bucklerfamily.estate/`. There is no `/splash/` path and no separate `cedwyn-splash` repository.
+
+Current version: splash 1.3.1, staged in draft PR #847 and pending owner approval. 1.3.1 adds a visible Pause/Play button to the Wales tile picture-in-picture loop (WCAG 2.2.2) and changes first-load video `preload` from `auto` to `metadata`. See `CHANGELOG.md`. Splash changes follow the rigid SOP in [AGENTS.md](AGENTS.md) section 8: one PR at a time, a Cloudflare preview shown to the owner before any deploy, the version bump with `CHANGELOG.md` and these notes in the same PR, the rollback stated in the PR, and owner approval before merge or deploy.
