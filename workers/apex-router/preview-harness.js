@@ -68,6 +68,7 @@ export default {
       const payload = JSON.stringify({ path, initialStatus, finalStatus: r.status, registryHit, sectionProbes, change: "unknown flat paths are not probed under three section prefixes" }, null, 2);
       const escaped = payload.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
       return new Response("<!doctype html><html><body><pre>" + escaped + "</pre></body></html>", {
+        status: sectionProbes > 0 ? 202 : 200,
         headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-preview-router": "fallback-guard-2027-01-02" }
       });
     }
