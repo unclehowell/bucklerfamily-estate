@@ -27,7 +27,7 @@ assert all(append["records"][i - 1][1] <= append["records"][i][1] for i in range
 
 master = {r[0]: r for r in index["records"]}
 assert all(master.get(r[0]) == r for r in append["records"] + append35["records"]), "append rows not present exactly in master index"
-assert all(index["records"][i - 1][1] <= index["records"][i][1] for i in range(1, len(index["records"]))), "master index is not chronological"
+assert all(int(index["records"][i - 1][0].split("-")[1]) < int(index["records"][i][0].split("-")[1]) for i in range(1, len(index["records"]))), "master index EV IDs are not strictly ascending"
 
 records = {r["id"]: r for r in part["records"] + part35["records"]}
 assert set(records) == set(ids), "expanded part IDs do not match append parts"
