@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const dir = dirname(fileURLToPath(import.meta.url));
-const source = readFileSync(join(dir, "router.production.js"), "utf8");
+const source = readFileSync(join(dir, "..", "router.production.js"), "utf8");
 const checks = {
   deployedEntryPointPresent: source.includes("export default {") && source.includes("async fetch0(req, env)"),
   canonicalRegistryPresent: source.includes("async function registry(env)"),
