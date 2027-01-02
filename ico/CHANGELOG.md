@@ -1,5 +1,14 @@
 # Changelog — ICO complaints (/ico/)
 
+## v0.8.3 — 2 Jan 2027 (+0.0.1, single draft PR)
+- Brand tokens aligned to cedwyn-brand guideline v0.1.0 (as at 1 Jan 2027): tag radius 12px, panel 20px, dialog 24px, pill 999px, blur 16px, saturation 160%, motion 140/220/320ms easing cubic-bezier(.2,.8,.2,1), fine-pointer tilt max 1.6° (factor 3.2), `prefers-reduced-transparency` solid fallback. Site teal/gold accent pair kept per guideline. Dashboard lock unchanged.
+- Canonical and og:url fixed to `https://bucklerfamily.estate/ico/`: `themes.json` `apex.paths` gains `"/ico/": "ico"` (previously the `/` mapping built `/dartboard/ico/`).
+- Every one of the 17 identified complaints modal now shows who, what it is for, when submitted (GMT), ICO reference, source and confidence, status and catalogue EV IDs. Gauges: 17/17 references identified; no "unassigned" wording. Containment in force (nothing sent to the ICO); suspected, not proved; no private data.
+- Row-for-row check of the 17-row reference table (README) against page `NEW`+`SUPP` and `POOL`: all references/institutions/times match; two subject wordings aligned to the table (`blanket bar 10/21 Dec 2026`, `WDTK Herbert/Vaughan FOI`). `REFERENCE-MAPPING.md` was not present in accessible repos; the relayed README table was checked; nothing missing was guessed.
+- Endpoints: retired JSON notices (`api/snapshot.json`, `_db/{complaints,institutions,enquiries,sources}.json`) and `_db/guestbook.json` stay real plain files via `tools/dbserve.py` APPDB keep list; `api/llms.txt` updated.
+- Apex router: legacy hard-coded `/ico` KV branch retired in `workers/apex-router/deployed-export-2027-01-02/` under owner approval relayed via Muse; deployed to 100%; KV keys `ico:site:*` kept (not deleted). Rollback: redeploy Worker version 533 (`78cb1566-0388-4010-99bb-957ea2a3a737`).
+- Rollback for the page: revert this merge commit.
+
 ## v0.8.2 production trigger — 2 Jan 2027 (docs only, page unchanged)
 - PR #864 merged v0.8.2 but apex kept serving v0.7.8: assembly publish skipped after a scoped Story publish changed the `site` branch during the build and main advanced. This docs change (README production note + reference mapping for paired agents) triggers a fresh build-cedwyn assembly on merge. Rollback: revert the merge.
 
