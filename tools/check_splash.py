@@ -9,17 +9,22 @@ if not page.is_file():
     raise SystemExit("splash guard: dist/index.html is missing")
 source = page.read_text(encoding="utf-8")
 checks = {
-    "Wales title": "Great House &amp; Cedwyn Estate Erazure" in source,
-    "Argentina title": "Great House &amp; Cedwyn Rebirth; Museum &amp; Park" in source,
-    "Wales 3D tour": 'href="/wales-3d/"' in source,
-    "Argentina 3D tour": 'href="/argentina-3d/"' in source,
+    "Wales title": "Manor House &amp; Estate: Seige &amp; Occupation" in source,
+    "Argentina title": "Great House II, Cedwyn Park" in source,
+    "Wales 3D tour": 'href="wales-3d/"' in source,
+    "Argentina 3D tour": 'href="argentina-3d/"' in source,
+    "no footer links on landing": ".cw-foot-links{display:none!important}" in source,
     # data-removed="sp-burger-menu" marker is allowed (see splash.py); no button/drawer/menu may render.
     "no burger menu": 'class="sp-burger"' not in source and 'id="sp-menu"' not in source and 'class="sp-drawer"' not in source,
     "single canonical splash stylesheet": source.count('id="approved-minimal-splash"') == 1,
     "single canonical splash script": source.count("id='approved-minimal-splash-js'") == 1,
     "Wales picture-in-picture": 'class="sp-wales-pip"' in source,
     "Wales PiP autoplay with sound": "autoplay playsinline" in source and "Tap for sound" in source,
-    "Wales PiP doubled size": "width:50%" in source,
+    "Wales PiP doubled size": "width:40%" in source,
+    "PiP images after clips": "archaeological-inventories-llandough.jpg" in source and "chronological-stratigraphy-buckler.jpg" in source and "showImg" in source,
+    "PiP fullscreen expand": "sp-pip-expand" in source and "requestFullscreen" in source,
+    "Wales PiP poster": "poster=" in source,
+    "share preview image": 'property="og:image"' in source,
     "Wales PiP clip MED-0233": "attachment-1-7a10ba.mp4" in source,
     "Wales PiP clip MED-0234": "attachment-1-19e97a.mp4" in source,
 }
