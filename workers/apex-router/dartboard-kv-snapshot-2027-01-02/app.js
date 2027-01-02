@@ -259,6 +259,7 @@ function renderWheel() {
     const t2 = el("text", { class: "bull-s", y: 1 }, svg); t2.textContent = (b.short || b.name).slice(0, 18);
     const st = b.st.filter((s) => s !== "na" && s !== "open").length;
     const t3 = el("text", { class: "bull-s", y: 12 }, svg); t3.textContent = `${st} of ${b.st.filter((s) => s !== "na").length} options used`;
+    const t4 = el("text", { class: "bull-s", y: 22 }, svg); t4.textContent = b.st.includes("overdue") ? "est. overdue" : b.st.includes("waiting") ? "waiting (snapshot)" : "";
   }
   const rows = Math.ceil(callouts.length / 2);
   const top = rows ? -253 - (rows - 1) * 49 : -200;
@@ -288,7 +289,7 @@ function renderWheel() {
     const leader = callouts.length === 1 && entry.y < -120 && Math.abs(entry.x) < 90;
     addRatingCallout(svg, entry, dx, dy, leader, callouts.length > 1);
   });
-  const t4 = el("text", { class: "bull-s", y: 22 }, svg); t4.textContent = b.st.includes("overdue") ? "est. overdue" : b.st.includes("waiting") ? "waiting (snapshot)" : "";
+
 }
 const MK_ICONS = {
   reviewDecision: '<path d="M-4.5,-6.5 H1 L4.5,-3 V6.5 H-4.5 Z M1,-6.5 V-3 H4.5" fill="#8a63d2" stroke="#fff" stroke-width=".8"/><path d="M-2.4,1.5 H2.4 M-2.4,3.5 H2.4" fill="none" stroke="#fff" stroke-width="1.1"/>',
