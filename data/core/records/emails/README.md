@@ -34,3 +34,11 @@ The second key is stored on each record as `email.dedupe_key`.
 Additive only: a change to an existing email record goes as a pull request labelled `catalogue-change`.
 
 — Cedwyn editors
+
+
+## Latest reconciled metadata append — 2 January 2027
+
+- Part 34 (EV-3086–EV-3157): 72 messages dated 30 December 2026, comprising 23 sent and 49 received. Includes 17 ICO case-reference emails and 17 acknowledgements; only two acknowledgements explicitly confirm complaint receipt, while 15 are generic correspondence receipts. The private reference-to-target mapping is not included in public metadata.
+- Also includes the 30 December Museum Wales FOI 2026-040 conclusion, separate accession 1963.24 clarification, CPS FOIA 14786 internal-review delay, Presbyterian Church of Wales Historical Society signposting, six law-clinic automatic replies, Findmypast receipt/reply, Manchester and Church of England Archives autoresponses, and the Senedd petition-creation notice.
+- Metadata only. No message bodies, private addresses or Senedd sponsor token are published. Attachments are counted but not transcribed. General enquiries, automatic replies and site-monitor notifications are not treated as new FOI/EIR/SAR submissions or completed remedies.
+- The exact 31 December Cabinet Office and Network Rail PDFs are outside this append and remain unverified until the originals can be read.
