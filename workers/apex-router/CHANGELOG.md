@@ -1,10 +1,13 @@
 # Apex router changelog
 
-## Unreleased — 2 January 2027
+## Released — 2 January 2027
 
 - Reconciled the complete deployed `bfe-apex-router` module and inlined assets into a deterministic 20-part source export.
-- Gated the generic three-section fallback behind the canonical `/areas.json` registry so arbitrary unknown flat paths no longer fan out into three additional origin requests. Registered app paths retain their existing fallback behavior.
-- This change is a candidate for a secondary-account preview only. No production Worker, route, DNS record, binding or account configuration has been changed.
+- Added a private set of every registered flat-app slug to the cached `/areas.json` registry while preserving the existing alternate-href map.
+- Gated the generic three-section fallback behind registered-app membership. Unknown flat paths no longer fan out into three additional origin requests; registered app fallback behavior is preserved.
+- Deployed to production as Worker version 533 (`78cb1566-0388-4010-99bb-957ea2a3a737`), 100% traffic, deployment `96002d9b-e199-4902-bd3d-a973b59859f0`.
+- Verified the production root and Docs routes. The new version's initial sample had zero Worker errors.
+- Deleted both temporary preview Workers after release verification. No production routes, DNS records, bindings or data stores were changed.
 
 ## Historical
-- Production deployment history and rollback versions are recorded in the Worker dashboard and in the release record above in README.
+- Baseline before release: version 532 (`38ab3d1c-b047-4cf0-87a6-205e892c91f8`), deployment `9ef8cae9-f02e-42f6-b5fd-f467329e76ee`.
