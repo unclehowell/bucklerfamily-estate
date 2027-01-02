@@ -26,8 +26,10 @@ assert all(master.get(r[0]) == r for r in append["records"]), "append rows not p
 
 records = {r["id"]: r for r in part["records"]}
 assert set(records) == set(ids), "expanded part IDs do not match append"
+dedupe_keys = []
 for row in append["records"]:
     eid, dt, direction, institutions, sender, subject, thread, transcript_public, part_no, attachments, gm, ev, redactions, headers_only = row
+    assert part_no == 34 and transcript_public == 0 and headers_only == 0
     rec = records[eid]
     assert rec["email"]["datetime"] == dt
     assert rec["email"]["direction"] == ("sent" if direction == "s" else "received")
@@ -40,7 +42,9 @@ for row in append["records"]:
     assert rec["email"]["transcript_public"] is False
     assert rec["aliases"] == [gm, thread]
     assert rec["date"]["sort"] == dt[:10]
+    dedupe_keys.append(rec["email"]["dedupe_key"])
 
+assert len(dedupe_keys) == len(set(dedupe_keys)), "duplicate email dedupe keys"
 sent = sum(1 for r in append["records"] if r[2] == "s")
 received = sum(1 for r in append["records"] if r[2] == "r")
 assert (sent, received) == (23, 49), (sent, received)
@@ -52,6 +56,6 @@ assert sum("auto-reply" in records[r[0]]["scope"]["tags"] and "legal-advice-enqu
 assert sum("petition" in records[r[0]]["scope"]["tags"] for r in append["records"]) == 1
 
 public_text = json.dumps(part, ensure_ascii=False)
-assert not re.search(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}", public_text, re.I), "email address leaked into public part"
+assert not re.search(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", public_text, re.I), "email address leaked into public part"
 assert "sponsors/new?token=" not in public_text, "Senedd sponsor token leaked into public part"
-print("PASS: 72 records; 23 sent / 49 received; ICO acknowledgements, clinic replies and privacy checks verified.")
+print("PASS: 72 records; 23 sent / 49 received; ICO acknowledgements, clinic replies, dedupe and privacy checks verified.")
