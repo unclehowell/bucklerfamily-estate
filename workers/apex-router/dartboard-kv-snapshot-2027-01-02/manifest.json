@@ -5,19 +5,23 @@
   "keys": {
     "index.html": {
       "key": "dart:site:index.html",
-      "bytes": 24113
+      "bytes": 37643,
+      "git_blob_sha": "d872c21ca4a46964def0436f6125573d9263c495"
     },
     "app.js": {
       "key": "dart:site:app.js",
-      "bytes": 24114
+      "bytes": 63705,
+      "git_blob_sha": "560f3024542f0e9295717dbe64ed3547c3b9d29a"
     },
     "app.css": {
       "key": "dart:site:app.css",
-      "bytes": 11652
+      "bytes": 11652,
+      "git_blob_sha": "f0a2d696bdbfe5eec27c48ee0f1987eb5a000734"
     },
     "dartboard-db-2026-12-31.json": {
       "key": "dart:site:data/dartboard-db.json",
-      "bytes": 23731
+      "bytes": 557759,
+      "git_blob_sha": "a9371e5dff9affed2d8bb32e0f5dc5f247875219"
     }
   },
   "database": {
@@ -90,16 +94,16 @@
         "short": "Court"
       }
     ],
-    "bodies": 40
+    "bodies": 104
   },
   "privacy_scan": {
     "index.html": {
-      "bytes": 24113,
+      "bytes": 37643,
       "emailMatches": 0,
       "secretLikeMatches": 0
     },
     "app.js": {
-      "bytes": 24114,
+      "bytes": 63705,
       "emailMatches": 0,
       "secretLikeMatches": 0
     },
@@ -109,32 +113,10 @@
       "secretLikeMatches": 0
     },
     "dartboard-db-2026-12-31.json": {
-      "bytes": 23731,
+      "bytes": 557759,
       "emailMatches": 0,
       "secretLikeMatches": 0
     }
   },
-  "warning": "Historical production snapshot only. Do not deploy directly. The database is stale and uses the legacy ramp model. The live rich app assets are preserved as a migration baseline; changes must be made through a reviewed PR, isolated preview and explicit rollback.",
-  "github_commits": [
-    {
-      "file": "README.md",
-      "commit": "2b1b3e526aab9369aab6908076815908ba4ffb17"
-    },
-    {
-      "file": "index.html",
-      "commit": "bf3295c0ed782543592a0ac844b092cf86da51f4"
-    },
-    {
-      "file": "app.js",
-      "commit": "b929c133b1455541e32f4aa47d55bbf3c9c632d5"
-    },
-    {
-      "file": "app.css",
-      "commit": "4d67200383584ee0b4a4b99617258cc78faacd7a"
-    },
-    {
-      "file": "dartboard-db-2026-12-31.json",
-      "commit": "b20a8b3edfb7bc4cd0b056dba3664bdd50c94f1a"
-    }
-  ]
+  "warning": "Historical production snapshot only. Do not deploy directly. The database is stale and uses the legacy ramp model. The live rich app assets are preserved as a migration baseline; changes must be made through a reviewed PR, isolated preview and explicit rollback."
 }
