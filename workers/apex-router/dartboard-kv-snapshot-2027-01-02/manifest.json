@@ -1,0 +1,61 @@
+{
+  "snapshot": "bfe-apex-router BLOGKV Dartboard KV read-only snapshot",
+  "retrieved_at": "2027-01-02",
+  "namespace_id": "e6995663e4fc493a817ac95e6531f835",
+  "keys": {
+    "index.html": {
+      "key": "dart:site:index.html",
+      "characters": 37643,
+      "git_blob_sha": "d872c21ca4a46964def0436f6125573d9263c495"
+    },
+    "app.js": {
+      "key": "dart:site:app.js",
+      "characters": 64534,
+      "git_blob_sha": "c9b05926a60ae7c6ef188992786d2eb3abd04345",
+      "source_snapshot_git_blob_sha": "560f3024542f0e9295717dbe64ed3547c3b9d29a"
+    },
+    "app.css": {
+      "key": "dart:site:app.css",
+      "characters": 11652,
+      "git_blob_sha": "f0a2d696bdbfe5eec27c48ee0f1987eb5a000734"
+    },
+    "dartboard-db-2026-12-31.json": {
+      "key": "dart:site:data/dartboard-db.json",
+      "characters": 557759,
+      "git_blob_sha": "a9371e5dff9affed2d8bb32e0f5dc5f247875219"
+    }
+  },
+  "database": {
+    "built": "2026-12-31T06:10:33.111Z",
+    "source": {
+      "catalogue": "unclehowell/bucklerfamily-estate data/core/records/emails",
+      "commit": null,
+      "updated": "2026-12-25T20:22:47Z",
+      "rows": 2176,
+      "latestEmail": "2026-12-25T07:45:19Z",
+      "verifiedPublicEvents": 3
+    },
+    "ramps": [
+      "preserve",
+      "request",
+      "chase",
+      "review",
+      "complaint",
+      "regulator",
+      "ombudsman",
+      "court"
+    ],
+    "institutions": 104
+  },
+  "privacy_scan": {
+    "email_address_matches": 0,
+    "credential_like_assignment_matches": 0
+  },
+  "warning": "Historical production snapshot only. Character counts are the exact decoded text lengths returned by the read-only KV GET; Git blob IDs identify the preserved repository files. Do not deploy directly. The database is stale and uses the legacy ramp model. Changes must be made through a reviewed PR, isolated preview and explicit rollback.",
+  "proposed_changes": [
+    "No institution is preselected on initial load unless a valid institution is explicitly supplied in the URL hash.",
+    "The bullseye remains empty until selection.",
+    "Roadmap and per-institution detail lists stay hidden until selection.",
+    "The institution selector includes a clear-selection option."
+  ]
+}

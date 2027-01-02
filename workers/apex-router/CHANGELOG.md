@@ -1,3 +1,16 @@
+## Proposed — 2 January 2027 (not deployed)
+
+- Preserve the original live app.js blob identity in the manifest and change the proposed rich app source to start with no selected institution unless a valid institution is explicitly named in the URL.
+- Keep the bullseye, Roadmap and per-institution details empty until selection; add a clear-selection option and sensible previous/next behaviour from the empty state.
+- Extend the PR-only validator with source assertions and a JavaScript syntax check. No production KV/Worker write or deployment.
+
+## Prepared — 2 January 2027 (Dartboard source preservation; not deployed)
+
+- Retrieved the live rich Dartboard HTML, JavaScript, CSS and 31 Dec database from the Worker-bound BLOGKV namespace using read-only GETs.
+- Preserved complete assets under `dartboard-kv-snapshot-2027-01-02/`, with exact decoded character counts and Git blob identities.
+- Privacy scan found no email-address literals or credential-like assignments in the four assets.
+- The DB remains stale (2,176 rows; latest email 25 Dec 2026; source commit null) and retains the legacy Chase ramp. The snapshot is not deployable and no production KV/Worker mutation was made.
+
 # Apex router changelog
 
 ## Released — 2 January 2027 (later same day, ICO v0.8.3)
