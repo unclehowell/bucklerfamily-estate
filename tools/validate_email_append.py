@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the additive 30 Dec 2026–1 Jan 2027 email-catalogue append without network access."""
+"""Validate the additive 30 Nov 2026–1 Jan 2027 email-catalogue append without network access."""
 import json
 import re
 from pathlib import Path
@@ -17,6 +17,9 @@ assert append["append_count"] == len(append["records"]) == 84
 assert len(part["records"]) == 84
 assert append35["parts"] == 35 and append35["part"] == 35 and append35["append_count"] == len(append35["records"]) == 1
 assert part35["part"] == 35 and len(part35["records"]) == 1
+assert append35["records"][0][0] == "EV-3170" and part35["records"][0]["id"] == "EV-3170"
+assert all(r[8] == 34 for r in append["records"]), "part 34 row has wrong part number"
+assert all(r[8] == 35 for r in append35["records"]), "part 35 row has wrong part number"
 
 ids = [r[0] for r in append["records"] + append35["records"]]
 message_ids = [r[10] for r in append["records"] + append35["records"]]
@@ -34,7 +37,7 @@ assert set(records) == set(ids), "expanded part IDs do not match append parts"
 dedupe_keys = []
 for row in append["records"] + append35["records"]:
     eid, dt, direction, institutions, sender, subject, thread, transcript_public, part_no, attachments, gm, ev, redactions, headers_only = row
-    assert part_no == 34 and transcript_public == 0 and headers_only == 0
+    assert part_no in (34, 35) and transcript_public == 0 and headers_only == 0
     rec = records[eid]
     assert rec["email"]["datetime"] == dt
     assert rec["email"]["direction"] == ("sent" if direction == "s" else "received")
