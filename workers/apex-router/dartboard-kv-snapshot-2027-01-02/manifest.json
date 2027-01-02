@@ -10,8 +10,9 @@
     },
     "app.js": {
       "key": "dart:site:app.js",
-      "characters": 63705,
-      "git_blob_sha": "560f3024542f0e9295717dbe64ed3547c3b9d29a"
+      "characters": 64605,
+      "git_blob_sha": "55262bd0f000c3a72d50c6c73bc350532b747d08",
+      "source_snapshot_git_blob_sha": "560f3024542f0e9295717dbe64ed3547c3b9d29a"
     },
     "app.css": {
       "key": "dart:site:app.css",
@@ -50,5 +51,11 @@
     "email_address_matches": 0,
     "credential_like_assignment_matches": 0
   },
-  "warning": "Historical production snapshot only. Character counts are the exact decoded text lengths returned by the read-only KV GET; Git blob IDs identify the preserved repository files. Do not deploy directly. The database is stale and uses the legacy ramp model. Changes must be made through a reviewed PR, isolated preview and explicit rollback."
+  "warning": "Historical production snapshot only. Character counts are the exact decoded text lengths returned by the read-only KV GET; Git blob IDs identify the preserved repository files. Do not deploy directly. The database is stale and uses the legacy ramp model. Changes must be made through a reviewed PR, isolated preview and explicit rollback.",
+  "proposed_changes": [
+    "No institution is preselected on initial load unless a valid institution is explicitly supplied in the URL hash.",
+    "The bullseye remains empty until selection.",
+    "Roadmap and per-institution detail lists stay hidden until selection.",
+    "The institution selector includes a clear-selection option."
+  ]
 }
