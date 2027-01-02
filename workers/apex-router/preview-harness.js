@@ -21,7 +21,7 @@ async function registry(env) {
 }
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url), path = url.pathname, seg = path.split("/")[1] || "";
+    const url = new URL(req.url), diagnostic = url.pathname.startsWith("/__diag/"), path = diagnostic ? "/" + url.pathname.slice(8) : url.pathname, seg = path.split("/")[1] || "";
     const headers = new Headers(req.headers);
     headers.delete("host");
     const upstream = p => fetch(new Request(env.ORIGIN + p + url.search, {
@@ -60,7 +60,7 @@ export default {
         }
       }
     }
-    if (url.searchParams.get("__diag") === "1") {
+    if (diagnostic || url.searchParams.get("__diag") === "1") {
       return Response.json({ path, initialStatus, finalStatus: r.status, registryHit, sectionProbes, change: "unknown flat paths are not probed under three section prefixes" }, {
         headers: { "cache-control": "no-store", "x-preview-router": "fallback-guard-2027-01-02" }
       });
