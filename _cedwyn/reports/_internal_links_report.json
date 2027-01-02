@@ -2,13 +2,13 @@
   "audit": "Cedwyn internal HTML/CSS links and fragments",
   "pages_scanned": 14811,
   "references_checked": {
-    "resource": 368370,
-    "nav": 743124
+    "resource": 368371,
+    "nav": 743125
   },
-  "database_backed_paths": 8508,
+  "database_backed_paths": 8509,
   "unique_missing_destinations": 15377,
-  "missing_references": 88082,
-  "missing_navigation_references": 61368,
+  "missing_references": 88084,
+  "missing_navigation_references": 61370,
   "missing_resource_references": 26714,
   "unique_broken_fragments": 2537,
   "broken_fragment_references": 20306,
@@ -800,6 +800,33 @@
       ]
     },
     {
+      "kind": "nav",
+      "path": "/research/>*.html",
+      "references": 35,
+      "examples": [
+        {
+          "from": "/research/evidence/ev-0201-planning-officer-s-report-on-outline-application-f/",
+          "attribute": "a[href]",
+          "url": "/research/%3E%2A.html"
+        },
+        {
+          "from": "/research/evidence/ev-0045-1971-abstract-title-bp-pension/",
+          "attribute": "a[href]",
+          "url": "/research/%3E%2A.html"
+        },
+        {
+          "from": "/research/evidence/ev-0127-planning-application-form-d-for-approval-of-reserv/",
+          "attribute": "a[href]",
+          "url": "/research/%3E%2A.html"
+        },
+        {
+          "from": "/research/evidence/ev-0215-tithe-apportionment-john-williams-c1841/",
+          "attribute": "a[href]",
+          "url": "/research/%3E%2A.html"
+        }
+      ]
+    },
+    {
       "kind": "resource",
       "path": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/assets/img/user1-128x128.jpg",
       "references": 33,
@@ -823,33 +850,6 @@
           "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_index2.html",
           "attribute": "img[src]",
           "url": "./assets/img/user1-128x128.jpg"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/research/>*.html",
-      "references": 33,
-      "examples": [
-        {
-          "from": "/research/evidence/ev-0201-planning-officer-s-report-on-outline-application-f/",
-          "attribute": "a[href]",
-          "url": "/research/%3E%2A.html"
-        },
-        {
-          "from": "/research/evidence/ev-0045-1971-abstract-title-bp-pension/",
-          "attribute": "a[href]",
-          "url": "/research/%3E%2A.html"
-        },
-        {
-          "from": "/research/evidence/ev-0127-planning-application-form-d-for-approval-of-reserv/",
-          "attribute": "a[href]",
-          "url": "/research/%3E%2A.html"
-        },
-        {
-          "from": "/research/evidence/ev-0215-tithe-apportionment-john-williams-c1841/",
-          "attribute": "a[href]",
-          "url": "/research/%3E%2A.html"
         }
       ]
     },
@@ -3474,28 +3474,28 @@
     },
     {
       "kind": "nav",
-      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
+      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
       "references": 6,
       "examples": [
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         },
         {
           "from": "/story/story/",
           "attribute": "a[href]",
-          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
+          "url": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/"
         }
       ]
     },
