@@ -10,7 +10,11 @@
 <meta property="og:description" content="17 submissions on 30 Dec 2026: 13 intended new complaints and 4 supplements registered as new cases. MoJ IC-626482-G3D9 confirmed by receipt; 16 identified by timing correlation (very high confidence, receipt confirmation pending). Containment in force. Suspected, not proved.">
 <meta property="og:url" content="https://bucklerfamily.estate/ico/">
 <style>
-/* ICO complaints dashboard v0.8.2 — as at 1 Jan 2027.
+/* ICO complaints dashboard v0.8.3 — as at 1 Jan 2027.
+   Brand tokens aligned to cedwyn-brand guideline v0.1.0 (as at 1 Jan 2027):
+   radii tag 12 / card 16–20 / panel 20 / dialog 24 / pill 999; glass blur 16px
+   saturate 160%; motion 140/220/320ms cubic-bezier(.2,.8,.2,1); fine-pointer
+   tilt max 1.6deg (factor 3.2); solid fallback under prefers-reduced-transparency.
    Presentation standard: owner 29 Dec 15:50 dashboard lock (gauges/bars landing,
    text only in modal, header thirds, standard footer/theme) + owner 22:21 GMT
    design standardisation (incremental, first webapp): liquid-glass panels
@@ -21,7 +25,8 @@
    blocks a click). Tokens -> components -> responsive/accessibility QA. */
 .ico,.ico-dialog{
 /* glass + layout tokens (design standard v1, incremental) */
---r-lg:24px;--r-md:20px;--r-sm:14px;--blur:18px;--sat:1.45;--hair:1px;
+--r-lg:24px;--r-md:20px;--r-sm:12px;--blur:16px;--sat:1.6;--hair:1px;
+--fast:140ms;--base:220ms;--slow:320ms;--ease:cubic-bezier(.2,.8,.2,1);
 --layer-1:0 1px 0 color-mix(in srgb,#fff 62%,transparent) inset;
 --layer-2:0 -16px 32px color-mix(in srgb,var(--ink) 6%,transparent) inset;
 --layer-3:0 2px 4px color-mix(in srgb,var(--ink) 8%,transparent),0 16px 34px -10px color-mix(in srgb,var(--ink) 22%,transparent),0 34px 60px -28px color-mix(in srgb,var(--ink) 20%,transparent);
@@ -55,12 +60,12 @@ border:var(--hair) solid color-mix(in srgb,var(--edge) 78%,transparent);
 box-shadow:var(--layer-1),var(--layer-2),var(--layer-3);
 backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));
 transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
-transition:transform .34s cubic-bezier(.2,.9,.25,1.2),box-shadow .34s ease,border-color .34s ease;color:var(--ink);
+transition:transform var(--slow) var(--ease),box-shadow var(--base) var(--ease),border-color var(--fast) var(--ease);color:var(--ink);
 will-change:transform}
 .ico-tile::after,.ico-panel::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
 background:radial-gradient(280px circle at var(--mx) var(--my),color-mix(in srgb,#fff 34%,transparent),transparent 58%),
 conic-gradient(from var(--sheen) at 50% -20%,transparent 0 72%,color-mix(in srgb,#fff 26%,transparent) 82%,transparent 92%);
-opacity:.62;transition:--sheen .7s ease,opacity .3s ease;mix-blend-mode:soft-light}
+opacity:.62;transition:--sheen var(--slow) var(--ease),opacity var(--base) var(--ease);mix-blend-mode:soft-light}
 .ico-tile{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;justify-content:center;align-items:center;gap:0 12px;width:100%;padding:16px 10px;cursor:pointer;font:inherit;text-align:left}
 @media(hover:hover) and (pointer:fine){.ico-tile:hover{--rx:0deg;border-color:color-mix(in srgb,var(--accent,var(--teal)) 62%,transparent);box-shadow:var(--layer-1),var(--layer-2),0 2px 4px color-mix(in srgb,var(--ink) 8%,transparent),0 22px 44px -12px color-mix(in srgb,var(--accent,var(--teal)) 34%,transparent),0 40px 70px -30px color-mix(in srgb,var(--ink) 26%,transparent)}.ico-panel:hover{border-color:color-mix(in srgb,var(--edge) 88%,transparent);box-shadow:var(--layer-1),var(--layer-2),0 2px 6px color-mix(in srgb,var(--ink) 8%,transparent),0 22px 46px -16px color-mix(in srgb,var(--ink) 26%,transparent)}}
 .ico button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -80,17 +85,17 @@ background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 62%,va
 .ico-panel-title{display:flex;align-items:center;gap:10px;margin:0 0 9px;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .ico-panel-title::before,.ico-panel-title::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--edge) 90%,transparent),transparent)}
 .ico-bars{display:grid;gap:4px}
-.ico-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 9px;align-content:center;text-align:left;padding:6px 8px;min-height:44px;min-width:0;width:100%;border:1px solid transparent;border-radius:var(--r-sm);color:var(--ink);background:transparent;font:inherit;cursor:pointer;transition:background .22s ease,transform .22s ease,border-color .22s ease}
+.ico-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 9px;align-content:center;text-align:left;padding:6px 8px;min-height:44px;min-width:0;width:100%;border:1px solid transparent;border-radius:var(--r-sm);color:var(--ink);background:transparent;font:inherit;cursor:pointer;transition:background var(--fast) var(--ease),transform var(--fast) var(--ease),border-color var(--fast) var(--ease)}
 .ico-bar:hover{background:color-mix(in srgb,var(--accent,var(--teal)) 9%,transparent);border-color:color-mix(in srgb,var(--accent,var(--teal)) 22%,transparent);transform:translateX(2px)}
 .ico-bar-label{font-size:14px;font-weight:660;line-height:1.14}
-.ico-bar-value{font-weight:750;font-size:11.5px;letter-spacing:.01em;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent,var(--teal)) 14%,transparent);color:color-mix(in srgb,var(--accent,var(--teal)) 82%,var(--ink));justify-self:end;white-space:nowrap}
-.ico-bar-track{display:block;height:9px;grid-column:1/-1;border-radius:99px;overflow:hidden;
+.ico-bar-value{font-weight:750;font-size:11.5px;letter-spacing:.01em;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent,var(--teal)) 14%,transparent);color:color-mix(in srgb,var(--accent,var(--teal)) 82%,var(--ink));justify-self:end;white-space:nowrap}
+.ico-bar-track{display:block;height:9px;grid-column:1/-1;border-radius:999px;overflow:hidden;
 background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 13%,transparent),color-mix(in srgb,var(--track) 72%,transparent));
 box-shadow:inset 0 1px 3px color-mix(in srgb,var(--ink) 24%,transparent),inset 0 -1px 0 color-mix(in srgb,#fff 42%,transparent)}
-.ico-bar-fill{display:block;height:100%;border-radius:99px;min-width:9px;position:relative;
+.ico-bar-fill{display:block;height:100%;border-radius:999px;min-width:9px;position:relative;
 background:linear-gradient(90deg,color-mix(in srgb,var(--accent,var(--teal)) 72%,#000 8%),var(--accent,var(--teal)) 55%,color-mix(in srgb,var(--accent,var(--teal)) 58%,#fff 42%));
 box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 66%,transparent),inset 0 -3px 6px color-mix(in srgb,#000 18%,transparent),0 3px 10px color-mix(in srgb,var(--accent,var(--teal)) 42%,transparent);
-animation:ico-grow .9s cubic-bezier(.2,.85,.25,1) both;transform-origin:left center}
+animation:ico-grow var(--slow) var(--ease) both;transform-origin:left center}
 .ico-bar-fill::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,color-mix(in srgb,#fff 52%,transparent),transparent 52%)}
 @keyframes ico-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .ico-status{margin:16px auto 4px;text-align:center;font-size:13px;color:var(--muted);letter-spacing:.01em}
@@ -98,11 +103,12 @@ animation:ico-grow .9s cubic-bezier(.2,.85,.25,1) both;transform-origin:left cen
 .ico-foot a{color:var(--teal);text-decoration:none;font-weight:600}
 .ico-dialog{width:min(560px,calc(100% - 20px));max-height:calc(100dvh - 24px);padding:24px;border:1px solid color-mix(in srgb,var(--edge) 80%,transparent);border-radius:var(--r-lg);background:var(--card);color:var(--ink);backdrop-filter:blur(var(--blur)) saturate(var(--sat));box-shadow:var(--layer-1),var(--layer-3)}
 .ico-dialog::backdrop{background:color-mix(in srgb,#0b0d0c 58%,transparent);backdrop-filter:blur(8px)}
-.ico-dialog button{float:right;min-height:44px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
+.ico-dialog button{float:right;min-height:44px;border:1px solid var(--edge);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
 .ico-ref{font-family:ui-monospace,monospace;color:var(--teal);font-weight:700;overflow-wrap:anywhere}
 .ico-dialog dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;margin:14px 0}.ico-dialog dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}.ico-dialog dd{margin:0;overflow-wrap:anywhere}.ico-pool{font-family:ui-monospace,monospace;font-size:13px;line-height:1.9;overflow-wrap:anywhere}@media(max-width:520px){.ico-dialog dl{grid-template-columns:1fr;gap:2px}.ico-dialog dd{margin-bottom:8px}}
 @container (max-width:560px){.ico-gauges{grid-template-columns:1fr;gap:10px}.ico-tile{grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto;justify-content:start;align-items:center;gap:0 14px;padding:10px 14px}.ico-mark{grid-row:auto;width:52px}.ico-number{align-self:center;font-size:30px}.ico-label{align-self:center;margin-top:0;font-size:11px}.ico-bar-label{font-size:12px}.ico-panels{grid-template-columns:1fr}.ico-head .r{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.ico *,.ico *::after,.ico *::before{animation:none!important;transition:none!important}.ico-tile,.ico-panel{transform:none!important}}
+@media(prefers-reduced-transparency:reduce){.ico-tile,.ico-panel,.ico-dialog{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}.ico-tile::after,.ico-panel::after{display:none}}
 </style>
 </head>
 <body>
@@ -110,7 +116,7 @@ animation:ico-grow .9s cubic-bezier(.2,.85,.25,1) both;transform-origin:left cen
 <header class="ico-head">
 <div class="l"><a href="https://bucklerfamily.estate/">Cedwyn estate</a></div>
 <div class="c"><h1>ICO complaints</h1></div>
-<div class="r" id="version">v0.8.2 · as at 1 Jan 2027</div>
+<div class="r" id="version">v0.8.3 · as at 1 Jan 2027</div>
 </header>
 <section class="ico-gauges" id="gauges" aria-label="Counts"></section>
 <section class="ico-panels">
@@ -119,7 +125,7 @@ animation:ico-grow .9s cubic-bezier(.2,.85,.25,1) both;transform-origin:left cen
 </section>
 <p class="ico-status" id="status">Containment: nothing further is being sent to the ICO.</p>
 <noscript><p>As at 1 Jan 2027: 17 ICO submissions were made on 30 Dec 2026 (13 intended new complaints and 4 intended supplements registered as new cases). Ministry of Justice IC-626482-G3D9 is confirmed by receipt; the other 16 references are identified by timing correlation, receipt confirmation pending (confidence: very high) — correlation, not receipt fact. 17 submissions in total; 14 is the count of realignment drafts, not complaints. Containment is in force: nothing further is being sent, amended or withdrawn.</p></noscript>
-<footer class="ico-foot" id="mirror">Cedwyn estate · ICO complaints v0.8.2 · as at 1 Jan 2027 · <a href="https://bucklerfamily.estate/">Estate</a> · <a href="https://bucklerfamily.estate/catalogue/">Catalogue</a> · <a href="api/llms.txt">API status</a> · Suspected, not proved.</footer>
+<footer class="ico-foot" id="mirror">Cedwyn estate · ICO complaints v0.8.3 · as at 1 Jan 2027 · <a href="https://bucklerfamily.estate/">Estate</a> · <a href="https://bucklerfamily.estate/catalogue/">Catalogue</a> · <a href="api/llms.txt">API status</a> · Suspected, not proved.</footer>
 </main>
 <dialog class="ico-dialog" id="detail" aria-label="Detail"><button id="close" aria-label="Close">Close</button><div id="detailbody"></div></dialog>
 <script>
@@ -136,12 +142,12 @@ const NEW=[
 ["Heneb","IC-626687-V8Z2 · correlated","HER log","HER change log and 1990 commissioning identities withheld; severability in issue. Intended new complaint.","30 Dec 2026, 21:25 GMT","IC-626687-V8Z2 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:27:11 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."],
 ["The National Archives","IC-626690-T7T8 · correlated","CAS-356384-B2F5L9","Disclosure not obtained; search and severability unevidenced. Intended new complaint.","30 Dec 2026, 21:27 GMT","IC-626690-T7T8 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:28:21 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."],
 ["Ordnance Survey","IC-626694-R2G8 · correlated","FOI-26-46","Review upheld not-held 21 Dec 2026; source record unidentified. Intended new complaint.","30 Dec 2026, 21:28 GMT","IC-626694-R2G8 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:31:07 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."],
-["Llandough Community Council","IC-626695-F2L5 · correlated","Blanket bar (10 Dec 2026)","Blanket habitual/vexatious bar; no request-specific refusal notice; review outstanding. Intended new complaint.","30 Dec 2026, 21:30 GMT","IC-626695-F2L5 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:32:52 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."],
+["Llandough Community Council","IC-626695-F2L5 · correlated","blanket bar 10/21 Dec 2026","Blanket habitual/vexatious bar; no request-specific refusal notice; review outstanding. Intended new complaint.","30 Dec 2026, 21:30 GMT","IC-626695-F2L5 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:32:52 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."],
 ["South Wales Police — SAR","IC-626697-W3H9 · correlated","SAR1293/26","Handling records withheld. Data-protection route. Intended new complaint.","30 Dec 2026, 21:34 GMT","IC-626697-W3H9 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:38:47 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."],
 ["Vale of Glamorgan","IC-626698-B9W8 · correlated","00211483","Overdue since 16 Oct 2026. Intended new complaint.","30 Dec 2026, 21:36 GMT","IC-626698-B9W8 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:40:42 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."],
 ["South Wales Police — FOI","IC-626700-L0C1 · correlated","FOI1264/26","Due 9 Nov 2026, no response. Distinct from FOI 719/26. Intended new complaint.","30 Dec 2026, 21:38 GMT","IC-626700-L0C1 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:40:57 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."],
 ["HM Land Registry — SAR","IC-626702-K7X5 · correlated","SAR D260928","Whole register class withheld. Data-protection route. Intended new complaint.","30 Dec 2026, 21:43 GMT","IC-626702-K7X5 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:45:57 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."],
-["MHCLG","IC-626704-B6Y2 · correlated","WhatDoTheyKnow FOI (delayed)","Delayed FOI via WhatDoTheyKnow; deadline passed, no reply recorded. Intended new complaint.","30 Dec 2026, 21:48 GMT","IC-626704-B6Y2 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:50:57 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."]];
+["MHCLG","IC-626704-B6Y2 · correlated","WDTK Herbert/Vaughan FOI","Delayed FOI via WhatDoTheyKnow; deadline passed, no reply recorded. Intended new complaint.","30 Dec 2026, 21:48 GMT","IC-626704-B6Y2 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:50:57 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact.","Submitted; containment in force."]];
 const SUPP=[
 ["Cadw / Welsh Government","IC-626707-T5V4 · supplement → IC-618109-F4Z0","ATISN26-0425 / ATISN26-0423 / ATISN26-0010","Intended supplement on coverage of those requests, registered by the ICO as a new case. Linking it to the original case is the gated remedy.","30 Dec 2026, 21:50 GMT","New case IC-626707-T5V4 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:51:58 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact. Intended supplement to original case IC-618109-F4Z0.","Submitted as supplement, registered as new; containment in force; gated realignment only."],
 ["South Wales Police 1524/26","IC-626709-J2D3 · supplement → IC-618033-Z8P8","FOI 1524/26","Distinct request; a separate case may be policy-correct, linked to the FOI 719/26 case.","30 Dec 2026, 21:51 GMT","New case IC-626709-J2D3 — identified by timing correlation, receipt confirmation pending (confidence: very high). ICO receipt 30 Dec 2026, 21:53:07 GMT; receipt body does not name the organisation, so this is correlation, not receipt fact. Intended supplement to original case IC-618033-Z8P8.","Submitted as supplement, registered as new; containment in force; gated realignment only."],
@@ -159,12 +165,16 @@ const OTHER=[
 ["Held packs","3 · not ready","—","Prime Minister's Office Oct 2025, Vale 00209998 and HM Land Registry F260213 are not ready to file; settling evidence named for each. Nothing filed.","—","—","Not ready; nothing filed."]];
 function showComplaint(r){
  const pool=r[5]==="POOL";
+ const refBits=r[5].split(" — ");
+ const refId=pool?"POOL":refBits[0];
+ const refSource=pool?"Identified by timing correlation, receipt confirmation pending (confidence: very high). Receipt bodies do not name the organisation, so this is correlation, not receipt fact.":(refBits.length>1?refBits.slice(1).join(" — "):"Pre-existing ICO case; no receipt-confirmation claim is made here.");
  document.getElementById("detailbody").innerHTML=`<p class="ico-ref">${esc(r[1])}</p><h3>${esc(r[0])}</h3><dl>`+
  `<dt>Who it is about</dt><dd>${esc(r[0])}</dd>`+
  `<dt>What it is for</dt><dd>${esc(r[2])} — ${esc(r[3])}</dd>`+
  `<dt>Submitted</dt><dd>${esc(r[4])}</dd>`+
  (pool?`<dt>ICO references</dt><dd class="ico-pool">${POOL.map(esc).join("<br>")}</dd>`
-      :`<dt>ICO reference</dt><dd>${esc(r[5])}</dd>`)+
+      :`<dt>ICO reference</dt><dd>${esc(refId)}</dd>`)+
+ `<dt>Source and confidence</dt><dd>${esc(refSource)}</dd>`+
  `<dt>Status</dt><dd>${esc(r[6])}</dd>`+
  `<dt>Catalogue EV IDs</dt><dd>${esc(EV)}</dd></dl><p>${esc(HONEST)}</p>`;
  document.getElementById("detail").showModal();}
@@ -204,7 +214,7 @@ OTHER.forEach(r=>prep.appendChild(bar(r,r[0].startsWith("Reference identificatio
   const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
   const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   el.style.setProperty("--mx",(x*100).toFixed(1)+"%");el.style.setProperty("--my",(y*100).toFixed(1)+"%");
-  el.style.setProperty("--ry",((x-.5)*4).toFixed(2)+"deg");el.style.setProperty("--rx",((.5-y)*4).toFixed(2)+"deg");
+  el.style.setProperty("--ry",((x-.5)*3.2).toFixed(2)+"deg");el.style.setProperty("--rx",((.5-y)*3.2).toFixed(2)+"deg");
  },{passive:true});
  root.addEventListener("pointerout",function(e){const el=e.target.closest&&e.target.closest(".ico-tile,.ico-panel");if(el&&!(e.relatedTarget&&el.contains(e.relatedTarget)))clear(el);},{passive:true});
  root.addEventListener("pointerleave",function(){root.querySelectorAll(".ico-tile,.ico-panel").forEach(clear);},{passive:true});
