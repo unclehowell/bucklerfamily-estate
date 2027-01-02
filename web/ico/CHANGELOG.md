@@ -1,5 +1,8 @@
 # Changelog — ICO complaints (/ico/)
 
+## v0.8.2 production trigger — 2 Jan 2027 (docs only, page unchanged)
+- PR #864 merged v0.8.2 but apex kept serving v0.7.8: assembly publish skipped after a scoped Story publish changed the `site` branch during the build and main advanced. This docs change (README production note + reference mapping for paired agents) triggers a fresh build-cedwyn assembly on merge. Rollback: revert the merge.
+
 ## v0.8.2 — 1 Jan 2027 (+0.0.1 on the same pending PR #864)
 - References identified by timing correlation, labelled as correlation not receipt fact: MoJ IC-626482-G3D9 confirmed by receipt; the other 16 identified by submission order/times against ICO receipt timestamps (1–5 minutes after submission, monotonic, ascending references), confidence very high, receipt confirmation pending. Each modal now shows its reference, that identification basis and the receipt GMT time; the Reference identification modal lists all 16 with institution and receipt time.
 - Wording corrected wherever it appeared: 17 submissions on 30 Dec 2026; 14 is the count of realignment drafts (gate 0/10), not complaints.
