@@ -65,8 +65,10 @@ export default {
       }
     }
     if (diagnostic || url.searchParams.get("__diag") === "1") {
-      return Response.json({ path, initialStatus, finalStatus: r.status, registryHit, sectionProbes, change: "unknown flat paths are not probed under three section prefixes" }, {
-        headers: { "cache-control": "no-store", "x-preview-router": "fallback-guard-2027-01-02" }
+      const payload = JSON.stringify({ path, initialStatus, finalStatus: r.status, registryHit, sectionProbes, change: "unknown flat paths are not probed under three section prefixes" }, null, 2);
+      const escaped = payload.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+      return new Response("<!doctype html><html><body><pre>" + escaped + "</pre></body></html>", {
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-preview-router": "fallback-guard-2027-01-02" }
       });
     }
     const out = new Response(req.method === "HEAD" ? null : r.body, r);
