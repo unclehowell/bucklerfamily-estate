@@ -1,13 +1,14 @@
 # ICO complaints — bucklerfamily.estate/ico/
 
 Dashboard of Information Commissioner complaints arising from the Great House Farm / Cedwyn estate research.
-Version v0.8.3, as at 1 Jan 2027. Brand tokens aligned to cedwyn-brand guideline v0.1.0 (as at 1 Jan 2027).
+Version v0.8.5, as at 2 Jan 2027. Brand tokens aligned to cedwyn-brand guideline v0.1.0 (as at 1 Jan 2027).
 Gauges/bars landing, detail in modal, standard header/footer/theme (shared GHF header via ghf-boot.js, injected by the site build).
 
 ## State shown
 - 30 Dec 2026: 17 submissions = 13 intended new complaints + 4 intended supplements registered as new cases.
 - Only MoJ IC-626482-G3D9 mapped by receipt; 16 references identified by timing correlation (very high, receipt confirmation pending), shown as such in v0.8.3.
 - Containment: nothing further is sent to the ICO; gated HubSpot/hive supplements only.
+- v0.8.5 Spiderweb refresh (v13.0.0, 2 Jan 2027): 19 ICO record nodes from 14 institution nodes; pattern modal (delay 6, refusal 6, partial disclosure 2, vexatious label 2, not held 2, apology late 1, cost deflection 1, destroyed records 1); gaps modal (5 gaps, settling records named; graph nodes missing for IC-591931-B6H0 and IC-546505-W6P0; 51 unanswered items across 14 institutions route to HubSpot drafts via hive gate). 17 individual-reference drafts gate 0/10.
 - Suspected, not proved: no allegation against any named person or body.
 - Private material (dates of birth, home addresses, complaint dossiers) is never published here.
 
@@ -81,3 +82,6 @@ Gmail live search 1 Jan 2027 hit connector_rate_limited terminal; mapping uses p
 - Canonical and og:url resolve to `https://bucklerfamily.estate/ico/` (`themes.json` `apex.paths` `"/ico/": "ico"`; `tools/selfcontain.py` `APEX_KEEP` includes `'/ico/'` so the self-contained pass keeps the apex address as written). Build step `tools/check_ico_canonical.py` fails the build if either tag is missing or not the apex URL.
 - Endpoints: retired JSON notices and guestbook stay real plain files (`tools/dbserve.py` APPDB keep list). No live write path.
 - Containment: nothing sent to the ICO; gated supplements only. Suspected, not proved; no private data.
+
+## v0.8.4 modal detail
+- Each of the 17 modals: exact submitted text, form fields, attachment, confidence, direct catalogue EV record links (backend-checked 2 Jan 2027, 15/15 held), and plain queued state for the submission catalogue record (none exists yet; exact queue in workspace spill file). Never search links, never private data.

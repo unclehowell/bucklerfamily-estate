@@ -1,5 +1,18 @@
 # Changelog — ICO complaints (/ico/)
 
+## v0.8.5 — 2 Jan 2027 (+0.0.1, same single PR as v0.8.4 modal fix)
+- Spiderweb-sourced refresh (Cedwyn Spiderweb v13.0.0, generated 2 Jan 2027; sourced local graph queried, no credential stored or published): 19 ICO record nodes (17 submissions of 30 Dec 2026 + pre-existing IC-618109-F4Z0, IC-618033-Z8P8) linked from 14 institution nodes. New selectable modal: escalation patterns across those 14 institutions — delay 6, refusal 6, partial disclosure 2, vexatious label 2, not held 2, apology late 1, cost deflection 1, destroyed records 1 (witnessed dates; motive suspected/unproved, never alleged).
+- New selectable modal: gaps and settling records (5 gaps) — graph nodes missing for pre-existing IC-591931-B6H0 and IC-546505-W6P0; 16 timing-correlation identifications receipt-confirmation pending; 17 submission catalogue records queued; named officer/preservation hold unanswered across 14 institutions (51 unanswered items on graph evidence); search/destruction/severability records unevidenced where modals say so. Each gap names its settling record; unknowns route to HubSpot draft for the right holder through the hive gate.
+- Draft state corrected: 17 separate individual-reference drafts at gate 0/10 (supersedes 14 amalgamated realignment drafts wording).
+- Header/footer/theme, dashboard lock, exact-text modals and direct catalogue links unchanged. Containment #844; suspected, not proved; no private data.
+- Rollback: revert this merge commit to return to v0.8.3 (v0.8.4+v0.8.5 ship in the same single PR).
+
+## v0.8.4 — 2 Jan 2027 (+0.0.1, single PR)
+- Every one of the 17 complaint modals now shows the exact text submitted to the ICO (verbatim from the forensic dossiers), form fields, attachment, institution, ICO reference, submitted GMT, new vs supplement, and confidence (MoJ confirmed by receipt; 16 timing correlation, very high, receipt confirmation pending).
+- Catalogue: every cited EV checked against the catalogue backend 2 Jan 2027 (15/15 held) and linked direct to its record (`/catalogue/?id=EV-…`, never a search link) with its title. No catalogue record exists yet for the 17 submissions themselves; each modal states plainly that its record is queued for creation (dedupe done, exact text queued) — no dead end.
+- Header/footer/theme and dashboard lock unchanged. Containment in force; suspected, not proved; no private data (no DOB/home address/phone/email in page).
+- Rollback: revert this merge commit to return to v0.8.3.
+
 ## v0.8.3 build fix — 2 Jan 2027 (page stays v0.8.3; no app version change)
 - Moved the canonical/og:url fix into the proper `tools/selfcontain.py` `APEX_KEEP` list (`'/ico/'`), so the self-contained pass leaves the apex canonical `https://bucklerfamily.estate/ico/` as written. Removed the one-off replace step from `.github/workflows/site-build-core.yml`.
 - Added `tools/check_ico_canonical.py` and a build step "ICO canonical guard": the build fails unless `dist/ico/index.html` has exactly one canonical and one og:url, both `https://bucklerfamily.estate/ico/`.
