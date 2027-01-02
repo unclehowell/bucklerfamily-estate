@@ -26,7 +26,8 @@ assert set(ids) == set([r[0] for r in append["records"]] + ["EV-3170"])
 assert all(append["records"][i - 1][1] <= append["records"][i][1] for i in range(1, len(ids))), "append is not chronological"
 
 master = {r[0]: r for r in index["records"]}
-assert all(master.get(r[0]) == r for r in append["records"]), "append rows not present exactly in master index"
+assert all(master.get(r[0]) == r for r in append["records"] + append35["records"]), "append rows not present exactly in master index"
+assert all(index["records"][i - 1][1] <= index["records"][i][1] for i in range(1, len(index["records"]))), "master index is not chronological"
 
 records = {r["id"]: r for r in part["records"] + part35["records"]}
 assert set(records) == set(ids), "expanded part IDs do not match append parts"
