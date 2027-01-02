@@ -60,6 +60,11 @@ export default {
         }
       }
     }
+    if (url.searchParams.get("__diag") === "1") {
+      return Response.json({ path, initialStatus, finalStatus: r.status, registryHit, sectionProbes, change: "unknown flat paths are not probed under three section prefixes" }, {
+        headers: { "cache-control": "no-store", "x-preview-router": "fallback-guard-2027-01-02" }
+      });
+    }
     const out = new Response(req.method === "HEAD" ? null : r.body, r);
     out.headers.set("x-preview-router", "fallback-guard-2027-01-02");
     out.headers.set("x-preview-initial-status", String(initialStatus));
