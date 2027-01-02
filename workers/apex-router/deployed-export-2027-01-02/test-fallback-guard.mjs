@@ -6,10 +6,11 @@ const source = readFileSync(join(dir, "..", "router.production.js"), "utf8");
 const checks = {
   deployedEntryPointPresent: source.includes("export default {") && source.includes("async fetch0(req, env)"),
   canonicalRegistryPresent: source.includes("async function registry(env)"),
-  unknownPathGuardPresent: source.includes("if (knownApp[seg])"),
+  registeredSlugSetPresent: source.includes("map.__known.add(slug)"),
+  unknownPathGuardPresent: source.includes("knownApp.__known && knownApp.__known.has(seg)"),
   guardExplainsAvoidedFanout: source.includes("Unknown paths (including"),
   oldUnconditionalFallbackAbsent: !source.includes("if (r.status === 404) {\n        for (const s of SECTIONS)"),
-  sectionOrderPreserved: source.includes('const SECTIONS = ["online", "argentina", "wales"]') || source.includes("const SECTIONS = ['online', 'argentina', 'wales']")
+  sectionOrderPreserved: source.includes("const SECTIONS = ['online', 'argentina', 'wales']")
 };
 for (const [name, ok] of Object.entries(checks)) process.stdout.write(`${ok ? "PASS" : "FAIL"} ${name}\n`);
 if (Object.values(checks).some(ok => !ok)) process.exitCode = 1;
