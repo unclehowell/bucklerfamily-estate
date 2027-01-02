@@ -40,7 +40,9 @@ OUT_SITE = ('gardencity.cymru',)
 # written. Without this the apex rule ('/' -> dartboard) turns https://bucklerfamily.estate/garden-store/ into /dartboard/garden-store/. — Sion's Tab agent
 # 9 Nov 2026 (header search 1.0.1, cedwyn#530): the header magnifier opens the one central catalogue at
 # https://bucklerfamily.estate/catalogue/, an apex route of its own; the apex rule had turned it into /dartboard/catalogue/ (404). — Sion's Tab agent
-APEX_KEEP = ('/garden-store/', '/catalogue/')
+# 2 Jan 2027 (ICO v0.8.3 build fix): the ICO dashboard is served at the apex, so its own apex address stays as
+# written; the self-contained pass must not rewrite its canonical/og:url to https://cedwyn.bucklerfamily.estate/ico/. — Sion's Tab agent
+APEX_KEEP = ('/garden-store/', '/catalogue/', '/ico/')
 # 31 Oct 2026 (P-114): the WordPress copy's privacy script asks public-api.wordpress.com/geo/ for the visitor's region with an
 # XHR and JSON.parse()s the answer. Sent to /wayback/go/ it got an HTML page and threw "Unexpected token '<' ... is not valid
 # JSON" on every wiki page. It now gets an empty JSON answer as a data: address (region '' = no state privacy rule applies; no
