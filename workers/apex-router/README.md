@@ -36,3 +36,11 @@ This is a platform routing Worker, not a webapp. It presents the estate's site a
 - Preserve the distinct old subdomain constant used by the request/response rewrite logic unless a separately reviewed code change demonstrates it is no longer needed.
 - Deploys must preserve compatibility date `2025-01-01`, flag `global_fetch_strictly_public`, bundled usage model, and observability settings. The Worker has no secret bindings.
 - A change to `ORIGIN` is a cutover action and must follow staging verification; a code deploy alone is not a cutover.
+
+## Deployed-source reconciliation and unknown-path fan-out guard (2 January 2027)
+
+The complete deployed module was exported from Cloudflare on 2 January 2027 and preserved under `deployed-export-2027-01-02/` in 20 deterministic chunks. Run `node workers/apex-router/deployed-export-2027-01-02/assemble.mjs` to reconstruct `workers/apex-router/router.production.js`. The manifest records the source deployment ID, byte/character length and the sole intentional source change.
+
+The live router's generic flat-path fallback previously attempted up to three extra origin requests (`/online/<path>`, `/argentina/<path>`, `/wales/<path>`) for every unknown flat URL returning 404. This included arbitrary bot scans, stale asset paths and unknown application names. The reviewed change now performs those fallback probes only when the first path segment is a registered flat app in the cached `/areas.json` registry. Known apps retain their existing fallback behavior; section-prefixed requests and canonical redirects are unchanged.
+
+This is a candidate optimisation only. The live production Worker has not been changed. The source export includes the deployed module and inlined assets; Worker settings, secrets, bindings and routes remain account-level configuration and are not recreated by the assembler.
