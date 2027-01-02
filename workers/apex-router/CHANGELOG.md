@@ -1,3 +1,9 @@
+## Proposed — 2 January 2027 (not deployed)
+
+- Preserve the original live app.js blob identity in the manifest and change the proposed rich app source to start with no selected institution unless a valid institution is explicitly named in the URL.
+- Keep the bullseye, Roadmap and per-institution details empty until selection; add a clear-selection option and sensible previous/next behaviour from the empty state.
+- Extend the PR-only validator with source assertions and a JavaScript syntax check. No production KV/Worker write or deployment.
+
 ## Prepared — 2 January 2027 (Dartboard source preservation; not deployed)
 
 - Retrieved the live rich Dartboard HTML, JavaScript, CSS and 31 Dec database from the Worker-bound BLOGKV namespace using read-only GETs.
