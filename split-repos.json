@@ -1,5 +1,5 @@
 {
-  "note": "Webapps have dedicated repositories. mode 'split-repo' means the dedicated repo is the source; the old branch is retained only as a legacy copy. deploy='repo' means the estate build reads the dedicated repo directly, fails closed if that source cannot produce the page, and does not sync app content back into the old Cedwyn branch. mode 'mirror' remains only for the two writer-backed apps whose writers have not yet been migrated. DATRO is a separate private security/technology project and is not mirrored into this repository; existing legacy branches are retained pending a verified cleanup. Domains and DNS are independent and are not changed by this manifest.",
+  "note": "Webapps have dedicated repositories. mode 'split-repo' means the dedicated repo is the source; the old branch is retained only as a legacy copy. deploy='repo' means the estate build reads the dedicated repo directly, fails closed if that source cannot produce the page, and does not sync app content back into the old Cedwyn branch. mode 'mirror' remains only for the two writer-backed apps whose writers have not yet been migrated. DATRO is a separate private security/technology project and is not mirrored into this repository; existing legacy branches are retained pending a verified cleanup. Domains and DNS are independent and are not changed by this manifest. Flower Garden (/garden/) is a site-owned area page (web/garden/index.html with web/_cedwyn/flower-gallery/), not a split-repo app, and has no row here.",
   "apps": [
     {
       "app": "Wales 3D world",
@@ -394,14 +394,6 @@
       "repo": "unclehowell/cedwyn-hubspot",
       "old_branch": "webapp/hubspot-20261101",
       "page": "/hubspot/",
-      "mode": "split-repo",
-      "deploy": "repo"
-    },
-    {
-      "app": "Flower Garden",
-      "repo": "unclehowell/cedwyn-garden",
-      "old_branch": "garden",
-      "page": "/garden/",
       "mode": "split-repo",
       "deploy": "repo"
     },
