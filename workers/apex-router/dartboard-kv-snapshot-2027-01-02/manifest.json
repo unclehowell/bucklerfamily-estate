@@ -1,0 +1,140 @@
+{
+  "snapshot": "bfe-apex-router BLOGKV Dartboard KV read-only snapshot",
+  "retrieved_at": "2027-01-02",
+  "namespace_id": "e6995663e4fc493a817ac95e6531f835",
+  "keys": {
+    "index.html": {
+      "key": "dart:site:index.html",
+      "bytes": 24113
+    },
+    "app.js": {
+      "key": "dart:site:app.js",
+      "bytes": 24114
+    },
+    "app.css": {
+      "key": "dart:site:app.css",
+      "bytes": 11652
+    },
+    "dartboard-db-2026-12-31.json": {
+      "key": "dart:site:data/dartboard-db.json",
+      "bytes": 23731
+    }
+  },
+  "database": {
+    "built": "2026-12-31T06:10:33.111Z",
+    "source": {
+      "catalogue": "unclehowell/bucklerfamily-estate data/core/records/emails",
+      "commit": null,
+      "updated": "2026-12-25T20:22:47Z",
+      "rows": 2176,
+      "from": "estate checkout",
+      "latestEmail": "2026-12-25T07:45:19Z",
+      "verifiedPublicEvents": 3
+    },
+    "reconciliation": {
+      "catalogueRows": 2176,
+      "uniqueMessages": 2138,
+      "duplicateRows": 38,
+      "uniqueSent": 1111,
+      "uniqueReceived": 1027,
+      "institutionSent": 969,
+      "institutionReceived": 924,
+      "multiInstitutionSentExtra": 0,
+      "multiInstitutionReceivedExtra": 0,
+      "unassigned": 11,
+      "unknownNames": 227,
+      "unknownEvents": 329,
+      "supportEvents": 18,
+      "institutions": 104,
+      "groups": 12
+    },
+    "ramps": [
+      {
+        "key": "preserve",
+        "label": "Preservation notice",
+        "short": "Preserve"
+      },
+      {
+        "key": "request",
+        "label": "Request",
+        "short": "Request"
+      },
+      {
+        "key": "chase",
+        "label": "Chase · clarify · narrow",
+        "short": "Chase"
+      },
+      {
+        "key": "review",
+        "label": "Internal review",
+        "short": "Review"
+      },
+      {
+        "key": "complaint",
+        "label": "Formal complaint",
+        "short": "Complaint"
+      },
+      {
+        "key": "regulator",
+        "label": "Regulator",
+        "short": "Regulator"
+      },
+      {
+        "key": "ombudsman",
+        "label": "Ombudsman · MP · Senedd",
+        "short": "Ombudsman"
+      },
+      {
+        "key": "court",
+        "label": "Tribunal · court",
+        "short": "Court"
+      }
+    ],
+    "bodies": 40
+  },
+  "privacy_scan": {
+    "index.html": {
+      "bytes": 24113,
+      "emailMatches": 0,
+      "secretLikeMatches": 0
+    },
+    "app.js": {
+      "bytes": 24114,
+      "emailMatches": 0,
+      "secretLikeMatches": 0
+    },
+    "app.css": {
+      "bytes": 11652,
+      "emailMatches": 0,
+      "secretLikeMatches": 0
+    },
+    "dartboard-db-2026-12-31.json": {
+      "bytes": 23731,
+      "emailMatches": 0,
+      "secretLikeMatches": 0
+    }
+  },
+  "warning": "Historical production snapshot only. Do not deploy directly. The database is stale and uses the legacy ramp model. The live rich app assets are preserved as a migration baseline; changes must be made through a reviewed PR, isolated preview and explicit rollback.",
+  "github_commits": [
+    {
+      "file": "README.md",
+      "commit": "2b1b3e526aab9369aab6908076815908ba4ffb17"
+    },
+    {
+      "file": "index.html",
+      "commit": "bf3295c0ed782543592a0ac844b092cf86da51f4"
+    },
+    {
+      "file": "app.js",
+      "commit": "b929c133b1455541e32f4aa47d55bbf3c9c632d5"
+    },
+    {
+      "file": "app.css",
+      "commit": "4d67200383584ee0b4a4b99617258cc78faacd7a"
+    },
+    {
+      "file": "dartboard-db-2026-12-31.json",
+      "commit": "b20a8b3edfb7bc4cd0b056dba3664bdd50c94f1a"
+    }
+  ]
+}
