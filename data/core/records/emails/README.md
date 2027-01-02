@@ -44,3 +44,12 @@ Additive only: a change to an existing email record goes as a pull request label
 - The exact 31 December Cabinet Office and Network Rail PDFs are outside this append and remain unverified until the originals can be read.
 
 - Part 34 validation: `tools/validate_email_append.py` runs in the PR-only `validate-email-catalogue` workflow, checking row/part alignment, chronological order, unique IDs/dedupe keys, exact counts and privacy exclusions without network access.
+
+
+## Latest reconciled metadata append — 2 January 2027
+
+- Part 34 (EV-3086–EV-3169): 84 messages dated 30 December 2026–1 January 2027, comprising 30 sent and 54 received. Includes 17 ICO case-reference emails and 17 acknowledgements; only two acknowledgements explicitly confirm complaint receipt, while 15 are generic correspondence receipts. The private reference-to-target mapping is not included in public metadata.
+- Also includes Museum Wales FOI 2026-040 conclusion and separate accession 1963.24 clarification; CPS FOIA 14786 internal-review delay; PCW signposting; six law-clinic automatic replies; Findmypast receipt/reply; Manchester and Church of England Archives autoresponses; Cabinet Office FOI2026/24378 response and Network Rail FOI202603143 extension-letter notice (PDFs unread); Senedd petition creation and a redacted sponsor invitation; and 1 Jan follow-ups to oversight/advocacy bodies, Welsh Histories, Undod and WhatDoTheyKnow.
+- Metadata only. No message bodies, private addresses or Senedd sponsor token are published. Attachments are counted but not transcribed. General enquiries, automatic replies and site-monitor notifications are not treated as new FOI/EIR/SAR submissions or completed remedies.
+- The 31 Dec Cabinet Office and Network Rail PDFs remain unverified until the originals can be read.
+- Offline PR validation is performed by `tools/validate_email_append.py` and `.github/workflows/validate-email-catalogue.yml`.
