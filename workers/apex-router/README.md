@@ -53,3 +53,13 @@ Both temporary preview Workers were deleted after the production release was ver
 
 
 Run the source checks after assembly with `node workers/apex-router/deployed-export-2027-01-02/assemble.mjs` followed by `node workers/apex-router/deployed-export-2027-01-02/test-fallback-guard.mjs`.
+
+## Legacy `/ico` KV branch retired — 2 January 2027 (ICO v0.8.3)
+
+With owner approval relayed via Muse, the hard-coded `/ico` branch (`// ICO complaints dashboard (published 30 Nov 2026 on Sion's go)` … up to `// Analytics webapp (slot 45):`) is removed from the reviewed source. `/ico` and `/ico/*` now fall through to the generic site flow (`env.ORIGIN` — `https://cedwyn-datro.bucklerfamily.estate`), served by the `site` branch Pages build. The branch used to 302 `/ico` to `/ico/`, read KV keys `ico:site:*` from `BLOGKV` and fall back to `https://ico-v077.cedwyn-analytics.pages.dev`.
+
+- **KV unchanged:** keys `ico:site:*` are kept, nothing deleted.
+- **Transform:** `deployed-export-2027-01-02/assemble.mjs` removes only that 1,593-character block (replaced by a 3-line comment; 6,919,174 → 6,917,862 characters). The 20 recorded parts are unchanged. `test-ico-branch-retired.mjs` guards the removal and that the generic `env.ORIGIN` proxy and the 10 `BLOGKV` references elsewhere remain.
+- **Checks:** `.github/workflows/apex-router-source-check.yml` runs assemble + both source tests on any `workers/apex-router/**` change. `site-build-core.yml` also assembles the file into `dist/_cedwyn/reports/router.production.js` so the approved release can fetch the exact module from the `site` branch / build reports on `main`.
+- **Deployment settings:** compatibility date `2025-01-01` (as currently set), all 10 existing bindings inherited unchanged, no routes/DNS/KV changes. New version and deployment IDs recorded at deploy time in the hive report (#89); the record is not inferred here.
+- **Rollback:** redeploy Worker version 533 (`78cb1566-0388-4010-99bb-957ea2a3a737`, deployment `96002d9b-e199-4902-bd3d-a973b59859f0`) at 100%; this restores the legacy `/ico` branch and the KV `ico:site:*` copy. No KV deletion is part of the change or the rollback.
