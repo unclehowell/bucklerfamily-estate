@@ -1,0 +1,32 @@
+name: ico-apex-keep-patch
+on:
+  push:
+    paths:
+      - .github/workflows/ico-apex-keep-patch.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/ico-canonical-apex-keep-2027-01-02
+      - name: Patch APEX_KEEP in tools/selfcontain.py
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('tools/selfcontain.py')
+          s = p.read_text('utf-8')
+          old = "APEX_KEEP = ('/garden-store/', '/catalogue/')"
+          new = ("# 2 Jan 2027 (ICO v0.8.3 build fix): the ICO dashboard is served at the apex, so its own apex address stays as\n"
+                 "# written; the self-contained pass must not rewrite its canonical/og:url to https://cedwyn.bucklerfamily.estate/ico/. \u2014 Sion's Tab agent\n"
+                 "APEX_KEEP = ('/garden-store/', '/catalogue/', '/ico/')")
+          assert old in s and "'/ico/'" not in s, 'unexpected selfcontain APEX_KEEP state'
+          p.write_text(s.replace(old, new, 1), 'utf-8')
+          PY
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add tools/selfcontain.py
+          git commit -m "ICO canonical: keep /ico/ apex in selfcontain APEX_KEEP [skip ci]"
+          git push
