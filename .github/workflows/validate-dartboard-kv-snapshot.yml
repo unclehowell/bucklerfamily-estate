@@ -16,4 +16,6 @@ jobs:
         with:
           node-version: '22'
       - name: Verify exact asset identity and privacy boundaries
-        run: node workers/apex-router/dartboard-kv-snapshot-2027-01-02/validate.mjs
+        run: |
+          node --check workers/apex-router/dartboard-kv-snapshot-2027-01-02/app.js
+          node workers/apex-router/dartboard-kv-snapshot-2027-01-02/validate.mjs
