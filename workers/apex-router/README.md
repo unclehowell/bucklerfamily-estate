@@ -63,3 +63,8 @@ With owner approval relayed via Muse, the hard-coded `/ico` branch (`// ICO comp
 - **Checks:** `.github/workflows/apex-router-source-check.yml` runs assemble + both source tests on any `workers/apex-router/**` change. `site-build-core.yml` also assembles the file into `dist/_cedwyn/reports/router.production.js` so the approved release can fetch the exact module from the `site` branch / build reports on `main`.
 - **Deployment settings:** compatibility date `2025-01-01` (as currently set), all 10 existing bindings inherited unchanged, no routes/DNS/KV changes. New version and deployment IDs recorded at deploy time in the hive report (#89); the record is not inferred here.
 - **Rollback:** redeploy Worker version 533 (`78cb1566-0388-4010-99bb-957ea2a3a737`, deployment `96002d9b-e199-4902-bd3d-a973b59859f0`) at 100%; this restores the legacy `/ico` branch and the KV `ico:site:*` copy. No KV deletion is part of the change or the rollback.
+
+
+## Dartboard KV asset snapshot — 2 January 2027
+
+The richer live Dartboard HTML, JavaScript, CSS and historical DB are preserved read-only under `dartboard-kv-snapshot-2027-01-02/`, with exact decoded character counts and Git blob IDs. This is a migration/rollback comparison only, not a deployment package. The database is stale (latest indexed email 25 Dec 2026) and retains the old Chase lane. The live UI defaults to Vale. Preserve the richer app features while building the evidence-backed rights/action register and new ring/ramp model. Never write production KV from this snapshot; require a reviewed source PR, genuinely isolated preview, interaction tests and a verified rollback.
