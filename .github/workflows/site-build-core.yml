@@ -180,6 +180,15 @@ jobs:
         run: |
           mkdir -p dist/_cedwyn/reports
           printf '{"commit":"%s","built_at":"%s"}\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > dist/_cedwyn/reports/build.json
+      - name: Apex router release source (recorded export + reviewed transform; for the approved router deployment)
+        if: success()
+        run: |
+          node workers/apex-router/deployed-export-2027-01-02/assemble.mjs
+          node workers/apex-router/deployed-export-2027-01-02/test-fallback-guard.mjs
+          node workers/apex-router/deployed-export-2027-01-02/test-ico-branch-retired.mjs
+          node --input-type=module --check < workers/apex-router/router.production.js
+          mkdir -p dist/_cedwyn/reports
+          cp workers/apex-router/router.production.js dist/_cedwyn/reports/router.production.js
       - name: Upload generated site for publisher
         uses: actions/upload-artifact@v4
         with:
