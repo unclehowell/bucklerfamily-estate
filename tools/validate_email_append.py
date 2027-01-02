@@ -30,11 +30,12 @@ ids = [r[0] for r in append["records"] + append35["records"] + append36["records
 message_ids = [r[10] for r in append["records"] + append35["records"] + append36["records"]]
 assert len(ids) == len(set(ids)), "duplicate EV ids"
 assert len(message_ids) == len(set(message_ids)), "duplicate Gmail message ids"
-assert set(ids) == set([r[0] for r in append["records"]] + ["EV-3170"])
+assert set(ids) == set([r[0] for r in append["records"]] + ["EV-3170"] + [r[0] for r in append36["records"]])
 assert all(append["records"][i - 1][1] <= append["records"][i][1] for i in range(1, len(append["records"]))), "part 34 append is not chronological"
+assert all(append36["records"][i - 1][1] <= append36["records"][i][1] for i in range(1, len(append36["records"]))), "part 36 append is not chronological"
 
 master = {r[0]: r for r in index["records"]}
-assert all(master.get(r[0]) == r for r in append["records"] + append35["records"]), "append rows not present exactly in master index"
+assert all(master.get(r[0]) == r for r in append["records"] + append35["records"] + append36["records"]), "append rows not present exactly in master index"
 assert all(int(index["records"][i - 1][0].split("-")[1]) < int(index["records"][i][0].split("-")[1]) for i in range(1, len(index["records"]))), "master index EV IDs are not strictly ascending"
 
 records = {r["id"]: r for r in part["records"] + part35["records"] + part36["records"]}
