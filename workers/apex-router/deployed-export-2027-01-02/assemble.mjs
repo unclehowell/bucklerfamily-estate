@@ -1,0 +1,10 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+const dir = dirname(fileURLToPath(import.meta.url));
+const parts = Array.from({ length: 20 }, (_, i) => readFileSync(join(dir, `part-${String(i + 1).padStart(2, "0")}.js`), "utf8"));
+const source = parts.join("");
+const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+if (source.length !== manifest.source_length) throw new Error(`Source length mismatch: ${source.length} != ${manifest.source_length}`);
+writeFileSync(join(dir, "..", "router.production.js"), source);
+process.stdout.write(`Assembled ${source.length} characters into workers/apex-router/router.production.js\\n`);
