@@ -1,0 +1,20 @@
+name: Apex router source contract
+on:
+  pull_request:
+    paths:
+      - "workers/apex-router/**"
+      - ".github/workflows/apex-router-source-check.yml"
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble exact deployed source
+        run: node workers/apex-router/deployed-export-2027-01-02/assemble.mjs
+      - name: Verify fallback guard contract
+        run: node workers/apex-router/deployed-export-2027-01-02/test-fallback-guard.mjs
