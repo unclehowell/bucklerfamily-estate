@@ -45,8 +45,11 @@ The live router's generic flat-path fallback previously attempted up to three ex
 
 This is a candidate optimisation only. The live production Worker has not been changed. The source export includes the deployed module and inlined assets; Worker settings, secrets, bindings and routes remain account-level configuration and are not recreated by the assembler.
 
-### Isolated Cloudflare preview
+### Cloudflare previews
 
-A narrow logic-preview Worker is deployed in the secondary `cedwyn-labs` account as `bfe-apex-router-fallback-preview`, with only a read-only origin URL binding and no production routes or data-store bindings. Its workers.dev subdomain is enabled. It exposes `x-preview-initial-status`, `x-preview-registry-hit` and `x-preview-section-probes` headers to make fallback behavior observable. Preview URL: https://bfe-apex-router-fallback-preview.cedwyn-labs.workers.dev/ . The preview is a harness for this fallback branch, not a replacement for the full production router; a full-source preview remains subject to binding parity and live route smoke tests.
+- **Full-source preview:** `bfe-apex-router-preview` at https://bfe-apex-router-preview.righteous.workers.dev/ . This is the complete deployed Worker source with the candidate registry guard, all production bindings, no production routes, and a strict GET/HEAD allowlist for `/`, `/docs/`, `/mcp/archive`, `/chat/chat.json` and one representative font path. The preview wrapper exposes `x-preview-fallback-probes`; diagnostic paths under `/__preview_diag/` report the target path and probe count. The root and `/docs/` rendered content were externally fetched successfully.
+- **Isolated logic harness:** `bfe-apex-router-fallback-preview` in the secondary `cedwyn-labs` account at https://bfe-apex-router-fallback-preview.cedwyn-labs.workers.dev/ . It has only a read-only origin URL binding and no production routes or data-store/service bindings. It provides a lightweight independent check of the fallback branch.
+
+Neither preview has a production route or receives production traffic. The full-source preview is temporary and must be removed after the production release is verified.
 
 Run the source checks after assembly with `node workers/apex-router/deployed-export-2027-01-02/assemble.mjs` followed by `node workers/apex-router/deployed-export-2027-01-02/test-fallback-guard.mjs`.
