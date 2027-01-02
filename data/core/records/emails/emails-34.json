@@ -3,8 +3,8 @@
  "collection": "emails",
  "part": 34,
  "parts": 34,
- "updated": "2027-01-02T00:31:00Z",
- "note": "Metadata-only 30 Dec 2026 Gmail reconciliation: 72 messages (23 sent, 49 received), including ICO references/acknowledgements, Museum Wales and CPS updates, archival enquiries, clinic responses and Senedd petition creation. No bodies, private addresses or unique Senedd sponsor token are published. ICO target mapping remains private/unresolved. Generated from index-append-34.json using the established expand_email_append.py record shape. Additive only.",
+ "updated": "2027-01-02T00:46:00Z",
+ "note": "Metadata-only Gmail reconciliation 30 Dec 2026–1 Jan 2027: 84 messages (30 sent, 54 received). Includes 17 ICO case references/17 acknowledgements, two explicit complaint receipts, Cabinet Office and Network Rail attachments still unread, Senedd petition creation and redacted sponsor invitation, 1 Jan oversight/records follow-ups. No message bodies, private addresses or sponsor token are published. ICO target mapping remains private/unresolved. Attachment contents are not transcribed. General enquiries, automatic replies and site-monitor notifications are not treated as new FOI/EIR/SAR submissions or completed remedies.",
  "records": [
   {
    "id": "EV-3086",
@@ -5445,6 +5445,923 @@
    },
    "public": true,
    "updated": "2027-01-02T00:31:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3158",
+   "kind": "email",
+   "slug": "ev-3158",
+   "title": "Email to Private supporter (recipient redacted) (31 December 2026)",
+   "aliases": [
+    "gm-1a2ca4788ac9dd12",
+    "gt-1a2ca4788ac9dd12"
+   ],
+   "date": {
+    "display": "31 December 2026",
+    "sort": "2026-12-31",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Forwarded a Senedd petition sponsorship invitation; recipient and unique sponsor link are withheld. No sponsor confirmation is evidenced.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2ca4788ac9dd12",
+    "date": "2026-12-31"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "sent",
+     "petition",
+     "elected-oversight",
+     "sponsor-invitation"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "Fwd: Senedd petition sponsor confirmation request (private link withheld)",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "sent",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "Private supporter (recipient redacted)",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2ca4788ac9dd12",
+    "thread_id": "gt-1a2ca4788ac9dd12",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "sent",
+    "datetime": "2026-12-31T04:06:54Z",
+    "from": "",
+    "institutions": [
+     {
+      "id": null,
+      "name": "Private supporter (recipient redacted)"
+     }
+    ],
+    "subject": "Fwd: Senedd petition sponsor confirmation request (private link withheld)",
+    "attachments": 0,
+    "dedupe_key": "2026-12-31T04:06|Private supporter (recipient redacted)|fwd: senedd petition sponsor confirmation request (private link withheld)",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 1,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3159",
+   "kind": "email",
+   "slug": "ev-3159",
+   "title": "Email from Cabinet Office (31 December 2026)",
+   "aliases": [
+    "gm-1a2cb9e18528e451",
+    "gt-1a2cb9e18528e451"
+   ],
+   "date": {
+    "display": "31 December 2026",
+    "sort": "2026-12-31",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Received a response to FOI2026/24378 with a PDF attachment. The attachment has not been read; substantive outcome remains unverified.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2cb9e18528e451",
+    "date": "2026-12-31"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "received",
+     "foi",
+     "response",
+     "attachment-unread"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "FOI response - Ref: FOI2026/24378",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "received",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "Cabinet Office",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2cb9e18528e451",
+    "thread_id": "gt-1a2cb9e18528e451",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "received",
+    "datetime": "2026-12-31T10:21:05Z",
+    "from": "Freedom of Information Team",
+    "institutions": [
+     {
+      "id": null,
+      "name": "Cabinet Office"
+     }
+    ],
+    "subject": "FOI response - Ref: FOI2026/24378",
+    "attachments": 1,
+    "dedupe_key": "2026-12-31T10:21|Cabinet Office|foi response - ref: foi2026/24378",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3160",
+   "kind": "email",
+   "slug": "ev-3160",
+   "title": "Email from Network Rail (31 December 2026)",
+   "aliases": [
+    "gm-1a2cbbbec9c50a46",
+    "gt-1a1f4ac6de208989"
+   ],
+   "date": {
+    "display": "31 December 2026",
+    "sort": "2026-12-31",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Message body states reference FOI202603143 and says an extension letter is attached. The PDF has not been read; revised deadline and grounds remain unverified. Subject retains the earlier FOI202602805 thread label.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2cbbbec9c50a46",
+    "date": "2026-12-31"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "received",
+     "foi-eir",
+     "extension-notice",
+     "attachment-unread"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "RE: FOI202602805 — fresh narrowed request for railway land plans and drainage records",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "received",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "Network Rail",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2cbbbec9c50a46",
+    "thread_id": "gt-1a1f4ac6de208989",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "received",
+    "datetime": "2026-12-31T10:53:36Z",
+    "from": "Network Rail Information Rights Specialist",
+    "institutions": [
+     {
+      "id": null,
+      "name": "Network Rail"
+     }
+    ],
+    "subject": "RE: FOI202602805 — fresh narrowed request for railway land plans and drainage records",
+    "attachments": 1,
+    "dedupe_key": "2026-12-31T10:53|Network Rail|re: foi202602805 — fresh narrowed request for railway land plans and drainage re",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3161",
+   "kind": "email",
+   "slug": "ev-3161",
+   "title": "Email from WhatDoTheyKnow (1 January 2027)",
+   "aliases": [
+    "gm-1a2d04ec31235ffc",
+    "gt-1a2d04ec31235ffc"
+   ],
+   "date": {
+    "display": "1 January 2027",
+    "sort": "2027-01-01",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Automated reminder to update the status of an existing WhatDoTheyKnow request; not a substantive authority response and does not change the request state.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2d04ec31235ffc",
+    "date": "2027-01-01"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "received",
+     "auto-notification",
+     "request-status-reminder"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "Please update the status of your request - Great House Farm, Llandough (Nr. Penarth), Cardiff, Wales",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "received",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "WhatDoTheyKnow",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2d04ec31235ffc",
+    "thread_id": "gt-1a2d04ec31235ffc",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "received",
+    "datetime": "2027-01-01T08:12:31Z",
+    "from": "WhatDoTheyKnow",
+    "institutions": [
+     {
+      "id": null,
+      "name": "WhatDoTheyKnow"
+     }
+    ],
+    "subject": "Please update the status of your request - Great House Farm, Llandough (Nr. Penarth), Cardiff, Wales",
+    "attachments": 0,
+    "dedupe_key": "2027-01-01T08:12|WhatDoTheyKnow|please update the status of your request - great house farm, llandough (nr. pena",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3162",
+   "kind": "email",
+   "slug": "ev-3162",
+   "title": "Email from Senedd Petitions Team (1 January 2027)",
+   "aliases": [
+    "gm-1a2d07a4777d726c",
+    "gt-1a2d07a4777d726c"
+   ],
+   "date": {
+    "display": "1 January 2027",
+    "sort": "2027-01-01",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Administrative diversity-monitoring invitation associated with petition 247262; confirms creation workflow only, not publication or sponsor completion.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2d07a4777d726c",
+    "date": "2027-01-01"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "received",
+     "petition",
+     "administrative-notification"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "Committee diversity monitoring survey | Arolwg monitro amrywiaeth pwyllgorau",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "received",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "Senedd Petitions Team",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2d07a4777d726c",
+    "thread_id": "gt-1a2d07a4777d726c",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "received",
+    "datetime": "2027-01-01T09:00:03Z",
+    "from": "Senedd Petitions Team",
+    "institutions": [
+     {
+      "id": null,
+      "name": "Senedd Petitions Team"
+     }
+    ],
+    "subject": "Committee diversity monitoring survey | Arolwg monitro amrywiaeth pwyllgorau",
+    "attachments": 0,
+    "dedupe_key": "2027-01-01T09:00|Senedd Petitions Team|committee diversity monitoring survey | arolwg monitro amrywiaeth pwyllgorau",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3163",
+   "kind": "email",
+   "slug": "ev-3163",
+   "title": "Email to Equality and Human Rights Commission (1 January 2027)",
+   "aliases": [
+    "gm-1a2d0e7da9f059af",
+    "gt-19e0e8e99ba39f9c"
+   ],
+   "date": {
+    "display": "1 January 2027",
+    "sort": "2027-01-01",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Follow-up correspondence to earlier outreach; no new formal complaint, case reference or response is evidenced.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2d0e7da9f059af",
+    "date": "2027-01-01"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "sent",
+     "follow-up",
+     "oversight-correspondence"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "Re: Fwd: Formal Notice Follow Up: Resolution of Historical Dispossession and Fraud – Great House Farm, Llandough, Vale of Glamorgan",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "sent",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "Equality and Human Rights Commission",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2d0e7da9f059af",
+    "thread_id": "gt-19e0e8e99ba39f9c",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "sent",
+    "datetime": "2027-01-01T10:59:45Z",
+    "from": "",
+    "institutions": [
+     {
+      "id": null,
+      "name": "Equality and Human Rights Commission"
+     }
+    ],
+    "subject": "Re: Fwd: Formal Notice Follow Up: Resolution of Historical Dispossession and Fraud – Great House Farm, Llandough, Vale of Glamorgan",
+    "attachments": 0,
+    "dedupe_key": "2027-01-01T10:59|Equality and Human Rights Commission|re: fwd: formal notice follow up: resolution of historical dispossession and fra",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3164",
+   "kind": "email",
+   "slug": "ev-3164",
+   "title": "Email to Liberty (human rights organisation) (1 January 2027)",
+   "aliases": [
+    "gm-1a2d0e7dab5af6dc",
+    "gt-19e0e8e99ba39f9c"
+   ],
+   "date": {
+    "display": "1 January 2027",
+    "sort": "2027-01-01",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Follow-up correspondence to earlier outreach; no new formal complaint, case reference or response is evidenced.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2d0e7dab5af6dc",
+    "date": "2027-01-01"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "sent",
+     "follow-up",
+     "oversight-correspondence"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "Re: Fwd: Formal Notice Follow Up: Resolution of Historical Dispossession and Fraud – Great House Farm, Llandough, Vale of Glamorgan",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "sent",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "Liberty (human rights organisation)",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2d0e7dab5af6dc",
+    "thread_id": "gt-19e0e8e99ba39f9c",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "sent",
+    "datetime": "2027-01-01T10:59:45Z",
+    "from": "",
+    "institutions": [
+     {
+      "id": null,
+      "name": "Liberty (human rights organisation)"
+     }
+    ],
+    "subject": "Re: Fwd: Formal Notice Follow Up: Resolution of Historical Dispossession and Fraud – Great House Farm, Llandough, Vale of Glamorgan",
+    "attachments": 0,
+    "dedupe_key": "2027-01-01T10:59|Liberty (human rights organisation)|re: fwd: formal notice follow up: resolution of historical dispossession and fra",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3165",
+   "kind": "email",
+   "slug": "ev-3165",
+   "title": "Email to UN Special Rapporteur on the Rights of Indigenous Peoples (1 January 2027)",
+   "aliases": [
+    "gm-1a2d0e7db772f054",
+    "gt-19e0e8e99ba39f9c"
+   ],
+   "date": {
+    "display": "1 January 2027",
+    "sort": "2027-01-01",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Follow-up correspondence to earlier outreach; no new formal complaint, case reference or response is evidenced.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2d0e7db772f054",
+    "date": "2027-01-01"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "sent",
+     "follow-up",
+     "oversight-correspondence"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "Re: Fwd: Formal Notice Follow Up: Resolution of Historical Dispossession and Fraud – Great House Farm, Llandough, Vale of Glamorgan",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "sent",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "UN Special Rapporteur on the Rights of Indigenous Peoples",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2d0e7db772f054",
+    "thread_id": "gt-19e0e8e99ba39f9c",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "sent",
+    "datetime": "2027-01-01T10:59:45Z",
+    "from": "",
+    "institutions": [
+     {
+      "id": null,
+      "name": "UN Special Rapporteur on the Rights of Indigenous Peoples"
+     }
+    ],
+    "subject": "Re: Fwd: Formal Notice Follow Up: Resolution of Historical Dispossession and Fraud – Great House Farm, Llandough, Vale of Glamorgan",
+    "attachments": 0,
+    "dedupe_key": "2027-01-01T10:59|UN Special Rapporteur on the Rights of Indigenous Peoples|re: fwd: formal notice follow up: resolution of historical dispossession and fra",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3166",
+   "kind": "email",
+   "slug": "ev-3166",
+   "title": "Email to Welsh Histories (independent historian) (1 January 2027)",
+   "aliases": [
+    "gm-1a2d0e7e3f27504d",
+    "gt-19e3748f54def0e6"
+   ],
+   "date": {
+    "display": "1 January 2027",
+    "sort": "2027-01-01",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Follow-up to earlier private research correspondence, asking for a reply and preservation of correspondence/notes. No preservation confirmation is evidenced.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2d0e7e3f27504d",
+    "date": "2027-01-01"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "sent",
+     "follow-up",
+     "records-enquiry",
+     "preservation-request"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "Re: Great House Farm",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "sent",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "Welsh Histories (independent historian)",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2d0e7e3f27504d",
+    "thread_id": "gt-19e3748f54def0e6",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "sent",
+    "datetime": "2027-01-01T10:59:47Z",
+    "from": "",
+    "institutions": [
+     {
+      "id": null,
+      "name": "Welsh Histories (independent historian)"
+     }
+    ],
+    "subject": "Re: Great House Farm",
+    "attachments": 0,
+    "dedupe_key": "2027-01-01T10:59|Welsh Histories (independent historian)|re: great house farm",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3167",
+   "kind": "email",
+   "slug": "ev-3167",
+   "title": "Email to International Criminal Court — Victims Participation and Reparations Section (1 January 2027)",
+   "aliases": [
+    "gm-1a2d0e7e3f498e00",
+    "gt-19e0e8e99ba39f9c"
+   ],
+   "date": {
+    "display": "1 January 2027",
+    "sort": "2027-01-01",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Follow-up correspondence to earlier outreach; no new formal complaint, case reference or response is evidenced.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2d0e7e3f498e00",
+    "date": "2027-01-01"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "sent",
+     "follow-up",
+     "oversight-correspondence"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "Re: Fwd: Formal Notice Follow Up: Resolution of Historical Dispossession and Fraud – Great House Farm, Llandough, Vale of Glamorgan",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "sent",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "International Criminal Court — Victims Participation and Reparations Section",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2d0e7e3f498e00",
+    "thread_id": "gt-19e0e8e99ba39f9c",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "sent",
+    "datetime": "2027-01-01T10:59:47Z",
+    "from": "",
+    "institutions": [
+     {
+      "id": null,
+      "name": "International Criminal Court — Victims Participation and Reparations Section"
+     }
+    ],
+    "subject": "Re: Fwd: Formal Notice Follow Up: Resolution of Historical Dispossession and Fraud – Great House Farm, Llandough, Vale of Glamorgan",
+    "attachments": 0,
+    "dedupe_key": "2027-01-01T10:59|International Criminal Court — Victims Participation and Reparations Section|re: fwd: formal notice follow up: resolution of historical dispossession and fra",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3168",
+   "kind": "email",
+   "slug": "ev-3168",
+   "title": "Email to Undod (1 January 2027)",
+   "aliases": [
+    "gm-1a2d0e81ffda5f45",
+    "gt-19e3bca7fda21c17"
+   ],
+   "date": {
+    "display": "1 January 2027",
+    "sort": "2027-01-01",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Follow-up to earlier advocacy correspondence; no new formal complaint or statutory request is evidenced.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2d0e81ffda5f45",
+    "date": "2027-01-01"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "sent",
+     "follow-up",
+     "advocacy-correspondence"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "Re: Setting Aside BP vs Buckler 1987 on grounds of fraud",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "sent",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "Undod",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2d0e81ffda5f45",
+    "thread_id": "gt-19e3bca7fda21c17",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "sent",
+    "datetime": "2027-01-01T11:00:02Z",
+    "from": "",
+    "institutions": [
+     {
+      "id": null,
+      "name": "Undod"
+     }
+    ],
+    "subject": "Re: Setting Aside BP vs Buckler 1987 on grounds of fraud",
+    "attachments": 0,
+    "dedupe_key": "2027-01-01T11:00|Undod|re: setting aside bp vs buckler 1987 on grounds of fraud",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
+   "rev": 1
+  },
+  {
+   "id": "EV-3169",
+   "kind": "email",
+   "slug": "ev-3169",
+   "title": "Email from Welsh Histories (independent historian) (1 January 2027)",
+   "aliases": [
+    "gm-1a2d0f56236e1b4e",
+    "gt-19e3748f54def0e6"
+   ],
+   "date": {
+    "display": "1 January 2027",
+    "sort": "2027-01-01",
+    "precision": "email timestamp (UTC, from the mailbox message id)"
+   },
+   "description": "Independent historian does not recall the earlier email and says it may have been lost/deleted during clear-outs; offers to review if resent. No records-holder role or preservation confirmation is established.",
+   "transcript_status": "not yet transcribed",
+   "provenance": {
+    "holder": "Family mailbox (Gmail); metadata capture",
+    "reference": "gm-1a2d0f56236e1b4e",
+    "date": "2027-01-01"
+   },
+   "scope": {
+    "disposition": "in_scope",
+    "label": "Correspondence",
+    "tags": [
+     "email",
+     "received",
+     "response",
+     "records-enquiry",
+     "preservation-unconfirmed"
+    ]
+   },
+   "detail": [
+    {
+     "heading": "Subject line",
+     "text": "Re: Great House Farm",
+     "form": "term"
+    },
+    {
+     "heading": "Direction",
+     "text": "received",
+     "form": "term"
+    },
+    {
+     "heading": "Correspondent",
+     "text": "Welsh Histories (independent historian)",
+     "form": "term"
+    }
+   ],
+   "sources": [],
+   "email": {
+    "message_id": "gm-1a2d0f56236e1b4e",
+    "thread_id": "gt-19e3748f54def0e6",
+    "thread_slug": null,
+    "conversation": null,
+    "direction": "received",
+    "datetime": "2027-01-01T11:14:31Z",
+    "from": "Welsh Histories (independent historian)",
+    "institutions": [
+     {
+      "id": null,
+      "name": "Welsh Histories (independent historian)"
+     }
+    ],
+    "subject": "Re: Great House Farm",
+    "attachments": 0,
+    "dedupe_key": "2027-01-01T11:14|Welsh Histories (independent historian)|re: great house farm",
+    "origin": "gmail_metadata_capture",
+    "transcript_public": false,
+    "redactions": 0,
+    "ev": "",
+    "headers_only": false
+   },
+   "public": true,
+   "updated": "2027-01-02T00:46:00Z",
    "rev": 1
   }
  ]
