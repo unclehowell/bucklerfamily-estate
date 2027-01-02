@@ -1,5 +1,12 @@
 # Apex router changelog
 
+## Released — 2 January 2027 (later same day, ICO v0.8.3)
+
+- Retired the hard-coded legacy `/ico` KV branch (BLOGKV `ico:site:*`, 302 to `/ico/`, `ico-v077.cedwyn-analytics.pages.dev` fallback) with owner approval relayed via Muse. `/ico` and `/ico/*` now fall through to the generic `env.ORIGIN` site flow.
+- Source transform only: `deployed-export-2027-01-02/assemble.mjs` removes the 1,593-character block and keeps every other character of the recorded export; `test-ico-branch-retired.mjs` guards it. KV keys `ico:site:*` kept, not deleted. Routes, DNS and bindings unchanged; compatibility date `2025-01-01`.
+- Rollback baseline: Worker version 533 (`78cb1566-0388-4010-99bb-957ea2a3a737`), deployment `96002d9b-e199-4902-bd3d-a973b59859f0`.
+- New version and deployment IDs are recorded at deploy time in the hive report (#89).
+
 ## Released — 2 January 2027
 
 - Reconciled the complete deployed `bfe-apex-router` module and inlined assets into a deterministic 20-part source export.
