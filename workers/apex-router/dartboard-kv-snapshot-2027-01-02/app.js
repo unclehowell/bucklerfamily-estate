@@ -59,7 +59,7 @@ const statusInfo = (key) => STATUS[key] || STATUS.unknown;
 const hasChaseRamp = () => Array.isArray(db?.ramps) && db.ramps.some((r) => r.key === "chase");
 const eventsForRamp = (b, key) => b.events.filter((e) => e.ramp === key || (!hasChaseRamp() && key === "request" && e.ramp === "chase"));
 
-let db, bodies, sel = 0, selectedCell = null;
+let db, bodies, sel = -1, selectedCell = null;
 
 function el(tag, attrs = {}, parent) {
   const n = document.createElementNS(NS, tag);
@@ -253,11 +253,13 @@ function renderWheel() {
   // ring guides + bull
   for (let k = 0; k <= rings; k++) el("circle", { r: R_OUT - k * rw, fill: "none", stroke: "#0f1115", "stroke-width": 0.8 }, svg);
   el("circle", { r: R_BULL, fill: "#14171d", stroke: "#c9a24a", "stroke-width": 1.2 }, svg);
-  const b = bodies[sel];
-  const t1 = el("text", { class: "bull-t", y: -12 }, svg); t1.textContent = `${b.n}`;
-  const t2 = el("text", { class: "bull-s", y: 1 }, svg); t2.textContent = (b.short || b.name).slice(0, 18);
-  const st = b.st.filter((s) => s !== "na" && s !== "open").length;
-  const t3 = el("text", { class: "bull-s", y: 12 }, svg); t3.textContent = `${st} of ${b.st.filter((s) => s !== "na").length} options used`;
+  if (sel >= 0 && bodies[sel]) {
+    const b = bodies[sel];
+    const t1 = el("text", { class: "bull-t", y: -12 }, svg); t1.textContent = `${b.n}`;
+    const t2 = el("text", { class: "bull-s", y: 1 }, svg); t2.textContent = (b.short || b.name).slice(0, 18);
+    const st = b.st.filter((s) => s !== "na" && s !== "open").length;
+    const t3 = el("text", { class: "bull-s", y: 12 }, svg); t3.textContent = `${st} of ${b.st.filter((s) => s !== "na").length} options used`;
+  }
   const rows = Math.ceil(callouts.length / 2);
   const top = rows ? -253 - (rows - 1) * 49 : -200;
   svg.setAttribute("viewBox", `-200 ${top} 400 ${200 - top}`);
@@ -459,7 +461,17 @@ function quarterOf(d) { return +d.slice(0,4)*4 + Math.floor((+d.slice(5,7)-1)/3)
 function quarterLabel(q) { return `${Math.floor(q/4)}/Q${q%4+1}`; }
 function renderRamps() {
   const sc = $('#ramps-scroll'), svg = $('#ramps');
-  if (!bodies || document.body.dataset.view !== 'roadmap' || !sc.clientWidth) return;
+  if (!bodies || !sc.clientWidth) return;
+  if (sel < 0 || !bodies[sel]) {
+    stopRoad(); activeRoad = null;
+    svg.querySelectorAll(':scope > :not(title)').forEach(n => n.remove());
+    svg.setAttribute('viewBox', '0 0 1 1');
+    svg.style.width = '100%';
+    sc.hidden = true;
+    return;
+  }
+  if (document.body.dataset.view !== 'roadmap') return;
+  sc.hidden = false;
   const b = bodies[sel], lanes=db.ramps.map((R,i)=>({R,i})).filter(({i})=>b.ramps[i]?.applicable), W = sc.clientWidth, N = lanes.length, H = TOP + (N - 1) * RH + BOTTOM;
   stopRoad(); activeRoad = null;
   svg.querySelectorAll(':scope > :not(title)').forEach(n => n.remove());
@@ -744,10 +756,15 @@ function climber(svg, x, y, stride) {
 
 /* ---------------------------------------------------------------------------------------------------------- lists */
 function renderHead() {
+  if (sel < 0 || !bodies[sel]) {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    return;
+  }
   const b = bodies[sel];
   location.replace(`#${b.slug}`);
 }
 function renderLines() {
+  if (sel < 0 || !bodies[sel]) { $("#lines").innerHTML = ""; return; }
   const b = bodies[sel];
   const parts = db.ramps.map((R,i)=>({R,i})).filter(({i})=>b.ramps[i]?.applicable).map(({R,i},lane)=>{
     const s = b.st[i], list = eventsForRamp(b,R.key);
@@ -847,14 +864,21 @@ function choose(i, scroll, cell = null) {
   renderWheel(); renderHead(); renderRamps(); renderLines();
   if (scroll) { setView("roadmap"); $(".climb").scrollIntoView({ behavior: motionPreference.matches ? "instant" : "smooth", block: "start" }); }
 }
+function clearSelection() {
+  sel = -1; selectedCell = null;
+  $("#inst").value = "";
+  hide();
+  renderWheel(); renderHead(); renderRamps(); renderLines();
+}
 function setupControls() {
   const sel_ = $("#inst");
   const byGroup = new Map();
   bodies.forEach((b, i) => { if (!byGroup.has(b.group)) byGroup.set(b.group, []); byGroup.get(b.group).push([b, i]); });
-  sel_.innerHTML = [...byGroup].map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(([b, i]) => `<option value="${i}">${b.n}. ${esc(b.name)}</option>`).join("")}</optgroup>`).join("");
-  sel_.addEventListener("change", () => choose(+sel_.value));
-  $("#prev").addEventListener("click", () => choose(sel - 1));
-  $("#next").addEventListener("click", () => choose(sel + 1));
+  sel_.innerHTML = `<option value="">Choose an institution…</option>` + [...byGroup].map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(([b, i]) => `<option value="${i}">${b.n}. ${esc(b.name)}</option>`).join("")}</optgroup>`).join("");
+  sel_.value = sel >= 0 ? String(sel) : "";
+  sel_.addEventListener("change", () => sel_.value === "" ? clearSelection() : choose(+sel_.value));
+  $("#prev").addEventListener("click", () => choose(sel < 0 ? bodies.length - 1 : sel - 1));
+  $("#next").addEventListener("click", () => choose(sel < 0 ? 0 : sel + 1));
   $("#sheet-x").addEventListener("click", hide);
   const sheet = $("#sheet");
   sheet.addEventListener("click", (e) => { if (e.target === sheet) hide(); });
@@ -867,8 +891,11 @@ load().then(() => {
   const hit = bodies.findIndex((b) => b.slug === want || slug(b.name) === want);
   // default: the body with the most overdue lines, else the busiest
   const score = (b) => b.st.filter((s) => s === "overdue").length * 1000 + b.sent + b.recv;
-  sel = hit >= 0 ? hit : bodies.reduce((best, b, i) => (score(b) > score(bodies[best]) ? i : best), 0);
-  renderTally(); renderLegend(); setupControls(); choose(sel); renderRatingsKey();
+  sel = hit >= 0 ? hit : -1;
+  renderTally(); renderLegend(); setupControls();
+  if (sel >= 0) choose(sel);
+  else { renderWheel(); renderHead(); renderRamps(); renderLines(); }
+  renderRatingsKey();
 }).catch((e) => {
   $("#fresh").textContent = `The Dartboard database could not be loaded (${e.message}).`;
 });
