@@ -461,7 +461,7 @@ function quarterOf(d) { return +d.slice(0,4)*4 + Math.floor((+d.slice(5,7)-1)/3)
 function quarterLabel(q) { return `${Math.floor(q/4)}/Q${q%4+1}`; }
 function renderRamps() {
   const sc = $('#ramps-scroll'), svg = $('#ramps');
-  if (!bodies || !sc.clientWidth) return;
+  if (!bodies) return;
   if (sel < 0 || !bodies[sel]) {
     stopRoad(); activeRoad = null;
     svg.querySelectorAll(':scope > :not(title)').forEach(n => n.remove());
@@ -470,8 +470,8 @@ function renderRamps() {
     sc.hidden = true;
     return;
   }
-  if (document.body.dataset.view !== 'roadmap') return;
   sc.hidden = false;
+  if (!sc.clientWidth || document.body.dataset.view !== 'roadmap') return;
   const b = bodies[sel], lanes=db.ramps.map((R,i)=>({R,i})).filter(({i})=>b.ramps[i]?.applicable), W = sc.clientWidth, N = lanes.length, H = TOP + (N - 1) * RH + BOTTOM;
   stopRoad(); activeRoad = null;
   svg.querySelectorAll(':scope > :not(title)').forEach(n => n.remove());
@@ -889,8 +889,7 @@ function setupControls() {
 load().then(() => {
   const want = decodeURIComponent(location.hash.slice(1));
   const hit = bodies.findIndex((b) => b.slug === want || slug(b.name) === want);
-  // default: the body with the most overdue lines, else the busiest
-  const score = (b) => b.st.filter((s) => s === "overdue").length * 1000 + b.sent + b.recv;
+  // No implicit institution choice: the visitor selects a slice or uses the selector.
   sel = hit >= 0 ? hit : -1;
   renderTally(); renderLegend(); setupControls();
   if (sel >= 0) choose(sel);
