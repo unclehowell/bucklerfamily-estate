@@ -85,3 +85,7 @@ Gmail live search 1 Jan 2027 hit connector_rate_limited terminal; mapping uses p
 
 ## v0.8.4 modal detail
 - Each of the 17 modals: exact submitted text, form fields, attachment, confidence, direct catalogue EV record links (backend-checked 2 Jan 2027, 15/15 held), and plain queued state for the submission catalogue record (none exists yet; exact queue in workspace spill file). Never search links, never private data.
+
+- Header chevrons: ICO slot 59 of 71 (manifest v2.1.1); prev Uptime 58 /uptime/, next Hive 60 /hive/, +1 carousel no loop interior. Docs 59-entry mismatch flagged, neither assumed.
+
+Production note 2 Jan 2027: v0.8.5 merged (PR #920); assembly publish retriggered so apex serves exact-text modals.
