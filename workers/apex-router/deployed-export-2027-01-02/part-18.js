@@ -78,7 +78,11 @@ async function registry(env) {
         const href = a.href || a.path;
         let slug = a.id;
         if (a.apex) { try { slug = new URL(a.apex, 'https://' + APEX + '/').pathname.split('/')[1] || slug; } catch (e) {} }
-        if (slug && href && href !== '/' + slug + '/') map[slug] = href;
+        if (slug && href) {
+          if (!map.__known) map.__known = new Set();
+          map.__known.add(slug);
+          if (href !== '/' + slug + '/') map[slug] = href;
+        }
       }
       REG = map; REG_AT = Date.now();
     }
@@ -715,5 +719,4 @@ async function rpShell(req) {
 function rpPage(shell, o) {
   let sh = shell.head;
   if (o.image) {
-    // 1.3.52 (story 10 via Main, 7 Dec): per-post share card - replace the generic analytics og tags with the post's own.
-    sh = sh.replace(/<meta property="og:title"[^>]*>/, '').
+    // 1.3.52 (story 10 via Main, 7 Dec): per-post share card - replace 
