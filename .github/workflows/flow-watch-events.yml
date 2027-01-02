@@ -4,10 +4,10 @@ on:
     branches: [main]
   workflow_run:
     workflows: ["build-cedwyn"]
-    types: [requested, in_progress, completed]
+    types: [completed]
     branches: [main]
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/15 * * * *'
 permissions:
   contents: read
   actions: read
@@ -40,6 +40,7 @@ jobs:
           # of issuing a second GET which can race with another check.
           printf '%s' "$EVENT_RESPONSE" | python3 -c 'import json,sys; x=json.load(sys.stdin); assert x.get("accepted") is True; c=x.get("check") or {}; assert c.get("ok") is True; skipped=c.get("skipped") == "check_already_running"; assert skipped or (c.get("checked_at") and c.get("status") in ("HEALTHY","DEGRADED","CRITICAL")); print("Cedwyn flow-watch:", "check already running" if skipped else c["status"], "issues:", c.get("issue_count", "n/a"))'
       - name: Smoke-test public flow-health JSON endpoint
+        if: github.event_name == 'schedule'
         env:
           FLOW_HEALTH_URL: https://bucklerfamily.estate/x78s8jej33i8f8rrj4is88/flow-health.json
         run: |
