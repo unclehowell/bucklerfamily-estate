@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the additive 30 Dec 2026 email-catalogue append without network access."""
+"""Validate the additive 30 Dec 2026–1 Jan 2027 email-catalogue append without network access."""
 import json
 import re
 from pathlib import Path
@@ -53,7 +53,7 @@ assert sum("ICO Case Reference " in r[5] for r in ico) == 17
 assert sum("We have received your email" in r[5] for r in ico) == 17
 assert sum("complaint-receipt" in records[r[0]]["scope"]["tags"] for r in ico) == 2
 assert sum("auto-reply" in records[r[0]]["scope"]["tags"] and "legal-advice-enquiry" in records[r[0]]["scope"]["tags"] for r in append["records"]) == 6
-assert sum("petition" in records[r[0]]["scope"]["tags"] for r in append["records"]) == 2
+assert sum("petition" in records[r[0]]["scope"]["tags"] for r in append["records"]) == 3
 assert sum("attachment-unread" in records[r[0]]["scope"]["tags"] for r in append["records"]) == 2
 assert sum("oversight-correspondence" in records[r[0]]["scope"]["tags"] for r in append["records"]) == 4
 assert sum("sponsor-invitation" in records[r[0]]["scope"]["tags"] for r in append["records"]) == 1
@@ -62,4 +62,4 @@ assert sum("request-status-reminder" in records[r[0]]["scope"]["tags"] for r in 
 public_text = json.dumps(part, ensure_ascii=False)
 assert not re.search(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", public_text, re.I), "email address leaked into public part"
 assert "sponsors/new?token=" not in public_text, "Senedd sponsor token leaked into public part"
-print("PASS: 72 records; 23 sent / 49 received; ICO acknowledgements, clinic replies, dedupe and privacy checks verified.")
+print("PASS: 84 records; 30 sent / 54 received; ICO acknowledgements, clinic replies, dedupe and privacy checks verified.")
