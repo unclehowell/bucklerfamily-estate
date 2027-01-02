@@ -25,3 +25,14 @@ X profile: `https://x.com/BuckerCarlson`. Automated X ingestion is NOT CONFIGURE
 
 ## Deployment
 Worker is deployed through Cloudflare API and routed to the opaque path on `bucklerfamily.estate`. Re-deploy from this source file with binding `DB` set to existing D1 UUID `6fb11d8e-5d14-41a4-a7a0-ebf3d3de410a`.
+
+## Flow-watch signal cadence
+
+The GitHub Actions signal workflow is `.github/workflows/flow-watch-events.yml` and calls the authenticated `POST /flow-event` route. The reviewed cadence change in the current branch:
+
+- Keeps main-branch pushes as immediate change signals.
+- Keeps the `build-cedwyn` workflow and main-branch filters, but signals only on its `completed` event rather than requested / in-progress / completed.
+- Runs the periodic reconciliation every 15 minutes. The deployed Worker already debounces a healthy full reconciliation for 15 minutes and shortens that window to 3 minutes while a non-healthy result stands.
+- Runs the separate public `GET /flow-health.json` smoke test on scheduled runs only. The authenticated POST already validates its own embedded reconciliation response, so repeating the public GET for every push/build event is unnecessary.
+
+The workflow change does not alter the Worker, its existing D1 binding, production routes or deployment. The deployed Worker currently has a live debounce that is not yet fully reconciled into this repository's source; do not redeploy `index.js` from a partial or guessed source snapshot. Track the source/deployment reconciliation separately in [bucklerfamily-estate issue #766](https://github.com/unclehowell/bucklerfamily-estate/issues/766).
