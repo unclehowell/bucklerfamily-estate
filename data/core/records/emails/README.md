@@ -53,3 +53,5 @@ Additive only: a change to an existing email record goes as a pull request label
 - Metadata only. No message bodies, private addresses or Senedd sponsor token are published. Attachments are counted but not transcribed. General enquiries, automatic replies and site-monitor notifications are not treated as new FOI/EIR/SAR submissions or completed remedies.
 - The 31 Dec Cabinet Office and Network Rail PDFs remain unverified until the originals can be read.
 - Offline PR validation is performed by `tools/validate_email_append.py` and `.github/workflows/validate-email-catalogue.yml`.
+
+- Part 35 (EV-3170): one previously unindexed 30 Nov 2026 preservation request to Penarth Ministry Area / St Dochdwy's Church. Metadata only; no reply or hold confirmed. The 30 Dec follow-up is already in Part 34.
