@@ -2,7 +2,11 @@
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .a3d-stage{position:relative;height:100svh;min-height:380px;overflow:hidden;touch-action:none}
 #c{display:block;width:100%;height:100%;outline:0}
-.a3d-tl{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.a3d-tl{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;max-width:calc(100% - 100px)}
+.a3d-tl .chip.acres{flex-basis:100%;max-width:max-content;font-size:12px;line-height:1.35;pointer-events:auto}
+.a3d-tl .chip.acres[hidden]{display:none!important}
+@media(max-width:560px){.a3d-tl .chip.acres{flex-basis:auto;max-width:100%;font-size:11px}}
+.ghf-v2-on{padding-top:0}
 .a3d-tr{position:absolute;right:8px;top:8px}
 .chip{background:rgba(20,26,32,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:4px 10px;font-size:13px}
 .chip.st:empty{display:none}

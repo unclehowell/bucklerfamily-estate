@@ -1,58 +1,149 @@
-/* Argentina 3D v0.8.0 — Wales UX: year top-left big fading after 10 s, one-line
-   subtitles at standard size (no initial year), map-skewer rail on the left,
-   street joystick bottom-middle, nothing bottom-right. */
-#arg-year{position:absolute;left:14px;top:40px;z-index:7;margin:0;color:#fff;
- font:800 clamp(44px,9vw,84px)/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
- letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.65);opacity:0;pointer-events:none;
- transition:opacity 1.2s ease}
-#arg-year.show{opacity:1}
-#arg-subtitle{position:absolute;left:50%;transform:translateX(-50%);z-index:7;
- bottom:max(58px,calc(env(safe-area-inset-bottom) + 50px));box-sizing:border-box;
- width:max-content;max-width:min(680px,calc(100% - 24px));margin:0;padding:6px 12px;
- background:rgba(11,17,24,.88);border-left:6px solid #7fb069;border-radius:5px;color:#fff;
- text-align:center;font:600 clamp(14px,1.8vw,19px)/1.32 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
- pointer-events:none}
-#arg-subtitle[hidden]{display:none!important}
-body.arg-street #arg-subtitle{bottom:max(196px,calc(env(safe-area-inset-bottom) + 188px))}
-/* transport bottom-left, never bottom-right */
-#arg-transport{position:absolute;left:8px;z-index:7;display:flex;gap:6px;align-items:center;
- bottom:max(8px,env(safe-area-inset-bottom))}
-#arg-transport .tb[aria-pressed=true]{background:#d5e9f3;color:#14212e;font-weight:700}
-#arg-stop-label{font-size:12.5px;color:#eef2f5;background:rgba(20,26,32,.62);
- border-radius:999px;padding:4px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-/* modes move to bottom-left above transport; panel presentation retired for subtitles */
-.tour-modes{top:auto!important;bottom:max(48px,calc(env(safe-area-inset-bottom) + 42px));left:8px}
+/* Argentina 3D v0.10.4 (preview 0.10.5a) — Wales UX + clean scene controls.
+   Brand guideline checked: unclehowell/cedwyn-brand GUIDELINE.md v0.1.0, as of
+   2027-01-01. One Playback/Interactive toggle top-centre with a round glass
+   Settings gear (⚙) beside it; Settings opens one modal (views, sun, tour
+   modes, language, maps/layers, Flywheel, pasture figures, walkthrough caption,
+   Sources, Changelog). Play/Pause sits in the lower player bar. No other
+   text, chips, captions or rails sit on the scene. Glass tokens, 16–24 px
+   radii, soft two-layer shadows, tiny sans labels, tabular numerals,
+   touch-safe and reduced-motion safe. Share removed. */
+:root{
+  --arg-glass:rgba(12,18,26,.72);
+  --arg-glass-strong:rgba(10,16,26,.94);
+  --arg-rim:rgba(255,255,255,.24);
+  --arg-sheen:inset 0 1px 0 rgba(255,255,255,.18);
+  --arg-shadow-card:0 1px 2px rgba(0,0,0,.18),0 10px 30px rgba(0,0,0,.42);
+  --arg-shadow-lift:0 2px 4px rgba(0,0,0,.18),0 18px 44px rgba(0,0,0,.46);
+  --arg-r-card:16px;
+  --arg-r-panel:20px;
+  --arg-r-hero:24px;
+  --arg-r-pill:999px;
+  --arg-blur:16px;
+  --arg-sat:150%;
+  --arg-t-fast:140ms;
+  --arg-t-base:220ms;
+  --arg-ease:cubic-bezier(.2,.8,.2,1);
+  --arg-font:Barlow,"Helvetica Neue",Arial,system-ui,sans-serif;
+}
+
+/* top-centre: Playback/Interactive segmented toggle + round glass Settings gear */
+#arg-topmid{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:8px;max-width:calc(100% - 16px)}
+.arg-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:var(--arg-r-pill);
+ background:var(--arg-glass);border:1px solid var(--arg-rim);
+ -webkit-backdrop-filter:blur(var(--arg-blur)) saturate(var(--arg-sat));backdrop-filter:blur(var(--arg-blur)) saturate(var(--arg-sat));
+ box-shadow:var(--arg-shadow-card),var(--arg-sheen)}
+.arg-toggle .tb{position:static;background:transparent;border:0;box-shadow:none;border-radius:var(--arg-r-pill);
+ min-height:38px;padding:0 14px;font:600 12px/1 var(--arg-font);letter-spacing:.07em;text-transform:uppercase;color:#eef3fb;cursor:pointer;
+ transition:background var(--arg-t-fast) var(--arg-ease),color var(--arg-t-fast) var(--arg-ease)}
+.arg-toggle .tb:hover{background:rgba(255,255,255,.12)}
+.arg-toggle .tb:focus-visible{outline:2px solid #9fd0ff;outline-offset:2px}
+.arg-toggle .tb[aria-pressed=true]{background:#d5e9f3;color:#14212e;font-weight:700}
+#arg-settings-btn{position:static;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:46px;height:46px;padding:0;border-radius:50%;font:400 21px/1 system-ui,sans-serif;color:#eef3fb;
+ background:var(--arg-glass);border:1px solid var(--arg-rim);cursor:pointer;
+ -webkit-backdrop-filter:blur(var(--arg-blur)) saturate(var(--arg-sat));backdrop-filter:blur(var(--arg-blur)) saturate(var(--arg-sat));
+ box-shadow:var(--arg-shadow-card),var(--arg-sheen);
+ transition:transform var(--arg-t-fast) var(--arg-ease),background var(--arg-t-fast) var(--arg-ease)}
+#arg-settings-btn:hover{background:rgba(20,28,40,.82);transform:translateY(-1px)}
+#arg-settings-btn:active{transform:translateY(0) scale(.97)}
+#arg-settings-btn:focus-visible{outline:2px solid #9fd0ff;outline-offset:2px}
+
+/* Settings modal: floating glass card, 20–24 px radii, soft two-layer shadow */
+.a3d-modal.arg-settings{width:min(430px,94vw);max-width:94vw;padding:0;border:1px solid var(--arg-rim);
+ border-radius:var(--arg-r-hero);background:var(--arg-glass-strong);color:#eef2f5;
+ -webkit-backdrop-filter:blur(var(--arg-blur)) saturate(var(--arg-sat));backdrop-filter:blur(var(--arg-blur)) saturate(var(--arg-sat));
+ box-shadow:var(--arg-shadow-lift),var(--arg-sheen);font-family:var(--arg-font)}
+.a3d-modal.arg-settings::backdrop{background:rgba(5,10,18,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.a3d-modal.arg-settings .mh{padding:14px 48px 10px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.a3d-modal.arg-settings .mh b{font-size:15px;letter-spacing:.04em}
+.a3d-modal.arg-settings .mb{max-height:min(72vh,620px);overflow:auto;padding:10px 14px 16px}
+.a3d-modal.arg-settings h3{margin:12px 0 6px;font:600 11px/1.2 var(--arg-font);letter-spacing:.14em;text-transform:uppercase;color:#b9c4d4}
+.a3d-modal.arg-settings h3:first-child{margin-top:2px}
+.a3d-modal.arg-settings .views{display:flex;flex-wrap:wrap;gap:6px}
+.a3d-modal.arg-settings .views .tb,
+.a3d-modal.arg-settings .tour-modes .tb,
+.a3d-modal.arg-settings .arg-settings-links .tb,
+.a3d-modal.arg-settings .sun .tb{position:static!important;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);
+ color:#f2f5f9;border-radius:var(--arg-r-pill);min-height:38px;padding:7px 13px;font:600 13px/1.15 var(--arg-font);
+ cursor:pointer;transition:background var(--arg-t-fast) var(--arg-ease),transform var(--arg-t-fast) var(--arg-ease)}
+.a3d-modal.arg-settings .views .tb:hover,
+.a3d-modal.arg-settings .tour-modes .tb:hover,
+.a3d-modal.arg-settings .arg-settings-links .tb:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+.a3d-modal.arg-settings .tour-modes{position:static!important;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;max-width:none;left:auto;top:auto}
+.a3d-modal.arg-settings .tour-modes .tb[aria-pressed=true],
+.a3d-modal.arg-settings .views .tb[aria-pressed=true]{background:#d5e9f3;color:#14212e;font-weight:700}
+.a3d-modal.arg-settings .sun{display:flex;align-items:center;gap:8px;font-size:13px;background:rgba(255,255,255,.06);
+ border:1px solid rgba(255,255,255,.14);border-radius:var(--arg-r-card);padding:8px 10px;box-shadow:var(--arg-shadow-card)}
+.a3d-modal.arg-settings .sun input[type=range]{flex:1;min-width:110px;accent-color:#e8b45a}
+.a3d-modal.arg-settings .sun output{font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+.a3d-modal.arg-settings .arg-settings-links{display:flex;flex-wrap:wrap;gap:6px}
+/* scene text moved into the modal: night notice, maps rail, opacity, pasture figures, walkthrough caption */
+.a3d-modal.arg-settings #night{position:static;left:auto;right:auto;top:auto;margin:8px 0 0;background:rgba(255,255,255,.06);
+ border-radius:var(--arg-r-card);padding:8px 10px;font-size:12.5px;line-height:1.4;color:#eef2f5}
+.a3d-modal.arg-settings #night[hidden]{display:none!important}
+.a3d-modal.arg-settings #arg-rail{position:static;left:auto;top:auto;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.a3d-modal.arg-settings #arg-rail .rail-btn{min-height:38px;padding:7px 11px;font:600 12.5px/1.2 var(--arg-font);text-align:left;
+ color:#f2f5f9;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:var(--arg-r-card);
+ box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+ transition:background var(--arg-t-fast) var(--arg-ease),transform var(--arg-t-fast) var(--arg-ease)}
+.a3d-modal.arg-settings #arg-rail .rail-btn:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+.a3d-modal.arg-settings #arg-rail .rail-btn[aria-pressed=true]{background:#d5e9f3;color:#14212e;font-weight:700}
+.a3d-modal.arg-settings #arg-opacity{position:static;left:auto;top:auto;margin:8px 0 0;background:rgba(255,255,255,.06);
+ border:1px solid rgba(255,255,255,.14);border-radius:var(--arg-r-card);box-shadow:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 10px;font-size:12.5px;color:#eef2f5}
+.a3d-modal.arg-settings #arg-opacity[hidden]{display:none!important}
+.a3d-modal.arg-settings #arg-opacity input[type=range]{width:110px;accent-color:#7fb069}
+.a3d-modal.arg-settings .arg-info{margin:4px 0 6px;font-size:12.5px;line-height:1.45;color:#dfe6ee}
+.a3d-modal.arg-settings #arg-acreage[hidden],
+.a3d-modal.arg-settings #arg-subtitle[hidden]{display:none!important}
+.a3d-modal.arg-settings #arg-subtitle{position:static;left:auto;bottom:auto;transform:none;width:auto;max-width:none;margin:4px 0;
+ padding:8px 10px;background:rgba(255,255,255,.06);border-left:4px solid #7fb069;border-radius:8px;color:#eef2f5;
+ text-align:left;font:500 12.5px/1.45 var(--arg-font);pointer-events:auto}
+.a3d-modal.arg-settings .tour-flywheel{position:static;left:auto;right:auto;top:auto;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow:auto}
+.a3d-modal.arg-settings .tour-flywheel[hidden]{display:none!important}
+
+/* player bar: lower gradient transport with Back, Play/Pause, Next and a compact year/step label */
+#arg-transport{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;gap:4px;align-items:center;justify-content:center;
+ padding:24px 10px calc(env(safe-area-inset-bottom) + 8px);pointer-events:none;
+ background:linear-gradient(transparent,rgba(0,0,0,.74) 48%)}
+#arg-transport .tb{pointer-events:auto;background:transparent;border:0;box-shadow:none;color:#fff;
+ text-shadow:0 1px 4px rgba(0,0,0,.85);border-radius:50%;min-width:44px;min-height:44px;padding:8px 14px;
+ font:600 14px/1 var(--arg-font);cursor:pointer;transition:background var(--arg-t-fast) var(--arg-ease)}
+#arg-transport .tb:hover{background:rgba(255,255,255,.14)}
+#arg-transport .tb:active{background:rgba(255,255,255,.24)}
+#arg-transport .tb:focus-visible{outline:2px solid #9fd0ff;outline-offset:2px}
+#arg-transport .tb[aria-pressed=true]{background:rgba(255,255,255,.2);font-weight:700}
+#arg-stop-label{pointer-events:none;font-size:12px;letter-spacing:.04em;color:#eef2f5;text-shadow:0 1px 4px rgba(0,0,0,.85);
+ font-variant-numeric:tabular-nums;margin-left:6px;white-space:nowrap}
 .tour-panel{display:none!important}
 .tour-joy{display:none!important} /* replaced by the bottom-middle joystick */
-.a3d-bar{justify-content:flex-start!important} /* views + sun bottom-left; no bottom-right controls */
-.tour-flywheel{right:8px;top:52px} /* top-right only, hidden until toggled */
-/* map-skewer rail, left side, oldest first (Wales left rail 1–N) */
-#arg-rail{position:absolute;left:8px;top:150px;z-index:7;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
-#arg-rail .rail-btn{font:inherit;font-size:12.5px;color:#eef2f5;background:rgba(20,26,32,.68);
- border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 10px;cursor:pointer;
- backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:left}
-#arg-rail .rail-btn[aria-pressed=true]{background:#d5e9f3;color:#14212e;font-weight:700}
-#arg-rail .rail-btn .op{opacity:.75;font-weight:400}
-#arg-opacity{position:absolute;left:8px;top:150px;z-index:8;display:flex;gap:6px;align-items:center;
- margin-top:calc(var(--rail-h,190px) + 6px);background:rgba(20,26,32,.78);border-radius:999px;
- padding:4px 10px;font-size:12.5px;color:#eef2f5}
-#arg-opacity[hidden]{display:none!important}
-#arg-opacity input[type=range]{width:110px;accent-color:#7fb069}
-/* street joystick bottom-middle */
+.tour-flywheel{right:8px;top:62px} /* only shown inside the Settings modal when toggled */
+
+/* street joystick bottom-middle, no caption text on the scene */
 #arg-joy{position:absolute;left:50%;transform:translateX(-50%);z-index:8;
  bottom:max(14px,calc(env(safe-area-inset-bottom) + 10px));display:flex;flex-direction:column;
  align-items:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none}
 #arg-joy[hidden]{display:none!important}
-#arg-joy small{color:#fff;font-size:11px;text-shadow:0 1px 4px #000;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px}
 .arg-joy-base{width:124px;height:124px;border-radius:50%;position:relative;touch-action:none;
  background:radial-gradient(rgba(255,255,255,.22),rgba(20,26,34,.72));border:2px solid rgba(255,255,255,.75)}
 .arg-joy-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;
  border-radius:50%;background:#f2f2f2;box-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none}
+
+/* status chip only while loading or on error; hidden when empty */
+.a3d-tl{max-width:calc(50% - 16px);z-index:11}
 @media(max-width:560px){
- #arg-year{top:36px}
- #arg-rail{top:118px}
- #arg-opacity{top:118px}
- #arg-stop-label{display:none}
- .tour-modes{max-width:calc(100% - 16px)}
+ #arg-topmid{gap:6px}
+ .arg-toggle .tb{padding:0 10px;font-size:11px;min-height:36px}
+ #arg-settings-btn{width:44px;height:44px;font-size:19px}
+ #arg-stop-label{font-size:11px;margin-left:2px}
+ #arg-transport .tb{padding:8px 10px;font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){#arg-year{transition:none}}
+@media(prefers-reduced-motion:reduce){
+ #arg-rail .rail-btn,#arg-rail .rail-btn:hover,#arg-settings-btn,.a3d-modal.arg-settings .views .tb,
+ .a3d-modal.arg-settings .tour-modes .tb,#arg-transport .tb,.arg-toggle .tb{transition:none;transform:none}
+}
+@media(prefers-reduced-transparency:reduce){
+ #arg-settings-btn,.arg-toggle,.a3d-modal.arg-settings{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,18,26,.96)}
+}
+/* Owner correction v0.10.3, kept in v0.10.4: no social share panel or share buttons on this page (the family theme injects .ghf-sh into <body>); the bucklerfamily header/footer stay. */
+.ghf-sh{display:none!important}

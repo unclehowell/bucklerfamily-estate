@@ -1,25 +1,25 @@
 {
   "audit": "Cedwyn internal HTML/CSS links and fragments",
-  "pages_scanned": 14811,
+  "pages_scanned": 14812,
   "references_checked": {
-    "resource": 368372,
-    "nav": 743126
+    "resource": 368386,
+    "nav": 743234
   },
-  "database_backed_paths": 8508,
-  "unique_missing_destinations": 15377,
-  "missing_references": 88085,
-  "missing_navigation_references": 61371,
-  "missing_resource_references": 26714,
+  "database_backed_paths": 8513,
+  "unique_missing_destinations": 15379,
+  "missing_references": 88116,
+  "missing_navigation_references": 61400,
+  "missing_resource_references": 26716,
   "unique_broken_fragments": 2537,
-  "broken_fragment_references": 20306,
+  "broken_fragment_references": 20307,
   "form_or_endpoint_actions_not_checked": {
-    "form[action]": 6782
+    "form[action]": 6785
   },
   "top_missing_destinations": [
     {
       "kind": "nav",
       "path": "/hive/",
-      "references": 14775,
+      "references": 14776,
       "examples": [
         {
           "from": "/",
@@ -46,7 +46,7 @@
     {
       "kind": "nav",
       "path": "/mcp/",
-      "references": 14771,
+      "references": 14772,
       "examples": [
         {
           "from": "/",
@@ -73,7 +73,7 @@
     {
       "kind": "resource",
       "path": "/blog/rss.xml",
-      "references": 12031,
+      "references": 12032,
       "examples": [
         {
           "from": "/piano-hero/",
@@ -100,7 +100,7 @@
     {
       "kind": "resource",
       "path": "/blog/atom.xml",
-      "references": 12031,
+      "references": 12032,
       "examples": [
         {
           "from": "/piano-hero/",
@@ -127,7 +127,7 @@
     {
       "kind": "nav",
       "path": "/subscribe/",
-      "references": 11324,
+      "references": 11325,
       "examples": [
         {
           "from": "/",
@@ -235,7 +235,7 @@
     {
       "kind": "nav",
       "path": "/catalogue/",
-      "references": 273,
+      "references": 276,
       "examples": [
         {
           "from": "/404.html",
@@ -262,7 +262,7 @@
     {
       "kind": "nav",
       "path": "/dartboard/catalogue/",
-      "references": 201,
+      "references": 210,
       "examples": [
         {
           "from": "/preservation-reply/",
@@ -909,6 +909,60 @@
     },
     {
       "kind": "nav",
+      "path": "/dartboard/that-old-chestnut/",
+      "references": 26,
+      "examples": [
+        {
+          "from": "/erp/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/erp/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
+          "attribute": "a[href]",
+          "url": "/dartboard/that-old-chestnut/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/peekaboo/",
+      "references": 25,
+      "examples": [
+        {
+          "from": "/peekaboo/",
+          "attribute": "link[href]",
+          "url": "https://cedwyn.bucklerfamily.estate/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
+        },
+        {
+          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
+          "attribute": "a[href]",
+          "url": "/dartboard/peekaboo/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
       "path": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/index2.html",
       "references": 25,
       "examples": [
@@ -958,60 +1012,6 @@
           "from": "/qa/static/bpvsbuckler/static/archives/canvas/miscellaneous/deletable_UI/icons.html",
           "attribute": "img[src]",
           "url": "../assets/img/user8-128x128.jpg"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/that-old-chestnut/",
-      "references": 23,
-      "examples": [
-        {
-          "from": "/erp/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/erp/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
-          "attribute": "a[href]",
-          "url": "/dartboard/that-old-chestnut/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/peekaboo/",
-      "references": 22,
-      "examples": [
-        {
-          "from": "/peekaboo/",
-          "attribute": "link[href]",
-          "url": "https://cedwyn.bucklerfamily.estate/dartboard/peekaboo/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
-          "attribute": "a[href]",
-          "url": "/dartboard/peekaboo/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
-          "attribute": "a[href]",
-          "url": "/dartboard/peekaboo/"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
-          "attribute": "a[href]",
-          "url": "/dartboard/peekaboo/"
         }
       ]
     },
@@ -1093,6 +1093,33 @@
           "from": "/projects/p1-argentina-museum/",
           "attribute": "a[href]",
           "url": "/projects/workstreams/evidence-recovery/"
+        }
+      ]
+    },
+    {
+      "kind": "nav",
+      "path": "/dartboard/wales-3d/",
+      "references": 20,
+      "examples": [
+        {
+          "from": "/maps/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/terrain/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/maps/video/",
+          "attribute": "meta[refresh]",
+          "url": "/dartboard/wales-3d/"
+        },
+        {
+          "from": "/maps/video/",
+          "attribute": "a[href]",
+          "url": "/dartboard/wales-3d/"
         }
       ]
     },
@@ -2097,28 +2124,28 @@
     },
     {
       "kind": "nav",
-      "path": "/dartboard/wales-3d/",
-      "references": 17,
+      "path": "/dartboard/api/catalogue",
+      "references": 18,
       "examples": [
         {
-          "from": "/maps/",
+          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
           "attribute": "a[href]",
-          "url": "/dartboard/wales-3d/"
+          "url": "/dartboard/api/catalogue"
         },
         {
-          "from": "/terrain/",
+          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
           "attribute": "a[href]",
-          "url": "/dartboard/wales-3d/"
+          "url": "/dartboard/api/catalogue"
         },
         {
-          "from": "/maps/video/",
-          "attribute": "meta[refresh]",
-          "url": "/dartboard/wales-3d/"
+          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
+          "attribute": "a[href]",
+          "url": "/dartboard/api/catalogue"
         },
         {
-          "from": "/maps/video/",
+          "from": "/blog/p/podcast-2027-01-02-the-wrong-company/",
           "attribute": "a[href]",
-          "url": "/dartboard/wales-3d/"
+          "url": "/dartboard/api/catalogue"
         }
       ]
     },
@@ -2146,33 +2173,6 @@
           "from": "/forensic/itv-cymru-wales/",
           "attribute": "a[href]",
           "url": "/forensic/forensic/national-library-of-wales/"
-        }
-      ]
-    },
-    {
-      "kind": "nav",
-      "path": "/dartboard/api/catalogue",
-      "references": 15,
-      "examples": [
-        {
-          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
-          "attribute": "a[href]",
-          "url": "/dartboard/api/catalogue"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
-          "attribute": "a[href]",
-          "url": "/dartboard/api/catalogue"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-29-the-missing-two-point-seven-acres/",
-          "attribute": "a[href]",
-          "url": "/dartboard/api/catalogue"
-        },
-        {
-          "from": "/blog/p/podcast-2026-12-28-the-empty-blanket-box/",
-          "attribute": "a[href]",
-          "url": "/dartboard/api/catalogue"
         }
       ]
     },
@@ -3474,7 +3474,7 @@
     },
     {
       "kind": "nav",
-      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
+      "path": "/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/story/wiki/",
       "references": 6,
       "examples": [
         {
@@ -4071,7 +4071,7 @@
     {
       "path": "/projects/",
       "fragment": "cedwyn-snowball",
-      "references": 14774,
+      "references": 14775,
       "examples": [
         {
           "from": "/",

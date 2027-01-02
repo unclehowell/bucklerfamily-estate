@@ -169,7 +169,11 @@ function setFarmVisible(on) {
   world.farmGroup.children.forEach(ch => {
     if (ch.name && ch.name.startsWith("stage-")) return;
     if (world.glb && ch === world.glb) { ch.visible = on; return; }
-    if (window.__a3dmodel === "glb" && ch.isMesh) { ch.visible = false; return; }
+    if (window.__a3dmodel === "glb" && ch.isMesh) {
+      // keep the 3 ft building grass with the completed farmstead (Codex review, PR #24)
+      if (ch.name === "building-grass") { ch.visible = on; return; }
+      ch.visible = false; return;
+    }
     ch.visible = on;
   });
   if (world.glb) world.glb.visible = on;

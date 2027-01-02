@@ -1,5 +1,11 @@
 # Changelog — ICO complaints (/ico/)
 
+## v0.8.3 build fix — 2 Jan 2027 (page stays v0.8.3; no app version change)
+- Moved the canonical/og:url fix into the proper `tools/selfcontain.py` `APEX_KEEP` list (`'/ico/'`), so the self-contained pass leaves the apex canonical `https://bucklerfamily.estate/ico/` as written. Removed the one-off replace step from `.github/workflows/site-build-core.yml`.
+- Added `tools/check_ico_canonical.py` and a build step "ICO canonical guard": the build fails unless `dist/ico/index.html` has exactly one canonical and one og:url, both `https://bucklerfamily.estate/ico/`.
+- Page content is unchanged v0.8.3: 17 identified selectable complaints, gauges 17/17, containment in force (nothing sent to the ICO), suspected not proved, no private data. App semver stays 0.8.3; the +0.0.1 rule applies when page content changes.
+- Rollback: revert this merge commit; the previous build (one-off replace step) returns.
+
 ## v0.8.3 — 2 Jan 2027 (+0.0.1, single draft PR)
 - Brand tokens aligned to cedwyn-brand guideline v0.1.0 (as at 1 Jan 2027): tag radius 12px, panel 20px, dialog 24px, pill 999px, blur 16px, saturation 160%, motion 140/220/320ms easing cubic-bezier(.2,.8,.2,1), fine-pointer tilt max 1.6° (factor 3.2), `prefers-reduced-transparency` solid fallback. Site teal/gold accent pair kept per guideline. Dashboard lock unchanged.
 - Canonical and og:url fixed to `https://bucklerfamily.estate/ico/`: `themes.json` `apex.paths` gains `"/ico/": "ico"` (previously the `/` mapping built `/dartboard/ico/`).

@@ -1,4 +1,4 @@
-// Great House II · Patagonia — 3D world (separate from the Wales world). v0.10.0 (courtyard and 220-acre views; north stable block across the courtyard from the south block; green pasture in wales-ux.js)
+// Great House II · Patagonia — 3D world (separate from the Wales world). v0.10.3 (owner correction via Muse, same PR #24: stable roofs the right way round (slope sign fixed), low front walls and greenhouse removed from the model, 3 ft (0.91 m) grass against the buildings, pine forest round the golf course, green pasture patch in wales-ux.js)
 // Tŷ Mawr reconstructed from the 1974 measured survey and the family-album photographs shown on the Patagonia pages.
 // Every dimension marked GUESS in SOURCES (see sources.json) is a best guess, not evidence. — Cedwyn editors
 import * as THREE from "three";
@@ -84,6 +84,10 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 const slateTex = canvasTex(512, (g, s) => { g.fillStyle = "#33373b"; g.fillRect(0, 0, s, s); const rows = 16, rh = s / rows;
   for (let r = 0; r < rows; r++) { let x = (r % 2) * -16; while (x < s) { const w = 26 + rnd() * 14, l = 52 + rnd() * 22; g.fillStyle = `hsl(${200 + rnd() * 30},${3 + rnd() * 5}%,${l * 0.42}%)`; g.fillRect(x + 1, r * rh + 1, w - 2, rh - 1.5); g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(x + 1, r * rh + rh - 3, w - 2, 3); x += w; } } });
 const slateN = canvasTex(512, (g, s) => { g.fillStyle = "rgb(128,128,255)"; g.fillRect(0, 0, s, s); const rh = s / 16; for (let r = 0; r < 16; r++) { g.fillStyle = "rgb(128,70,230)"; g.fillRect(0, r * rh + rh - 3, s, 3); g.fillStyle = "rgb(128,175,240)"; g.fillRect(0, r * rh, s, 2); } }, false);
+// v0.10.1c owner gate: fresh white limewash render for the Great House walls (not beige)
+const whiteLimeTex = canvasTex(512, (g, s) => { g.fillStyle = "#f8f7f2"; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 5200; i++) { const x = rnd() * s, y = rnd() * s, r = rnd() * 2.2 + 0.4, v = 236 + rnd() * 19; g.fillStyle = `rgba(${v},${v},${v - 4},${0.10 + rnd() * 0.16})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  for (let i = 0; i < 160; i++) { const x = rnd() * s, y = rnd() * s, l = 12 + rnd() * 46; g.strokeStyle = `rgba(255,255,252,${0.10 + rnd() * 0.14})`; g.lineWidth = 1 + rnd() * 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y + rnd() * 2 - 1); g.stroke(); } });
 const soilTex = canvasTex(512, (g, s) => { g.fillStyle = "#9c8a62"; g.fillRect(0, 0, s, s);
   for (let i = 0; i < 9000; i++) { const x = rnd() * s, y = rnd() * s, r = rnd() * 1.8 + 0.3; g.fillStyle = `hsla(${30 + rnd() * 18},${12 + rnd() * 22}%,${38 + rnd() * 34}%,${0.35 + rnd() * 0.5})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
   for (let i = 0; i < 1400; i++) { const x = rnd() * s, y = rnd() * s, a = rnd() * 6.3, l = 3 + rnd() * 9; g.strokeStyle = `hsla(${40 + rnd() * 12},${30 + rnd() * 25}%,${52 + rnd() * 22}%,.55)`; g.lineWidth = 0.7; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } });
@@ -94,7 +98,7 @@ const lawnTex = canvasTex(256, (g, s) => { g.fillStyle = "#58703a"; g.fillRect(0
 const timberTex = canvasTex(256, (g, s) => { g.fillStyle = "#4a3a30"; g.fillRect(0, 0, s, s); for (let i = 0; i < 140; i++) { g.strokeStyle = `rgba(${20 + rnd() * 30},${14 + rnd() * 20},${10 + rnd() * 14},.5)`; g.lineWidth = 1 + rnd() * 2; g.beginPath(); const x = rnd() * s; g.moveTo(x, 0); g.bezierCurveTo(x + rnd() * 6, s * .3, x - rnd() * 6, s * .6, x + rnd() * 4, s); g.stroke(); } });
 
 const M = {
-  lime: new THREE.MeshStandardMaterial({ map: tex("tex/limewash.jpg?v=1"), normalMap: tex("tex/limewash_n.jpg?v=1", false), normalScale: new THREE.Vector2(0.5, 0.5), roughness: 0.93 }),
+  lime: new THREE.MeshStandardMaterial({ map: whiteLimeTex, normalMap: tex("tex/limewash_n.jpg?v=1", false), normalScale: new THREE.Vector2(0.5, 0.5), roughness: 0.95, color: 0xffffff }),
   stone: new THREE.MeshStandardMaterial({ map: tex("tex/stone.jpg?v=1"), normalMap: tex("tex/stone_n.jpg?v=1", false), normalScale: new THREE.Vector2(1.2, 1.2), roughness: 0.95, color: 0xffffff }),
   stoneLime: new THREE.MeshStandardMaterial({ map: tex("tex/stone.jpg?v=1"), normalMap: tex("tex/stone_n.jpg?v=1", false), color: 0xf2ece2, roughness: 0.95 }),
   slate: new THREE.MeshStandardMaterial({ map: slateTex, normalMap: slateN, roughness: 0.62, metalness: 0.02, envMapIntensity: 0.9 }),
@@ -128,7 +132,7 @@ function range(o) {
   const base = mtx(x, 0, z, ry); put(g, wall, base);
   const Ls = Math.hypot(dep / 2, rise), slope = Ls + over, a = Math.atan2(rise, dep / 2), c = slope / 2;
   for (const s of [1, -1]) { const cz = s * c * Math.cos(a), cy = ridgeY - c * Math.sin(a) + 0.07 / Math.cos(a);
-    put(new THREE.BoxGeometry(len + verge * 2, 0.11, slope), roof, base.clone().multiply(mtx(0, cy, cz, 0, -s * a))); }
+    put(new THREE.BoxGeometry(len + verge * 2, 0.11, slope), roof, base.clone().multiply(mtx(0, cy, cz, 0, s * a))); } // v0.10.3: slope the right way round (outer eave lower than ridge)
   put(new THREE.CylinderGeometry(0.13, 0.13, len + verge * 2, 8, 1), roof === "pantile" ? "pantile" : "ridge", base.clone().multiply(mtx(0, ridgeY + 0.08, 0, 0, 0, Math.PI / 2)));
   skirt(base, len, dep);
   return { ridgeY, base };
@@ -219,9 +223,8 @@ function farm() {
   for (let i = 0; i < 4; i++) for (const s of [-1, 1]) { put(new THREE.BoxGeometry(0.9, 0.8, 0.55), "stone", T.clone().multiply(mtx(-2.1 + i * 1.4, 15.4, s * 2.5))); put(new THREE.BoxGeometry(0.55, 0.8, 0.9), "stone", T.clone().multiply(mtx(s * 2.5, 15.4, -2.1 + i * 1.4))); }
   for (const x of [-4, 0, 4]) archAt(mtx(56 + x, 0, -30.2), 0.9, 2.6);
   pick("Church", "Photograph 1 (aerial): the church stands north-east of the house. Its position comes from the aerial view; its form is simplified.", 52, 6, -34, 26, 15, 9);
-  // dry-stone walls and gravel yards (photographs 2 and 3)
-  dsWall(-11, 13.5, 26, 13.5, 1.2, 0.62, [[1.0, 4.6]]); dsWall(-11, 4.8, -11, 13.5); dsWall(26, 3.2, 26, 13.5);
-  dsWall(-10.8, -13.6, -10.8, -3.1, 1.15, 0.55, [[3.5, 6.5]]);
+  // v0.10.3 (owner correction): low front walls removed. Gravel yards and the
+  // white field gate stay; no low dry-stone walls stand in front of the house.
   gravel(-10.6, 25.6, 3.4, 13.1); gravel(-27.2, -10.8, -13.6, -3.1); gravel(8.6, 12.0, 13.5, 60);
   fieldGate(10.25, 13.5, 3.3);
   // a windbreak of poplars to the north, as estancias in the Chubut valley plant them (setting, best guess)
@@ -284,7 +287,7 @@ function northStableBlock() {
   for (const s of [1, -1]) {
     const roofGeo = new THREE.BoxGeometry(len + 0.3, 0.11, slope);
     if (UV_SCALE.slate) boxUV(roofGeo, UV_SCALE.slate);
-    add(roofGeo, "slate", cx, ridgeY - c * Math.sin(a) + 0.07, cz + s * c * Math.cos(a), -s * a);
+    add(roofGeo, "slate", cx, ridgeY - c * Math.sin(a) + 0.07, cz + s * c * Math.cos(a), s * a); // v0.10.3: stable roof slope the right way round
   }
   add(new THREE.CylinderGeometry(0.13, 0.13, len + 0.3, 8), "ridge", cx, ridgeY + 0.08, cz, 0, 0, Math.PI / 2);
   // five green stable doors and arched windows facing south into the courtyard (+z face)
@@ -318,13 +321,55 @@ farm();
 // v0.2.0: laid out as the photographs show it, front to the south, outbuildings to the west, church to the north-east
 for (const [k, list] of Object.entries(buckets)) { const mesh = new THREE.Mesh(merge(list), M[k]); mesh.castShadow = !["lawn", "gravel", "glass"].includes(k); mesh.receiveShadow = true; farmGroup.add(mesh); }
 farmGroup.add(northStableBlock());
+// v0.10.3 (owner correction): 3 ft (0.91 m) grass against the buildings. Tall
+// tussocks hug every building wall in the farm's local frame, so they rotate
+// and sit with the farmstead (GLB model and drawn fallback alike).
+function buildingGrass() {
+  const RECTS = [
+    [-6.0, 6.0, -3.5, 3.5],      // Great House
+    [-11.0, -4.5, -2.6, 4.0],    // stone gable bay
+    [5.0, 22.0, -3.5, 3.0],      // pantile range
+    [-28.0, -13.0, -3.2, 3.2],   // south stable block
+    [-38.0, -27.0, -19.5, 4.5],  // west barn
+    [-24.5, -9.5, -22.3, -16.0], // north (rear) stable block
+    [-5.6, 2.4, 3.1, 5.2]        // porch
+  ];
+  const spots = [];
+  for (const [x1, x2, z1, z2] of RECTS) {
+    const off = () => 0.35 + rnd() * 1.25;
+    for (let x = x1; x <= x2; x += 0.55) {
+      spots.push([x + (rnd() - 0.5) * 0.3, z1 - off()]); spots.push([x + (rnd() - 0.5) * 0.3, z2 + off()]);
+    }
+    for (let z = z1; z <= z2; z += 0.55) {
+      spots.push([x1 - off(), z + (rnd() - 0.5) * 0.3]); spots.push([x2 + off(), z + (rnd() - 0.5) * 0.3]);
+    }
+  }
+  const n = spots.length;
+  const mat = windMat(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.95 }));
+  const tm = new THREE.InstancedMesh(tussockGeo(), mat, n);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3();
+  const yrs = new THREE.Vector3(0, 1, 0);
+  spots.forEach(([x, z], i) => {
+    q.setFromAxisAngle(yrs, rnd() * 6.3);
+    sc.set(1.0 + rnd() * 0.35, 1.35 + rnd() * 0.3, 1.0 + rnd() * 0.35); // 3 ft (0.91 m) tall against the walls
+    pos.set(x, 0.02, z); m.compose(pos, q, sc); tm.setMatrixAt(i, m);
+  });
+  tm.castShadow = !LOW; tm.receiveShadow = true; tm.name = "building-grass";
+  window.__argGrass = { heightM: 0.91, heightFt: 3, count: n };
+  return tm;
+}
+farmGroup.add(buildingGrass());
 picks.forEach(p => farmGroup.add(p));
 { const sk = new THREE.Mesh(merge(skirts.map(g => g.index ? g.toNonIndexed() : g)), new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); sk.renderOrder = 1; farmGroup.add(sk); }
 // v0.3.0 (8 Nov 2026, cedwyn#528): Tŷ Mawr (Great House) from the latest model (section/revival-ar models/tymawr.glb v0.2.3,
 // cut to the house group: no church, lane, hedges, meadow or garden), alone on the steppe. The drawn farm above stays as the fallback.
-{ const drawn = farmGroup.children.filter(o => o.isMesh && !picks.includes(o));
-  new GLTFLoader().load(new URL('models/tymawr.glb?v=0.2.3', import.meta.url).href, gl => {
-    gl.scene.traverse(o => { if (o.isMesh) { o.castShadow = !LOW; o.receiveShadow = true; } });
+{ // keep the 3 ft building grass when the GLB replaces the drawn fallback
+  const drawn = farmGroup.children.filter(o => o.isMesh && !picks.includes(o) && o.name !== "building-grass");
+  new GLTFLoader().load(new URL('models/tymawr.glb?v=0.10.5a', import.meta.url).href, gl => {
+    gl.scene.traverse(o => { if (o.isMesh) { o.castShadow = !LOW; o.receiveShadow = true;
+      // fresh white limewash render on the Great House walls (owner gate v0.10.1c)
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      mats.forEach(m => { if (m && /lime/i.test(m.name || "")) { m.map = whiteLimeTex; m.color.setHex(0xffffff); m.roughness = 0.95; m.needsUpdate = true; } }); } });
     drawn.forEach(o => { o.visible = false; }); farmGroup.add(gl.scene); window.__a3dmodel = 'glb';
     window.__a3dglb = gl.scene;
     if (window.__argTour && window.__argTour.state.stage < 8) gl.scene.visible = false;
@@ -341,10 +386,20 @@ try {
 // data/landscape.json describes every file. Near box 20 km (31 m terrain cells, 9.8 m cover), far ring 160 km (800 m cells).
 // If the files cannot be read, the world falls back to the flat steppe of v0.4.0.
 const LS = { h: null, n: 640, x0: -13500, x1: 6500, n0: -6500, n1: 13500, cell: 31.25, h0: 95.13 };
-function hAt(x, z) { const H = LS.h; if (!H) return 0; const n = LS.n;
+// v0.10.1: a flat pad under the farmstead (70 m radius, blending to the real
+// terrain by 150 m) so the green parcels and the farm model sit cleanly on the
+// slope instead of the hillside poking through the courtyard.
+let siteH = null;
+function hAtRaw(x, z) { const H = LS.h; if (!H) return 0; const n = LS.n;
   const fx = Math.min(n - 1.001, Math.max(0, (x - LS.x0) / LS.cell - 0.5)), fz = Math.min(n - 1.001, Math.max(0, (LS.n1 + z) / LS.cell - 0.5));
   const i = fx | 0, j = fz | 0, a = fx - i, b = fz - j;
   return (H[j * n + i] * (1 - a) + H[j * n + i + 1] * a) * (1 - b) + (H[(j + 1) * n + i] * (1 - a) + H[(j + 1) * n + i + 1] * a) * b; }
+function hAt(x, z) { const h = hAtRaw(x, z);
+  if (siteH === null) return h;
+  const r = Math.hypot(x - SITE.x, z - SITE.z);
+  if (r >= 150) return h;
+  const t = Math.max(0, Math.min(1, (r - 70) / 80)), k = t * t * (3 - 2 * t);
+  return siteH + (h - siteH) * k; }
 async function pixels(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); const blob = await r.blob();
   let src; try { src = await createImageBitmap(blob, { colorSpaceConversion: "none", premultiplyAlpha: "none" }); }
   catch (e) { src = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = URL.createObjectURL(blob); }); }
@@ -352,7 +407,7 @@ async function pixels(url) { const r = await fetch(url); if (!r.ok) throw new Er
   return g.getImageData(0, 0, c.width, c.height); }
 function decodeH(img, h0) { const d = img.data, n = img.width * img.height, out = new Float32Array(n), sea = new Uint8Array(n);
   for (let k = 0; k < n; k++) { out[k] = (d[k * 4] * 256 + d[k * 4 + 1]) / 10 - 20 - h0; sea[k] = d[k * 4 + 2] > 127 ? 1 : 0; } return { out, sea }; }
-const land = { buildings: 0, ok: false };
+const land = { buildings: 0, ok: false, nearBuildings: [], seaCells: [], bounds: null };
 try {
   const meta = await (await fetch(new URL("data/landscape.json?v=0.6.0", import.meta.url).href)).json();
   Object.assign(LS, { n: meta.near.size, x0: meta.near.x0, x1: meta.near.x1, n0: meta.near.n0, n1: meta.near.n1, cell: meta.near.cell_m, h0: meta.h0 });
@@ -360,7 +415,15 @@ try {
     pixels(new URL("data/heights.png?v=0.6.0", import.meta.url).href),
     pixels(new URL("data/far.png?v=0.6.0", import.meta.url).href),
     fetch(new URL("data/buildings.bin?v=0.6.0", import.meta.url).href).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)]);
-  LS.h = decodeH(nearImg, LS.h0).out;
+  const decH = decodeH(nearImg, LS.h0); LS.h = decH.out;
+  siteH = hAtRaw(SITE.x, SITE.z);
+  land.bounds = { x0: LS.x0, x1: LS.x1, z0: -LS.n1, z1: -LS.n0 };
+  // sea cells near the replica site, for the inland coastal setback of the pasture parcels
+  for (let j = 0; j < LS.n; j += 3) for (let i = 0; i < LS.n; i += 3) {
+    if (!decH.sea[j * LS.n + i]) continue;
+    const sx = LS.x0 + (i + 0.5) * LS.cell - SITE.x, sz = (j + 0.5) * LS.cell - LS.n1 - SITE.z;
+    if (Math.abs(sx) <= 3200 && Math.abs(sz) <= 3200) land.seaCells.push([sx, sz]);
+  }
   const SEA = -LS.h0; // sea level in world y (the farm stands at y = 0)
   // near terrain, coloured by the cover map (OpenStreetMap roads, beaches, town; steppe tones), with close-up soil detail round the farm
   const W = LS.x1 - LS.x0, Dn = LS.n1 - LS.n0, seg = LOW ? 319 : 639;
@@ -377,7 +440,12 @@ try {
   { const f = decodeH(farImg, LS.h0), n = farImg.width, half = meta.far.half_extent_m;
     const fg = new THREE.PlaneGeometry(half * 2, half * 2, n - 1, n - 1); fg.rotateX(-Math.PI / 2);
     const P = fg.attributes.position, C = new Float32Array(P.count * 3);
-    for (let i = 0; i < P.count; i++) { const y = f.out[i]; P.setY(i, y); const t = Math.min(1, Math.max(0, (y - SEA) / 140)), v = 0.9 + 0.2 * Math.sin(i * 12.9898);
+    for (let i = 0; i < P.count; i++) { const y = f.out[i], px = P.getX(i), pz = P.getZ(i);
+      // v0.10.1: keep the coarse far ring well below the near terrain inside the
+      // near box, so its 800 m cells never poke through the farm pad or the green parcels
+      const inside = px > LS.x0 - 900 && px < LS.x1 + 900 && pz > -LS.n1 - 900 && pz < -LS.n0 + 900;
+      P.setY(i, inside ? y - 80 : y);
+      const t = Math.min(1, Math.max(0, (y - SEA) / 140)), v = 0.9 + 0.2 * Math.sin(i * 12.9898);
       C[i * 3] = (0.30 + 0.06 * t) * v; C[i * 3 + 1] = (0.25 + 0.04 * t) * v; C[i * 3 + 2] = (0.155 + 0.02 * t) * v; }
     fg.setAttribute("color", new THREE.BufferAttribute(C, 3)); fg.computeVertexNormals();
     scene.add(new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }))); }
@@ -392,6 +460,7 @@ try {
     const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), s4 = new THREE.Vector3(), p4 = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), c4 = new THREE.Color();
     for (let k = 0, o = 8; k < cnt; k++, o += 10) { const x = dv.getInt16(o, true) / 2, z = dv.getInt16(o + 2, true) / 2, w = dv.getUint16(o + 4, true) / 10, l = dv.getUint16(o + 6, true) / 10, a = dv.getUint8(o + 8) / 255 * Math.PI, h = dv.getUint8(o + 9) / 4;
       p4.set(x, hAt(x, z) - 1, z); q4.setFromAxisAngle(up, a); s4.set(w, h + 1, l); m4.compose(p4, q4, s4); bm.setMatrixAt(k, m4);
+      if (Math.abs(x - SITE.x) <= 1800 && Math.abs(z - SITE.z) <= 1800) land.nearBuildings.push([x - SITE.x, z - SITE.z, w, l, a, h]);
       const t = tones[(k * 2654435761 >>> 0) % tones.length]; c4.setRGB(t[0], t[1], t[2]); bm.setColorAt(k, c4); }
     bm.computeBoundingSphere(); scene.add(bm); land.buildings = cnt; }
   // place names
@@ -452,8 +521,8 @@ const VIEWS = {
   above: [[8, 150, 60], [-8, 0, 4]],
   // Courtyard: west barn + connected south block, separate rear block set further back
   courtyard: [[12, 24, 14], [-20, 1, -11]],
-  // The whole 220 acres of pasture fields (radius 532.3 m) in one frame
-  pasture: [[0, 820, 640], [0, 0, 0]],
+  // The whole green pasture patch around the farm (updated in wales-ux.js once selected)
+  pasture: [[0, 980, 900], [0, 0, 0]],
   // Geographic views: Puerto Madryn is NNW; the nearest coast is east of the replica site.
   sea: [[-100, 18, -20], [2344, -14, 0]],
   town: [[120, 180, 160], [-1453, -60, -3153]],
@@ -475,7 +544,7 @@ const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let downAt = null;
 canvas.addEventListener("pointerdown", e => downAt = [e.clientX, e.clientY]);
 canvas.addEventListener("pointerup", e => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return; const r = canvas.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(picks)[0]; if (hit) { $("cardt").textContent = hit.object.userData.name; $("cardd").textContent = hit.object.userData.basis; $("card").hidden = false; } else $("card").hidden = true; });
 $("cardx").onclick = () => $("card").hidden = true;
-document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => go(b.dataset.view));
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { if (window.__argWalk) { window.__argWalk.cancelAutoStart(); window.__argWalk.stopPlay(); } go(b.dataset.view); });
 $("hr").oninput = e => { state.hour = +e.target.value; $("night").hidden = true; applySun(); };
 $("nowb").onclick = () => { state.hour = null; $("night").hidden = true; applySun(); };
 document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => $(b.dataset.open).showModal());
@@ -487,7 +556,7 @@ function frame() { const dt = Math.min(clock.getDelta(), 0.1); windU.value += dt
   frames++; acc += dt; if (acc > 1) { fps = frames / acc; frames = 0; acc = 0; perf.fps = Math.round(fps); perf.calls = renderer.info.render.calls; perf.tris = renderer.info.render.triangles; if (Q.has("debug")) $("st").textContent = `${perf.fps} fps · ${perf.calls} draws · ${(perf.tris / 1000).toFixed(0)}k tris`; } }
 resize(); applySun(); $("st").textContent = "";
 renderer.setAnimationLoop(frame);
-window.__arg3d = { perf, renderer, scene, camera, controls, farmGroup, siteX, siteY, siteZ, rotation: SITE.rotation, hAt, glb: window.__a3dglb || null };
+window.__arg3d = { perf, renderer, scene, camera, controls, farmGroup, siteX, siteY, siteZ, rotation: SITE.rotation, hAt, views: VIEWS, go, glb: window.__a3dglb || null };
 dispatchEvent(new Event("arg3d-ready"));
 // the shared world interface (same shape as the Wales world will use)
 window.cedwynWorld = new ThreeBackend({ renderer, scene, camera, state, applySun, go, frame });
