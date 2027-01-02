@@ -44,3 +44,9 @@ The complete deployed module was exported from Cloudflare on 2 January 2027 and 
 The live router's generic flat-path fallback previously attempted up to three extra origin requests (`/online/<path>`, `/argentina/<path>`, `/wales/<path>`) for every unknown flat URL returning 404. This included arbitrary bot scans, stale asset paths and unknown application names. The reviewed change now performs those fallback probes only when the first path segment is a registered flat app in the cached `/areas.json` registry. Known apps retain their existing fallback behavior; section-prefixed requests and canonical redirects are unchanged.
 
 This is a candidate optimisation only. The live production Worker has not been changed. The source export includes the deployed module and inlined assets; Worker settings, secrets, bindings and routes remain account-level configuration and are not recreated by the assembler.
+
+### Isolated Cloudflare preview
+
+A narrow logic-preview Worker is deployed in the secondary `cedwyn-labs` account as `bfe-apex-router-fallback-preview`, with only a read-only origin URL binding and no production routes or data-store bindings. Its workers.dev subdomain is enabled. It exposes `x-preview-initial-status`, `x-preview-registry-hit` and `x-preview-section-probes` headers to make fallback behavior observable. Preview URL: https://bfe-apex-router-fallback-preview.cedwyn-labs.workers.dev/ . The preview is a harness for this fallback branch, not a replacement for the full production router; a full-source preview remains subject to binding parity and live route smoke tests.
+
+Run the source checks after assembly with `node workers/apex-router/deployed-export-2027-01-02/assemble.mjs` followed by `node workers/apex-router/deployed-export-2027-01-02/test-fallback-guard.mjs`.
