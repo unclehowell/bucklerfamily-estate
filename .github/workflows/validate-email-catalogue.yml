@@ -1,0 +1,23 @@
+name: validate-email-catalogue
+on:
+  pull_request:
+    paths:
+      - 'data/core/records/emails/index.json'
+      - 'data/core/records/emails/index-append-*.json'
+      - 'data/core/records/emails/emails-*.json'
+      - 'tools/validate_email_append.py'
+      - '.github/workflows/validate-email-catalogue.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-email-catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate additive catalogue records and privacy boundaries
+        run: python tools/validate_email_append.py
