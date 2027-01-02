@@ -104,6 +104,23 @@ jobs:
         run: |
           python3 tools/selfcontain.py dist --fix --no-fill
           python3 tools/selfcontain.py dist
+      # v0.8.3 (2 Jan 2027, ICO): the self-contained pass rewrites an apex canonical to the origin host
+      # (https://cedwyn.bucklerfamily.estate/ico/). The ICO dashboard is served at the apex, so its
+      # canonical and og:url are set back to https://bucklerfamily.estate/ico/ after that pass.
+      - name: ICO canonical and og:url on the public apex (v0.8.3)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          p = pathlib.Path('dist/ico/index.html')
+          if not p.exists():
+              print('ICO page not in this build; skipped')
+              sys.exit(0)
+          s = p.read_text('utf-8')
+          n = s.replace('https://cedwyn.bucklerfamily.estate/ico/', 'https://bucklerfamily.estate/ico/')
+          p.write_text(n, 'utf-8')
+          for tag in re.findall(r'<link rel="canonical"[^>]*>|<meta property="og:url"[^>]*>', n):
+              print(tag)
+          PY
       # Publish the standalone PDF reader from this composed root build to the ebook Pages project.
       - name: E-book reader subdomain artifact (root repo source; same-origin /api/free)
         run: python3 tools/ebook_reader_deploy.py dist
