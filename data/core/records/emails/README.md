@@ -55,3 +55,10 @@ Additive only: a change to an existing email record goes as a pull request label
 - Offline PR validation is performed by `tools/validate_email_append.py` and `.github/workflows/validate-email-catalogue.yml`.
 
 - Part 35 (EV-3170): one previously unindexed 30 Nov 2026 preservation request to Penarth Ministry Area / St Dochdwy's Church. Metadata only; no reply or hold confirmed. The 30 Dec follow-up is already in Part 34.
+
+
+## Part 36 — 2 January 2027
+
+- Four metadata-only messages: two WhatDoTheyKnow response notifications for existing Great House Farm-related requests (Local Government Data Unit Wales and National Counter Terrorism Security Office); the underlying public responses remain unread and outcomes unassessed.
+- One remote records enquiry to Glamorgan Archives about the Stephenson & Alexander volunteer listing spreadsheets and the 35 volumes (1880–1967), including a request to preserve the material and provide free access; followed by an automatic acknowledgement stating a 20-working-day target. No search, physical inspection, preservation hold or substantive response is confirmed.
+- No message bodies or private addresses are published. No new FOI/EIR/SAR submission is claimed.
