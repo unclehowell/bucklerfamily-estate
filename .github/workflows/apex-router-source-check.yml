@@ -18,3 +18,5 @@ jobs:
         run: node workers/apex-router/deployed-export-2027-01-02/assemble.mjs
       - name: Verify fallback guard contract
         run: node workers/apex-router/deployed-export-2027-01-02/test-fallback-guard.mjs
+      - name: Verify legacy /ico KV branch retired (v0.8.3)
+        run: node workers/apex-router/deployed-export-2027-01-02/test-ico-branch-retired.mjs

@@ -12,5 +12,14 @@
   "production_release_version_id": "78cb1566-0388-4010-99bb-957ea2a3a737",
   "production_release_version_number": 533,
   "production_release_deployment_id": "96002d9b-e199-4902-bd3d-a973b59859f0",
-  "production_released_at": "2027-01-02T01:55:05.662229Z"
+  "production_released_at": "2027-01-02T01:55:05.662229Z",
+  "retired_ico_branch": {
+    "approved": "2 January 2027, owner approval relayed via Muse (ICO v0.8.3)",
+    "removed_start": "    // ICO complaints dashboard (published 30 Nov 2026 on Sion's go): /ico/ is proxied to its Pages preview origin, GET/HEAD only.\n",
+    "removed_end": "    // Analytics webapp (slot 45):",
+    "removed_characters": 1593,
+    "removed_summary": "Hard-coded /ico and /ico/* branch: 302 to /ico/, GET/HEAD-only guard, BLOGKV read of keys 'ico:site:*', fallback fetch to https://ico-v077.cedwyn-analytics.pages.dev. /ico and /ico/* now fall through to the generic site flow (env.ORIGIN + path). KV keys ico:site:* are kept, not deleted.",
+    "replacement": "    // ICO complaints dashboard: legacy /ico KV branch retired 2 January 2027 with owner approval\n    // (relayed via Muse). /ico and /ico/* now fall through to the generic site flow (ORIGIN);\n    // KV keys ico:site:* are kept, not deleted. Rollback: redeploy Worker version 533.\n",
+    "transformed_length": 6917862
+  }
 }
