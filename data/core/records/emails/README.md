@@ -42,3 +42,5 @@ Additive only: a change to an existing email record goes as a pull request label
 - Also includes the 30 December Museum Wales FOI 2026-040 conclusion, separate accession 1963.24 clarification, CPS FOIA 14786 internal-review delay, Presbyterian Church of Wales Historical Society signposting, six law-clinic automatic replies, Findmypast receipt/reply, Manchester and Church of England Archives autoresponses, and the Senedd petition-creation notice.
 - Metadata only. No message bodies, private addresses or Senedd sponsor token are published. Attachments are counted but not transcribed. General enquiries, automatic replies and site-monitor notifications are not treated as new FOI/EIR/SAR submissions or completed remedies.
 - The exact 31 December Cabinet Office and Network Rail PDFs are outside this append and remain unverified until the originals can be read.
+
+- Part 34 validation: `tools/validate_email_append.py` runs in the PR-only `validate-email-catalogue` workflow, checking row/part alignment, chronological order, unique IDs/dedupe keys, exact counts and privacy exclusions without network access.
