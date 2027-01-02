@@ -43,13 +43,13 @@ The complete deployed module was exported from Cloudflare on 2 January 2027 and 
 
 The live router's generic flat-path fallback previously attempted up to three extra origin requests (`/online/<path>`, `/argentina/<path>`, `/wales/<path>`) for every unknown flat URL returning 404. This included arbitrary bot scans, stale asset paths and unknown application names. The reviewed change now performs those fallback probes only when the first path segment is a registered flat app in the cached `/areas.json` registry. Known apps retain their existing fallback behavior; section-prefixed requests and canonical redirects are unchanged.
 
-This is a candidate optimisation only. The live production Worker has not been changed. The source export includes the deployed module and inlined assets; Worker settings, secrets, bindings and routes remain account-level configuration and are not recreated by the assembler.
+**Production release:** 2 January 2027, Worker version 533 (`78cb1566-0388-4010-99bb-957ea2a3a737`) deployed at 100% traffic under deployment `96002d9b-e199-4902-bd3d-a973b59859f0`. The change modifies only the Worker code; production routes, DNS, secrets, bindings and data stores were not changed. The source export includes the deployed module and inlined assets; Worker settings remain account-level configuration and are not recreated by the assembler.
 
-### Cloudflare previews
+### Preview verification (completed)
 
-- **Full-source preview:** `bfe-apex-router-preview` at https://bfe-apex-router-preview.righteous.workers.dev/ . This is the complete deployed Worker source with the candidate registry guard, all production bindings, no production routes, and a strict GET/HEAD allowlist for `/`, `/docs/`, `/mcp/archive`, `/chat/chat.json`, one representative font path and `/_static/docs-modal.js`. The preview wrapper exposes `x-preview-fallback-probes`; diagnostic paths under `/__preview_diag/` report the target path and probe count. The root and `/docs/` rendered content were externally fetched successfully.
-- **Isolated logic harness:** `bfe-apex-router-fallback-preview` in the secondary `cedwyn-labs` account at https://bfe-apex-router-fallback-preview.cedwyn-labs.workers.dev/ . It has only a read-only origin URL binding and no production routes or data-store/service bindings. It provides a lightweight independent check of the fallback branch.
+Before release, a full-source preview ran the candidate code with the same production bindings, no production routes and a strict GET/HEAD allowlist. The root and `/docs/` rendered successfully. Its diagnostic path confirmed `/chat/chat.json` remained a 404 with three fallback probes for a registered app. A separate lightweight harness ran in the secondary `cedwyn-labs` account.
 
-Neither preview has a production route or receives production traffic. The full-source preview is temporary and must be removed after the production release is verified.
+Both temporary preview Workers were deleted after the production release was verified. The primary account no longer carries a preview copy of the apex router; the secondary account retains only the three relocated app previews.
+
 
 Run the source checks after assembly with `node workers/apex-router/deployed-export-2027-01-02/assemble.mjs` followed by `node workers/apex-router/deployed-export-2027-01-02/test-fallback-guard.mjs`.
