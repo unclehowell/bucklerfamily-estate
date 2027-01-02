@@ -21,7 +21,7 @@ async function registry(env) {
 }
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url), diagnostic = url.pathname.startsWith("/__diag/"), path = diagnostic ? "/" + url.pathname.slice(8) : url.pathname, seg = path.split("/")[1] || "";
+    const url = new URL(req.url), diagnostic = url.pathname.startsWith("/preview-check/"), path = diagnostic ? "/" + url.pathname.slice(15) : url.pathname, seg = path.split("/")[1] || "";
     const headers = new Headers(req.headers);
     headers.delete("host");
     const upstream = p => fetch(new Request(env.ORIGIN + p + url.search, {
