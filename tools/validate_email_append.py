@@ -23,7 +23,7 @@ message_ids = [r[10] for r in append["records"] + append35["records"]]
 assert len(ids) == len(set(ids)), "duplicate EV ids"
 assert len(message_ids) == len(set(message_ids)), "duplicate Gmail message ids"
 assert set(ids) == set([r[0] for r in append["records"]] + ["EV-3170"])
-assert all(append["records"][i - 1][1] <= append["records"][i][1] for i in range(1, len(ids))), "append is not chronological"
+assert all(append["records"][i - 1][1] <= append["records"][i][1] for i in range(1, len(append["records"]))), "part 34 append is not chronological"
 
 master = {r[0]: r for r in index["records"]}
 assert all(master.get(r[0]) == r for r in append["records"] + append35["records"]), "append rows not present exactly in master index"
